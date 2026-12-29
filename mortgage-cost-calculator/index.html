@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage &amp; Closing Cost Calculator (P&amp;I, Tax, PMI &amp; Extra Payments)</title>
+<meta name="description" content="Free mortgage and closing cost calculator: estimate P&amp;I, property tax, insurance, PMI, HOA, closing costs and how much $200/mo extra principal saves.">
+<meta name="keywords" content="mortgage calculator, closing cost calculator, PITI calculator, PMI calculator, home loan amortization schedule, extra principal payment calculator, 15 vs 30 year mortgage">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#24425C">
+<meta name="author" content="Keywise Home Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/mortgage-cost-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keywise Home Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/mortgage-cost-calculator/">
+<meta property="og:title" content="Mortgage &amp; Closing Cost Calculator (P&amp;I, Tax, PMI &amp; Extra Payments)">
+<meta property="og:description" content="See your full monthly housing payment — P&amp;I, taxes, insurance, PMI, HOA and closing costs — and how much extra principal payments save. Free, no signup.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/mortgage-cost-calculator/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mortgage and Closing Cost Calculator — free monthly payment breakdown with extra principal savings">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mortgage &amp; Closing Cost Calculator (P&amp;I, Tax, PMI &amp; Extra Payments)">
+<meta name="twitter:description" content="Full monthly payment breakdown, closing costs, amortization schedule and extra-payment savings. Free and private.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/mortgage-cost-calculator/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Mortgage and Closing Cost Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324425C'/%3E%3Cpath d='M32 15L12 32h7v17h10V38h6v11h10V32h7z' fill='%23FAF6EF'/%3E%3Crect x='39' y='18' width='6' height='11' fill='%23C08A3E'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mortgage & Closing Cost Calculator (P&I, Tax, PMI & Extra Payments)",
+  "url": "https://olaforjesus.github.io/edgenius/mortgage-cost-calculator/",
+  "description": "Free mortgage and closing cost calculator that estimates the full monthly payment (P&I, property tax, homeowners insurance, PMI and HOA), closing costs and cash to close, a yearly and monthly amortization schedule, and the interest and months saved with extra principal payments.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Mortgage calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Full monthly housing payment: principal, interest, property tax, homeowners insurance, HOA dues and PMI",
+    "Down payment entered in dollars or percent, linked automatically",
+    "15, 20 and 30 year fixed-rate loan terms",
+    "Automatic PMI when the down payment is under 20%, with a toggle and 80% loan-to-value drop-off",
+    "Closing cost estimate as a percent of the home price and cash needed to close",
+    "Extra monthly principal payment with instant interest and months saved",
+    "Inline SVG donut and bar chart of the monthly payment breakdown",
+    "Yearly and monthly amortization schedule",
+    "15 vs 20 vs 30 year term comparison",
+    "Automatic saving in browser localStorage with no account",
+    "CSV export of the schedule and summary",
+    "One-click demo data"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Keywise Home Tools"
+  }
+}
+</script>
+
+<!-- Structured data: FAQPage (matches the visible FAQ section word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this mortgage calculator free to use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator is completely free and requires no signup, email address, or account. It runs entirely in your browser, so you can estimate payments, closing costs and extra-payment savings as many times as you like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does PITI stand for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PITI stands for principal, interest, taxes and insurance — the four parts of most monthly mortgage payments. Principal and interest pay down the loan; property taxes and homeowners insurance are usually collected each month into an escrow account. This calculator also adds HOA dues and PMI when they apply, so you see the full monthly cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is PMI calculated, and when does it go away?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "PMI is usually charged when your down payment is less than 20% of the home price. This calculator estimates it as an annual percentage of the original loan amount, divided by 12, using the PMI rate you enter. Payments stop once the loan balance falls to 80% of the home price; extra principal payments can get you there sooner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are closing costs on a house?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Closing costs are the fees paid to complete the purchase, separate from the down payment. They typically total 2% to 5% of the purchase price and include lender fees, appraisal, title search and title insurance, recording fees, prepaid interest, and escrow deposits for taxes and insurance. The calculator estimates them as a percentage of the home price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I choose a 15-year or a 30-year mortgage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 15-year loan has a higher monthly payment but far less total interest, while a 30-year loan keeps the monthly payment lower and leaves more room in your budget. Enter your loan amount above and compare both rows of the term comparison table to see the monthly difference and the lifetime interest difference for your numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an extra principal payment save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Even a modest extra payment can save thousands. In the sample scenario with this calculator, $200 a month extra on a $299,200 loan at 6.375% cuts 83 months and about $100,216 in interest from a 30-year loan. Enter your own extra amount, or $0 to see the baseline, and the savings update instantly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include property taxes, insurance and HOA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Enter your annual property tax and homeowners insurance and your monthly HOA dues, and they are added to the monthly payment and the payment breakdown chart. They are collected estimates, not quotes, because actual amounts depend on your county, insurer and condo or neighborhood association."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my mortgage information saved or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your entries are saved only in your browser's local storage on your own device, so the calculator remembers them for your next visit. Nothing is uploaded to a server, and you can erase everything at any time with the Reset all button."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --ink:#1C2430; --ink2:#34404F; --navy:#24425C; --navy-d:#182F42; --gold:#C08A3E; --gold-d:#8C6224; --gold-l:#FBF1DC;
+  --cream:#FAF6EF; --cream2:#F1E9DA; --mist:#F3EEE4; --paper:#FFFDF8; --line:#D9D2C4; --line2:#CFC6B5; --muted:#6E7B88;
+  --sage:#3F7A5A; --sage-l:#E1F0E7; --brick:#A8453A; --brick-l:#F9E3E0; --teal:#2E6E78; --blue:#3D6B8E;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(24,47,66,.05),0 14px 30px -20px rgba(24,47,66,.30);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--navy)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:16px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.1px}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--gold-d)}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#182F42;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:9px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:#CF9A4D}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin:0 0 8px}
+.hero h1{font-family:var(--serif);font-size:clamp(29px,4.1vw,46px);line-height:1.08;color:var(--ink);margin:0 0 10px;letter-spacing:-.2px;max-width:920px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:780px;margin:0 0 13px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-family:var(--serif);font-size:20px;margin:0;color:var(--ink);font-weight:700}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--mist);color:var(--ink2);white-space:nowrap}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 10px}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:#FFFDF7;border-radius:8px;padding:7px 8px;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:#9AA5AF;font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,62,.22)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#6E7B88 50%),linear-gradient(135deg,#6E7B88 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:24px;cursor:pointer}
+.mini{font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:1px;min-height:1em}
+.mini b{color:var(--ink2);font-weight:700}
+.field.pmi-box{background:var(--mist);border:1px solid var(--line);border-radius:10px;padding:7px 9px 6px;gap:4px}
+.pmi-top{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:9px;align-items:center}
+.pmi-rate{display:flex;flex-direction:column;gap:2px;min-width:0}
+.field label.switch,.switch{display:flex;align-items:center;gap:8px;font-family:var(--font);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer;position:relative;white-space:normal;overflow:visible}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch .track{width:34px;height:19px;border-radius:999px;background:#C9C2B4;position:relative;transition:background .15s;flex:0 0 auto}
+.switch .track::after{content:"";position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:var(--sage)}
+.switch input:checked + .track::after{transform:translateX(15px)}
+.switch input:disabled + .track{opacity:.5}
+.switch input:focus-visible + .track{outline:2px solid var(--gold);outline-offset:2px}
+.switch input:disabled ~ .sw-lab{color:var(--muted)}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}
+.btn{border:0;border-radius:9px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--gold);color:#1A2C3D;transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#CF9A4D}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#2C5070}
+.btn.ghost{background:#fff;border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--cream);border-color:var(--line2)}
+.btn.danger{color:var(--brick)}
+.btn.danger:hover{background:var(--brick-l);border-color:#E3C4BF}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--sage);display:inline-block}
+
+/* extra payment */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.money-input{display:flex;align-items:center;border:1px solid var(--line2);background:#FFFDF7;border-radius:10px;padding:0 10px;flex:0 0 auto}
+.money-input span{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-right:2px}
+.money-input input{width:96px;border:0;background:transparent;padding:8px 0;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:0}
+.money-input input:focus{outline:none}
+.money-input:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,62,.22)}
+.money-input input::-webkit-outer-spin-button,.money-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.money-input input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--gold);color:var(--gold-d)}
+.chip.active{background:var(--gold-l);border-color:var(--gold);color:var(--gold-d)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--ink2);background:var(--paper);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--navy);text-decoration:none}
+.gl-list a:hover{color:var(--gold-d);text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:14px 16px 13px;box-shadow:var(--shadow);min-width:0}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin:0 0 2px}
+.res-big{font-family:var(--serif);font-size:clamp(34px,3.6vw,44px);font-weight:700;color:var(--ink);line-height:1.05;font-variant-numeric:tabular-nums}
+.res-sub{margin:5px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--sage-l);color:#255742;border:1px solid #BFDCCB;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:11px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:1px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:17px;margin:0;color:var(--ink)}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:10px}
+.donut-flex{display:grid;grid-template-columns:196px minmax(0,1fr);gap:14px;align-items:center}
+.donut-svg svg{max-width:196px;margin:0 auto}
+.donut-amt{font-family:Georgia,"Times New Roman",serif;font-size:27px;font-weight:700;fill:#1C2430}
+.donut-lbl{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:11px;fill:#6E7B88;letter-spacing:.04em}
+.legend-list{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lg-row{display:grid;grid-template-columns:11px minmax(0,1fr) auto 42px;gap:7px;align-items:center;font-size:12px;line-height:1.5}
+.lg-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lg-name{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg-val{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.lg-pct{font-size:10.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lg-row.total{border-top:1px solid var(--line);margin-top:3px;padding-top:4px;font-weight:700}
+.lg-row.total .lg-name{color:var(--ink);font-weight:700}
+.bar-svg svg{height:30px;margin-top:8px;border-radius:5px}
+.bar-cap{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:3px}
+
+/* savings */
+.savings-card{padding:12px 13px 11px}
+.savings-banner{display:flex;gap:11px;align-items:flex-start;background:var(--gold-l);border:1px solid #E7D3AE;border-radius:12px;padding:11px 13px}
+.savings-card.is-empty .savings-banner{background:var(--mist);border-color:var(--line)}
+.sb-ic{width:28px;height:28px;border-radius:50%;background:rgba(192,138,62,.22);color:var(--gold-d);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;flex:0 0 auto}
+.sb-main{margin:0;font-size:13px;color:var(--ink);line-height:1.45}
+.sb-main b{font-family:var(--serif);font-size:15.5px;color:var(--gold-d);font-weight:700}
+.sb-sub{margin:3px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.sb-sub b{color:var(--ink)}
+.sav-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:13px;fill:#34404F}
+.sav-svg .sv-b{font-weight:700;fill:#1C2430;font-size:13.5px}
+.sav-svg .sv-k{font-size:11px;fill:#6E7B88;letter-spacing:.04em}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#182F42,#24425C 60%,#2C5070);color:#E7EEF4;border-radius:var(--radius);padding:14px 15px;border:1px solid #1B3448;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#E9D4AE;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-family:var(--serif);font-size:18px;margin:0 0 4px;color:#fff;line-height:1.2}
+.cta-card p{margin:0;font-size:11.5px;color:#C6D4DF;line-height:1.5}
+.cta-card ul{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#DCE7EF}
+.cta-card li::before{content:"✓";color:#E9D4AE;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:#182F42;font-weight:800;font-size:13px;border-radius:10px;padding:10px 15px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#CF9A4D}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.82;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:16px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:780px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-family:var(--serif);font-size:24px;margin:0;color:var(--ink)}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:6px 13px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;font-family:inherit}
+.seg button.active{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.csv-status{font-size:11px;color:var(--sage);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tbl-scroll{max-height:380px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}
+thead th{position:sticky;top:0;background:var(--ink2);color:#fff;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:86px}
+tr.final td{background:var(--sage-l)}
+tr.selected td{background:var(--gold-l);font-weight:700;color:var(--ink)}
+.free-flag{display:inline-block;background:var(--sage);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.plan-note{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.5}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--ink2);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--gold-l);color:var(--ink)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--mist)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.sched-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.term-table td,.term-table th{padding:7px 8px}
+.term-table td.name{min-width:72px}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-family:var(--serif);font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:34px 0 10px;letter-spacing:.1px;line-height:1.2}
+.guide h3{font-family:var(--serif);font-size:19px;color:var(--ink);margin:20px 0 5px;line-height:1.25}
+.guide p{font-size:14.5px;line-height:1.7;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.7;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:20%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--cream)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px}
+.faq-item h3{font-family:var(--serif);font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.6}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#182F42,#24425C 60%,#2C5070);color:#E7EEF4;margin-top:34px;padding:26px 0}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px}
+.band p{margin:0;font-size:13px;color:#C6D4DF;max-width:640px;line-height:1.55}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--cream)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:420px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--ink2);text-decoration:none}
+.foot-nav a:hover{color:var(--gold-d)}
+.fine{font-size:11px;color:var(--muted);line-height:1.6;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:10px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .pmi-top{grid-template-columns:minmax(0,1fr) 112px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .res-badge{position:static;display:inline-block;margin-top:6px}
+  .donut-flex{grid-template-columns:minmax(0,1fr);gap:8px}
+  .donut-svg svg{max-width:170px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.price-field{grid-column:span 2}
+  .field.pmi-box{grid-column:span 2}
+  .term-table{min-width:0;font-size:11.5px}
+  .term-table th{white-space:normal}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .analysis-head h2{font-size:21px}
+  .money-input input{width:84px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Keywise Home Tools — home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#24425C"/><path d="M20 9L7 20h4.5v10.5h6.2V23h4.6v7.5h6.2V20H33z" fill="#FAF6EF"/><rect x="24.5" y="11" width="3.8" height="7" fill="#C08A3E"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Keywise Home Tools</span>
+        <span class="brand-kicker">Free home-buying calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">PITI</a>
+      <a href="#pmi">PMI</a>
+      <a href="#closing-costs">Closing costs</a>
+      <a href="#term-15-vs-30">15 vs 30</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/l/homebuyer-tour-scorecard-mortgage-simulator-os" target="_blank" rel="noopener sponsored">Full OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free mortgage &amp; closing cost calculator · No signup</p>
+      <h1>Mortgage &amp; Closing Cost Calculator</h1>
+      <p class="lead">Estimate your true monthly housing payment — principal, interest, property tax, insurance, PMI and HOA — then see closing costs and cash to close, a yearly and monthly amortization schedule, and how much an extra principal payment saves. Free, private, and nothing leaves your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free, no account</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing uploaded — saved in your browser</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>PITI, PMI, closing costs &amp; CSV export</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADSENSE SLOT — TOP LEADERBOARD (responsive)
+       After AdSense approval: replace this comment with your ad unit, e.g.
+
+       <div class="wrap"><div style="min-height:90px;margin:6px 0 16px">
+         <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       </div></div>
+
+       Do not add any ad code before your account and site are approved.
+       ============================================================ -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Mortgage and closing cost calculator</h2>
+      <div class="calc-grid">
+
+        <!-- LEFT: inputs -->
+        <div class="input-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Your home &amp; loan</h2>
+            <span class="badge" id="loan-badge">30-year fixed</span>
+          </div>
+          <p class="panel-sub">Fill in the purchase price and loan terms from your Loan Estimate. Everything updates as you type.</p>
+
+          <div class="form-grid">
+            <div class="field span-2 price-field">
+              <label for="price">Home price ($)</label>
+              <input id="price" type="number" inputmode="decimal" min="0" step="1000" value="352000" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="term">Loan term</label>
+              <select id="term">
+                <option value="30" selected>30 years</option>
+                <option value="20">20 years</option>
+                <option value="15">15 years</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="down-amount">Down payment ($)</label>
+              <input id="down-amount" type="number" inputmode="decimal" min="0" step="1000" value="52800" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="down-pct">Down payment (%)</label>
+              <input id="down-pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="15" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="rate">Interest rate (APR %)</label>
+              <input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.125" value="6.375" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="closing-pct">Closing costs (% of price)</label>
+              <input id="closing-pct" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="3" autocomplete="off">
+              <span class="mini" id="closing-amount">≈ $10,560 at close</span>
+            </div>
+            <div class="field">
+              <label for="tax">Property tax ($ / year)</label>
+              <input id="tax" type="number" inputmode="decimal" min="0" step="100" value="4200" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="insurance">Home insurance ($ / year)</label>
+              <input id="insurance" type="number" inputmode="decimal" min="0" step="100" value="1800" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="hoa">HOA dues ($ / month)</label>
+              <input id="hoa" type="number" inputmode="decimal" min="0" step="5" value="75" autocomplete="off">
+            </div>
+            <div class="field pmi-box" style="grid-column:span 2">
+              <div class="pmi-top">
+                <label class="switch" for="pmi-toggle">
+                  <input type="checkbox" id="pmi-toggle" checked>
+                  <span class="track" aria-hidden="true"></span>
+                  <span class="sw-lab">Include PMI (auto under 20% down)</span>
+                </label>
+                <div class="pmi-rate">
+                  <label for="pmi-rate">PMI rate (% / yr)</label>
+                  <input id="pmi-rate" type="number" inputmode="decimal" min="0" max="5" step="0.05" value="0.55" autocomplete="off">
+                </div>
+              </div>
+              <span class="mini" id="pmi-note">PMI applies when your down payment is under 20% of the price.</span>
+            </div>
+          </div>
+
+          <div class="extra-box">
+            <div class="extra-head">
+              <div>
+                <label class="lbl" for="extra">Extra monthly principal</label>
+                <p class="hint">Paid on top of your scheduled P&amp;I every month. It goes straight to principal, shortens the loan and can end PMI earlier.</p>
+              </div>
+              <div class="money-input">
+                <span aria-hidden="true">$</span>
+                <input id="extra" type="number" inputmode="decimal" min="0" max="100000" step="10" value="200" aria-label="Extra monthly principal in dollars">
+              </div>
+            </div>
+            <div class="quick-chips" role="group" aria-label="Quick extra principal amounts">
+              <button type="button" class="chip" data-extra="0">$0</button>
+              <button type="button" class="chip" data-extra="100">$100</button>
+              <button type="button" class="chip active" data-extra="200">$200</button>
+              <button type="button" class="chip" data-extra="300">$300</button>
+              <button type="button" class="chip" data-extra="500">$500</button>
+            </div>
+
+            <div class="summary-pills" aria-live="off">
+              <span class="pill">Loan amount <b id="pill-loan">$299,200</b></span>
+              <span class="pill">LTV <b id="pill-ltv">85.0%</b></span>
+              <span class="pill">Closing costs <b id="pill-closing">$10,560</b></span>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the sample home and loan">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear everything and start fresh">Reset all</button>
+              <span class="autosave"><i aria-hidden="true"></i>Saved in this browser</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card gl-card">
+          <div class="card-head">
+            <h3>Buying soon? Start with these four topics</h3>
+          </div>
+          <ul class="gl-list">
+            <li><a href="#how-it-works">What is PITI?</a><span>Principal, interest, taxes and insurance — plus HOA dues and PMI.</span></li>
+            <li><a href="#pmi">How PMI works</a><span>Why it appears under 20% down and when it drops off at 80% loan-to-value.</span></li>
+            <li><a href="#closing-costs">Closing costs explained</a><span>What a 2%–5% estimate covers and what belongs in cash to close.</span></li>
+            <li><a href="#term-15-vs-30">15 vs 30 years</a><span>Compare the monthly difference with the lifetime interest.</span></li>
+          </ul>
+        </div>
+        </div>
+
+        <!-- RIGHT: results -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" aria-live="polite">
+            <span class="res-badge" id="payoff-badge">Paid off in 23 yr 1 mo</span>
+            <p class="res-kicker">Estimated all-in monthly payment</p>
+            <div class="res-big" id="monthly-total">$2,778.75</div>
+            <p class="res-sub" id="monthly-sub">P&amp;I $1,866.62 · Escrow $575.00 · PMI $137.13 · Extra $200.00</p>
+            <dl class="stat-grid">
+              <div>
+                <dt>Total interest</dt>
+                <dd id="stat-interest">$272,566</dd>
+                <span class="stat-sub" id="stat-interest-sub">vs $372,782 without extra</span>
+              </div>
+              <div>
+                <dt>Total of payments</dt>
+                <dd id="stat-paid">$735,704</dd>
+                <span class="stat-sub" id="stat-paid-sub">P&amp;I + PMI + escrow</span>
+              </div>
+              <div>
+                <dt>Payoff time</dt>
+                <dd id="stat-payoff">277 payments</dd>
+                <span class="stat-sub" id="stat-payoff-sub">23 yr 1 mo</span>
+              </div>
+              <div>
+                <dt>Cash to close</dt>
+                <dd id="stat-cash">$63,360</dd>
+                <span class="stat-sub" id="stat-cash-sub">15% down + 3% closing</span>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Where your monthly payment goes</h3>
+              <span class="sub">First month, including extra principal</span>
+            </div>
+            <div class="donut-flex">
+              <div class="chart-wrap donut-svg" id="donut-wrap"></div>
+              <div class="legend-list" id="chart-legend"></div>
+            </div>
+            <div class="chart-wrap bar-svg" id="bar-wrap"></div>
+            <div class="bar-cap"><span>Same breakdown, left to right</span><span>Monthly total <b id="bar-total">$2,778.75</b></span></div>
+          </div>
+
+          <!-- ===== SAVINGS WITH EXTRA PRINCIPAL ===== -->
+          <div class="card savings-card" id="savings-card">
+            <div class="savings-banner" id="savings-banner">
+              <span class="sb-ic" aria-hidden="true">$</span>
+              <div>
+                <p class="sb-main" id="sb-main">Your <b>$200.00/mo</b> extra principal saves <b>$100,216</b> in interest and pays off the loan <b>83 months</b> sooner.</p>
+                <p class="sb-sub" id="sb-sub">Without extra: 360 payments and $372,782 total interest. With extra: 277 payments and $272,566 total interest.</p>
+              </div>
+            </div>
+            <div class="chart-wrap sav-svg" id="savings-chart-wrap"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== GUMROAD UPGRADE CTA (results area) ===== -->
+      <aside class="cta-card cta-wide" aria-label="Upgrade to the full Homebuyer Mortgage OS">
+        <div>
+          <p class="cta-kicker">Go beyond the calculator · $17.99</p>
+          <h3>Turn this estimate into a complete home-buying decision system</h3>
+          <p>This free tool covers the mortgage and closing-cost math. The <strong style="color:#fff">Homebuyer Tour Scorecard &amp; Mortgage Simulator OS</strong> adds everything you need to choose the right house and the right loan:</p>
+          <ul>
+            <li>10-sheet Excel OS (4,609 live formulas)</li>
+            <li>18-page PDF decision playbook</li>
+            <li>6-home tour scorecard &amp; deal-breakers</li>
+            <li>DTI / LTV affordability tests</li>
+            <li>10-year rent vs buy simulator</li>
+            <li>Offline web studio + 3 printables</li>
+          </ul>
+        </div>
+        <a class="cta-btn" href="https://edgenius.gumroad.com/l/homebuyer-tour-scorecard-mortgage-simulator-os" target="_blank" rel="noopener sponsored">
+          Get the Full OS — $17.99
+          <small>One-time · Instant download</small>
+        </a>
+      </aside>
+
+      <!-- ================= DETAILED PLAN ================= -->
+      <section class="analysis" id="plan" aria-labelledby="plan-title">
+        <div class="analysis-head">
+          <h2 id="plan-title">Your mortgage &amp; closing costs in detail</h2>
+          <div class="analysis-tools">
+            <button type="button" class="btn" id="csv-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download CSV
+            </button>
+            <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-side">
+            <div class="card">
+              <div class="card-head">
+                <h3>Loan &amp; cash-to-close snapshot</h3>
+                <span class="sub">Everything in USD</span>
+              </div>
+              <div class="tbl-wrap">
+                <table class="detail-table" aria-label="Loan and closing cost summary">
+                  <tbody>
+                    <tr><th scope="row">Down payment</th><td><span id="d-down">$52,800</span><span class="note" id="d-down-sub">15% of $352,000</span></td></tr>
+                    <tr><th scope="row">Loan amount</th><td><span id="d-loan">$299,200</span><span class="note" id="d-loan-sub">LTV 85.0%</span></td></tr>
+                    <tr><th scope="row">Closing costs</th><td><span id="d-closing">$10,560</span><span class="note" id="d-closing-sub">3% of price</span></td></tr>
+                    <tr><th scope="row">Cash to close</th><td><span id="d-ctc">$63,360</span><span class="note">down payment + closing costs</span></td></tr>
+                    <tr><th scope="row">Monthly principal &amp; interest</th><td><span id="d-pi">$1,866.62</span></td></tr>
+                    <tr><th scope="row">Monthly taxes, insurance &amp; HOA</th><td><span id="d-escrow">$575.00</span><span class="note" id="d-escrow-sub">tax $350.00 + insurance $150.00 + HOA $75.00</span></td></tr>
+                    <tr><th scope="row">Monthly PMI</th><td><span id="d-pmi">$137.13</span><span class="note" id="d-pmi-sub">until the balance reaches 80% of price</span></td></tr>
+                    <tr class="hl"><th scope="row">Total monthly payment</th><td><span id="d-monthly">$2,778.75</span><span class="note">P&amp;I + escrow + PMI + extra principal</span></td></tr>
+                    <tr><th scope="row">Total interest over the loan</th><td><span id="d-interest">$272,566</span><span class="note" id="d-interest-sub">with extra principal</span></td></tr>
+                    <tr><th scope="row">Total PMI paid</th><td><span id="d-pmipaid">$4,662</span><span class="note" id="d-pmipaid-sub">PMI ends after month 34</span></td></tr>
+                    <tr><th scope="row">Total of payments</th><td><span id="d-totalpaid">$735,704</span><span class="note">principal + interest + PMI + taxes, insurance &amp; HOA</span></td></tr>
+                    <tr class="grand"><th scope="row">Total cost over the loan</th><td><span id="d-totalcost">$799,064</span><span class="note">cash to close + every payment until payoff</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>15 vs 20 vs 30 years</h3>
+                <span class="sub">Same loan, principal &amp; interest only</span>
+              </div>
+              <div class="tbl-wrap">
+                <table class="term-table" aria-label="Loan term comparison">
+                  <thead>
+                    <tr><th scope="col">Term</th><th scope="col" class="num">Monthly P&amp;I</th><th scope="col" class="num">Total interest</th><th scope="col" class="num">Total of payments</th></tr>
+                  </thead>
+                  <tbody id="term-body"></tbody>
+                </table>
+              </div>
+              <p class="term-note" id="term-note"></p>
+            </div>
+          </div>
+
+          <div class="card sched-card">
+            <div class="card-head">
+              <h3 id="sched-title">Amortization schedule</h3>
+              <div class="seg" role="group" aria-label="Choose yearly or monthly schedule">
+                <button type="button" id="tab-yearly" class="active" aria-pressed="true">Yearly</button>
+                <button type="button" id="tab-monthly" aria-pressed="false">Monthly</button>
+              </div>
+            </div>
+            <p class="tbl-meta" id="sched-meta"></p>
+            <div class="tbl-wrap tbl-scroll">
+              <table id="yearly-table" aria-labelledby="sched-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Year</th>
+                    <th scope="col" class="num">Principal</th>
+                    <th scope="col" class="num">Interest</th>
+                    <th scope="col" class="num">Extra</th>
+                    <th scope="col" class="num">PMI</th>
+                    <th scope="col" class="num">Escrow</th>
+                    <th scope="col" class="num">Total paid</th>
+                    <th scope="col" class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="yearly-body"></tbody>
+              </table>
+              <table id="monthly-table" aria-labelledby="sched-title" hidden>
+                <thead>
+                  <tr>
+                    <th scope="col">Mo</th>
+                    <th scope="col" class="num">P&amp;I</th>
+                    <th scope="col" class="num">Interest</th>
+                    <th scope="col" class="num">Principal</th>
+                    <th scope="col" class="num">Extra</th>
+                    <th scope="col" class="num">PMI</th>
+                    <th scope="col" class="num">Escrow</th>
+                    <th scope="col" class="num">Balance</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note">Estimates assume a fixed rate, on-time payments, no prepayment penalty and that extra principal is applied to the balance each month. PMI stops once the balance at the start of a month is at or below 80% of the price. Your numbers are never sent to a server.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ADSENSE SLOT — MID-CONTENT (responsive)
+           After AdSense approval: replace this comment with a responsive
+           display ad unit (same snippet as the top slot) between the
+           calculator and the guide.
+           ============================================================ -->
+
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE CONTENT ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap" style="padding:0">
+
+      <h2 id="how-it-works">What your monthly mortgage payment really includes (PITI and more)</h2>
+      <p>When a lender quotes a mortgage payment, they usually mean <strong>principal and interest</strong> — the loan payment itself. What actually leaves your bank account each month is larger. Most homeowners pay <strong>PITI</strong>: principal, interest, taxes and insurance. Add private mortgage insurance (PMI) when the down payment is small, HOA dues when the home belongs to an association, and any extra principal you choose to pay, and you have the true monthly cost of owning the home.</p>
+      <p>This calculator separates every one of those pieces, draws them as a single payment breakdown chart, and then follows the loan month by month so you can see how the balance falls and how much each part costs over the life of the loan.</p>
+
+      <h3>Principal: the part that builds equity</h3>
+      <p>Principal is the portion of each payment that reduces what you owe. In the early years of a 30-year mortgage, principal is a small slice of the payment — in the sample above, only about 10% of the first month's payment goes to principal while 57% is interest. Every extra dollar of principal, however, removes all the future interest that dollar would have earned for the lender, which is why small extra payments have an outsized effect.</p>
+
+      <h3>Interest: the cost of borrowing</h3>
+      <p>Interest is the lender's fee, calculated each month as the annual rate divided by 12 applied to the remaining balance. A 6.375% rate means roughly 0.531% per month. Because interest is charged on the outstanding balance rather than the original loan, the interest portion shrinks over time as the balance falls. The total interest over the life of the loan is the sum of those monthly charges — often more than the amount you originally borrowed on a 30-year term.</p>
+
+      <h3>Property taxes and homeowners insurance</h3>
+      <p>Counties and cities collect property tax, usually once or twice a year, and most lenders collect a monthly share into an escrow account and pay the bill for you. Homeowners insurance works the same way. Enter the annual amounts and the calculator divides them by 12, adds them to the monthly payment and includes them in the payment breakdown chart. If you pay them yourself rather than through escrow, the numbers still belong in your monthly budget.</p>
+
+      <h3>HOA dues and private mortgage insurance</h3>
+      <p>Homeowners association (HOA) dues are a monthly fee for shared maintenance and amenities in condos, townhomes and many planned neighborhoods. Private mortgage insurance (PMI) is a separate monthly charge that lenders require when your down payment is below 20% of the price. The calculator adds both when they apply and shows how many months of PMI you will pay.</p>
+
+      <h3>How this calculator runs the numbers</h3>
+      <p>For a fixed-rate loan the scheduled principal and interest payment is calculated with the standard amortization formula, then rounded to the cent. Each month the calculator charges interest on the remaining balance, applies the scheduled payment, adds any extra principal you entered, and — while the balance is above 80% of the home price — adds PMI. The final scheduled payment is adjusted so the loan finishes exactly at the end of the term. Results are planning estimates, not a loan offer.</p>
+
+      <h2 id="pmi">Private mortgage insurance (PMI) explained</h2>
+      <p>PMI protects the lender, not you. It is normally required when the loan is more than 80% of the home's value — that is, when your down payment is under 20%. The cost depends on your credit score, loan type and down payment, and commonly runs from about 0.3% to 1.5% of the original loan amount per year. This calculator uses a default rate of 0.55% a year, which you can change in the PMI rate field to match the quote your lender gives you.</p>
+
+      <h3>When does PMI go away?</h3>
+      <p>For conventional mortgages in the United States, the Homeowners Protection Act gives borrowers two milestones: you can ask the lender to cancel PMI when the balance reaches 80% of the home's original value, and the lender must end it automatically when the balance reaches 78%. In this calculator, PMI is charged each month while the balance at the start of the month is above 80% of the purchase price. That means the number is linked to your actual paydown: in the sample scenario, paying $200 extra each month ends PMI after month 34 instead of month 55 on the regular schedule.</p>
+
+      <h3>How to avoid or reduce PMI</h3>
+      <ul>
+        <li><strong>Put down 20%.</strong> The simplest way to avoid PMI is a down payment of 20% or more, although you may not want to tie up that much cash.</li>
+        <li><strong>Pay down faster.</strong> Extra principal payments shorten the time until the balance reaches 80% of the price, so PMI ends earlier.</li>
+        <li><strong>Ask about alternatives.</strong> Lender-paid PMI, piggyback loans and appraisal-based removal are options some lenders offer; compare the cost of each before choosing.</li>
+        <li><strong>Refinance later.</strong> Once you have enough equity, refinancing can remove PMI — if the closing costs and new rate make sense.</li>
+      </ul>
+
+      <h2 id="closing-costs">Closing costs: what they are and how much to expect</h2>
+      <p>Closing costs are the fees charged to complete a home purchase, separate from the down payment. Buyers commonly pay 2% to 5% of the purchase price, depending on the state, loan type and how much the seller agrees to cover. On a $352,000 home, 3% is $10,560 — and together with a 15% down payment of $52,800, that means about $63,360 in cash to close.</p>
+
+      <h3>What is usually included</h3>
+      <ul>
+        <li><strong>Lender fees</strong> — origination charges, points if you buy them, underwriting, credit report, flood certification and appraisal.</li>
+        <li><strong>Title and settlement</strong> — title search, lender's title insurance, owner's title insurance (optional in some states), escrow or attorney fees.</li>
+        <li><strong>Government recording</strong> — recording fees and, in some places, transfer taxes.</li>
+        <li><strong>Prepaid items</strong> — prepaid daily interest, the first year's homeowners insurance premium and initial deposits into the tax and insurance escrow account.</li>
+        <li><strong>Other charges</strong> — HOA transfer or setup fees, pest inspection, survey and courier charges.</li>
+      </ul>
+
+      <h3>How to use the closing cost estimate</h3>
+      <p>Enter your own percentage in the closing costs field and the calculator shows the dollar amount and adds it to the cash to close. A 3% estimate is a reasonable planning figure, but the real numbers come from a Loan Estimate: every lender must give you one within three business days of your application, in the same format, so you can compare offers side by side. Look at the loan costs on page 2, the other costs on page 2B and the cash to close on page 1, and compare the Annual Percentage Rate (APR) rather than the interest rate alone. Before closing you will receive a Closing Disclosure three business days ahead — check that its numbers match your Loan Estimate.</p>
+
+      <h2 id="term-15-vs-30">15-year vs 30-year mortgage: which should you choose?</h2>
+      <p>The loan term changes two things: how much you pay each month and how much interest you pay in total. Shorter terms usually come with slightly lower interest rates as well. The table below uses the sample loan of $299,200 at 6.375% with no extra payments, principal and interest only.</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <caption class="sr-only">Comparison of 15-year, 20-year and 30-year fixed-rate mortgage terms</caption>
+          <thead>
+            <tr><th scope="col">Criteria</th><th scope="col">15-year fixed</th><th scope="col">20-year fixed</th><th scope="col">30-year fixed</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monthly P&amp;I</td><td>$2,585.84</td><td>$2,208.79</td><td>$1,866.62</td></tr>
+            <tr><td>Total interest</td><td>$166,250</td><td>$230,910</td><td>$372,782</td></tr>
+            <tr><td>Total of payments</td><td>$465,450</td><td>$530,110</td><td>$671,982</td></tr>
+            <tr><td>Time to pay off</td><td>15 years</td><td>20 years</td><td>30 years</td></tr>
+            <tr><td>Best for</td><td>Lowest total cost and fastest equity</td><td>Middle ground</td><td>Lowest monthly payment and more cash flow</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In this example the 15-year payment is about $719 more per month than the 30-year payment, yet it saves roughly $206,531 in interest and builds equity twice as fast. The 20-year term sits in between: about $342 more per month than the 30-year loan and about $141,872 less interest.</p>
+
+      <h3>When a 30-year loan makes sense</h3>
+      <p>A lower required payment leaves room for savings, retirement contributions, emergencies and investing. If the 30-year payment fits comfortably while the 15-year one stretches your budget, take the 30-year loan and consider adding extra principal when cash allows — the calculator shows that a 30-year loan with consistent extra payments can approach 15-year savings without locking in the higher payment.</p>
+
+      <h3>When a 15-year loan wins</h3>
+      <p>If the higher payment fits within about 25% to 28% of your gross monthly income and you value a guaranteed, risk-free return — the interest you avoid — the shorter term is hard to beat. You will own the home free and clear sooner and pay far less to the lender.</p>
+
+      <h2 id="extra-payments">Extra principal payments: small amounts, big savings</h2>
+      <p>An extra principal payment is money paid on top of your scheduled monthly payment and applied directly to the balance. It does not replace next month's payment; it removes a piece of the loan so that all future interest is charged on a smaller amount. In the sample scenario, adding $200 a month to a $299,200 loan at 6.375% turns a 360-payment loan into a 277-payment loan and saves about $100,216 in interest — while still ending PMI more than a year early.</p>
+
+      <h3>Why extra payments work so well</h3>
+      <p>Early in a mortgage, most of each payment is interest. When you reduce the balance by an extra $200, that $200 would otherwise have cost you interest at 6.375% every year for the remaining term. The larger the extra payment and the earlier it starts, the more interest it prevents. Because the scheduled payment stays the same, the loan finishes sooner instead of lowering your monthly bill.</p>
+
+      <h3>Ways to pay extra without feeling it</h3>
+      <ul>
+        <li><strong>Round up.</strong> Paying an extra $50 to $100 a month is easy to budget and still removes years from the loan.</li>
+        <li><strong>Biweekly payments.</strong> Paying half the monthly payment every two weeks adds up to 26 half-payments, or 13 full payments a year.</li>
+        <li><strong>Windfalls.</strong> Put tax refunds, bonuses or gifts toward principal once and check the effect in the calculator.</li>
+      </ul>
+
+      <h3>Before you pay extra, check three things</h3>
+      <p>First, confirm with your lender that there is no prepayment penalty — most fixed-rate loans do not have one. Second, tell your servicer the extra money is for principal, and check your statement to confirm it was applied that way. Third, keep an emergency fund and compare your mortgage rate with other debts: paying down a credit card at 22% saves more than paying down a mortgage at 6.375%.</p>
+
+      <h2 id="how-to-use">How to use this calculator</h2>
+      <ol>
+        <li><strong>Enter the home price and down payment</strong> — type either the dollar amount or the percentage; the other updates automatically. Below 20% down, PMI is added automatically.</li>
+        <li><strong>Set the loan term and rate</strong> — choose 15, 20 or 30 years and enter the interest rate (APR) from your Loan Estimate.</li>
+        <li><strong>Add taxes, insurance, HOA and closing costs</strong> — use annual figures for tax and insurance, monthly for HOA, and a percentage for closing costs.</li>
+        <li><strong>Try an extra monthly principal amount</strong> — use the quick buttons or type your own and watch the savings card and payoff time change.</li>
+        <li><strong>Review the breakdown and schedule</strong> — the donut chart shows where each monthly dollar goes; switch the schedule between yearly and monthly.</li>
+        <li><strong>Download the CSV</strong> — open it in Excel or Google Sheets to keep your own copy. Your entries stay in this browser only.</li>
+      </ol>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is this mortgage calculator free to use?</h3>
+          <p>Yes. The calculator is completely free and requires no signup, email address, or account. It runs entirely in your browser, so you can estimate payments, closing costs and extra-payment savings as many times as you like.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does PITI stand for?</h3>
+          <p>PITI stands for principal, interest, taxes and insurance — the four parts of most monthly mortgage payments. Principal and interest pay down the loan; property taxes and homeowners insurance are usually collected each month into an escrow account. This calculator also adds HOA dues and PMI when they apply, so you see the full monthly cost.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is PMI calculated, and when does it go away?</h3>
+          <p>PMI is usually charged when your down payment is less than 20% of the home price. This calculator estimates it as an annual percentage of the original loan amount, divided by 12, using the PMI rate you enter. Payments stop once the loan balance falls to 80% of the home price; extra principal payments can get you there sooner.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What are closing costs on a house?</h3>
+          <p>Closing costs are the fees paid to complete the purchase, separate from the down payment. They typically total 2% to 5% of the purchase price and include lender fees, appraisal, title search and title insurance, recording fees, prepaid interest, and escrow deposits for taxes and insurance. The calculator estimates them as a percentage of the home price.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I choose a 15-year or a 30-year mortgage?</h3>
+          <p>A 15-year loan has a higher monthly payment but far less total interest, while a 30-year loan keeps the monthly payment lower and leaves more room in your budget. Enter your loan amount above and compare both rows of the term comparison table to see the monthly difference and the lifetime interest difference for your numbers.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much does an extra principal payment save?</h3>
+          <p>Even a modest extra payment can save thousands. In the sample scenario with this calculator, $200 a month extra on a $299,200 loan at 6.375% cuts 83 months and about $100,216 in interest from a 30-year loan. Enter your own extra amount, or $0 to see the baseline, and the savings update instantly.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this calculator include property taxes, insurance and HOA?</h3>
+          <p>Yes. Enter your annual property tax and homeowners insurance and your monthly HOA dues, and they are added to the monthly payment and the payment breakdown chart. They are collected estimates, not quotes, because actual amounts depend on your county, insurer and condo or neighborhood association.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my mortgage information saved or sent anywhere?</h3>
+          <p>No. Your entries are saved only in your browser's local storage on your own device, so the calculator remembers them for your next visit. Nothing is uploaded to a server, and you can erase everything at any time with the Reset all button.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, legal, tax, or lending advice. Results are estimates based on the numbers you enter and assume a fixed interest rate, on-time payments, no prepayment penalty, and PMI charged at the rate you supply on the original loan amount. Actual property taxes, insurance, HOA dues, PMI and closing costs vary by location and lender; confirm them with a licensed lender, real estate agent, inspector or tax professional before making a decision.</p>
+    </div>
+  </article>
+
+  <!-- ================= BOTTOM CTA BAND ================= -->
+  <section class="band" aria-label="Get the full Homebuyer Mortgage OS">
+    <div class="wrap band-in">
+      <div>
+        <p class="cta-kicker">The full system · $17.99 one-time</p>
+        <h2>Ready to choose the right house and the right loan?</h2>
+        <p>Get the Homebuyer Tour Scorecard &amp; Mortgage Simulator OS: a 10-sheet Excel workbook with 4,609 live formulas, an 18-page decision playbook, an offline web studio with 7 tabs, and 3 printable sets — including fixed vs ARM comparisons, DTI/LTV tests, a 10-year rent-vs-buy simulator and a 14-line closing-cost estimate.</p>
+      </div>
+      <a class="cta-btn" href="https://edgenius.gumroad.com/l/homebuyer-tour-scorecard-mortgage-simulator-os" target="_blank" rel="noopener sponsored">
+        Get the Full OS — $17.99
+        <small>Instant download · Single-user commercial licence</small>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">Keywise Home Tools</p>
+        <p class="foot-tag">Free home-buying calculators with no signup and no tracking scripts — your numbers stay in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">PITI</a>
+        <a href="#pmi">PMI</a>
+        <a href="#closing-costs">Closing costs</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/l/homebuyer-tour-scorecard-mortgage-simulator-os" target="_blank" rel="noopener sponsored">Full OS — $17.99</a>
+      </nav>
+    </div>
+    <p class="fine">Educational tool only — not financial, legal, tax, or lending advice. Results are estimates based on the inputs you provide and assume a fixed rate, on-time payments and no prepayment penalty. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 Keywise Home Tools. All rights reserved.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#FBF1DC;border:1px solid #E7D3AE;border-radius:10px;font-size:13px">
+    This mortgage calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'mortgage-calc-v1';
+var DEFAULTS = {
+  price: 352000, down_pct: 15, down_amount: 52800, down_mode: 'pct', term: 30, rate: 6.375,
+  tax: 4200, insurance: 1800, hoa: 75, pmi_rate: 0.55, pmi_on: true, closing_pct: 3, extra: 200
+};
+var EMPTY_STATE = {
+  price: 0, down_pct: 0, down_amount: 0, down_mode: 'pct', term: 30, rate: 6.375,
+  tax: 0, insurance: 0, hoa: 0, pmi_rate: 0.55, pmi_on: true, closing_pct: 0, extra: 0
+};
+var state = copyInto({}, DEFAULTS, { tab: 'yearly' });
+var last = null;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function copyInto(target){
+  for (var i = 1; i < arguments.length; i++){
+    var src = arguments[i];
+    if (!src) continue;
+    for (var k in src){ if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k]; }
+  }
+  return target;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function usd(x){ return '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function usd0(x){ return '$' + Math.round(x).toLocaleString('en-US'); }
+function inpVal(x){ return String(Math.round(x * 1e6) / 1e6); }
+function pctText(x){ return String(rnd(x, 2)); }
+function monthsText(m){
+  var y = Math.floor(m / 12), mo = m % 12;
+  if (y > 0 && mo > 0) return y + ' yr ' + mo + ' mo';
+  if (y > 0) return y + ' yr';
+  return mo + ' mo';
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function todayISO(){
+  var d = new Date();
+  function p(n){ return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function monthlyPI(loan, rate, years){
+  var n = years * 12;
+  if (loan <= 0) return 0;
+  var r = rate / 1200;
+  if (r === 0) return r2(loan / n);
+  return r2(loan * r / (1 - Math.pow(1 + r, -n)));
+}
+
+function norm(raw){
+  var price = r2(Math.max(0, numOr(raw.price, 0)));
+  var downPct = clamp(numOr(raw.down_pct, 0), 0, 100);
+  var term = (raw.term === 15 || raw.term === 20 || raw.term === 30) ? raw.term : 30;
+  var rate = clamp(numOr(raw.rate, 0), 0, 30);
+  var tax = r2(Math.max(0, numOr(raw.tax, 0)));
+  var insurance = r2(Math.max(0, numOr(raw.insurance, 0)));
+  var hoa = r2(Math.max(0, numOr(raw.hoa, 0)));
+  var pmiRate = clamp(numOr(raw.pmi_rate, 0), 0, 5);
+  var pmiOn = !!raw.pmi_on;
+  var closingPct = clamp(numOr(raw.closing_pct, 0), 0, 25);
+  var extra = r2(Math.max(0, numOr(raw.extra, 0)));
+  var down = r2(price * downPct / 100);
+  var loan = r2(Math.max(0, price - down));
+  var applies = !!(pmiOn && downPct < 20 && loan > 0);
+  return {
+    price: price, down_pct: downPct, down: down, loan: loan, term: term, rate: rate,
+    tax: tax, tax_m: r2(tax / 12), insurance: insurance, ins_m: r2(insurance / 12), hoa: hoa,
+    pmi_rate: pmiRate, pmi_on: pmiOn, pmi_applies: applies,
+    pmi_monthly: applies ? r2(loan * pmiRate / 100 / 12) : 0,
+    pmi_threshold: r2(price * 0.80), closing_pct: closingPct, closing: r2(price * closingPct / 100),
+    extra: extra, empty: (price <= 0 || loan <= 0)
+  };
+}
+
+function amortize(inp, extra, withPmi, withEscrow){
+  var loan = inp.loan, n = inp.term * 12, r = inp.rate / 1200;
+  var basePi = monthlyPI(loan, inp.rate, inp.term);
+  var pmiM = withPmi ? inp.pmi_monthly : 0;
+  var pmiThreshold = inp.pmi_threshold;
+  var taxM = withEscrow ? inp.tax_m : 0;
+  var insM = withEscrow ? inp.ins_m : 0;
+  var hoa = withEscrow ? inp.hoa : 0;
+
+  var bal = loan, rows = [], monthly = [];
+  var tInt = 0, tPrin = 0, tExtra = 0, tPmi = 0, tEsc = 0, tTotal = 0;
+  var month = 0;
+  while (bal > 0 && month <= n + 1){
+    month += 1;
+    var interest = r2(bal * r);
+    var pmi = (pmiM > 0 && bal > pmiThreshold) ? pmiM : 0;
+    var payoffTotal = r2(bal + interest);
+    var schedPi, principal, extraPaid;
+    if (month === n || basePi >= payoffTotal){
+      schedPi = payoffTotal;
+      principal = bal;
+      extraPaid = 0;
+      bal = 0;
+    } else {
+      principal = r2(basePi - interest);
+      schedPi = basePi;
+      extraPaid = r2(Math.min(extra, r2(bal - principal)));
+      bal = r2(bal - principal - extraPaid);
+    }
+    var escrow = r2(taxM + insM + hoa);
+    var total = r2(schedPi + extraPaid + pmi + escrow);
+    var row = { month: month, pi: schedPi, interest: interest, principal: principal, extra: extraPaid, pmi: pmi, escrow: escrow, total: total, balance: bal };
+    rows.push(row);
+    monthly.push(row);
+    tInt = r2(tInt + interest);
+    tPrin = r2(tPrin + principal);
+    tExtra = r2(tExtra + extraPaid);
+    tPmi = r2(tPmi + pmi);
+    tEsc = r2(tEsc + escrow);
+    tTotal = r2(tTotal + total);
+    if (bal <= 0) break;
+  }
+
+  /* yearly aggregation */
+  var years = [], cur = null;
+  for (var i = 0; i < rows.length; i++){
+    var row2 = rows[i];
+    var y = Math.floor((row2.month - 1) / 12) + 1;
+    if (cur === null || cur.year !== y){
+      cur = { year: y, principal: 0, interest: 0, extra: 0, pmi: 0, escrow: 0, total: 0, balance: 0 };
+      years.push(cur);
+    }
+    cur.principal = r2(cur.principal + row2.principal);
+    cur.interest = r2(cur.interest + row2.interest);
+    cur.extra = r2(cur.extra + row2.extra);
+    cur.pmi = r2(cur.pmi + row2.pmi);
+    cur.escrow = r2(cur.escrow + row2.escrow);
+    cur.total = r2(cur.total + row2.total);
+    cur.balance = row2.balance;
+  }
+  for (var j = 0; j < years.length; j++){
+    years[j].pct_paid = loan > 0 ? rnd((loan - years[j].balance) / loan * 100, 2) : 0;
+  }
+
+  return {
+    base_pi: basePi, months: rows.length,
+    total_interest: tInt, total_principal: r2(tPrin + tExtra), total_extra: tExtra,
+    total_pmi: tPmi, total_escrow: tEsc, total_paid: tTotal,
+    rows: rows, yearly: years
+  };
+}
+
+function analyze(raw){
+  var inp = norm(raw);
+  if (inp.empty) return { empty: true, inputs: inp };
+  var cur = amortize(inp, inp.extra, inp.pmi_applies, true);
+  var base = amortize(inp, 0, inp.pmi_applies, true);
+  var first = cur.rows[0];
+
+  var allParts = [
+    { key: 'principal', label: 'Principal', value: first.principal, color: '#24425C' },
+    { key: 'interest', label: 'Interest', value: first.interest, color: '#C08A3E' },
+    { key: 'extra', label: 'Extra principal', value: first.extra, color: '#2E6E78' },
+    { key: 'tax', label: 'Property tax', value: inp.tax_m, color: '#5B7C99' },
+    { key: 'insurance', label: 'Home insurance', value: inp.ins_m, color: '#3F7A5A' },
+    { key: 'hoa', label: 'HOA dues', value: inp.hoa, color: '#C9A45C' },
+    { key: 'pmi', label: 'PMI', value: first.pmi, color: '#A8453A' }
+  ];
+  var parts = allParts.filter(function(p){ return p.value > 0; });
+  var sum = 0;
+  parts.forEach(function(p){ sum += p.value; });
+  var monthlyTotal = r2(sum);
+  parts.forEach(function(p){ p.pct = monthlyTotal > 0 ? rnd(p.value / monthlyTotal * 100, 1) : 0; });
+
+  var terms = [15, 20, 30].map(function(yrs){
+    var sim = amortize(copyInto({}, inp, { term: yrs }), 0, false, false);
+    return {
+      years: yrs,
+      monthly_pi: monthlyPI(inp.loan, inp.rate, yrs),
+      total_interest: sim.total_interest,
+      total_paid: sim.total_paid,
+      months: sim.months
+    };
+  });
+
+  var ctc = r2(inp.down + inp.closing);
+  return {
+    empty: false, inputs: inp, current: cur, baseline: base,
+    monthly_total: monthlyTotal, monthly_pi: cur.base_pi,
+    monthly_escrow: r2(inp.tax_m + inp.ins_m + inp.hoa), monthly_pmi: first.pmi,
+    breakdown: parts,
+    interest_saved: r2(base.total_interest - cur.total_interest),
+    months_saved: Math.max(0, base.months - cur.months),
+    cash_to_close: ctc,
+    ltv: inp.price > 0 ? rnd(inp.loan / inp.price * 100, 2) : 0,
+    total_cost: r2(ctc + cur.total_paid),
+    terms: terms
+  };
+}
+
+/* ============================================================
+   INPUT HANDLING
+   ============================================================ */
+function rawFromState(){
+  return {
+    price: state.price, down_pct: state.down_pct, term: state.term, rate: state.rate,
+    tax: state.tax, insurance: state.insurance, hoa: state.hoa, pmi_rate: state.pmi_rate,
+    pmi_on: state.pmi_on, closing_pct: state.closing_pct, extra: state.extra
+  };
+}
+
+function mirrorDown(){
+  if (state.down_mode === 'pct'){
+    state.down_amount = r2(state.price * state.down_pct / 100);
+    $('down-amount').value = inpVal(state.down_amount);
+  } else {
+    state.down_pct = state.price > 0 ? clamp(state.down_amount / state.price * 100, 0, 100) : 0;
+    $('down-pct').value = inpVal(r2(state.down_pct));
+  }
+}
+
+function currentLoan(){
+  var down = r2(state.price * state.down_pct / 100);
+  return r2(Math.max(0, state.price - down));
+}
+
+function updatePmiControl(){
+  var pct = state.down_pct;
+  var loan = currentLoan();
+  var eligible = state.price > 0 && loan > 0 && pct < 20;
+  var t = $('pmi-toggle');
+  t.disabled = !eligible;
+  t.checked = !!(eligible && state.pmi_on);
+  var note;
+  if (state.price <= 0 || loan <= 0){
+    note = 'Enter a home price and down payment first.';
+  } else if (pct >= 20){
+    note = 'Down payment is 20% or more — no PMI required.';
+  } else if (!state.pmi_on){
+    note = 'PMI is turned off for this estimate.';
+  } else {
+    note = 'PMI applies: ' + usd(r2(loan * state.pmi_rate / 100 / 12)) + '/mo until the balance reaches ' + usd0(r2(state.price * 0.80)) + ' (80% of price).';
+  }
+  $('pmi-note').textContent = note;
+}
+
+function updateChips(){
+  var chips = document.querySelectorAll('.chip[data-extra]');
+  for (var i = 0; i < chips.length; i++){
+    var v = parseFloat(chips[i].getAttribute('data-extra'));
+    chips[i].classList.toggle('active', Math.abs(v - state.extra) < 0.005);
+  }
+}
+
+function syncFields(){
+  $('price').value = inpVal(state.price);
+  if (state.down_mode === 'pct'){
+    $('down-pct').value = inpVal(state.down_pct);
+    state.down_amount = r2(state.price * state.down_pct / 100);
+    $('down-amount').value = inpVal(state.down_amount);
+  } else {
+    $('down-amount').value = inpVal(state.down_amount);
+    state.down_pct = state.price > 0 ? clamp(state.down_amount / state.price * 100, 0, 100) : 0;
+    $('down-pct').value = inpVal(r2(state.down_pct));
+  }
+  $('term').value = String(state.term);
+  $('rate').value = inpVal(state.rate);
+  $('closing-pct').value = inpVal(state.closing_pct);
+  $('tax').value = inpVal(state.tax);
+  $('insurance').value = inpVal(state.insurance);
+  $('hoa').value = inpVal(state.hoa);
+  $('pmi-rate').value = inpVal(state.pmi_rate);
+  $('extra').value = inpVal(state.extra);
+  updatePmiControl();
+  updateChips();
+}
+
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('price' in s)) return false;
+    state = copyInto({}, DEFAULTS, { tab: 'yearly' }, s);
+    state.price = clamp(numOr(state.price, 0), 0, 1e9);
+    state.down_pct = clamp(numOr(state.down_pct, 0), 0, 100);
+    state.down_amount = Math.max(0, numOr(state.down_amount, 0));
+    state.down_mode = state.down_mode === 'amount' ? 'amount' : 'pct';
+    state.term = (state.term === 15 || state.term === 20 || state.term === 30) ? state.term : 30;
+    state.rate = clamp(numOr(state.rate, 6.375), 0, 30);
+    state.tax = Math.max(0, numOr(state.tax, 0));
+    state.insurance = Math.max(0, numOr(state.insurance, 0));
+    state.hoa = Math.max(0, numOr(state.hoa, 0));
+    state.pmi_rate = clamp(numOr(state.pmi_rate, 0.55), 0, 5);
+    state.pmi_on = state.pmi_on !== false;
+    state.closing_pct = clamp(numOr(state.closing_pct, 0), 0, 25);
+    state.extra = Math.max(0, numOr(state.extra, 0));
+    state.tab = state.tab === 'monthly' ? 'monthly' : 'yearly';
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG)
+   ============================================================ */
+function svgDonut(res){
+  var C = 2 * Math.PI * 84;
+  var off = 0, segs = '';
+  res.breakdown.forEach(function(p){
+    var len = C * p.value / res.monthly_total;
+    var vis = Math.max(len - 0.8, 0.5);
+    segs += '<circle cx="120" cy="120" r="84" fill="none" stroke="' + p.color + '" stroke-width="26" stroke-dasharray="' + vis.toFixed(2) + ' ' + (C - vis).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 120 120)"><title>' + esc(p.label) + ': ' + usd(p.value) + ' (' + p.pct + '%)</title></circle>';
+    off += len;
+  });
+  var titleText = 'Monthly payment breakdown: ' + res.breakdown.map(function(p){ return p.label + ' ' + usd(p.value); }).join(', ') + '. Total ' + usd(res.monthly_total) + ' per month.';
+  return '<svg viewBox="0 0 240 240" role="img" aria-labelledby="donut-title">'
+    + '<title id="donut-title">' + esc(titleText) + '</title>'
+    + '<circle cx="120" cy="120" r="84" fill="none" stroke="#EFE8DA" stroke-width="26"/>'
+    + segs
+    + '<text x="120" y="116" text-anchor="middle" class="donut-amt">' + usd0(res.monthly_total) + '</text>'
+    + '<text x="120" y="136" text-anchor="middle" class="donut-lbl">per month</text>'
+    + '</svg>';
+}
+
+function svgBar(res){
+  var W = 720, H = 36, x = 0, rects = '';
+  res.breakdown.forEach(function(p){
+    var w = W * p.value / res.monthly_total;
+    rects += '<rect x="' + x.toFixed(2) + '" y="0" width="' + Math.max(w - 1.2, 0.8).toFixed(2) + '" height="' + H + '" rx="4" fill="' + p.color + '"><title>' + esc(p.label) + ': ' + usd(p.value) + '</title></rect>';
+    x += w;
+  });
+  var titleText = 'Stacked bar of the monthly payment: ' + res.breakdown.map(function(p){ return p.label + ' ' + p.pct + '%'; }).join(', ') + '.';
+  return '<svg viewBox="0 0 720 36" preserveAspectRatio="none" role="img" aria-labelledby="bar-title">'
+    + '<title id="bar-title">' + esc(titleText) + '</title>' + rects + '</svg>';
+}
+
+function svgSavings(res){
+  var W = 720, labelW = 168, valW = 104;
+  var cur = res.current.total_interest, base = res.baseline.total_interest;
+  var maxV = Math.max(cur, base) || 1;
+  var maxBar = W - labelW - valW - 6;
+  function row(y, label, value, color){
+    var w = Math.max(maxBar * value / maxV, 2);
+    return '<text x="0" y="' + (y + 19) + '" class="sv-b">' + esc(label) + '</text>'
+      + '<rect x="' + labelW + '" y="' + y + '" width="' + w.toFixed(2) + '" height="26" rx="5" fill="' + color + '"/>'
+      + '<text x="' + (W - 2) + '" y="' + (y + 19) + '" text-anchor="end" class="sv-b">' + usd0(value) + '</text>';
+  }
+  var extraLabel = 'With ' + usd(res.inputs.extra) + '/mo extra';
+  var titleText = 'Total interest without extra payments ' + usd0(base) + ' versus ' + usd(res.inputs.extra) + ' per month extra ' + usd0(cur) + ' — saving ' + usd0(res.interest_saved) + ' in interest and ' + res.months_saved + ' months.';
+  return '<svg viewBox="0 0 720 104" role="img" aria-labelledby="sav-title">'
+    + '<title id="sav-title">' + esc(titleText) + '</title>'
+    + row(8, 'Without extra', base, '#C9A45C')
+    + row(62, extraLabel, cur, '#24425C')
+    + '</svg>';
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){
+  var out = { tab: state.tab, empty: res.empty };
+  if (res.empty){
+    out.inputs = res.inputs;
+  } else {
+    for (var k in res){ if (Object.prototype.hasOwnProperty.call(res, k)) out[k] = res[k]; }
+  }
+  $('calc-result-json').textContent = JSON.stringify(out);
+}
+
+var DETAIL_IDS = ['d-down', 'd-loan', 'd-closing', 'd-ctc', 'd-pi', 'd-escrow', 'd-pmi', 'd-monthly', 'd-interest', 'd-pmipaid', 'd-totalpaid', 'd-totalcost'];
+
+function paintEmpty(){
+  $('monthly-total').textContent = '—';
+  $('monthly-sub').textContent = 'Enter a home price and a down payment below the price to see your estimated payment.';
+  $('payoff-badge').textContent = 'No loan yet';
+  $('loan-badge').textContent = state.term + '-year term';
+  ['stat-interest', 'stat-paid', 'stat-payoff', 'stat-cash'].forEach(function(id){ $(id).textContent = '—'; });
+  ['stat-interest-sub', 'stat-paid-sub', 'stat-payoff-sub', 'stat-cash-sub'].forEach(function(id){ $(id).textContent = ''; });
+  $('donut-wrap').innerHTML = '<div class="chart-empty">Enter a home price and loan details to see where your monthly payment goes.</div>';
+  $('bar-wrap').innerHTML = '';
+  $('bar-total').textContent = '—';
+  $('chart-legend').innerHTML = '';
+  $('savings-card').classList.add('is-empty');
+  $('sb-main').textContent = 'Enter a home price to see how an extra principal payment changes your loan.';
+  $('sb-sub').textContent = '';
+  $('savings-chart-wrap').innerHTML = '';
+  DETAIL_IDS.forEach(function(id){ $(id).textContent = '—'; });
+  ['d-down-sub', 'd-loan-sub', 'd-closing-sub', 'd-escrow-sub', 'd-pmi-sub', 'd-interest-sub', 'd-pmipaid-sub'].forEach(function(id){ $(id).textContent = ''; });
+  $('term-body').innerHTML = '<tr><td colspan="4" class="tbl-empty">Enter a home price and loan amount to compare 15, 20 and 30 year terms.</td></tr>';
+  $('term-note').textContent = '';
+  $('sched-meta').textContent = '';
+  $('yearly-body').innerHTML = '<tr><td colspan="8" class="tbl-empty">Enter a home price and loan details to see the amortization schedule.</td></tr>';
+  $('monthly-body').innerHTML = '<tr><td colspan="8" class="tbl-empty">Enter a home price and loan details to see the amortization schedule.</td></tr>';
+  $('csv-btn').disabled = true;
+}
+
+function paintSchedule(res){
+  var inp = res.inputs, cur = res.current;
+  /* yearly rows */
+  var yh = '';
+  cur.yearly.forEach(function(y, i){
+    var last = (i === cur.yearly.length - 1);
+    yh += '<tr' + (last ? ' class="final"' : '') + '>'
+      + '<td class="name">Year ' + y.year + '</td>'
+      + '<td class="num">' + usd0(y.principal) + '</td>'
+      + '<td class="num">' + usd0(y.interest) + '</td>'
+      + '<td class="num">' + usd0(y.extra) + '</td>'
+      + '<td class="num">' + usd0(y.pmi) + '</td>'
+      + '<td class="num">' + usd0(y.escrow) + '</td>'
+      + '<td class="num">' + usd0(y.total) + '</td>'
+      + '<td class="num">' + usd0(y.balance) + (last ? '<span class="free-flag">Paid off</span>' : '') + '</td>'
+      + '</tr>';
+  });
+  $('yearly-body').innerHTML = yh;
+
+  /* monthly rows */
+  var mh = '';
+  cur.rows.forEach(function(rw, i){
+    var last = (i === cur.rows.length - 1);
+    mh += '<tr' + (last ? ' class="final"' : '') + '>'
+      + '<td class="name">' + rw.month + '</td>'
+      + '<td class="num">' + usd0(rw.pi) + '</td>'
+      + '<td class="num">' + usd0(rw.interest) + '</td>'
+      + '<td class="num">' + usd0(rw.principal) + '</td>'
+      + '<td class="num">' + usd0(rw.extra) + '</td>'
+      + '<td class="num">' + usd0(rw.pmi) + '</td>'
+      + '<td class="num">' + usd0(rw.escrow) + '</td>'
+      + '<td class="num">' + usd0(rw.balance) + (last ? '<span class="free-flag">Paid off</span>' : '') + '</td>'
+      + '</tr>';
+  });
+  $('monthly-body').innerHTML = mh;
+
+  $('sched-meta').textContent = cur.months + ' payments over ' + monthsText(cur.months) + ' · total interest ' + usd0(cur.total_interest)
+    + (inp.extra > 0 ? ' · includes ' + usd(inp.extra) + '/mo extra principal' : ' · no extra principal')
+    + ' · PMI total ' + usd0(cur.total_pmi);
+}
+
+function paint(res){
+  var inp = res.inputs;
+  $('pill-loan').textContent = res.empty ? usd0(inp.loan) : usd0(inp.loan);
+  $('pill-ltv').textContent = res.empty ? '—' : res.ltv.toFixed(1) + '%';
+  $('pill-closing').textContent = usd0(inp.closing);
+  $('closing-amount').textContent = '≈ ' + usd0(inp.closing) + ' at close';
+  $('loan-badge').textContent = state.term + '-year term';
+
+  if (res.empty){ paintEmpty(); return; }
+
+  var cur = res.current, base = res.baseline;
+  $('savings-card').classList.remove('is-empty');
+
+  /* headline */
+  $('monthly-total').textContent = usd(res.monthly_total);
+  var sub = 'P&I ' + usd(res.monthly_pi) + ' · Escrow ' + usd(res.monthly_escrow);
+  if (res.monthly_pmi > 0) sub += ' · PMI ' + usd(res.monthly_pmi);
+  if (inp.extra > 0) sub += ' · Extra ' + usd(inp.extra);
+  $('monthly-sub').innerHTML = sub;
+  $('payoff-badge').textContent = 'Paid off in ' + monthsText(cur.months);
+
+  $('stat-interest').textContent = usd0(cur.total_interest);
+  $('stat-interest-sub').textContent = inp.extra > 0 ? 'saves ' + usd0(res.interest_saved) + ' vs no extra' : 'no extra principal applied';
+  $('stat-paid').textContent = usd0(cur.total_paid);
+  $('stat-paid-sub').textContent = 'incl. ' + usd0(cur.total_pmi) + ' PMI';
+  $('stat-payoff').textContent = cur.months + ' payments';
+  $('stat-payoff-sub').textContent = monthsText(cur.months) + (res.months_saved > 0 ? ' · ' + res.months_saved + ' mo sooner' : '');
+  $('stat-cash').textContent = usd0(res.cash_to_close);
+  $('stat-cash-sub').textContent = pctText(inp.down_pct) + '% down + ' + pctText(inp.closing_pct) + '% closing';
+
+  /* charts */
+  $('donut-wrap').innerHTML = svgDonut(res);
+  $('bar-wrap').innerHTML = svgBar(res);
+  $('bar-total').textContent = usd(res.monthly_total);
+  var lg = '';
+  res.breakdown.forEach(function(p){
+    lg += '<div class="lg-row"><span class="lg-dot" style="background:' + p.color + '"></span><span class="lg-name">' + esc(p.label) + '</span><span class="lg-val">' + usd(p.value) + '</span><span class="lg-pct">' + p.pct + '%</span></div>';
+  });
+  lg += '<div class="lg-row total"><span class="lg-dot" style="background:#1C2430"></span><span class="lg-name">Total monthly</span><span class="lg-val">' + usd(res.monthly_total) + '</span><span class="lg-pct">100%</span></div>';
+  $('chart-legend').innerHTML = lg;
+
+  /* savings */
+  if (inp.extra > 0){
+    $('sb-main').innerHTML = 'Your <b>' + usd(inp.extra) + '/mo</b> extra principal saves <b>' + usd0(res.interest_saved) + '</b> in interest and pays off the loan <b>' + res.months_saved + ' month' + (res.months_saved === 1 ? '' : 's') + '</b> sooner.';
+    $('sb-sub').innerHTML = 'Without extra: <b>' + base.months + ' payments</b> and <b>' + usd0(base.total_interest) + '</b> total interest. With extra: <b>' + cur.months + ' payments</b> and <b>' + usd0(cur.total_interest) + '</b> total interest.';
+    $('savings-chart-wrap').innerHTML = svgSavings(res);
+  } else {
+    $('sb-main').textContent = 'Add an extra monthly principal payment to see how much interest it saves and how many months it cuts.';
+    $('sb-sub').innerHTML = 'Without extra: <b>' + base.months + ' payments</b> and <b>' + usd0(base.total_interest) + '</b> total interest.';
+    $('savings-chart-wrap').innerHTML = '';
+  }
+
+  /* detail snapshot */
+  var lastPmi = 0;
+  cur.rows.forEach(function(rw){ if (rw.pmi > 0) lastPmi = rw.month; });
+  $('d-down').textContent = usd0(inp.down);
+  $('d-down-sub').textContent = pctText(inp.down_pct) + '% of ' + usd0(inp.price);
+  $('d-loan').textContent = usd0(inp.loan);
+  $('d-loan-sub').textContent = 'LTV ' + res.ltv.toFixed(1) + '%';
+  $('d-closing').textContent = usd0(inp.closing);
+  $('d-closing-sub').textContent = pctText(inp.closing_pct) + '% of price';
+  $('d-ctc').textContent = usd0(res.cash_to_close);
+  $('d-pi').textContent = usd(res.monthly_pi);
+  $('d-escrow').textContent = usd(res.monthly_escrow);
+  $('d-escrow-sub').textContent = 'tax ' + usd(inp.tax_m) + ' + insurance ' + usd(inp.ins_m) + ' + HOA ' + usd(inp.hoa);
+  $('d-pmi').textContent = usd(res.monthly_pmi);
+  $('d-pmi-sub').textContent = inp.pmi_applies ? 'until the balance reaches ' + usd0(inp.pmi_threshold) + ' (80% of price)' : 'not included (20% or more down, or toggled off)';
+  $('d-monthly').textContent = usd(res.monthly_total);
+  $('d-interest').textContent = usd0(cur.total_interest);
+  $('d-interest-sub').textContent = inp.extra > 0 ? 'with ' + usd(inp.extra) + '/mo extra principal' : 'with no extra principal';
+  $('d-pmipaid').textContent = usd0(cur.total_pmi);
+  $('d-pmipaid-sub').textContent = lastPmi > 0 ? 'PMI ends after month ' + lastPmi : 'no PMI paid';
+  $('d-totalpaid').textContent = usd0(cur.total_paid);
+  $('d-totalcost').textContent = usd0(res.total_cost);
+
+  /* term comparison */
+  var th = '';
+  res.terms.forEach(function(t){
+    th += '<tr' + (t.years === inp.term ? ' class="selected"' : '') + '><td class="name">' + t.years + ' years</td>'
+      + '<td class="num">' + usd(t.monthly_pi) + '</td>'
+      + '<td class="num">' + usd0(t.total_interest) + '</td>'
+      + '<td class="num">' + usd0(t.total_paid) + '</td></tr>';
+  });
+  $('term-body').innerHTML = th;
+  var t15 = res.terms[0], t30 = res.terms[2];
+  $('term-note').textContent = 'Principal & interest only — excludes taxes, insurance, PMI and extra payments. For this loan the 15-year term costs ' + usd(t15.monthly_pi - t30.monthly_pi) + ' more per month than 30 years, but saves ' + usd0(t30.total_interest - t15.total_interest) + ' in interest.';
+
+  paintSchedule(res);
+  $('csv-btn').disabled = false;
+}
+
+function renderTabs(){
+  var yearly = state.tab !== 'monthly';
+  $('tab-yearly').classList.toggle('active', yearly);
+  $('tab-monthly').classList.toggle('active', !yearly);
+  $('tab-yearly').setAttribute('aria-pressed', yearly ? 'true' : 'false');
+  $('tab-monthly').setAttribute('aria-pressed', yearly ? 'false' : 'true');
+  $('yearly-table').hidden = !yearly;
+  $('monthly-table').hidden = yearly;
+  $('sched-title').textContent = yearly ? 'Amortization schedule — yearly' : 'Amortization schedule — monthly';
+}
+
+function recalc(){
+  var res = analyze(rawFromState());
+  last = res;
+  updatePmiControl();
+  updateJson(res);
+  renderTabs();
+  paint(res);
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+function onNum(id, apply){
+  $(id).addEventListener('input', function(){
+    apply(numOr($(id).value, 0));
+    recalc();
+  });
+}
+
+$('price').addEventListener('input', function(){
+  state.price = clamp(numOr($('price').value, 0), 0, 1e9);
+  mirrorDown();
+  updatePmiControl();
+  recalc();
+});
+$('down-amount').addEventListener('input', function(){
+  state.down_mode = 'amount';
+  state.down_amount = clamp(numOr($('down-amount').value, 0), 0, 1e9);
+  mirrorDown();
+  updatePmiControl();
+  recalc();
+});
+$('down-pct').addEventListener('input', function(){
+  state.down_mode = 'pct';
+  state.down_pct = clamp(numOr($('down-pct').value, 0), 0, 100);
+  mirrorDown();
+  updatePmiControl();
+  recalc();
+});
+$('term').addEventListener('change', function(){
+  var v = parseInt($('term').value, 10);
+  state.term = (v === 15 || v === 20 || v === 30) ? v : 30;
+  recalc();
+});
+onNum('rate', function(v){ state.rate = clamp(v, 0, 30); });
+onNum('closing-pct', function(v){ state.closing_pct = clamp(v, 0, 25); });
+onNum('tax', function(v){ state.tax = clamp(v, 0, 1e7); });
+onNum('insurance', function(v){ state.insurance = clamp(v, 0, 1e7); });
+onNum('hoa', function(v){ state.hoa = clamp(v, 0, 1e6); });
+onNum('pmi-rate', function(v){ state.pmi_rate = clamp(v, 0, 5); updatePmiControl(); });
+$('pmi-toggle').addEventListener('change', function(){
+  state.pmi_on = !!$('pmi-toggle').checked;
+  recalc();
+});
+$('extra').addEventListener('input', function(){
+  state.extra = clamp(numOr($('extra').value, 0), 0, 1e6);
+  updateChips();
+  recalc();
+});
+var chipEls = document.querySelectorAll('.chip[data-extra]');
+for (var ci = 0; ci < chipEls.length; ci++){
+  chipEls[ci].addEventListener('click', function(){
+    var v = parseFloat(this.getAttribute('data-extra'));
+    state.extra = isFinite(v) ? v : 0;
+    $('extra').value = inpVal(state.extra);
+    updateChips();
+    recalc();
+  });
+}
+
+$('tab-yearly').addEventListener('click', function(){ state.tab = 'yearly'; recalc(); });
+$('tab-monthly').addEventListener('click', function(){ state.tab = 'monthly'; recalc(); });
+
+$('load-demo').addEventListener('click', function(){
+  var tab = state.tab;
+  state = copyInto({}, DEFAULTS, { tab: tab });
+  syncFields();
+  recalc();
+});
+
+$('reset-all').addEventListener('click', function(){
+  var tab = state.tab;
+  state = copyInto({}, EMPTY_STATE, { tab: tab });
+  syncFields();
+  recalc();
+});
+
+/* ============================================================
+   CSV EXPORT
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildCsv(){
+  var res = last;
+  var inp = res.inputs, cur = res.current, base = res.baseline;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+
+  row(['MORTGAGE & CLOSING COST CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Currency', 'USD']);
+  row(['Home price', inp.price.toFixed(2)]);
+  row(['Down payment (%)', inp.down_pct]);
+  row(['Down payment ($)', inp.down.toFixed(2)]);
+  row(['Loan amount', inp.loan.toFixed(2)]);
+  row(['Loan term (years)', inp.term]);
+  row(['Interest rate (APR %)', inp.rate]);
+  row(['Property tax (annual)', inp.tax.toFixed(2)]);
+  row(['Home insurance (annual)', inp.insurance.toFixed(2)]);
+  row(['HOA (monthly)', inp.hoa.toFixed(2)]);
+  row(['PMI rate (% of loan / yr)', inp.pmi_rate]);
+  row(['PMI included', inp.pmi_applies ? 'YES' : 'NO']);
+  row(['PMI monthly (initial)', inp.pmi_monthly.toFixed(2)]);
+  row(['Closing costs (%)', inp.closing_pct]);
+  row(['Closing costs ($)', inp.closing.toFixed(2)]);
+  row(['Cash to close', res.cash_to_close.toFixed(2)]);
+  row(['Extra monthly principal', inp.extra.toFixed(2)]);
+  row([]);
+
+  row(['SUMMARY']);
+  row(['Metric', 'With extra', 'Without extra']);
+  row(['Payoff (months)', cur.months, base.months]);
+  row(['Payoff (years & months)', monthsText(cur.months), monthsText(base.months)]);
+  row(['Total interest', cur.total_interest.toFixed(2), base.total_interest.toFixed(2)]);
+  row(['Total of payments', cur.total_paid.toFixed(2), base.total_paid.toFixed(2)]);
+  row(['Total PMI', cur.total_pmi.toFixed(2), base.total_pmi.toFixed(2)]);
+  row(['Total escrow (tax + insurance + HOA)', cur.total_escrow.toFixed(2), base.total_escrow.toFixed(2)]);
+  row(['Total cost over the loan', res.total_cost.toFixed(2), r2(res.cash_to_close + base.total_paid).toFixed(2)]);
+  row(['Interest saved', res.interest_saved.toFixed(2)]);
+  row(['Months saved', res.months_saved]);
+  row([]);
+
+  row(['MONTHLY PAYMENT BREAKDOWN (first month)']);
+  row(['Slice', 'Amount', 'Share (%)']);
+  res.breakdown.forEach(function(p){ row([p.label, p.value.toFixed(2), p.pct]); });
+  row(['Total monthly', res.monthly_total.toFixed(2), '100']);
+  row([]);
+
+  row(['15 / 20 / 30 YEAR TERM COMPARISON (principal & interest only)']);
+  row(['Term (years)', 'Monthly P&I', 'Total interest', 'Total of payments']);
+  res.terms.forEach(function(t){
+    row([t.years, t.monthly_pi.toFixed(2), t.total_interest.toFixed(2), t.total_paid.toFixed(2)]);
+  });
+  row([]);
+
+  row(['MONTHLY AMORTIZATION SCHEDULE']);
+  row(['Month', 'Payment (P&I)', 'Interest', 'Principal', 'Extra principal', 'PMI', 'Escrow (tax+ins+HOA)', 'Total payment', 'Balance']);
+  cur.rows.forEach(function(rw){
+    row([rw.month, rw.pi.toFixed(2), rw.interest.toFixed(2), rw.principal.toFixed(2), rw.extra.toFixed(2), rw.pmi.toFixed(2), rw.escrow.toFixed(2), rw.total.toFixed(2), rw.balance.toFixed(2)]);
+  });
+  row([]);
+
+  row(['YEARLY AMORTIZATION SUMMARY']);
+  row(['Year', 'Principal', 'Interest', 'Extra principal', 'PMI', 'Escrow (tax+ins+HOA)', 'Total paid', 'Ending balance', '% paid off']);
+  cur.yearly.forEach(function(y){
+    row([y.year, y.principal.toFixed(2), y.interest.toFixed(2), y.extra.toFixed(2), y.pmi.toFixed(2), y.escrow.toFixed(2), y.total.toFixed(2), y.balance.toFixed(2), y.pct_paid]);
+  });
+
+  return lines.join('\r\n') + '\r\n';
+}
+
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'mortgage-amortization-schedule.csv';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved mortgage-amortization-schedule.csv';
+  setTimeout(function(){ if (st.textContent === 'Saved mortgage-amortization-schedule.csv') st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  if (!loadSaved()){
+    state = copyInto({}, DEFAULTS, { tab: 'yearly' });
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>
+</body>
+</html>

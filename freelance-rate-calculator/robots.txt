@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olaforjesus.github.io/edgenius/freelance-rate-calculator/sitemap.xml

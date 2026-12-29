@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Runway Calculator — MRR Break-Even &amp; Burn Rate (Free)</title>
+<meta name="description" content="Free SaaS runway calculator: enter cash, MRR, growth, churn and costs to see burn rate, the date cash runs out, break-even MRR, LTV:CAC and a 24-month projection.">
+<meta name="keywords" content="saas runway calculator, mrr breakeven calculator, startup burn rate calculator, saas burn rate calculator, cash runway calculator, mrr growth calculator, saas break even calculator, ltv cac calculator, cac payback calculator, default alive calculator, subscription business runway, monthly recurring revenue calculator, saas unit economics calculator">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="Runwaycraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/saas-runway-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Runwaycraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/saas-runway-calculator/">
+<meta property="og:title" content="SaaS Runway Calculator — MRR Break-Even &amp; Burn Rate (Free)">
+<meta property="og:description" content="Enter cash, MRR, growth, churn and costs to see your burn rate, cash runway in months and an exact cash-out date, break-even MRR, LTV:CAC and a 24-month projection. Free, private, no signup.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/saas-runway-calculator/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SaaS Runway Calculator — cash runway of 7.6 months, cash-out date, break-even month and a 24-month cash balance chart">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SaaS Runway Calculator — MRR Break-Even &amp; Burn Rate (Free)">
+<meta name="twitter:description" content="Startup burn rate, cash runway in months and an exact date, break-even MRR and customers, LTV:CAC and CAC payback — from your own numbers, in your browser.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/saas-runway-calculator/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="SaaS Runway Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Cpath d='M14 46h9V34h9V26h9V16h9' fill='none' stroke='%233DDC97' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23F5B94A'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SaaS Runway Calculator — MRR Break-Even & Burn Rate (Free)",
+  "url": "https://olaforjesus.github.io/edgenius/saas-runway-calculator/",
+  "description": "Free SaaS runway calculator that turns starting cash, MRR, new-MRR growth, churn, gross margin, fixed costs and marketing spend into a net burn rate, a cash runway in months with an exact cash-out date, the MRR break-even month and required MRR and customers, LTV, LTV:CAC, CAC payback and a 24-month projection.",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Startup burn rate and cash runway calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Net burn rate and monthly profit for Month 1 from MRR, gross margin, fixed costs and marketing spend",
+    "Cash runway in months with an exact calendar date when cash reaches zero",
+    "Default Alive / infinite runway verdict based on growth, churn and burn",
+    "MRR break-even month, required MRR and required customer count",
+    "LTV, LTV:CAC ratio and CAC payback period in months",
+    "24-month projection of MRR, customers, revenue, gross profit, total costs, net profit and cash balance",
+    "Monthly new-MRR growth compounding against churning revenue",
+    "Annual prepay billing toggle (two months free) with a deferred-revenue float",
+    "Three one-click presets: Bootstrapped Solo SaaS, Early Seed Startup and Content / Newsletter Subscription",
+    "USD, KRW and EUR currency switching at fixed indicative exchange rates",
+    "Runway sensitivity table: growth ±3 pp, churn ±2 pp and a 20% cost cut",
+    "Three inline SVG charts: cash balance and runway, MRR vs total costs, and monthly net burn / profit bars",
+    "Export CSV (UTF-8) and print-friendly view",
+    "Automatic saving in browser localStorage with no account"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Runwaycraft Tools"
+  }
+}
+</script>
+
+<!-- Structured data: FAQPage (matches the visible FAQ section word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this SaaS runway calculator free and private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator is completely free and requires no signup, email address or account. All calculations run in your browser with JavaScript and your numbers are saved only in your own browser's localStorage — nothing is uploaded to a server. You can test as many funding, pricing and cost scenarios as you like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is SaaS runway calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Runway is the number of months until your cash balance reaches zero. For each month the calculator takes MRR after churn and new business, subtracts the cost of goods sold and operating costs to get net profit, adds that to your starting cash, and repeats. The month in which cash turns negative is refined into an exact date using the fraction of that month's burn that had to be covered."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between gross burn and net burn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross burn is every dollar that leaves the company in a month — fixed costs, marketing and the cost of delivering the product. Net burn is gross burn minus the cash collected from customers. Net burn is what your bank balance actually loses, so it is the number the runway projection uses; when revenue exceeds costs, net burn is negative and the month shows as profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does churn affect my runway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Churn is applied to your whole existing MRR every month, so it compounds. At 4% monthly churn, 100 customers become about 61 after a year without new signups, and new MRR has to replace the leaked revenue before it can grow the base. The calculator adds new MRR that grows by your growth rate and subtracts churn from the running base, which is why a high-churn business needs a much higher growth rate to reach the same break-even month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate my MRR break-even point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide your monthly operating costs (fixed costs plus marketing spend) by your gross margin to get the recognized revenue you need, then divide by the annual billing factor (1 for monthly billing, 10/12 for annual prepay) to get the nominal MRR, and divide by ARPU to get the customer count. The calculator shows both the required MRR and the first month in which your projected MRR gets there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good LTV:CAC ratio and CAC payback period?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A widely used benchmark is an LTV:CAC ratio of at least 3× and a CAC payback period of 12 months or less. Below 1× you lose money on every customer you acquire. The LTV here is calculated on gross profit — ARPU × gross margin ÷ monthly churn — which is the conservative version that shows what a customer contributes to fixed costs and profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does default alive mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The term comes from Paul Graham's 2015 essay Default Alive or Default Dead?. A startup is default alive if, assuming expenses stay the same and revenue grows at its current rate, it reaches profitability before the money runs out. This calculator tests that month by month: if a first profitable month arrives and cash never drops below zero within 24 months, it reports Default Alive; otherwise it gives you the date cash runs out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does annual billing improve my runway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can improve the cash balance a lot while making profitability look worse. Annual prepay gives customers two months free, so monthly recognized revenue is 10/12 of MRR and break-even is pushed later. But customers pay 12 months upfront, which puts roughly 11 months of recognized revenue in the bank as a prepayment float. Switch the billing toggle to see both effects on your own numbers — and remember the float is a liability you owe in service, not extra profit."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-d:#062A1E; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13);
+  --amber:#F5B94A; --amber-d:#B88420; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32);
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32);
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,rgba(61,220,151,.09),transparent 60%),radial-gradient(900px 480px at -6% 22%,rgba(91,157,255,.10),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(10,17,30,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:16px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:#052218;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:#63E7AE}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:940px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:820px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:#A9C8FF;border:1px solid rgba(91,157,255,.28);white-space:nowrap}
+.badge.annual{background:var(--amber-l);color:var(--amber);border-color:var(--amber-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.cur-sel option{background:#111D31;color:#EAF1FB}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--bg2);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:#5E738F;font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(61,220,151,.2)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* billing segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:#052218}
+.seg-btn.active.annual{background:var(--amber);color:#2B1D00}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.78;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:#052218;transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#63E7AE}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:#06152E}
+.btn.blue:hover{background:#79B0FF}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:#FF9B9B}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.finite{border-top-color:var(--coral)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.finite .res-kicker{color:#FF9B9B}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.infinite{color:var(--mint)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.finite{background:var(--coral-l);color:#FF9B9B;border-color:var(--coral-b)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:#FF9B9B}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:#8FA3BF}
+.chart-svg .ax{font-size:10px;fill:#7E93AF}
+.chart-svg .lab{font-weight:700;fill:#EAF1FB}
+.chart-svg .lab-mint{font-weight:700;fill:#3DDC97}
+.chart-svg .lab-coral{font-weight:700;fill:#FF8A8A}
+.chart-svg .lab-blue{font-weight:700;fill:#7FB2FF}
+.chart-svg .lab-amber{font-weight:700;fill:#F5B94A}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--mint);color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:#1B2C46;color:#DCE8F5;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:rgba(61,220,151,.07)}
+tr.hl td{background:var(--amber-l);font-weight:700;color:var(--ink)}
+tr.neg td{color:#FF9B9B}
+tr.neg td.name{color:#FFB3B3}
+td.neg{color:#FF9B9B}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--amber-l)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:rgba(91,157,255,.09)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.proj-table{min-width:600px}
+.proj-table td,.proj-table th{padding:6px 7px;font-size:12px}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:10px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber{fill:#111!important}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top" aria-label="Runwaycraft Tools — home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><path d="M8 29h7v-8h6v-6h6v-7h5" fill="none" stroke="#3DDC97" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="8" r="3.2" fill="#F5B94A"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">Runwaycraft Tools</span>
+        <span class="brand-kicker">Free SaaS runway &amp; burn-rate calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#what-is-runway">Runway</a>
+      <a href="#burn-rate">Burn rate</a>
+      <a href="#breakeven">Break-even</a>
+      <a href="#unit-economics">LTV:CAC</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/l/saas-indie-metrics-mrr-runway-os" target="_blank" rel="noopener sponsored">Full OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free SaaS runway calculator · No signup</p>
+      <h1>SaaS Runway Calculator</h1>
+      <p class="lead">Enter your cash, MRR, growth, churn and costs to see your <strong>net burn rate</strong>, how many <strong>months of runway</strong> you have and the <strong>exact date cash runs out</strong>, your <strong>MRR break-even month</strong> and required MRR, <strong>LTV:CAC</strong> and <strong>CAC payback</strong> — plus a 24-month projection with three charts. A startup burn rate calculator that runs entirely in your browser: free, private, USD · KRW · EUR.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free, no account</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing uploaded — saved in your browser</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>USD · KRW · EUR &amp; CSV export</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Annual prepay float modelled</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADSENSE SLOT — TOP LEADERBOARD (responsive)
+       After AdSense approval: replace this comment with your ad unit, e.g.
+
+       <div class="wrap"><div style="min-height:90px;margin:6px 0 16px">
+         <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       </div></div>
+
+       Do not add any ad code before your account and site are approved.
+       ============================================================ -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">SaaS runway, burn rate and MRR break-even calculator</h2>
+      <div class="calc-grid">
+
+        <!-- LEFT: inputs -->
+        <div class="input-col">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Your SaaS numbers</h2>
+            <span class="badge" id="billing-badge">Monthly billing</span>
+            <label class="cur-sel" for="currency">Currency
+              <select id="currency" aria-label="Currency">
+                <option value="USD">USD $</option>
+                <option value="KRW">KRW ₩</option>
+                <option value="EUR">EUR €</option>
+              </select>
+            </label>
+          </div>
+          <p class="panel-sub">Enter cash, MRR, growth, churn and costs. Every number, chart and table recalculates as you type — nothing leaves your browser.</p>
+
+          <div class="fs">
+            <p class="fs-title">1 · Cash &amp; revenue</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="starting-cash" id="starting-cash-label">Starting cash ($)</label>
+                <input id="starting-cash" type="number" inputmode="decimal" min="0" step="any" value="8000" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="current-mrr" id="current-mrr-label">Current MRR ($)</label>
+                <input id="current-mrr" type="number" inputmode="decimal" min="0" step="any" value="2400" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="arpu" id="arpu-label">ARPU ($ / mo)</label>
+                <input id="arpu" type="number" inputmode="decimal" min="0" step="any" value="59" autocomplete="off">
+              </div>
+              <div class="field span-3">
+                <span class="flabel" id="billing-label">Billing model</span>
+                <div class="seg" role="group" aria-labelledby="billing-label">
+                  <button type="button" class="seg-btn active" id="bill-monthly" data-billing="monthly" aria-pressed="true">Monthly billing<small>MRR collected month to month</small></button>
+                  <button type="button" class="seg-btn annual" id="bill-annual" data-billing="annual" aria-pressed="false">Annual prepay<small>12 months for the price of 10</small></button>
+                </div>
+                <span class="mini" id="cash-note">&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs">
+            <p class="fs-title">2 · Growth &amp; retention</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="growth-pct">New MRR growth (% / mo)</label>
+                <input id="growth-pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="9" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="churn-pct" title="Monthly logo / revenue churn: percent of the existing MRR base lost each month">Monthly churn (%)</label>
+                <input id="churn-pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" autocomplete="off" aria-describedby="growth-note" title="Monthly logo / revenue churn — percent of the existing MRR base lost each month">
+              </div>
+              <div class="field">
+                <label for="gross-margin-pct">Gross margin (%)</label>
+                <input id="gross-margin-pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="86" autocomplete="off">
+              </div>
+              <div class="field span-3">
+                <span class="flabel">Month 1 movement</span>
+                <span class="mini" id="growth-note">&nbsp;</span>
+              </div>
+              <div class="field span-3">
+                <span class="flabel">Unit economics</span>
+                <span class="mini" id="margin-note">&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs">
+            <p class="fs-title">3 · Costs &amp; acquisition</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="fixed-costs" id="fixed-costs-label">Fixed costs ($ / mo)</label>
+                <input id="fixed-costs" type="number" inputmode="decimal" min="0" step="any" value="2700" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="marketing-spend" id="marketing-spend-label">Marketing spend ($ / mo)</label>
+                <input id="marketing-spend" type="number" inputmode="decimal" min="0" step="any" value="1000" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="cac" id="cac-label">CAC ($ / customer)</label>
+                <input id="cac" type="number" inputmode="decimal" min="0" step="any" value="180" autocomplete="off">
+              </div>
+              <div class="field span-3">
+                <span class="flabel">Break-even requirements</span>
+                <span class="mini" id="cost-note">&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="extra-box">
+            <div class="extra-head">
+              <div>
+                <label class="lbl">Presets</label>
+                <p class="hint" id="preset-blurb">Bootstrapped Solo SaaS — a founder with savings, a small paying base and lean costs.</p>
+              </div>
+            </div>
+            <div class="quick-chips" role="group" aria-label="SaaS presets">
+              <button type="button" class="chip preset-chip active" data-preset="solo">Bootstrapped Solo SaaS</button>
+              <button type="button" class="chip preset-chip" data-preset="seed">Early Seed Startup</button>
+              <button type="button" class="chip preset-chip" data-preset="newsletter">Content / Newsletter Subscription</button>
+            </div>
+
+            <div class="summary-pills" aria-live="off">
+              <span class="pill">Runway <b id="pill-runway">7.6 mo</b></span>
+              <span class="pill">Break-even <b id="pill-be">Month 10</b></span>
+              <span class="pill">LTV:CAC <b id="pill-ltvcac">7.0×</b></span>
+              <span class="pill">MRR · M24 <b id="pill-mrr24">$13,421.84</b></span>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the Bootstrapped Solo SaaS sample plan">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear cash, MRR and costs and start fresh">Reset all</button>
+              <span class="autosave"><i aria-hidden="true"></i>Saved in this browser</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card gl-card">
+          <div class="card-head">
+            <h3>New to SaaS finance? Start with these four topics</h3>
+          </div>
+          <ul class="gl-list">
+            <li><a href="#what-is-runway">What is SaaS runway?</a><span>The formula, and why the cash-out date matters more than the month count.</span></li>
+            <li><a href="#burn-rate">Net burn vs gross burn</a><span>What actually leaves the bank each month — and what does not.</span></li>
+            <li><a href="#growth-churn">Growth and churn compounding</a><span>Why 4% monthly churn quietly caps a 9% growth plan.</span></li>
+            <li><a href="#unit-economics">LTV, CAC and payback</a><span>When a dollar of marketing returns more than a dollar — and when.</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Rules of thumb</h3>
+          </div>
+          <ul class="gl-list">
+            <li><span><strong style="color:#EAF1FB">18–24 months of runway</strong> is the usual target after a seed round: it gives you time to hit the milestones for the next raise.</span></li>
+            <li><span><strong style="color:#EAF1FB">LTV:CAC above 3×</strong> and a <strong style="color:#EAF1FB">CAC payback under 12 months</strong> is the widely used health line for SaaS unit economics.</span></li>
+            <li><span><strong style="color:#EAF1FB">Default alive</strong> (Paul Graham) means revenue growth reaches profitability before the money runs out — this calculator tests it month by month.</span></li>
+          </ul>
+        </div>
+        </div>
+
+        <!-- RIGHT: results -->
+        <div class="results-col" id="results">
+
+          <div class="result-card finite" id="result-card" aria-live="polite">
+            <span class="res-badge finite" id="badge-runway">Finite runway</span>
+            <p class="res-kicker">Cash runway</p>
+            <div class="res-big" id="res-big">7.6 months</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+            <dl class="stat-grid">
+              <div>
+                <dt id="stat-burn-k">Net burn · Month 1</dt>
+                <dd id="stat-burn">$1,532.80</dd>
+                <span class="stat-sub" id="stat-burn-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Break-even</dt>
+                <dd id="stat-be">Month 10</dd>
+                <span class="stat-sub" id="stat-be-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>LTV : CAC</dt>
+                <dd id="stat-ltvcac">7.0×</dd>
+                <span class="stat-sub" id="stat-ltv-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>CAC payback</dt>
+                <dd id="stat-payback">3.5 mo</dd>
+                <span class="stat-sub" id="stat-payback-sub">&nbsp;</span>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Cash balance &amp; runway</h3>
+              <span class="sub" id="cash-sub">24-month projection</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-cash"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line" style="background:#3DDC97"></i>Cash balance</span>
+              <span class="hl-item"><i class="hl-line" style="background:#5E738F"></i>Cash = 0</span>
+              <span class="hl-item"><i class="hl-dot" style="background:#FF6B6B;border-radius:50%"></i>Cash runs out</span>
+              <span class="hl-item"><i class="hl-line" style="background:#F5B94A"></i>Break-even month</span>
+            </div>
+            <p class="plan-note" id="cash-note-text">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>MRR vs total costs</h3>
+              <span class="sub" id="mrr-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-mrr"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line" style="background:#5B9DFF"></i>MRR revenue</span>
+              <span class="hl-item"><i class="hl-line" style="background:#FF8A5C"></i>Total costs (COGS + fixed + marketing)</span>
+              <span class="hl-item"><i class="hl-dot" style="background:#F5B94A;border-radius:50%"></i>Break-even crossing</span>
+            </div>
+            <p class="plan-note" id="mrr-note-text">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Monthly net profit / burn</h3>
+              <span class="sub" id="burn-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-burn"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot" style="background:#3DDC97"></i>Net profit</span>
+              <span class="hl-item"><i class="hl-dot" style="background:#FF6B6B"></i>Net burn</span>
+            </div>
+            <p class="plan-note" id="burn-note-text">&nbsp;</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== GUMROAD UPGRADE CTA (results area) ===== -->
+      <aside class="cta-card cta-wide" aria-label="Upgrade to the SaaS &amp; Indie Hacker MRR, Churn, Runway &amp; Roadmap OS">
+        <div>
+          <p class="cta-kicker">Go beyond the calculator · $17.99</p>
+          <h3>Turn your runway number into a monthly operating system</h3>
+          <p>This free tool finds the numbers. The <strong style="color:#fff">SaaS &amp; Indie Hacker MRR, Churn, Runway &amp; Roadmap OS</strong> is the 10-sheet workbook, offline studio and playbook that keeps them current every month:</p>
+          <ul>
+            <li>10 linked Excel sheets · 1,500 live formulas · 22 charts</li>
+            <li>24-month runway simulator: Base / Bear / Stress scenarios</li>
+            <li>12-month MRR waterfall: new, expansion, contraction, churn</li>
+            <li>Pricing Lab: tier ladder, churn elasticity &amp; break-even churn</li>
+            <li>Dashboard, cohort retention &amp; unit economics: NRR, LTV:CAC, payback</li>
+            <li>Offline studio, 18-page playbook &amp; 3 printables (investor snapshot, pricing brief, RICE board)</li>
+          </ul>
+        </div>
+        <a class="cta-btn" href="https://edgenius.gumroad.com/l/saas-indie-metrics-mrr-runway-os" target="_blank" rel="noopener sponsored">
+          Get the Full OS — $17.99
+          <small>One-time · Instant download</small>
+        </a>
+      </aside>
+
+      <!-- ================= DETAILED RUNWAY PLAN ================= -->
+      <section class="analysis" id="plan" aria-labelledby="plan-title">
+        <div class="analysis-head">
+          <h2 id="plan-title">Your runway plan in detail</h2>
+          <div class="analysis-tools">
+            <button type="button" class="btn" id="csv-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download CSV
+            </button>
+            <button type="button" class="btn blue" id="print-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Print / Save PDF
+            </button>
+            <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-side">
+            <div class="card">
+              <div class="card-head">
+                <h3>Runway snapshot</h3>
+                <span class="sub" id="snap-cur">All figures in USD</span>
+              </div>
+              <div class="tbl-wrap">
+                <table class="detail-table" aria-label="Runway summary">
+                  <tbody>
+                    <tr class="hl">
+                      <th scope="row">Cash runway</th>
+                      <td><span id="d-runway">7.6 months</span><span class="note" id="d-runway-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cash runs out</th>
+                      <td><span id="d-zero">Jul 18, 2027</span><span class="note" id="d-zero-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Net burn / profit · Month 1</th>
+                      <td><span id="d-burn">$1,532.80</span><span class="note" id="d-burn-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Break-even month</th>
+                      <td><span id="d-be">Month 10</span><span class="note" id="d-be-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Break-even MRR</th>
+                      <td><span id="d-reqmrr">$4,302.33</span><span class="note" id="d-reqmrr-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Break-even customers</th>
+                      <td><span id="d-reqc">73 customers</span><span class="note" id="d-reqc-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Customers: today → Month 1</th>
+                      <td><span id="d-cust">40.7 → 42.7</span><span class="note" id="d-cust-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LTV</th>
+                      <td><span id="d-ltv">$1,268.50</span><span class="note" id="d-ltv-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">LTV : CAC</th>
+                      <td><span id="d-ltvcac">7.0×</span><span class="note" id="d-ltvcac-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">CAC payback</th>
+                      <td><span id="d-payback">3.5 months</span><span class="note" id="d-payback-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Cash at Month 24</th>
+                      <td><span id="d-cash24">$48,322.80</span><span class="note" id="d-cash24-note">&nbsp;</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">MRR at Month 24</th>
+                      <td><span id="d-mrr24">$13,421.84</span><span class="note" id="d-mrr24-note">&nbsp;</span></td>
+                    </tr>
+                    <tr class="grand">
+                      <th scope="row">ARR at Month 24</th>
+                      <td><span id="d-arr24">$161,062.08</span><span class="note" id="d-arr24-note">&nbsp;</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Runway sensitivity</h3>
+                <span class="sub">One assumption changed at a time</span>
+              </div>
+              <div class="tbl-wrap">
+                <table class="term-table" id="sens-table" aria-label="Runway sensitivity">
+                  <thead>
+                    <tr><th scope="col">Scenario</th><th scope="col" class="num">Runway</th><th scope="col" class="num">Break-even</th><th scope="col" class="num">Cash · M24</th></tr>
+                  </thead>
+                  <tbody id="sens-body"></tbody>
+                </table>
+              </div>
+              <p class="plan-note">Each row re-runs the full 24-month model with one assumption changed and everything else fixed. pp = percentage points (for example 9% → 12% growth).</p>
+            </div>
+          </div>
+
+          <div class="analysis-main">
+            <div class="card">
+              <div class="card-head">
+                <h3 id="proj-title">24-month projection</h3>
+                <span class="sub" id="proj-sub">Starting Dec 2026 · USD</span>
+              </div>
+              <p class="tbl-meta" id="proj-meta">&nbsp;</p>
+              <div class="tbl-wrap">
+                <table class="term-table proj-table" id="proj-table" aria-labelledby="proj-title">
+                  <thead>
+                    <tr>
+                      <th scope="col">Month</th>
+                      <th scope="col" class="num">MRR</th>
+                      <th scope="col" class="num">Customers</th>
+                      <th scope="col" class="num">Revenue</th>
+                      <th scope="col" class="num">Total costs</th>
+                      <th scope="col" class="num">Net profit</th>
+                      <th scope="col" class="num">Cash</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proj-body"></tbody>
+                </table>
+              </div>
+              <p class="plan-note" id="proj-note">MRR compounds: each month your existing base loses monthly churn and gains new MRR that grows by your growth rate. Revenue is MRR after any annual-prepay discount; total costs are COGS (revenue × (1 − gross margin)) plus fixed costs and marketing spend. The highlighted row is your first profitable month.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ADSENSE SLOT — MID-CONTENT (responsive)
+           After AdSense approval: replace this comment with a responsive
+           display ad unit (same snippet as the top slot) between the
+           calculator and the guide.
+           ============================================================ -->
+
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE CONTENT ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap" style="padding:0">
+
+      <h2 id="what-is-runway">What is SaaS runway?</h2>
+      <p>Cash runway is the number of months a company can keep operating before its cash balance reaches zero, assuming nothing about its business model changes. For a subscription business it is the most concrete answer to the question every founder, operator and investor asks: <strong>how long do we have?</strong> A SaaS runway calculator earns its keep because the honest answer is not a single division. It has to hold four moving parts at the same time — revenue that grows and churns simultaneously, a gross margin that decides how much of each new dollar actually reaches the bank, a cost base that is mostly fixed, and a cash balance that runs out on a particular day.</p>
+      <div class="formula">Net profit (month m) = MRR(m) × gross margin − (fixed costs + marketing spend)
+Net burn (month m)   = max(0, −Net profit(m))
+Cash runway (months) = Starting cash ÷ average net burn</div>
+      <p>The average-burn version is the back-of-the-envelope formula: take your cash and divide it by the net burn you expect to lose each month. It is a useful sanity check, but it assumes the burn never changes. In a real subscription business the burn changes every month, because new MRR compounds upward while churn eats the older base. This calculator projects all 24 months instead, then reads the answer off the cash curve.</p>
+
+      <h3>The five numbers, with the Bootstrapped Solo SaaS sample</h3>
+      <p>Load the default demo (Bootstrapped Solo SaaS) and Month 1 works like this: $8,000 in the bank, $2,400 MRR, 9% monthly new-MRR growth, 4% monthly churn, $59 ARPU, 86% gross margin, $2,700 fixed costs, $1,000 marketing spend and a $180 CAC, on monthly billing.</p>
+      <ul>
+        <li>New MRR added in Month 1: 9% × $2,400 = <strong>$216.00</strong></li>
+        <li>Churned MRR: 4% × $2,400 = $96.00, so Month 1 MRR is $2,400 − $96 + $216 = <strong>$2,520.00</strong></li>
+        <li>Gross profit: $2,520.00 × 86% = <strong>$2,167.20</strong></li>
+        <li>Operating costs: $2,700 + $1,000 = <strong>$3,700.00</strong></li>
+        <li>Net burn: $2,167.20 − $3,700.00 = <strong>−$1,532.80</strong>, leaving $6,467.20 of cash after Month 1</li>
+      </ul>
+      <p>If that burn stayed exactly the same, runway would be $8,000 ÷ $1,532.80 = 5.2 months. It does not stay the same. New MRR compounds every month, so the burn narrows: to $610.62 in Month 7, then $394.62 in Month 8. Gross profit finally passes operating costs in Month 10, when MRR reaches $4,424.46 and the month produces a $105.04 profit. But the cash balance crosses zero during Month 8 — on <strong>July 18, 2027</strong>, after 7.6 months. Break-even arrives roughly two and a half months too late, and the lowest cash balance is only −$332.94. That gap, not the headline division, is the real story.</p>
+
+      <h3>Why the ending date matters more than the month count</h3>
+      <p>"Eight months of runway" means different things depending on when you start. A runway of 7.6 months measured from December 2026 ends on July 18, 2027. Everything a founder has to plan — a hiring freeze, a fundraise, a price change, an annual renewal cycle that lands in the same quarter as the cash-out date — is scheduled on a calendar, not in a count of thirty-day blocks. The calculator therefore turns the fractional month in which cash turns negative into an exact date: the whole months place you in a month, and the fraction tells you which day of that month the balance crosses zero.</p>
+
+      <h2 id="burn-rate">Burn rate: net burn vs gross burn</h2>
+      <p>Founders use the word "burn" for two different numbers, and mixing them up is one of the most common reasons a runway estimate is wrong. A startup burn rate calculator is only useful if it is clear about which burn it means.</p>
+      <ul>
+        <li><strong>Gross burn</strong> is every dollar that leaves the company each month: payroll, software, rent, marketing, and the cost of delivering the product. In this calculator that is your fixed monthly operating costs plus your marketing/CAC spend, plus the cost of goods sold that your gross margin implies.</li>
+        <li><strong>Net burn</strong> is gross burn minus the cash you collect from customers. It is what your bank balance actually loses in a month. When revenue exceeds costs, net burn is negative — the company is generating cash, and the calculator shows that month as profit.</li>
+      </ul>
+      <p>Take the Early Seed Startup preset: $750,000 in the bank, $18,000 MRR, 14% new-MRR growth, 3% churn, 78% gross margin, $95,000 fixed costs and $25,000 marketing. Month 1 collects $19,980 of revenue and produces $15,584.40 of gross profit against $120,000 of operating costs — a net burn of $104,415.60, and a runway of 7.8 months (cash runs out on July 25, 2027). Gross burn tells a board how big the machine is; net burn tells the founder how long the machine can keep running. The runway projection always uses net burn, because net burn is what moves the bank balance.</p>
+
+      <h3>Which costs belong where?</h3>
+      <ul>
+        <li><strong>Fixed monthly operating costs</strong>: salaries and contractors, rent, software subscriptions, hosting that does not scale with revenue, accounting, legal, insurance. This is the number you can cut by renegotiation or by reducing headcount, and it stays constant through the 24-month projection.</li>
+        <li><strong>Marketing / CAC spend</strong>: ads, content production, sales commissions, sponsorships, affiliate payouts — the money you spend to acquire new customers. It is kept separate from fixed costs so you can see what growth investment is costing you each month.</li>
+        <li><strong>Cost of goods sold (COGS)</strong> is not a line you enter. It is implied by the gross margin: at 86% gross margin, 14 cents of every revenue dollar goes to delivery — hosting, infrastructure, payment processing, support, third-party APIs. The calculator subtracts COGS before comparing profit with operating costs, so the gross margin is doing real work in every row of the projection.</li>
+      </ul>
+
+      <h3>Two failure modes in burn-rate math</h3>
+      <p>The first is counting gross burn as if it were net burn. A business collecting $20,000 a month and spending $120,000 does not burn $120,000; it burns about $104,000, and the difference is nearly a month of runway at that scale. The second is treating marketing as optional. Marketing is cash that leaves the bank this month to buy revenue that arrives over many months. A plan that shows a profit only by excluding marketing spend is not a plan — it is a plan to stop growing. Keep marketing in the cost line, and judge it separately with CAC payback.</p>
+
+      <h2 id="growth-churn">Growth and churn compound — against each other</h2>
+      <p>The engine behind the 24-month projection is two lines of arithmetic applied every month:</p>
+      <div class="formula">New MRR(m)     = New MRR(m−1) × (1 + growth rate)
+Churned MRR(m) = MRR(m−1) × churn rate
+MRR(m)         = MRR(m−1) − Churned MRR(m) + New MRR(m)</div>
+      <p>Your "Monthly New MRR Growth" input is the rate at which <strong>new business</strong> grows, and it compounds on itself: $216 of new MRR in Month 1 becomes $235.44 in Month 2, $256.63 in Month 3 and so on. Your churn rate is applied to the <strong>entire existing base</strong> every month, and that compounds too. The monthly change in MRR is the difference between an accelerating addition and a proportionally shrinking base — the leaky bucket of subscription businesses.</p>
+
+      <h3>How much new MRR just stands still?</h3>
+      <p>To keep MRR flat, new MRR must exactly equal churned MRR, which is the churn rate times MRR. At $2,400 MRR and 4% monthly churn, that is $96 a month. The default preset adds $216 of new MRR in Month 1, so $96 of it — 44% — merely replaces what leaked out; only the remaining $120 grows the business. If growth slowed and new MRR fell to $96, MRR would stall at $2,400 even though the team is still adding $96 of new business every month. This is why a rising MRR chart is not proof that growth is working: check whether new MRR is comfortably larger than churned MRR before you celebrate.</p>
+
+      <h3>Why churn compounds faster than people expect</h3>
+      <p>A 4% monthly churn rate means an average customer lifetime of about 25 months (1 ÷ 0.04). It also means a cohort of 100 customers shrinks to 100 × 0.96<sup>12</sup> ≈ 61 customers after a year with no new signups. At 8% monthly churn, 0.92<sup>12</sup> ≈ 37 customers remain. Churn is applied to the whole running base every month rather than subtracted once, so small differences in churn snowball into very different break-even months and very different runway. In the sensitivity table, two percentage points of extra churn move the default preset's break-even from Month 10 to Month 12 and cut Month-24 cash by more than $15,000.</p>
+
+      <h3>Why this calculator asks for "new MRR growth" instead of "net growth"</h3>
+      <p>Many simple calculators let you enter a net growth rate — say 5% a month — and grow MRR by exactly 5%. That hides the two forces that decide whether a growth plan is sustainable. With separate growth and churn inputs you can test what happens when churn rises during a pricing change, or when new-MRR growth slows after an ad channel saturates. The sensitivity table runs a few of those tests for you: growth ±3 percentage points and churn ±2 percentage points, each applied to the full model.</p>
+
+      <h2 id="gross-margin">Gross margin: the share of revenue that can pay for everything else</h2>
+      <p>Gross margin is the percentage of revenue left after the direct cost of delivering the product. For subscription software it is usually high, which is exactly what makes a SaaS business worth building: a company at 86% gross margin keeps 86 cents of every new revenue dollar to pay salaries and marketing, while a services business at 40% keeps 40 cents and needs more than twice the revenue to reach the same break-even point.</p>
+      <div class="formula">Gross profit = Revenue × gross margin
+COGS         = Revenue − Gross profit
+Total costs  = COGS + fixed costs + marketing spend</div>
+      <p>Typical gross margin ranges in 2026:</p>
+      <ul>
+        <li>Infrastructure- or inference-heavy products with large AI model costs: roughly 55–75%</li>
+        <li>Classic B2B SaaS: roughly 75–88%</li>
+        <li>Pure software, content or newsletter subscriptions: roughly 88–95%</li>
+        <li>Marketplaces: roughly 60–80%, depending on whether payment processing and support sit inside cost of goods</li>
+      </ul>
+      <p>If you are unsure what to enter, start with 80% and adjust once you have looked at your hosting, payment processing and support costs. A five-point margin improvement on $2,520 of MRR is $126 a month of extra gross profit — about 8% of the default preset's Month 1 burn — and it also lowers the required MRR for break-even, because the same operating costs need less revenue to cover them.</p>
+
+      <h2 id="breakeven">MRR break-even: required MRR and required customers</h2>
+      <p>An MRR breakeven calculator answers two questions that founders often blur together: <strong>when</strong> will the business break even, and <strong>what</strong> will it take to get there? The break-even point is the revenue level at which gross profit exactly covers operating costs. Above it, every additional dollar of revenue is mostly profit; below it, every month consumes cash.</p>
+      <div class="formula">Required revenue   = (Fixed costs + Marketing spend) ÷ Gross margin
+Required MRR       = Required revenue ÷ annual billing factor
+Required customers = ceil(Required MRR ÷ ARPU)</div>
+      <p>The annual billing factor is 1 under monthly billing and 10/12 under annual prepay, because a customer who gets two months free brings in only ten months of revenue for twelve months of service. For the default preset, operating costs of $3,700 divided by 86% gross margin give $4,302.33 of required revenue, which is also the required MRR on monthly billing. At $59 ARPU that is 72.9 customers, rounded up to <strong>73 customers</strong>.</p>
+      <p>"Break-even month" in the projection is the first month in which net profit is zero or positive. For the default preset that is Month 10, when MRR reaches $4,424.46 and gross profit of $3,805.04 clears the $3,700 of operating costs (total costs including COGS are $4,319.42 against $4,424.46 of revenue). Notice that the month count is not the whole answer: break-even lands in Month 10, but cash runs out in Month 8. The <em>gap</em> between runway and break-even is what a founder actually has to close — and for this preset the gap is small, only $332.94 at the lowest point, which is why the sensitivity table shows three different levers that each close it.</p>
+
+      <h2 id="unit-economics">LTV, CAC, LTV:CAC and CAC payback</h2>
+      <p>Runway tells you how long the cash lasts. Unit economics tell you whether spending that cash on growth is a good idea. Three numbers connect the two, and all three are in the calculator.</p>
+      <h3>Lifetime value (on a gross-profit basis)</h3>
+      <div class="formula">Gross profit per customer per month = ARPU × annual billing factor × gross margin
+LTV = Gross profit per customer per month ÷ monthly churn rate</div>
+      <p>In the default preset: $59 × 1 × 86% = $50.74 of gross profit per customer per month, divided by 4% churn gives an LTV of <strong>$1,268.50</strong>. This is the gross-profit version of LTV, which is the conservative and operationally useful one: it is what a customer contributes to fixed costs and profit over their whole life. If churn is zero, the calculator shows ∞ because lifetime value is unbounded; if ARPU or gross margin is zero, there is no gross profit to accumulate.</p>
+      <h3>LTV : CAC ratio</h3>
+      <p>Divide LTV by the cost of acquiring a customer. The default preset gives $1,268.50 ÷ $180 = <strong>7.0×</strong>. A common benchmark is that 3× is healthy, 1× is break-even on acquisition and below 1× means you lose money on every customer you buy. A ratio above 5× is often a signal that you are under-investing in growth rather than a reason to relax. Treat the thresholds as heuristics for the stage of the company, not laws.</p>
+      <h3>CAC payback period</h3>
+      <div class="formula">CAC payback (months) = CAC ÷ gross profit per customer per month</div>
+      <p>For the default preset: $180 ÷ $50.74 = <strong>3.5 months</strong>. Payback is the number of months of gross profit it takes to earn back the cost of acquiring the customer. Under 12 months is the usual target, and shorter is better because growth only becomes self-funding after payback. A CAC that takes 18 months to pay back consumes runway for a year and a half before it returns anything, even when the LTV looks excellent on paper — the same $180 that pays back in 3.5 months is recycled into the next customer almost immediately. That is the link between unit economics and runway: payback speed decides how much of your growth marketing is funded by your customers instead of by your cash balance.</p>
+
+      <h2 id="default-alive">Default Alive vs Default Dead (Paul Graham)</h2>
+      <p>In his 2015 essay <em>Default Alive or Default Dead?</em>, Paul Graham reduces the question to arithmetic: assuming your expenses stay the same and your revenue grows at its current rate, will you reach profitability before the money runs out? If yes, the startup is <strong>default alive</strong>. If not, it is <strong>default dead</strong>. His observation was that most founders do not know which one they are until the money is nearly gone — and that being default alive gives a company options it can choose between, while being default dead turns reaching profitability, or raising money, from a choice into a deadline.</p>
+      <p>This calculator runs that test with your own numbers. It projects 24 months of MRR from your new-MRR growth and churn, subtracts fixed costs and marketing every month, and checks whether a first profitable month arrives before the cash balance crosses zero. If the business is still burning in Month 24 but has not run out of cash, the model extends the runway at the Month-24 burn rate so that you get a date instead of a shrug.</p>
+      <ul>
+        <li><strong>Default Alive</strong> (∞ runway): a profitable month is reached and cash never drops below zero.</li>
+        <li><strong>Finite runway</strong>: cash reaches zero on a specific date. If break-even arrives before that date, the plan reaches profitability while it still has money; if break-even arrives after it, the plan is default dead and needs to change.</li>
+      </ul>
+      <p>The default preset is a good example of "almost": break-even in Month 10, but cash runs out on July 18, 2027, 7.6 months in, with a lowest balance of only −$332.94. The sensitivity table shows that a 20% cut to costs, churn two points lower, or growth three points higher each turn the same business default alive — break-even moves to Month 7, Month 9 and Month 7 respectively. That is the practical use of the default-alive test: it tells you the size of the gap you have to close, and which lever closes it.</p>
+
+      <h2 id="billing">Annual vs monthly billing: the prepayment float</h2>
+      <p>Annual billing changes two things at once, in opposite directions. The billing toggle models both.</p>
+      <p><strong>The discount.</strong> Annual plans usually cost less per month — the classic offer is "two months free", so a customer pays for 10 months and receives 12. Recognized monthly revenue is therefore 10/12 of nominal MRR. With the default preset switched to annual, nominal MRR in Month 1 is still $2,520 but recognized revenue is $2,100, gross profit is $1,806 and break-even slips from Month 10 to Month 13.</p>
+      <p><strong>The cash.</strong> An annual customer hands over 12 months of revenue on day one. That money is deferred revenue — you owe the service, not the cash — but it sits in your bank account and pays salaries. The calculator models the prepayment float as 11 months of recognized revenue held on the balance sheet (12 months paid, one month recognized immediately). As MRR grows, the float grows with it and adds to the cash collected in the month.</p>
+      <p>The net effect in the default preset is dramatic. Switching from monthly to annual billing lifts cash after Month 1 from $6,467.20 to $29,206.00 — the $23,100 float — and turns a 7.6-month runway into <strong>Default Alive</strong>, even though the business is less profitable on paper month by month. The caveat is that the float is a loan from your future self: if customers churn, refunds and the remaining service obligation consume it, and it improves the timing of cash, never the profitability of the business. Use annual prepay to buy time and to reduce churn, not as a substitute for a plan that works on monthly billing.</p>
+
+      <h2 id="extend-runway">How to extend runway: the five levers</h2>
+      <ol>
+        <li><strong>Cut fixed costs.</strong> Every dollar removed from fixed monthly costs is a dollar of monthly burn gone for good. A 20% cut across fixed and marketing costs is often the fastest lever: in the default preset it turns the plan default alive and brings break-even forward to Month 7.</li>
+        <li><strong>Improve gross margin.</strong> Renegotiate hosting and payment processing, move heavy workloads to cheaper infrastructure, bundle support into a higher-tier plan, and review third-party APIs. Margin improvements also lower the required MRR for break-even.</li>
+        <li><strong>Slow churn.</strong> Churn is applied to the whole base every month, so it compounds. Fix onboarding, pricing tiers and annual-plan incentives; two points of churn reduction have about the same effect on the default preset's break-even as a third of the way to a new funding round.</li>
+        <li><strong>Grow new MRR faster.</strong> More new MRR per month compounds on itself. In the default preset, growth of 12% instead of 9% makes the business default alive, but faster growth usually costs more CAC and more runway in the short term — check payback before assuming it is free.</li>
+        <li><strong>Collect cash earlier, or raise it.</strong> Annual and quarterly prepay, upfront onboarding fees and annual discounts bring cash forward; a bridge round or revenue-based financing adds cash directly. Both stretch the runway date without changing monthly profit.</li>
+      </ol>
+      <p>Use the sensitivity table to see which lever pays best for your numbers. Change one assumption at a time, watch the runway and break-even columns, and only then decide what to change in the business.</p>
+
+      <h2 id="currencies">USD, KRW and EUR</h2>
+      <p>The calculator works in US dollars, Korean won and euros. Switching the currency converts every money input at a fixed indicative exchange rate (1 USD = 1,380 KRW = 0.92 EUR) so the same business logic applies in each currency; won amounts are shown without decimals, dollars and euros with two. The exchange rates are illustrative and do not update live — if you run a multi-currency business, enter the values in your reporting currency and keep the rate you use for your books. Percentages, months and ratios are unaffected by the currency switch.</p>
+
+      <h2 id="how-to-use">How to use this calculator</h2>
+      <ol>
+        <li><strong>Enter your cash and MRR.</strong> Starting cash is what sits in the company bank account today; current MRR is the monthly recurring revenue you bill today, before churn and growth.</li>
+        <li><strong>Set growth, churn, ARPU and gross margin.</strong> Use recent months rather than best intentions. ARPU is monthly revenue per account, and gross margin is the share of revenue kept after hosting, payments and support.</li>
+        <li><strong>Add fixed costs, marketing spend and CAC.</strong> Fixed costs include payroll and tools; marketing is the monthly spend you use to acquire customers; CAC is what one acquired customer costs on average.</li>
+        <li><strong>Choose monthly or annual billing.</strong> The toggle applies the two-months-free discount and the prepayment float described above.</li>
+        <li><strong>Read the runway card.</strong> Months and the cash-out date, the Month-1 burn, the break-even month and required MRR, LTV:CAC and CAC payback all update as you type. Presets give you three starting points, and the CSV and print buttons export the full projection.</li>
+      </ol>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is this SaaS runway calculator free and private?</h3>
+          <p>Yes. The calculator is completely free and requires no signup, email address or account. All calculations run in your browser with JavaScript and your numbers are saved only in your own browser's localStorage — nothing is uploaded to a server. You can test as many funding, pricing and cost scenarios as you like.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is SaaS runway calculated?</h3>
+          <p>Runway is the number of months until your cash balance reaches zero. For each month the calculator takes MRR after churn and new business, subtracts the cost of goods sold and operating costs to get net profit, adds that to your starting cash, and repeats. The month in which cash turns negative is refined into an exact date using the fraction of that month's burn that had to be covered.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between gross burn and net burn?</h3>
+          <p>Gross burn is every dollar that leaves the company in a month — fixed costs, marketing and the cost of delivering the product. Net burn is gross burn minus the cash collected from customers. Net burn is what your bank balance actually loses, so it is the number the runway projection uses; when revenue exceeds costs, net burn is negative and the month shows as profit.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does churn affect my runway?</h3>
+          <p>Churn is applied to your whole existing MRR every month, so it compounds. At 4% monthly churn, 100 customers become about 61 after a year without new signups, and new MRR has to replace the leaked revenue before it can grow the base. The calculator adds new MRR that grows by your growth rate and subtracts churn from the running base, which is why a high-churn business needs a much higher growth rate to reach the same break-even month.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I calculate my MRR break-even point?</h3>
+          <p>Divide your monthly operating costs (fixed costs plus marketing spend) by your gross margin to get the recognized revenue you need, then divide by the annual billing factor (1 for monthly billing, 10/12 for annual prepay) to get the nominal MRR, and divide by ARPU to get the customer count. The calculator shows both the required MRR and the first month in which your projected MRR gets there.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is a good LTV:CAC ratio and CAC payback period?</h3>
+          <p>A widely used benchmark is an LTV:CAC ratio of at least 3× and a CAC payback period of 12 months or less. Below 1× you lose money on every customer you acquire. The LTV here is calculated on gross profit — ARPU × gross margin ÷ monthly churn — which is the conservative version that shows what a customer contributes to fixed costs and profit.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does default alive mean?</h3>
+          <p>The term comes from Paul Graham's 2015 essay Default Alive or Default Dead?. A startup is default alive if, assuming expenses stay the same and revenue grows at its current rate, it reaches profitability before the money runs out. This calculator tests that month by month: if a first profitable month arrives and cash never drops below zero within 24 months, it reports Default Alive; otherwise it gives you the date cash runs out.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does annual billing improve my runway?</h3>
+          <p>It can improve the cash balance a lot while making profitability look worse. Annual prepay gives customers two months free, so monthly recognized revenue is 10/12 of MRR and break-even is pushed later. But customers pay 12 months upfront, which puts roughly 11 months of recognized revenue in the bank as a prepayment float. Switch the billing toggle to see both effects on your own numbers — and remember the float is a liability you owe in service, not extra profit.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, investment, tax or accounting advice. Runway, burn, break-even and unit-economics figures are estimates based on the inputs you provide and assume a constant gross margin, constant fixed and marketing costs, a steady growth rate for new MRR and a constant monthly churn rate. Real businesses are lumpier than any model. Confirm your own numbers, forecasts and financing decisions with a qualified accountant, CFO or financial adviser before acting on them.</p>
+    </div>
+  </article>
+
+  <!-- ================= BOTTOM CTA BAND ================= -->
+  <section class="band" aria-label="Get the SaaS &amp; Indie Hacker MRR, Churn, Runway &amp; Roadmap OS">
+    <div class="wrap band-in">
+      <div>
+        <p class="cta-kicker">The full system · $17.99 one-time</p>
+        <h2>Ready to run your MRR and runway like a CFO?</h2>
+        <p>Get the SaaS &amp; Indie Hacker MRR, Churn, Runway &amp; Roadmap OS: 10 linked Excel sheets with 1,500 live formulas and 22 charts — MRR waterfall, cohort retention, unit economics (LTV, CAC, payback), a three-scenario 24-month runway simulator, Pricing Lab, expense tracker and RICE roadmap — plus a single-file offline web studio, an 18-page playbook and 3 printables (monthly investor snapshot, pricing experiment brief, RICE prioritisation board).</p>
+      </div>
+      <a class="cta-btn" href="https://edgenius.gumroad.com/l/saas-indie-metrics-mrr-runway-os" target="_blank" rel="noopener sponsored">
+        Get the Full OS — $17.99
+        <small>Instant download · Single-user commercial licence</small>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">Runwaycraft Tools</p>
+        <p class="foot-tag">Free SaaS runway, burn-rate and MRR break-even calculators with no signup and no tracking scripts — your numbers stay in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#what-is-runway">Runway</a>
+        <a href="#burn-rate">Burn rate</a>
+        <a href="#breakeven">Break-even</a>
+        <a href="#unit-economics">LTV:CAC</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/l/saas-indie-metrics-mrr-runway-os" target="_blank" rel="noopener sponsored">Full OS — $17.99</a>
+      </nav>
+    </div>
+    <p class="fine">Educational tool only — not financial, investment, tax or accounting advice. Results are estimates based on the inputs you provide and assume a constant gross margin, fixed and marketing costs, a steady growth rate for new MRR and a constant monthly churn rate. Exchange rates are fixed indicative values, not live quotes. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 Runwaycraft Tools. All rights reserved.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This SaaS runway calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'saas-runway-calc-v1';
+var RATES = { USD: 1, KRW:1380, EUR: 0.92 };
+var DECIMALS = { USD: 2, KRW: 0, EUR: 2 };
+var SYMBOL = { USD: '$', KRW: '₩', EUR: '€' };
+var CURRENCIES = ['USD', 'KRW', 'EUR'];
+var MONEY_KEYS = ['starting_cash', 'current_mrr', 'arpu', 'fixed_costs', 'marketing_spend', 'cac'];
+var HORIZON = 24;
+var ANNUAL_FACTOR = 10 / 12;
+var FLOAT_MONTHS = 11;
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var DEFAULTS = { currency:'USD', starting_cash:8000, current_mrr:2400, growth_pct:9, churn_pct:4, arpu:59, gross_margin_pct:86, fixed_costs:2700, marketing_spend:1000, cac:180, billing:'monthly' };
+var EMPTY_STATE = { currency:'USD', starting_cash:0, current_mrr:0, growth_pct:0, churn_pct:0, arpu:49, gross_margin_pct:85, fixed_costs:0, marketing_spend:0, cac:0, billing:'monthly' };
+var PRESETS = {
+  solo: { label:'Bootstrapped Solo SaaS', blurb:'Bootstrapped Solo SaaS — a founder with savings, a small paying base and lean costs.', starting_cash:8000, current_mrr:2400, growth_pct:9, churn_pct:4, arpu:59, gross_margin_pct:86, fixed_costs:2700, marketing_spend:1000, cac:180, billing:'monthly' },
+  seed: { label:'Early Seed Startup', blurb:'Early Seed Startup — venture-backed team, heavy hiring and a $750k seed round in the bank.', starting_cash:750000, current_mrr:18000, growth_pct:14, churn_pct:3, arpu:299, gross_margin_pct:78, fixed_costs:95000, marketing_spend:25000, cac:1200, billing:'monthly' },
+  newsletter: { label:'Content / Newsletter Subscription', blurb:'Content / Newsletter Subscription — creator-run paid membership billed annually, tiny overheads.', starting_cash:6000, current_mrr:850, growth_pct:12, churn_pct:6.5, arpu:8, gross_margin_pct:92, fixed_costs:150, marketing_spend:250, cac:14, billing:'annual' }
+};
+var PRESET_KEYS = ['solo', 'seed', 'newsletter'];
+var COLOR = { mint:'#3DDC97', blue:'#5B9DFF', coral:'#FF6B6B', orange:'#FF8A5C', amber:'#F5B94A', grid:'#1E304B', axis:'#7E93AF', zero:'#5E738F' };
+
+var state = copyInto({}, DEFAULTS);
+var last = null;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function copyInto(target){
+  for (var i = 1; i < arguments.length; i++){
+    var src = arguments[i];
+    if (!src) continue;
+    for (var k in src){ if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k]; }
+  }
+  return target;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function inpVal(x){ return String(Math.round(x * 1e6) / 1e6); }
+function plainNum(x){ return String(rnd(x, 2)); }
+function fmt1(x){ return rnd(x, 1).toFixed(1); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function money(x, cur){
+  cur = cur || state.currency;
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + Math.round(a).toLocaleString('en-US');
+  return (neg ? '−' : '') + (cur === 'EUR' ? '€' : '$') + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function signedMoney(x, cur){ return (x > 0 ? '+' : '') + money(x, cur); }
+function compact(v){
+  var cur = state.currency, neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + (cur === 'EUR' ? '€' : cur === 'KRW' ? '₩' : '$');
+  if (cur !== 'KRW'){
+    if (a >= 1e9) return s + (Math.round(a / 1e9 * 10) / 10) + 'B';
+    if (a >= 1e6) return s + (Math.round(a / 1e6 * 10) / 10) + 'M';
+    if (a >= 1e3) return s + (Math.round(a / 1e3 * 10) / 10) + 'k';
+    return s + Math.round(a).toLocaleString('en-US');
+  }
+  if (a >= 1e9) return s + (Math.round(a / 1e9 * 10) / 10) + 'B';
+  if (a >= 1e6) return s + (Math.round(a / 1e6 * 10) / 10) + 'M';
+  if (a >= 1e3) return s + (Math.round(a / 1e3 * 10) / 10) + 'k';
+  return s + Math.round(a).toLocaleString('en-US');
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function todayParts(){ var d = new Date(); return { y: d.getFullYear(), mo: d.getMonth() + 1, d: d.getDate() }; }
+function todayISO(){ var t = todayParts(); return t.y + '-' + pad2(t.mo) + '-' + pad2(t.d); }
+function parseISO(iso){ var p = String(iso).split('-'); return { y: parseInt(p[0], 10), mo: parseInt(p[1], 10), d: parseInt(p[2], 10) }; }
+function longDate(iso){
+  if (!iso) return '—';
+  var p = parseISO(iso);
+  return MONTHS[p.mo - 1] + ' ' + p.d + ', ' + p.y;
+}
+function shortLabel(label){
+  var p = String(label).split(' ');
+  return p[0] + " '" + String(p[1]).slice(2);
+}
+function monthLabel(baseYear, baseMonth, m){
+  var idx = (baseMonth - 1) + (m - 1);
+  return MONTHS[idx % 12] + ' ' + (baseYear + Math.floor(idx / 12));
+}
+function addMonths(y, mo, k){
+  var idx = (mo - 1) + k;
+  return [y + Math.floor(idx / 12), (idx % 12) + 1];
+}
+function daysInMonth(y, mo){ return new Date(y, mo, 0).getDate(); }
+function zeroDateOf(runwayRaw, asOf){
+  var whole = Math.floor(runwayRaw);
+  var frac = runwayRaw - whole;
+  var ym = addMonths(asOf.y, asOf.mo, whole);
+  var dim = daysInMonth(ym[0], ym[1]);
+  var day = Math.min(dim, Math.max(1, 1 + Math.floor(frac * dim + 0.5)));
+  return ym[0] + '-' + pad2(ym[1]) + '-' + pad2(day);
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function convert(value, frm, to){
+  if (!RATES.hasOwnProperty(frm)) frm = 'USD';
+  if (!RATES.hasOwnProperty(to)) to = 'USD';
+  if (frm === to) return to === 'KRW' ? rnd(value, 0) : r2(value);
+  var usd = value / RATES[frm];
+  return rnd(usd * RATES[to], DECIMALS[to]);
+}
+
+function presetState(key, cur){
+  var p = PRESETS[key];
+  var s = { currency: cur };
+  for (var k in p){
+    if (Object.prototype.hasOwnProperty.call(p, k) && k !== 'label' && k !== 'blurb') s[k] = p[k];
+  }
+  for (var i = 0; i < MONEY_KEYS.length; i++){
+    var mk = MONEY_KEYS[i];
+    s[mk] = convert(p[mk], 'USD', cur);
+  }
+  return s;
+}
+
+function norm(raw){
+  var currency = RATES.hasOwnProperty(raw.currency) ? raw.currency : 'USD';
+  var billing = raw.billing === 'annual' ? 'annual' : 'monthly';
+  var startingCash = r2(clamp(numOr(raw.starting_cash, 0), 0, 1e12));
+  var currentMrr = r2(clamp(numOr(raw.current_mrr, 0), 0, 1e12));
+  var growth = clamp(numOr(raw.growth_pct, 0), 0, 100);
+  var churn = clamp(numOr(raw.churn_pct, 0), 0, 100);
+  var arpu = r2(clamp(numOr(raw.arpu, 0), 0, 1e9));
+  var gm = clamp(numOr(raw.gross_margin_pct, 85), 0, 100);
+  var fixed = r2(clamp(numOr(raw.fixed_costs, 0), 0, 1e12));
+  var marketing = r2(clamp(numOr(raw.marketing_spend, 0), 0, 1e12));
+  var cac = r2(clamp(numOr(raw.cac, 0), 0, 1e9));
+  return {
+    currency: currency, starting_cash: startingCash, current_mrr: currentMrr, growth_pct: growth, churn_pct: churn,
+    arpu: arpu, gross_margin_pct: gm, fixed_costs: fixed, marketing_spend: marketing, cac: cac, billing: billing,
+    empty: startingCash <= 0 && currentMrr <= 0
+  };
+}
+
+function engine(inp, asOf){
+  var g = inp.growth_pct / 100, ch = inp.churn_pct / 100, gm = inp.gross_margin_pct / 100;
+  var annual = inp.billing === 'annual';
+  var disc = annual ? ANNUAL_FACTOR : 1;
+  var opex = r2(inp.fixed_costs + inp.marketing_spend);
+  var new1 = r2(inp.current_mrr * g);
+  var pm = inp.current_mrr, prevCash = inp.starting_cash, prevFloat = 0, newM = new1;
+  var months = [];
+  for (var m = 1; m <= HORIZON; m++){
+    if (m > 1) newM = r2(newM * (1 + g));
+    var churned = r2(pm * ch);
+    var mrr = r2(pm - churned + newM);
+    var rev = r2(mrr * disc);
+    var gp = r2(rev * gm);
+    var cogs = r2(rev - gp);
+    var tc = r2(cogs + opex);
+    var net = r2(gp - opex);
+    var customers = inp.arpu > 0 ? rnd(mrr / inp.arpu, 1) : 0;
+    var flt = annual ? r2(rev * FLOAT_MONTHS) : 0;
+    var netCash = r2(net + (flt - prevFloat));
+    var cash = r2(prevCash + netCash);
+    months.push({
+      m: m, label: monthLabel(asOf.y, asOf.mo, m), new_mrr: newM, churned_mrr: churned, mrr: mrr, customers: customers,
+      revenue: rev, cogs: cogs, gross_profit: gp, opex: opex, total_costs: tc, net_profit: net, float: flt,
+      net_cash: netCash, cash: cash
+    });
+    pm = mrr; prevCash = cash; prevFloat = flt;
+  }
+
+  var zeroMonth = null;
+  for (var i = 0; i < months.length; i++){ if (months[i].cash < 0){ zeroMonth = months[i].m; break; } }
+
+  var extrapolated = false, status, runwayRaw;
+  if (zeroMonth !== null){
+    var prev = zeroMonth >= 2 ? months[zeroMonth - 2].cash : inp.starting_cash;
+    var burnCash = -months[zeroMonth - 1].net_cash;
+    runwayRaw = (zeroMonth - 1) + prev / burnCash;
+    status = 'finite';
+  } else if (months[HORIZON - 1].net_profit < 0){
+    runwayRaw = HORIZON + months[HORIZON - 1].cash / (-months[HORIZON - 1].net_profit);
+    status = 'finite';
+    extrapolated = true;
+  } else {
+    runwayRaw = null;
+    status = 'infinite';
+  }
+
+  var runwayMonths = runwayRaw !== null ? rnd(runwayRaw, 1) : null;
+  var zeroDate = runwayRaw !== null ? zeroDateOf(runwayRaw, asOf) : null;
+
+  var breakevenMonth = null;
+  for (var j = 0; j < months.length; j++){ if (months[j].net_profit >= 0){ breakevenMonth = months[j].m; break; } }
+
+  var verdict;
+  if (status === 'infinite') verdict = 'default_alive';
+  else if (breakevenMonth !== null && runwayRaw !== null && breakevenMonth <= runwayRaw) verdict = 'breakeven_reached';
+  else verdict = 'default_dead';
+
+  var requiredRevenue = null, requiredMrr = null, requiredCustomers = null;
+  if (gm > 0){
+    requiredRevenue = r2(opex / gm);
+    requiredMrr = r2(requiredRevenue / disc);
+  }
+  if (requiredMrr !== null && inp.arpu > 0){
+    requiredCustomers = Math.ceil(requiredMrr / inp.arpu - 1e-9);
+  }
+
+  var gpPerCustomer = r2(inp.arpu * disc * gm);
+  var ltv = ch > 0 ? r2(gpPerCustomer / ch) : null;
+  var ltvCac = (ltv !== null && inp.cac > 0) ? rnd(ltv / inp.cac, 1) : null;
+  var cacPayback = gpPerCustomer > 0 ? rnd(inp.cac / gpPerCustomer, 1) : null;
+
+  var cashMin = months[0].cash, cashMinMonth = 1;
+  for (var k = 1; k < months.length; k++){
+    if (months[k].cash < cashMin){ cashMin = months[k].cash; cashMinMonth = months[k].m; }
+  }
+
+  var m1 = months[0], m24 = months[HORIZON - 1];
+  return {
+    months: months, disc: disc, opex: opex,
+    new_mrr_1: m1.new_mrr, churned_mrr_1: m1.churned_mrr, mrr_1: m1.mrr,
+    customers_0: inp.arpu > 0 ? rnd(inp.current_mrr / inp.arpu, 1) : 0,
+    customers_1: m1.customers, revenue_1: m1.revenue, gross_profit_1: m1.gross_profit, total_costs_1: m1.total_costs,
+    net_profit_1: m1.net_profit, net_burn_1: Math.max(0, -m1.net_profit), monthly_profit_1: Math.max(0, m1.net_profit),
+    net_cash_1: m1.net_cash, cash_1: m1.cash, float_1: m1.float,
+    cash_24: m24.cash, mrr_24: m24.mrr, arr_now: r2(inp.current_mrr * 12), arr_24: r2(m24.mrr * 12),
+    net_profit_24: m24.net_profit, cash_min: cashMin, cash_min_month: cashMinMonth,
+    runway_status: status, runway_months: runwayMonths, runway_raw: runwayRaw, zero_month: zeroMonth,
+    zero_date: zeroDate, extrapolated: extrapolated, breakeven_month: breakevenMonth,
+    default_alive: status === 'infinite', verdict: verdict,
+    required_revenue: requiredRevenue, required_mrr: requiredMrr, required_customers: requiredCustomers,
+    gp_per_customer: gpPerCustomer, ltv: ltv, ltv_cac: ltvCac, cac_payback: cacPayback
+  };
+}
+
+function sensitivity(inp, asOf){
+  var defs = [
+    ['baseline', 'Your plan'], ['growth_up', 'Growth +3 pp'], ['growth_down', 'Growth −3 pp'],
+    ['churn_up', 'Churn +2 pp'], ['churn_down', 'Churn −2 pp'], ['costs_down', 'Costs −20%']
+  ];
+  var rows = [];
+  for (var i = 0; i < defs.length; i++){
+    var key = defs[i][0], label = defs[i][1];
+    var raw = copyInto({}, inp);
+    if (key === 'growth_up') raw.growth_pct = Math.min(100, inp.growth_pct + 3);
+    else if (key === 'growth_down') raw.growth_pct = Math.max(0, inp.growth_pct - 3);
+    else if (key === 'churn_up') raw.churn_pct = Math.min(100, inp.churn_pct + 2);
+    else if (key === 'churn_down') raw.churn_pct = Math.max(0, inp.churn_pct - 2);
+    else if (key === 'costs_down'){ raw.fixed_costs = r2(inp.fixed_costs * 0.8); raw.marketing_spend = r2(inp.marketing_spend * 0.8); }
+    var si = norm(raw);
+    var e = engine(si, asOf);
+    rows.push({ key: key, label: label, runway_status: e.runway_status, runway_months: e.runway_months, breakeven_month: e.breakeven_month, cash_24: e.cash_24, mrr_24: e.mrr_24 });
+  }
+  return rows;
+}
+
+function analyze(raw, asOfISO){
+  var asOf = parseISO(asOfISO);
+  var inp = norm(raw);
+  var base = { empty: inp.empty, as_of: asOfISO, base_ym: asOf.y + '-' + pad2(asOf.mo), inputs: inp };
+  if (inp.empty){ base.months = []; base.sensitivity = []; return base; }
+  var e = engine(inp, asOf);
+  var out = copyInto(base, e);
+  out.sensitivity = sensitivity(inp, asOf);
+  return out;
+}
+
+/* ============================================================
+   TEXT HELPERS (all displayed wording lives here)
+   ============================================================ */
+function runwayBigText(a){ return a.runway_status === 'infinite' ? 'Default Alive' : fmt1(a.runway_months) + ' months'; }
+function runwayBadgeText(a){ return a.runway_status === 'infinite' ? 'Default Alive' : 'Finite runway'; }
+function resSubText(a){
+  if (a.runway_status === 'infinite'){
+    return 'Cash never runs out within 24 months. Break-even in Month ' + a.breakeven_month + ' (' + a.months[a.breakeven_month - 1].label + ') at ' + money(a.required_mrr) + ' MRR, and cash reaches ' + money(a.cash_24) + ' by Month 24.';
+  }
+  var base;
+  if (a.extrapolated){
+    base = 'Cash runs out around ' + longDate(a.zero_date) + ' (' + fmt1(a.runway_months) + ' months from now, projected beyond the 24-month window at the Month-24 burn rate).';
+  } else {
+    base = 'Cash runs out around ' + longDate(a.zero_date) + ' (' + fmt1(a.runway_months) + ' months from now).';
+  }
+  if (a.breakeven_month === null){
+    return base + ' Monthly profit does not turn positive within 24 months at this growth, churn and cost level.';
+  }
+  if (a.breakeven_month <= a.runway_raw){
+    return base + ' Monthly profit turns positive in Month ' + a.breakeven_month + ', before cash runs out.';
+  }
+  return base + ' Break-even arrives in Month ' + a.breakeven_month + ', about ' + fmt1(rnd(a.breakeven_month - a.runway_months, 1)) + ' months too late at this growth, churn and cost level.';
+}
+function netLabelText(a){ return a.net_profit_1 < 0 ? 'Net burn · Month 1' : 'Monthly profit · Month 1'; }
+function netValueText(a){ return a.net_profit_1 < 0 ? money(a.net_burn_1) : money(a.monthly_profit_1); }
+function netSubText(a){ return 'GP ' + money(a.gross_profit_1) + ' − ' + money(a.opex) + ' costs'; }
+function beValueText(a){ return a.breakeven_month === null ? 'Not in 24 mo' : 'Month ' + a.breakeven_month; }
+function beSubText(a){
+  if (a.required_mrr === null) return 'gross margin is 0%';
+  return 'at ' + money(a.required_mrr) + ' MRR' + (a.required_customers !== null ? ' · ' + a.required_customers + ' customers' : '');
+}
+function ltvCacValueText(a){ return a.ltv_cac === null ? '—' : fmt1(a.ltv_cac) + '×'; }
+function ltvSubText(a){ return a.ltv === null ? 'LTV ∞ at zero churn' : 'LTV ' + money(a.ltv) + ' · CAC ' + money(a.inputs.cac); }
+function paybackValueText(a){ return a.cac_payback === null ? '—' : fmt1(a.cac_payback) + ' mo'; }
+function paybackSubText(a){ return a.gp_per_customer > 0 ? 'CAC ÷ ' + money(a.gp_per_customer) + ' GP per customer' : 'enter ARPU and gross margin'; }
+
+function cashNoteText(a){ return 'Month 1 closing cash ' + money(a.cash_1) + ' · lowest ' + money(a.cash_min) + ' in Month ' + a.cash_min_month; }
+function growthNoteText(a){
+  return 'Month 1: +' + money(a.new_mrr_1) + ' new MRR − ' + money(a.churned_mrr_1) + ' churned = ' + money(a.mrr_1) + ' MRR · ' + fmt1(a.customers_1) + ' customers';
+}
+function marginNoteText(a){
+  return 'Gross profit per customer ' + money(a.gp_per_customer) + '/mo · LTV ' + (a.ltv === null ? '∞' : money(a.ltv)) + ' · CAC payback ' + (a.cac_payback === null ? '—' : fmt1(a.cac_payback) + ' mo');
+}
+function costNoteText(a){
+  return 'Monthly costs ' + money(a.opex) + ' = ' + money(a.inputs.fixed_costs) + ' fixed + ' + money(a.inputs.marketing_spend) + ' marketing · break-even at ' + (a.required_mrr === null ? '—' : money(a.required_mrr) + ' MRR');
+}
+
+function dRunwayNote(a){
+  if (a.runway_status === 'infinite') return 'cash never drops below zero in 24 months';
+  if (a.zero_month !== null) return 'cash hits zero in Month ' + a.zero_month;
+  return 'still burning at Month 24 · projected beyond 24 months';
+}
+function dZeroNote(a){
+  if (!a.zero_date) return 'no cash-out date within 24 months';
+  return fmt1(a.runway_months) + ' months from ' + longDate(a.as_of);
+}
+function dBurnNote(a){
+  return (a.net_profit_1 < 0 ? 'monthly net burn = GP ' : 'monthly net profit = GP ') + money(a.gross_profit_1) + ' − costs ' + money(a.opex);
+}
+function dBeValue(a){ return a.breakeven_month === null ? 'Not within 24 months' : 'Month ' + a.breakeven_month + ' · ' + a.months[a.breakeven_month - 1].label; }
+function dBeNote(a){ return a.breakeven_month === null ? 'monthly profit is still negative in Month 24' : 'first month with net profit ≥ 0'; }
+function dReqMrrNote(a){
+  if (a.required_mrr === null) return 'gross margin must be above 0%';
+  return 'gross profit ' + money(a.opex) + ' needed = ' + money(a.required_revenue) + ' revenue ÷ ' + plainNum(a.inputs.gross_margin_pct) + '% margin' + (a.inputs.billing === 'annual' ? ' · ÷ 10/12 annual discount' : '');
+}
+function dReqCNote(a){ return a.required_customers === null ? 'enter an ARPU above 0' : 'at ' + money(a.inputs.arpu) + ' ARPU'; }
+function dCustNote(a){ return 'today (' + money(a.inputs.current_mrr) + ' MRR) → Month 1 (' + money(a.mrr_1) + ' MRR)'; }
+function dLtvNote(a){ return 'GP ' + money(a.gp_per_customer) + '/customer/month ÷ ' + plainNum(a.inputs.churn_pct) + '% churn'; }
+function dLtvCacNote(a){
+  if (a.ltv_cac === null) return a.ltv === null ? 'LTV is infinite at zero churn' : 'enter a CAC above 0';
+  return 'LTV ' + money(a.ltv) + ' ÷ CAC ' + money(a.inputs.cac);
+}
+function dPaybackNote(a){ return a.gp_per_customer > 0 ? 'CAC ' + money(a.inputs.cac) + ' ÷ ' + money(a.gp_per_customer) + ' GP/customer/month' : 'no gross profit per customer yet'; }
+function dCash24Note(a){ return 'lowest ' + money(a.cash_min) + ' in Month ' + a.cash_min_month; }
+function dMrr24Note(a){ return 'Month 1 ' + money(a.mrr_1) + ' → Month 24 ' + money(a.mrr_24); }
+function dArr24Note(a){ return 'MRR × 12 · today ' + money(a.arr_now); }
+
+function cashChartNote(a){
+  if (a.runway_status === 'infinite'){
+    return 'Cash never drops below zero in the 24-month window: the lowest balance is ' + money(a.cash_min) + ' in Month ' + a.cash_min_month + '.';
+  }
+  if (a.zero_month !== null){
+    return 'The red marker shows where cash crosses zero: ' + longDate(a.zero_date) + ' (Month ' + a.zero_month + ', ' + fmt1(a.runway_months) + ' months from ' + longDate(a.as_of) + ').';
+  }
+  return 'Cash stays positive through Month 24 (' + money(a.cash_24) + ' left) but the business is still burning ' + money(-a.net_profit_24) + ' in Month 24, so it runs out around ' + longDate(a.zero_date) + ' (' + fmt1(a.runway_months) + ' months).';
+}
+function mrrChartNote(a){
+  var base = 'Break-even is where the MRR revenue line crosses total costs. ';
+  if (a.breakeven_month === null) return base + 'They do not cross within 24 months at this growth, churn and cost level.';
+  return base + 'They cross in Month ' + a.breakeven_month + ' (' + a.months[a.breakeven_month - 1].label + '), at ' + money(a.required_mrr) + ' MRR.';
+}
+function burnChartNote(a){
+  var m1 = a.net_profit_1 < 0 ? money(a.net_burn_1) + ' net burn' : money(a.monthly_profit_1) + ' net profit';
+  var m24 = a.net_profit_24 < 0 ? money(-a.net_profit_24) + ' net burn' : money(a.net_profit_24) + ' net profit';
+  return 'Month 1 is a ' + m1 + '; Month 24 is ' + m24 + '. ' + (a.breakeven_month === null ? 'No profitable month within 24 months.' : 'First profitable month: Month ' + a.breakeven_month + '.');
+}
+function sensRunwayText(s){ return s.runway_status === 'infinite' ? 'Default Alive ∞' : fmt1(s.runway_months) + ' mo'; }
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function niceMax(v){
+  if (!(v > 0)) return 1;
+  var exp = Math.floor(Math.log(v) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = v / base;
+  var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  var nf = 10;
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12){ nf = steps[i]; break; } }
+  return nf * base;
+}
+
+function niceStep(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+function axisMax(v, n){
+  if (!(v > 0)) return 1;
+  var step = niceStep(v / n);
+  return Math.ceil(v / step - 1e-9) * step;
+}
+
+function svgCash(a){
+  var W = 720, H = 264, L = 62, R = 18, T = 26, B = 34;
+  var PW = W - L - R, PH = H - T - B;
+  var cash = [a.inputs.starting_cash];
+  for (var i = 0; i < a.months.length; i++) cash.push(a.months[i].cash);
+  var minV = cash[0], maxV = cash[0];
+  for (var j = 1; j < cash.length; j++){ if (cash[j] < minV) minV = cash[j]; if (cash[j] > maxV) maxV = cash[j]; }
+  var hi = axisMax(Math.max(maxV, 1) * 1.05, 4);
+  var lo = minV < 0 ? -niceMax(-minV * 1.25) : 0;
+  if (hi - lo < 1){ hi = lo + 1; }
+  function X(m){ return L + PW * m / HORIZON; }
+  function Y(v){ return T + PH * (hi - v) / (hi - lo); }
+  var g = '';
+  g += '<defs><linearGradient id="cashGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".34"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs>';
+  var step = niceStep(hi / 4);
+  var y0 = Y(0);
+  for (var gv = 0; gv <= hi + step * 0.01; gv += step){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" stroke="' + COLOR.grid + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv)) + '</text>';
+  }
+  if (lo < 0 && y0 - Y(lo) >= 14){
+    g += '<line x1="' + L + '" y1="' + Y(lo).toFixed(1) + '" x2="' + (L + PW) + '" y2="' + Y(lo).toFixed(1) + '" stroke="' + COLOR.grid + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (Y(lo) + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(lo)) + '</text>';
+  }
+  g += '<line x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + y0.toFixed(1) + '" stroke="' + COLOR.zero + '" stroke-width="1.3" stroke-dasharray="5 4"/>';
+  g += '<text x="' + (L + PW) + '" y="' + (y0 - 5).toFixed(1) + '" text-anchor="end" class="ax">Cash = 0</text>';
+  var line = '', area = '';
+  for (var m = 0; m <= HORIZON; m++){
+    var px = X(m).toFixed(1), py = Y(cash[m]).toFixed(1);
+    line += (m === 0 ? 'M' : 'L') + px + ' ' + py + ' ';
+  }
+  area = line + 'L' + X(HORIZON).toFixed(1) + ' ' + y0.toFixed(1) + ' L' + X(0).toFixed(1) + ' ' + y0.toFixed(1) + ' Z';
+  g += '<path d="' + area + '" fill="url(#cashGrad)"/>';
+  g += '<path d="' + line + '" fill="none" stroke="' + COLOR.mint + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if (a.breakeven_month !== null){
+    var bx = X(a.breakeven_month);
+    g += '<line x1="' + bx.toFixed(1) + '" y1="' + T + '" x2="' + bx.toFixed(1) + '" y2="' + (T + PH) + '" stroke="' + COLOR.amber + '" stroke-width="1.3" stroke-dasharray="4 3"/>';
+    var bAnchor = bx > L + PW - 110 ? 'end' : 'start';
+    g += '<text x="' + (bx + (bAnchor === 'end' ? -4 : 4)).toFixed(1) + '" y="' + (T + 11) + '" text-anchor="' + bAnchor + '" class="lab-amber">Break-even M' + a.breakeven_month + '</text>';
+  }
+  if (a.runway_status === 'finite' && a.zero_month !== null){
+    var zx = X(Math.min(HORIZON, a.runway_raw));
+    g += '<circle cx="' + zx.toFixed(1) + '" cy="' + y0.toFixed(1) + '" r="4.6" fill="' + COLOR.coral + '" stroke="#0C1627" stroke-width="1.6"/>';
+    var zEnd = zx > L + 130;
+    g += '<text x="' + (zEnd ? zx - 6 : zx + 6).toFixed(1) + '" y="' + (T + 24) + '" text-anchor="' + (zEnd ? 'end' : 'start') + '" class="lab-coral">Runs out ' + esc(longDate(a.zero_date)) + '</text>';
+  } else if (a.runway_status === 'finite' && a.extrapolated){
+    g += '<text x="' + (L + PW) + '" y="' + (T + 24) + '" text-anchor="end" class="lab-coral">Runs out ≈ ' + esc(longDate(a.zero_date)) + '</text>';
+  }
+  g += '<circle cx="' + X(HORIZON).toFixed(1) + '" cy="' + Y(cash[HORIZON]).toFixed(1) + '" r="3.4" fill="' + COLOR.mint + '"/>';
+  var ticks = [0, 4, 8, 12, 16, 20, 24];
+  for (var t = 0; t < ticks.length; t++){
+    var tm = ticks[t];
+    var tx = X(tm);
+    var tl = tm === 0 ? 'Now' : shortLabel(a.months[tm - 1].label);
+    var anch = tm === 0 ? 'start' : (tm === 24 ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + anch + '" class="ax">' + esc(tl) + '</text>';
+  }
+  var tt = 'Cash balance line chart over 24 months. Starting cash ' + money(a.inputs.starting_cash) + ', ' + (a.runway_status === 'infinite' ? 'cash never falls below zero.' : ('cash reaches zero around ' + longDate(a.zero_date) + ' after ' + fmt1(a.runway_months) + ' months.')) + (a.breakeven_month !== null ? (' Break-even month is Month ' + a.breakeven_month + '.') : '');
+  return '<svg viewBox="0 0 720 264" role="img" aria-labelledby="cash-chart-title"><title id="cash-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgMrr(a){
+  var W = 720, H = 250, L = 62, R = 18, T = 24, B = 34;
+  var PW = W - L - R, PH = H - T - B;
+  var maxV = 1;
+  for (var i = 0; i < a.months.length; i++){
+    if (a.months[i].revenue > maxV) maxV = a.months[i].revenue;
+    if (a.months[i].total_costs > maxV) maxV = a.months[i].total_costs;
+  }
+  var hi = axisMax(maxV * 1.06, 4);
+  function X(m){ return L + PW * (m - 1) / (HORIZON - 1); }
+  function Y(v){ return T + PH * (hi - v) / hi; }
+  var g = '';
+  g += '<defs><linearGradient id="mrrGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9DFF" stop-opacity=".26"/><stop offset="1" stop-color="#5B9DFF" stop-opacity="0"/></linearGradient></defs>';
+  var step = niceStep(hi / 4);
+  for (var gv = 0; gv <= hi + step * 0.01; gv += step){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" stroke="' + COLOR.grid + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv)) + '</text>';
+  }
+  var revLine = '', costLine = '';
+  for (var m = 1; m <= HORIZON; m++){
+    var row = a.months[m - 1];
+    revLine += (m === 1 ? 'M' : 'L') + X(m).toFixed(1) + ' ' + Y(row.revenue).toFixed(1) + ' ';
+    costLine += (m === 1 ? 'M' : 'L') + X(m).toFixed(1) + ' ' + Y(row.total_costs).toFixed(1) + ' ';
+  }
+  var area = revLine + 'L' + X(HORIZON).toFixed(1) + ' ' + Y(0).toFixed(1) + ' L' + X(1).toFixed(1) + ' ' + Y(0).toFixed(1) + ' Z';
+  g += '<path d="' + area + '" fill="url(#mrrGrad)"/>';
+  g += '<path d="' + costLine + '" fill="none" stroke="' + COLOR.orange + '" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>';
+  g += '<path d="' + revLine + '" fill="none" stroke="' + COLOR.blue + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>';
+  if (a.breakeven_month !== null){
+    var bm = a.breakeven_month;
+    var bx = X(bm), by = Y(a.months[bm - 1].revenue);
+    g += '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="4.8" fill="' + COLOR.amber + '" stroke="#0C1627" stroke-width="1.6"/>';
+    var bAnchor = bx > L + PW - 100 ? 'end' : 'start';
+    var byText = by - 10 > T + 10 ? by - 10 : by + 18;
+    g += '<text x="' + (bx + (bAnchor === 'end' ? -5 : 5)).toFixed(1) + '" y="' + byText.toFixed(1) + '" text-anchor="' + bAnchor + '" class="lab-amber">Break-even M' + bm + '</text>';
+  }
+  var ticks = [1, 6, 12, 18, 24];
+  for (var t = 0; t < ticks.length; t++){
+    var tm = ticks[t];
+    var anch = tm === 1 ? 'start' : (tm === 24 ? 'end' : 'middle');
+    g += '<text x="' + X(tm).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + anch + '" class="ax">' + esc(shortLabel(a.months[tm - 1].label)) + '</text>';
+  }
+  var tt = 'Line chart of monthly MRR revenue (' + money(a.months[0].revenue) + ' in Month 1 to ' + money(a.months[HORIZON - 1].revenue) + ' in Month 24) against total costs (' + money(a.months[HORIZON - 1].total_costs) + ' in Month 24). ' + (a.breakeven_month !== null ? ('Break-even in Month ' + a.breakeven_month + '.') : 'No break-even within 24 months.');
+  return '<svg viewBox="0 0 720 250" role="img" aria-labelledby="mrr-chart-title"><title id="mrr-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgBurn(a){
+  var W = 720, H = 236, L = 62, R = 18, T = 20, B = 34;
+  var PW = W - L - R, PH = H - T - B;
+  var minV = 0, maxV = 0;
+  for (var i = 0; i < a.months.length; i++){
+    var v = a.months[i].net_profit;
+    if (v < minV) minV = v;
+    if (v > maxV) maxV = v;
+  }
+  var m0 = Math.max(Math.abs(minV), Math.abs(maxV)) * 1.1;
+  var step = niceStep(m0 / 2);
+  var m = Math.max(step, Math.ceil(m0 / step - 1e-9) * step);
+  var lo = -m, hi = m;
+  function Y(v){ return T + PH * (hi - v) / (hi - lo); }
+  var g = '';
+  for (var gv = lo; gv <= hi + step * 0.01; gv += step){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" stroke="' + COLOR.grid + '" stroke-width="1"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(Math.abs(gv) < 1e-9 ? 0 : gv)) + '</text>';
+  }
+  var band = PW / HORIZON, barW = band * 0.62;
+  var y0 = Y(0);
+  for (var mo = 1; mo <= HORIZON; mo++){
+    var val = a.months[mo - 1].net_profit;
+    var x = L + band * (mo - 1) + (band - barW) / 2;
+    var yTop = Y(Math.max(val, 0)), yBot = Y(Math.min(val, 0));
+    var h = Math.max(1.2, yBot - yTop);
+    var fill = val >= 0 ? COLOR.mint : COLOR.coral;
+    var op = (a.breakeven_month !== null && mo === a.breakeven_month) ? '1' : '.86';
+    g += '<rect x="' + x.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + fill + '" opacity="' + op + '"><title>' + esc('Month ' + mo + ' (' + a.months[mo - 1].label + '): net ' + (val >= 0 ? 'profit ' : 'burn ') + money(Math.abs(val))) + '</title></rect>';
+  }
+  g += '<line x1="' + L + '" y1="' + y0.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + y0.toFixed(1) + '" stroke="' + COLOR.zero + '" stroke-width="1.3"/>';
+  var ticks = [1, 6, 12, 18, 24];
+  for (var t = 0; t < ticks.length; t++){
+    var tm = ticks[t];
+    var cx = L + band * (tm - 0.5);
+    var anch = tm === 1 ? 'start' : (tm === 24 ? 'end' : 'middle');
+    if (tm === 1) cx = L; if (tm === 24) cx = L + PW;
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + anch + '" class="ax">' + esc(shortLabel(a.months[tm - 1].label)) + '</text>';
+  }
+  var tt = 'Bar chart of monthly net profit or net burn over 24 months. Month 1: ' + signedMoney(a.net_profit_1) + '; Month 24: ' + signedMoney(a.net_profit_24) + '. Green bars are profitable months, red bars are burn.';
+  return '<svg viewBox="0 0 720 236" role="img" aria-labelledby="burn-chart-title"><title id="burn-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){
+  $('calc-result-json').textContent = JSON.stringify(res);
+}
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+
+function updateLabels(){
+  var s = SYMBOL[state.currency] || '$';
+  setText('starting-cash-label', 'Starting cash (' + s + ')');
+  setText('current-mrr-label', 'Current MRR (' + s + ')');
+  setText('arpu-label', 'ARPU (' + s + ' / mo)');
+  setText('fixed-costs-label', 'Fixed costs (' + s + ' / mo)');
+  setText('marketing-spend-label', 'Marketing spend (' + s + ' / mo)');
+  setText('cac-label', 'CAC (' + s + ' / customer)');
+}
+function syncBillingUi(){
+  var annual = state.billing === 'annual';
+  $('bill-monthly').classList.toggle('active', !annual);
+  $('bill-annual').classList.toggle('active', annual);
+  $('bill-monthly').setAttribute('aria-pressed', annual ? 'false' : 'true');
+  $('bill-annual').setAttribute('aria-pressed', annual ? 'true' : 'false');
+  var badge = $('billing-badge');
+  badge.textContent = annual ? 'Annual prepay · 10/12 revenue' : 'Monthly billing';
+  badge.classList.toggle('annual', annual);
+}
+function syncFields(){
+  $('starting-cash').value = inpVal(state.starting_cash);
+  $('current-mrr').value = inpVal(state.current_mrr);
+  $('growth-pct').value = inpVal(state.growth_pct);
+  $('churn-pct').value = inpVal(state.churn_pct);
+  $('arpu').value = inpVal(state.arpu);
+  $('gross-margin-pct').value = inpVal(state.gross_margin_pct);
+  $('fixed-costs').value = inpVal(state.fixed_costs);
+  $('marketing-spend').value = inpVal(state.marketing_spend);
+  $('cac').value = inpVal(state.cac);
+  $('currency').value = state.currency;
+  updateLabels();
+  syncBillingUi();
+  updatePresetChips();
+}
+function matchesPreset(key){
+  var p = presetState(key, state.currency);
+  if (state.billing !== p.billing) return false;
+  for (var i = 0; i < MONEY_KEYS.length; i++){ if (Math.abs(state[MONEY_KEYS[i]] - p[MONEY_KEYS[i]]) > 0.005) return false; }
+  return Math.abs(state.growth_pct - p.growth_pct) < 1e-9 && Math.abs(state.churn_pct - p.churn_pct) < 1e-9
+    && Math.abs(state.gross_margin_pct - p.gross_margin_pct) < 1e-9;
+}
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPreset(key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom plan — your inputs. Pick a preset to load an example in ' + state.currency + '.';
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('current_mrr' in s)) return false;
+    state = copyInto({}, DEFAULTS, s);
+    state.currency = RATES.hasOwnProperty(state.currency) ? state.currency : 'USD';
+    state.billing = state.billing === 'annual' ? 'annual' : 'monthly';
+    state.starting_cash = clamp(numOr(state.starting_cash, 0), 0, 1e12);
+    state.current_mrr = clamp(numOr(state.current_mrr, 0), 0, 1e12);
+    state.growth_pct = clamp(numOr(state.growth_pct, 0), 0, 100);
+    state.churn_pct = clamp(numOr(state.churn_pct, 0), 0, 100);
+    state.arpu = clamp(numOr(state.arpu, 0), 0, 1e9);
+    state.gross_margin_pct = clamp(numOr(state.gross_margin_pct, 85), 0, 100);
+    state.fixed_costs = clamp(numOr(state.fixed_costs, 0), 0, 1e12);
+    state.marketing_spend = clamp(numOr(state.marketing_spend, 0), 0, 1e12);
+    state.cac = clamp(numOr(state.cac, 0), 0, 1e9);
+    return true;
+  } catch (e) { return false; }
+}
+function applyPreset(key){
+  if (!PRESETS[key]) return;
+  state = presetState(key, state.currency);
+  syncFields();
+  recalc();
+}
+
+function renderEmpty(){
+  var card = $('result-card');
+  card.classList.remove('finite');
+  var badge = $('badge-runway');
+  badge.classList.remove('finite');
+  badge.textContent = 'Waiting for numbers';
+  var big = $('res-big');
+  big.classList.remove('infinite');
+  big.textContent = 'Enter cash or MRR';
+  setText('res-sub', 'Add your starting cash and current MRR above to see your runway, cash-out date, break-even month and 24-month projection.');
+  setText('stat-burn-k', 'Net burn · Month 1');
+  setText('stat-burn', '—'); setText('stat-burn-sub', '—');
+  setText('stat-be', '—'); setText('stat-be-sub', '—');
+  setText('stat-ltvcac', '—'); setText('stat-ltv-sub', '—');
+  setText('stat-payback', '—'); setText('stat-payback-sub', '—');
+  ['cash-note', 'growth-note', 'margin-note', 'cost-note'].forEach(function(id){ setText(id, '—'); });
+  ['d-runway', 'd-zero', 'd-burn', 'd-be', 'd-reqmrr', 'd-reqc', 'd-cust', 'd-ltv', 'd-ltvcac', 'd-payback', 'd-cash24', 'd-mrr24', 'd-arr24'].forEach(function(id){ setText(id, '—'); });
+  ['d-runway-note', 'd-zero-note', 'd-burn-note', 'd-be-note', 'd-reqmrr-note', 'd-reqc-note', 'd-cust-note', 'd-ltv-note', 'd-ltvcac-note', 'd-payback-note', 'd-cash24-note', 'd-mrr24-note', 'd-arr24-note'].forEach(function(id){ setText(id, ''); });
+  setText('pill-runway', '—'); setText('pill-be', '—'); setText('pill-ltvcac', '—'); setText('pill-mrr24', '—');
+  var emptyChart = '<div class="chart-empty">Enter starting cash or MRR to see this chart.</div>';
+  $('chart-cash').innerHTML = emptyChart; $('chart-mrr').innerHTML = emptyChart; $('chart-burn').innerHTML = emptyChart;
+  setText('cash-sub', '24-month cash balance'); setText('mrr-sub', 'MRR vs total costs'); setText('burn-sub', 'Monthly net profit / burn');
+  setText('cash-note-text', 'The chart appears as soon as you enter a cash balance or MRR.');
+  setText('mrr-note-text', 'The chart appears as soon as you enter a cash balance or MRR.');
+  setText('burn-note-text', 'The chart appears as soon as you enter a cash balance or MRR.');
+  $('proj-body').innerHTML = '<tr><td colspan="7" class="tbl-empty">Enter starting cash or MRR to see the 24-month projection.</td></tr>';
+  $('sens-body').innerHTML = '<tr><td colspan="4" class="tbl-empty">Enter starting cash or MRR to see the sensitivity table.</td></tr>';
+  setText('proj-meta', 'Enter starting cash or MRR to start the projection.');
+  setText('proj-sub', '24-month projection');
+  setText('snap-cur', 'All figures in ' + state.currency);
+}
+
+function render(res){
+  if (res.empty){ renderEmpty(); return; }
+  var cur = res.inputs.currency;
+  var infinite = res.runway_status === 'infinite';
+  var card = $('result-card');
+  card.classList.toggle('finite', !infinite);
+  var badge = $('badge-runway');
+  badge.classList.toggle('finite', !infinite);
+  badge.textContent = runwayBadgeText(res);
+  var big = $('res-big');
+  big.classList.toggle('infinite', infinite);
+  big.textContent = runwayBigText(res);
+  setText('res-sub', resSubText(res));
+
+  setText('stat-burn-k', netLabelText(res));
+  setText('stat-burn', netValueText(res));
+  setText('stat-burn-sub', netSubText(res));
+  setText('stat-be', beValueText(res));
+  setText('stat-be-sub', beSubText(res));
+  setText('stat-ltvcac', ltvCacValueText(res));
+  setText('stat-ltv-sub', ltvSubText(res));
+  setText('stat-payback', paybackValueText(res));
+  setText('stat-payback-sub', paybackSubText(res));
+
+  setText('cash-note', cashNoteText(res));
+  setText('growth-note', growthNoteText(res));
+  setText('margin-note', marginNoteText(res));
+  setText('cost-note', costNoteText(res));
+
+  setText('pill-runway', infinite ? 'Default Alive' : fmt1(res.runway_months) + ' mo');
+  setText('pill-be', res.breakeven_month === null ? '—' : 'Month ' + res.breakeven_month);
+  setText('pill-ltvcac', res.ltv_cac === null ? '—' : fmt1(res.ltv_cac) + '×');
+  setText('pill-mrr24', money(res.mrr_24));
+
+  setText('d-runway', infinite ? 'Default Alive' : fmt1(res.runway_months) + ' months');
+  setText('d-runway-note', dRunwayNote(res));
+  setText('d-zero', res.zero_date ? longDate(res.zero_date) : '—');
+  setText('d-zero-note', dZeroNote(res));
+  setText('d-burn', res.net_profit_1 < 0 ? money(res.net_burn_1) : money(res.monthly_profit_1));
+  setText('d-burn-note', dBurnNote(res));
+  setText('d-be', dBeValue(res));
+  setText('d-be-note', dBeNote(res));
+  setText('d-reqmrr', res.required_mrr === null ? '—' : money(res.required_mrr));
+  setText('d-reqmrr-note', dReqMrrNote(res));
+  setText('d-reqc', res.required_customers === null ? '—' : res.required_customers + ' customers');
+  setText('d-reqc-note', dReqCNote(res));
+  setText('d-cust', fmt1(res.customers_0) + ' → ' + fmt1(res.customers_1));
+  setText('d-cust-note', dCustNote(res));
+  setText('d-ltv', res.ltv === null ? '∞' : money(res.ltv));
+  setText('d-ltv-note', dLtvNote(res));
+  setText('d-ltvcac', ltvCacValueText(res));
+  setText('d-ltvcac-note', dLtvCacNote(res));
+  setText('d-payback', res.cac_payback === null ? '—' : fmt1(res.cac_payback) + ' months');
+  setText('d-payback-note', dPaybackNote(res));
+  setText('d-cash24', money(res.cash_24));
+  setText('d-cash24-note', dCash24Note(res));
+  setText('d-mrr24', money(res.mrr_24));
+  setText('d-mrr24-note', dMrr24Note(res));
+  setText('d-arr24', money(res.arr_24));
+  setText('d-arr24-note', dArr24Note(res));
+  setText('snap-cur', 'All figures in ' + cur);
+
+  setText('cash-sub', '24-month cash balance · ' + cur);
+  setText('mrr-sub', res.inputs.billing === 'annual' ? 'Revenue after 10/12 annual discount vs total costs' : 'MRR vs total costs (COGS + fixed + marketing)');
+  setText('burn-sub', 'Net profit or burn per month · ' + cur);
+  setText('cash-note-text', cashChartNote(res));
+  setText('mrr-note-text', mrrChartNote(res));
+  setText('burn-note-text', burnChartNote(res));
+
+  $('chart-cash').innerHTML = svgCash(res);
+  $('chart-mrr').innerHTML = svgMrr(res);
+  $('chart-burn').innerHTML = svgBurn(res);
+
+  setText('proj-sub', 'Starting ' + res.months[0].label + ' · ' + cur);
+  setText('proj-meta', 'Cash starts at ' + money(res.inputs.starting_cash) + ' today. ' + (res.breakeven_month !== null ? 'The highlighted row is the break-even month (Month ' + res.breakeven_month + '). ' : '') + (res.zero_month !== null ? 'Rows in red have negative cash.' : ''));
+  var rows = '';
+  for (var i = 0; i < res.months.length; i++){
+    var r = res.months[i];
+    var cls = [];
+    if (res.breakeven_month !== null && r.m === res.breakeven_month) cls.push('hl');
+    if (r.cash < 0) cls.push('neg');
+    if (r.m === HORIZON) cls.push('final');
+    rows += '<tr' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' +
+      '<td class="name">M' + r.m + ' · ' + esc(r.label) + '</td>' +
+      '<td class="num">' + esc(money(r.mrr)) + '</td>' +
+      '<td class="num">' + esc(fmt1(r.customers)) + '</td>' +
+      '<td class="num">' + esc(money(r.revenue)) + '</td>' +
+      '<td class="num">' + esc(money(r.total_costs)) + '</td>' +
+      '<td class="num">' + esc(signedMoney(r.net_profit)) + '</td>' +
+      '<td class="num">' + esc(money(r.cash)) + '</td>' +
+      '</tr>';
+  }
+  $('proj-body').innerHTML = rows;
+
+  var srows = '';
+  for (var j = 0; j < res.sensitivity.length; j++){
+    var s = res.sensitivity[j];
+    srows += '<tr' + (s.key === 'baseline' ? ' class="hl"' : '') + '>' +
+      '<td class="name">' + esc(s.label) + '</td>' +
+      '<td class="num">' + esc(sensRunwayText(s)) + '</td>' +
+      '<td class="num">' + (s.breakeven_month === null ? '—' : 'M' + s.breakeven_month) + '</td>' +
+      '<td class="num">' + esc(money(s.cash_24)) + '</td>' +
+      '</tr>';
+  }
+  $('sens-body').innerHTML = srows;
+}
+
+function recalc(){
+  var res = analyze(state, todayISO());
+  last = res;
+  updateJson(res);
+  render(res);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+function onNum(id, apply){
+  $(id).addEventListener('input', function(){
+    apply(numOr($(id).value, 0));
+    recalc();
+  });
+}
+onNum('starting-cash', function(v){ state.starting_cash = clamp(v, 0, 1e12); });
+onNum('current-mrr', function(v){ state.current_mrr = clamp(v, 0, 1e12); });
+onNum('growth-pct', function(v){ state.growth_pct = clamp(v, 0, 100); });
+onNum('churn-pct', function(v){ state.churn_pct = clamp(v, 0, 100); });
+onNum('arpu', function(v){ state.arpu = clamp(v, 0, 1e9); });
+onNum('gross-margin-pct', function(v){ state.gross_margin_pct = clamp(v, 0, 100); });
+onNum('fixed-costs', function(v){ state.fixed_costs = clamp(v, 0, 1e12); });
+onNum('marketing-spend', function(v){ state.marketing_spend = clamp(v, 0, 1e12); });
+onNum('cac', function(v){ state.cac = clamp(v, 0, 1e9); });
+
+function setBilling(mode){
+  var next = mode === 'annual' ? 'annual' : 'monthly';
+  if (next === state.billing) return;
+  state.billing = next;
+  syncBillingUi();
+  updatePresetChips();
+  recalc();
+}
+$('bill-monthly').addEventListener('click', function(){ setBilling('monthly'); });
+$('bill-annual').addEventListener('click', function(){ setBilling('annual'); });
+
+$('currency').addEventListener('change', function(){
+  var nc = $('currency').value;
+  if (CURRENCIES.indexOf(nc) < 0 || nc === state.currency) return;
+  var oc = state.currency;
+  for (var i = 0; i < MONEY_KEYS.length; i++){
+    var k = MONEY_KEYS[i];
+    state[k] = convert(state[k], oc, nc);
+  }
+  state.currency = nc;
+  syncFields();
+  recalc();
+});
+
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var pi = 0; pi < presetEls.length; pi++){
+  presetEls[pi].addEventListener('click', function(){
+    applyPreset(this.getAttribute('data-preset'));
+  });
+}
+$('load-demo').addEventListener('click', function(){ applyPreset('solo'); });
+$('reset-all').addEventListener('click', function(){
+  var cur = state.currency;
+  state = copyInto({}, EMPTY_STATE);
+  state.currency = cur;
+  syncFields();
+  recalc();
+});
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  cur = cur || state.currency;
+  return Number(x).toFixed(DECIMALS[cur]);
+}
+function buildCsv(){
+  var res = last;
+  var inp = res.inputs, cur = inp.currency;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['SAAS RUNWAY CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['As of', res.as_of]);
+  row(['Currency', cur]);
+  row(['Billing', inp.billing]);
+  row([]);
+  row(['INPUTS']);
+  row(['Starting cash', csvNum(inp.starting_cash)]);
+  row(['Current MRR', csvNum(inp.current_mrr)]);
+  row(['Monthly new MRR growth (%)', plainNum(inp.growth_pct)]);
+  row(['Monthly churn (%)', plainNum(inp.churn_pct)]);
+  row(['ARPU per month', csvNum(inp.arpu)]);
+  row(['Gross margin (%)', plainNum(inp.gross_margin_pct)]);
+  row(['Fixed monthly costs', csvNum(inp.fixed_costs)]);
+  row(['Marketing / CAC spend', csvNum(inp.marketing_spend)]);
+  row(['Customer acquisition cost', csvNum(inp.cac)]);
+  row([]);
+  row(['SUMMARY']);
+  row(['Cash runway', res.runway_status === 'infinite' ? 'Default Alive (infinite)' : fmt1(res.runway_months) + ' months']);
+  row(['Cash-zero date', res.zero_date || '']);
+  row(['Runway status', res.runway_status]);
+  row(['Verdict', res.verdict]);
+  row(['Net burn Month 1', csvNum(res.net_burn_1)]);
+  row(['Monthly profit Month 1', csvNum(res.monthly_profit_1)]);
+  row(['Break-even month', res.breakeven_month === null ? '' : res.breakeven_month]);
+  row(['Required MRR', res.required_mrr === null ? '' : csvNum(res.required_mrr)]);
+  row(['Required customers', res.required_customers === null ? '' : res.required_customers]);
+  row(['Customers today', rnd(res.customers_0, 1).toFixed(1)]);
+  row(['Customers Month 1', rnd(res.customers_1, 1).toFixed(1)]);
+  row(['LTV', res.ltv === null ? '' : csvNum(res.ltv)]);
+  row(['LTV:CAC', res.ltv_cac === null ? '' : rnd(res.ltv_cac, 1).toFixed(1)]);
+  row(['CAC payback (months)', res.cac_payback === null ? '' : rnd(res.cac_payback, 1).toFixed(1)]);
+  row(['Gross profit per customer per month', csvNum(res.gp_per_customer)]);
+  row(['Cash at Month 24', csvNum(res.cash_24)]);
+  row(['MRR at Month 24', csvNum(res.mrr_24)]);
+  row(['ARR at Month 24', csvNum(res.arr_24)]);
+  row([]);
+  row(['24-MONTH PROJECTION']);
+  row(['Month', 'Label', 'New MRR', 'Churned MRR', 'MRR', 'Customers', 'Revenue', 'Gross profit', 'Total costs', 'Net profit', 'Net cash flow', 'Prepay float', 'Cash balance']);
+  for (var i = 0; i < res.months.length; i++){
+    var m = res.months[i];
+    row([m.m, m.label, csvNum(m.new_mrr), csvNum(m.churned_mrr), csvNum(m.mrr), rnd(m.customers, 1).toFixed(1), csvNum(m.revenue), csvNum(m.gross_profit), csvNum(m.total_costs), csvNum(m.net_profit), csvNum(m.net_cash), csvNum(m.float), csvNum(m.cash)]);
+  }
+  row([]);
+  row(['RUNWAY SENSITIVITY']);
+  row(['Scenario', 'Cash runway (months)', 'Status', 'Break-even month', 'Cash at Month 24', 'MRR at Month 24']);
+  for (var j = 0; j < res.sensitivity.length; j++){
+    var s = res.sensitivity[j];
+    row([s.label, s.runway_status === 'infinite' ? '' : fmt1(s.runway_months), s.runway_status, s.breakeven_month === null ? '' : s.breakeven_month, csvNum(s.cash_24), csvNum(s.mrr_24)]);
+  }
+  return lines.join('\r\n') + '\r\n';
+}
+
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'saas-runway-projection-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  if (!loadSaved()){
+    state = copyInto({}, DEFAULTS);
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>
+</body>
+</html>
