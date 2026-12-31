@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs Avalanche Calculator (Free &amp; No Signup)</title>
+<meta name="description" content="Compare debt snowball vs avalanche for free. Enter your debts and see payoff dates, total interest, savings, a monthly schedule and CSV export — no signup.">
+<meta name="keywords" content="debt snowball calculator, debt avalanche calculator, snowball vs avalanche, debt payoff calculator, debt free date calculator, credit card payoff calculator">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#24425C">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/debt-payoff/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/debt-payoff/">
+<meta property="og:title" content="Debt Snowball vs Avalanche Calculator (Free &amp; No Signup)">
+<meta property="og:description" content="See which debt payoff strategy clears your balances faster and cheaper. Free, instant, private — no signup.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Debt Snowball vs Avalanche Calculator — free side-by-side comparison">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Snowball vs Avalanche Calculator (Free &amp; No Signup)">
+<meta name="twitter:description" content="See which debt payoff strategy clears your balances faster and cheaper. Free, instant, private — no signup.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Debt Snowball vs Avalanche Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324425C'/%3E%3Ccircle cx='21' cy='45' r='14' fill='%23C08A3E'/%3E%3Ccircle cx='38' cy='31' r='8.5' fill='%23FAF6EF'/%3E%3Ccircle cx='47' cy='18' r='5' fill='%23C08A3E'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debt Snowball vs Avalanche Calculator",
+  "url": "https://olaforjesus.github.io/edgenius/tools/debt-payoff/",
+  "description": "Free debt snowball vs avalanche calculator that compares payoff dates, total interest, savings and monthly schedules for any number of debts. No signup required.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Debt payoff calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Compare debt snowball and debt avalanche payoff strategies side by side",
+    "Payoff date and months to debt-free for each strategy",
+    "Total interest and savings comparison",
+    "Extra monthly payment slider with instant recalculation",
+    "Inline balance-over-time chart",
+    "Month-by-month payoff schedule and payoff order",
+    "Automatic saving in browser localStorage with no account",
+    "CSV export of the full schedule",
+    "One-click demo data"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<!-- Structured data: FAQPage (matches the visible FAQ section word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this debt snowball vs avalanche calculator free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator is completely free and requires no signup, email address, or account. It runs entirely in your browser, so you can use it as often as you like — there is no paywall and no limit on how many debts you compare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the debt snowball and avalanche methods?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both methods pay the minimum on every debt and put all extra money toward one target debt, then roll the freed payment onto the next. The snowball targets the smallest balance first for quick wins, while the avalanche targets the highest interest rate first to minimize total interest. The calculator shows the exact cost and timeline of each for your debts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which strategy is better — snowball or avalanche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mathematically, the avalanche usually saves the most interest because it eliminates your most expensive debt first. The snowball can still be the better choice if early wins keep you motivated to stay on plan. Enter your own debts above to see how much the avalanche actually saves you — when the difference is small, pick the strategy you will stick with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator apply extra payments?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your extra monthly payment goes to the target debt each month after every minimum is paid. When a debt is cleared, its minimum payment is added to the amount attacking the next target automatically, so your monthly budget stays the same until every debt is paid off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I include my mortgage in the payoff plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually no. Most people get better results focusing this calculator on credit cards, personal loans, car loans, and student loans. A large, low-rate mortgage can take decades to clear and may hide the progress you are making on higher-rate consumer debt. You can always add it separately to see the effect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator account for fees, late charges, or new purchases?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It assumes fixed APRs, on-time payments, and no new charges. It is a planning estimate — check your statements to confirm your real minimum payments and rates, and stop adding new debt to cards while you pay them off."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my financial information stored or sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your entries are saved only in your browser's local storage on your own device so the calculator remembers them next time you visit. Nothing is uploaded, and you can erase everything at any time with the Reset all button."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the calculator say my debt will not be paid off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That happens when your payments do not cover the monthly interest, or when the payoff would take longer than 50 years at the current payments. Add an extra monthly payment or increase your minimums, and the plan will update immediately. A budget that does not beat interest will grow your balance instead of shrinking it."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --ink:#1C2430; --ink2:#34404F; --navy:#24425C; --navy-d:#182F42; --gold:#C08A3E; --gold-d:#8C6224; --gold-l:#FBF1DC;
+  --cream:#FAF6EF; --cream2:#F1E9DA; --mist:#F3EEE4; --paper:#FFFDF8; --line:#D9D2C4; --line2:#CFC6B5; --muted:#6E7B88;
+  --sage:#3F7A5A; --sage-l:#E1F0E7; --brick:#A8453A; --brick-l:#F9E3E0; --teal:#2E6E78; --blue:#3D6B8E;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(24,47,66,.05),0 14px 30px -20px rgba(24,47,66,.30);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input{font-family:inherit;font-size:inherit}
+a{color:var(--navy)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(250,246,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:16px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.1px}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--ink2);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--gold-d)}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:#182F42;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:9px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:#CF9A4D}
+
+/* ---------- hero ---------- */
+.hero{padding:28px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin:0 0 8px}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.3vw,46px);line-height:1.08;color:var(--ink);margin:0 0 10px;letter-spacing:-.2px;max-width:880px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:760px;margin:0 0 13px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-family:var(--serif);font-size:20px;margin:0;color:var(--ink);font-weight:700}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--mist);color:var(--ink2);white-space:nowrap}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 10px}
+
+/* debt rows */
+.debt-list{display:flex;flex-direction:column}
+.debt-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.72fr) minmax(0,.95fr) 30px;gap:7px;align-items:end;padding:8px 0;border-bottom:1px dashed var(--line);position:relative}
+.debt-row:first-child{border-top:1px dashed var(--line)}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field label{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input{width:100%;min-width:0;border:1px solid var(--line2);background:#FFFDF7;border-radius:8px;padding:7px 8px;font-size:13px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:#9AA5AF;font-weight:400}
+.field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,62,.22)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.del-btn{width:30px;height:34px;border:1px solid transparent;background:transparent;border-radius:8px;color:#9AA5AF;cursor:pointer;display:grid;place-items:center;padding:0}
+.del-btn:hover{color:var(--brick);border-color:#E3C4BF;background:var(--brick-l)}
+.del-btn:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.empty-debts{border:1px dashed var(--line2);border-radius:10px;padding:16px 13px;text-align:center;color:var(--muted);font-size:12.5px;margin:6px 0}
+.empty-debts p{margin:0}
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.btn{border:0;border-radius:9px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--gold);color:#1A2C3D;transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#CF9A4D}
+.btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy:hover{background:#2C5070}
+.btn.ghost{background:#fff;border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--cream);border-color:var(--line2)}
+.btn.danger{color:var(--brick)}
+.btn.danger:hover{background:var(--brick-l);border-color:#E3C4BF}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+
+/* extra payment */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-d);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.money-input{display:flex;align-items:center;border:1px solid var(--line2);background:#FFFDF7;border-radius:10px;padding:0 10px;flex:0 0 auto}
+.money-input span{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);margin-right:2px}
+.money-input input{width:96px;border:0;background:transparent;padding:8px 0;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;min-width:0}
+.money-input input:focus{outline:none}
+.money-input:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,62,.22)}
+.money-input input::-webkit-outer-spin-button,.money-input input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.money-input input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=range]{width:100%;accent-color:var(--gold);margin:10px 0 6px;height:22px;cursor:pointer}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--gold);color:var(--gold-d)}
+.chip.active{background:var(--gold-l);border-color:var(--gold);color:var(--gold-d)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--ink2);background:var(--paper);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- results column ---------- */
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.strat-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding-top:9px}
+.strat-card{position:relative;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:12px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.strat-card.avalanche{border-top-color:var(--navy)}
+.ribbon{position:absolute;top:-10px;right:10px;background:var(--sage);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.05em;padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 6px -2px rgba(24,47,66,.4)}
+.strat-head{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.strat-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto}
+.strat-ic.snow{background:var(--gold-l)}
+.strat-ic.aval{background:#E4ECF3}
+.strat-head h3{font-family:var(--serif);font-size:18px;margin:0;color:var(--ink);line-height:1.1}
+.strat-head p{margin:1px 0 0;font-size:10.5px;color:var(--muted)}
+.strat-main{display:flex;align-items:baseline;gap:8px}
+.strat-num{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.strat-unit{font-size:10.5px;color:var(--muted);line-height:1.25}
+.strat-date{margin:4px 0 9px;font-size:11.5px;color:var(--ink2)}
+.strat-date b{color:var(--ink)}
+.strat-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;border-top:1px solid var(--line);padding-top:8px}
+.strat-stats dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.strat-stats dd{margin:1px 0 0;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.strat-card.never .strat-num{color:var(--brick)}
+
+.savings-banner{display:flex;gap:11px;align-items:flex-start;background:var(--gold-l);border:1px solid #E7D3AE;border-radius:12px;padding:11px 13px}
+.savings-banner.warn{background:var(--brick-l);border-color:#E3C4BF}
+.sb-ic{width:28px;height:28px;border-radius:50%;background:rgba(192,138,62,.22);color:var(--gold-d);display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;flex:0 0 auto}
+.savings-banner.warn .sb-ic{background:rgba(168,69,58,.15);color:var(--brick)}
+.sb-main{margin:0;font-size:13px;color:var(--ink);line-height:1.45}
+.sb-main b{font-family:var(--serif);font-size:15.5px;color:var(--gold-d);font-weight:700}
+.savings-banner.warn .sb-main b{color:var(--brick)}
+.sb-sub{margin:3px 0 0;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.sb-sub b{color:var(--ink)}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:17px;margin:0;color:var(--ink)}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:34px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:10px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin-top:4px}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend b{color:var(--ink)}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#182F42,#24425C 60%,#2C5070);color:#E7EEF4;border-radius:var(--radius);padding:14px 15px;border:1px solid #1B3448;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#E9D4AE;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-family:var(--serif);font-size:18px;margin:0 0 4px;color:#fff;line-height:1.2}
+.cta-card p{margin:0;font-size:11.5px;color:#C6D4DF;line-height:1.5}
+.cta-card ul{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#DCE7EF}
+.cta-card li::before{content:"✓";color:#E9D4AE;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--gold);color:#182F42;font-weight:800;font-size:13px;border-radius:10px;padding:10px 15px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#CF9A4D}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.82;margin-top:2px;letter-spacing:.02em}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-family:var(--serif);font-size:24px;margin:0;color:var(--ink)}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.seg button.active{background:var(--navy);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.csv-status{font-size:11px;color:var(--sage);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:15px;align-items:start}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tbl-scroll{max-height:340px;overflow-y:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:#fff}
+thead th{position:sticky;top:0;background:var(--ink2);color:#fff;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{padding:7px 8px;background:var(--cream);font-weight:700;color:var(--ink);border-top:1px solid var(--line2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:96px}
+tr.final td{background:var(--sage-l)}
+tr.muted-row td{color:var(--muted)}
+.free-flag{display:inline-block;background:var(--sage);color:#fff;font-size:8.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.plan-note{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-family:var(--serif);font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:34px 0 10px;letter-spacing:.1px;line-height:1.2}
+.guide h3{font-family:var(--serif);font-size:19px;color:var(--ink);margin:20px 0 5px;line-height:1.25}
+.guide p{font-size:14.5px;line-height:1.7;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.7;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:520px}
+.cmp-table th:first-child{width:23%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--cream)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px}
+.faq-item h3{font-family:var(--serif);font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.6}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#182F42,#24425C 60%,#2C5070);color:#E7EEF4;margin-top:34px;padding:26px 0}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-family:var(--serif);font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px}
+.band p{margin:0;font-size:13px;color:#C6D4DF;max-width:640px;line-height:1.55}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--cream)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:420px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--ink2);text-decoration:none}
+.foot-nav a:hover{color:var(--gold-d)}
+.fine{font-size:11px;color:var(--muted);line-height:1.6;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:10px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .strat-cards{grid-template-columns:minmax(0,1fr)}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul{grid-template-columns:1fr}
+  .debt-row{grid-template-columns:1fr 1fr;row-gap:7px;padding:10px 0}
+  .debt-row .name-field{grid-column:1 / -1;padding-right:36px}
+  .debt-row .del-btn{position:absolute;top:9px;right:0}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .analysis-head h2{font-size:21px}
+  .money-input input{width:84px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group A / paper theme) ===== */
+.hub-topbar{background:var(--navy-d);border-bottom:1px solid var(--navy-d);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:#C9D6E3;text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--gold-l);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:#FFFFFF;font-weight:800;letter-spacing:.1px}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#9DB1C4;font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:28px 0 8px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-family:var(--serif);font-size:22px;line-height:1.15;letter-spacing:-.1px;color:var(--ink);font-weight:700;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);box-shadow:var(--shadow);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--gold);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-d);font-weight:700}
+.hub-rel-card strong{font-family:var(--serif);font-size:15px;line-height:1.25;color:var(--ink);font-weight:700}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--gold-d)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--navy);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../mortgage-calculator/">Mortgage Calculator</a>
+      <a href="../take-home-pay-calculator/">Take-Home Pay Calculator</a>
+      <a href="../compound-dividend-calculator/">DRIP Calculator</a>
+    </span>
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#24425C"/><circle cx="13" cy="28" r="9" fill="#C08A3E"/><circle cx="24" cy="19" r="5.5" fill="#FAF6EF"/><circle cx="30" cy="10" r="3.5" fill="#C08A3E"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free payoff calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#comparison">Snowball vs Avalanche</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/l/debt-payoff-emergency-fund-net-worth-os?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS · $16.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free debt payoff calculator · No signup</p>
+      <h1>Debt Snowball vs Avalanche Calculator</h1>
+      <p class="lead">Enter your debts once and compare both payoff strategies side by side — exact debt-free dates, total interest, savings, and a month-by-month schedule. Free, private, and nothing leaves your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free, no account</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing uploaded — saved in your browser</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3F7A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Instant results &amp; CSV export</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ADSENSE SLOT — TOP LEADERBOARD (responsive)
+       After AdSense approval: replace this comment with your ad unit, e.g.
+
+       <div class="wrap"><div style="min-height:90px;margin:6px 0 16px">
+         <ins class="adsbygoogle"
+              style="display:block"
+              data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="0000000000"
+              data-ad-format="auto"
+              data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+       </div></div>
+
+       Do not add any ad code before your account and site are approved.
+       ============================================================ -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Debt payoff calculator</h2>
+      <div class="calc-grid">
+
+        <!-- LEFT: debts + extra payment -->
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Your debts</h2>
+            <span class="badge" id="debt-count">4 debts</span>
+          </div>
+          <p class="panel-sub">Enter each debt from your latest statement. Everything updates as you type.</p>
+
+          <div class="debt-list" id="debt-list" aria-label="Your debts"></div>
+
+          <div class="row-actions">
+            <button type="button" class="btn navy" id="add-debt">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              Add debt
+            </button>
+            <button type="button" class="btn ghost" id="load-demo" title="Restore the sample debts">Load demo data</button>
+            <button type="button" class="btn ghost danger" id="reset-all" title="Clear all debts and start fresh">Reset all</button>
+          </div>
+
+          <div class="extra-box">
+            <div class="extra-head">
+              <div>
+                <label class="lbl" for="extra-input">Extra monthly payment</label>
+                <p class="hint">On top of every minimum — it attacks your target debt first. Freed minimums roll over automatically.</p>
+              </div>
+              <div class="money-input">
+                <span aria-hidden="true">$</span>
+                <input id="extra-input" type="number" inputmode="decimal" min="0" max="50000" step="10" value="180" aria-label="Extra monthly payment in dollars">
+              </div>
+            </div>
+            <input type="range" id="extra-range" min="0" max="1500" step="10" value="180" aria-label="Extra monthly payment slider, 0 to 1500 dollars">
+            <div class="quick-chips" role="group" aria-label="Quick extra payment amounts">
+              <button type="button" class="chip" data-extra="0">$0</button>
+              <button type="button" class="chip" data-extra="100">$100</button>
+              <button type="button" class="chip" data-extra="180">$180</button>
+              <button type="button" class="chip" data-extra="300">$300</button>
+              <button type="button" class="chip" data-extra="500">$500</button>
+            </div>
+          </div>
+
+          <div class="summary-pills" aria-live="off">
+            <span class="pill">Total balance <b id="pill-total">$35,700</b></span>
+            <span class="pill">Minimums <b id="pill-min">$650/mo</b></span>
+            <span class="pill">Monthly budget <b id="pill-budget">$830/mo</b></span>
+          </div>
+        </div>
+
+        <!-- RIGHT: results -->
+        <div class="results-col" id="results">
+
+          <div class="strat-cards">
+            <article class="strat-card snowball" id="card-snowball" aria-label="Debt snowball results">
+              <span class="ribbon" id="snow-ribbon" hidden></span>
+              <div class="strat-head">
+                <span class="strat-ic snow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="7" cy="17" r="4.4" fill="#C08A3E"/><circle cx="13" cy="11" r="3.1" fill="#C08A3E" opacity=".75"/><circle cx="17.6" cy="6.4" r="2.1" fill="#C08A3E" opacity=".55"/></svg></span>
+                <div>
+                  <h3>Snowball</h3>
+                  <p>Smallest balance first</p>
+                </div>
+              </div>
+              <div class="strat-main">
+                <span class="strat-num" id="snow-months">54</span>
+                <span class="strat-unit">months<br>to debt-free</span>
+              </div>
+              <p class="strat-date" id="snow-date">Debt-free by May 2031 · 4 yr 6 mo</p>
+              <dl class="strat-stats">
+                <div><dt>Total interest</dt><dd id="snow-interest">$8,370</dd></div>
+                <div><dt>Total paid</dt><dd id="snow-paid">$44,070</dd></div>
+              </dl>
+            </article>
+
+            <article class="strat-card avalanche" id="card-avalanche" aria-label="Debt avalanche results">
+              <span class="ribbon" id="aval-ribbon" hidden></span>
+              <div class="strat-head">
+                <span class="strat-ic aval" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M2.5 19L9.5 8l4 6 3-4 4.5 9z" fill="#24425C"/><path d="M9.5 8l1.7 2.6-2 .9z" fill="#FAF6EF" opacity=".85"/></svg></span>
+                <div>
+                  <h3>Avalanche</h3>
+                  <p>Highest APR first</p>
+                </div>
+              </div>
+              <div class="strat-main">
+                <span class="strat-num" id="aval-months">53</span>
+                <span class="strat-unit">months<br>to debt-free</span>
+              </div>
+              <p class="strat-date" id="aval-date">Debt-free by Apr 2031 · 4 yr 5 mo</p>
+              <dl class="strat-stats">
+                <div><dt>Total interest</dt><dd id="aval-interest">$7,483</dd></div>
+                <div><dt>Total paid</dt><dd id="aval-paid">$43,183</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="savings-banner" id="savings-banner">
+            <span class="sb-ic" aria-hidden="true">$</span>
+            <div>
+              <p class="sb-main" id="sb-main">Avalanche saves <b>$887</b> in interest and <b>1 month</b> vs. Snowball.</p>
+              <p class="sb-sub" id="sb-sub">Your <b>$180/mo</b> extra payment saves <b>$8,740</b> and <b>27 months</b> vs. minimums only (80 months).</p>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Balance over time</h3>
+              <span class="sub" id="chart-sub">Remaining total balance, month by month</span>
+            </div>
+            <div class="chart-wrap" id="chart-wrap"></div>
+            <div class="legend" id="chart-legend"></div>
+          </div>
+
+          <!-- ===== GUMROAD UPGRADE CTA (results area) ===== -->
+          <aside class="cta-card" aria-label="Upgrade to the full Debt Freedom OS">
+            <div>
+              <p class="cta-kicker">Go beyond the calculator · $16.99</p>
+              <h3>Turn this payoff plan into a complete debt-freedom system</h3>
+              <p>This free tool covers the payoff math. The <strong style="color:#fff">Debt Payoff, Emergency Fund &amp; Net Worth OS</strong> adds the full spreadsheets, playbook and trackers to run your whole money plan:</p>
+              <ul>
+                <li>9-sheet Excel workbook (7,400 live formulas)</li>
+                <li>18-page PDF playbook</li>
+                <li>Emergency fund &amp; sinking-fund trackers</li>
+                <li>Subscription audit + net-worth ledger</li>
+                <li>3 printable payoff tracker sets</li>
+                <li>Offline web studio with JSON backup</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/l/debt-payoff-emergency-fund-net-worth-os?offer_code=WINTER30" target="_blank" rel="noopener sponsored">
+              Get the Full OS — $16.99
+              <small>One-time · Instant download</small>
+            </a>
+          </aside>
+        </div>
+      </div>
+
+      <!-- ================= DETAILED PLAN ================= -->
+      <section class="analysis" id="plan" aria-labelledby="plan-title">
+        <div class="analysis-head">
+          <h2 id="plan-title">Your payoff plan in detail</h2>
+          <div class="analysis-tools">
+            <div class="seg" role="group" aria-label="Choose which strategy's schedule to view">
+              <button type="button" id="tab-snowball" class="active" aria-pressed="true">Snowball schedule</button>
+              <button type="button" id="tab-avalanche" aria-pressed="false">Avalanche schedule</button>
+            </div>
+            <button type="button" class="btn" id="csv-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download CSV
+            </button>
+            <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 id="order-title">Payoff order</h3>
+              <span class="sub" id="order-sub">Who gets cleared first</span>
+            </div>
+            <p class="tbl-meta" id="order-meta"></p>
+            <div class="tbl-wrap">
+              <table aria-labelledby="order-title">
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Debt</th>
+                    <th scope="col" class="num">Balance</th>
+                    <th scope="col" class="num">APR</th>
+                    <th scope="col" class="num">Min</th>
+                    <th scope="col">Debt-free</th>
+                    <th scope="col" class="num">Interest</th>
+                  </tr>
+                </thead>
+                <tbody id="order-body"></tbody>
+                <tfoot id="order-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 id="sched-title">Monthly schedule</h3>
+              <span class="sub" id="sched-sub">Month by month</span>
+            </div>
+            <p class="tbl-meta" id="sched-meta"></p>
+            <div class="tbl-wrap tbl-scroll">
+              <table aria-labelledby="sched-title">
+                <thead>
+                  <tr>
+                    <th scope="col">Mo</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Focus debt</th>
+                    <th scope="col" class="num">Payment</th>
+                    <th scope="col" class="num">Interest</th>
+                    <th scope="col" class="num">Principal</th>
+                    <th scope="col" class="num">Balance left</th>
+                  </tr>
+                </thead>
+                <tbody id="sched-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note">Estimates assume fixed APRs, on-time payments and no new charges. The whole simulation runs in your browser — your numbers are never sent to a server.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ADSENSE SLOT — MID-CONTENT (responsive)
+           After AdSense approval: replace this comment with a responsive
+           display ad unit (same snippet as the top slot) between the
+           calculator and the guide.
+           ============================================================ -->
+
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE CONTENT ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap" style="padding:0">
+
+      <h2 id="how-it-works">How the snowball and avalanche methods work</h2>
+      <p>Both strategies start the same way: you pay the <strong>minimum payment on every debt</strong>, then take every remaining dollar of your monthly budget and throw it at a single <strong>target debt</strong>. When that debt is paid off, its minimum payment is added to the amount going toward the next target — the famous “rollover.” Your total monthly payment never drops until every balance is at zero.</p>
+      <p>The only difference between snowball and avalanche is <strong>the order in which you target your debts</strong>.</p>
+
+      <h3>The debt snowball method: smallest balance first</h3>
+      <p>With the debt snowball, you list your debts from <strong>smallest balance to largest</strong> and attack the smallest one with every extra dollar. As soon as it is gone, you cross it off and roll its minimum payment onto the next-smallest debt. The snowball ignores interest rates on purpose: its power is psychological. Clearing a debt in a few months gives you a visible win, and that momentum makes it easier to keep going until the larger debts fall too.</p>
+
+      <h3>The debt avalanche method: highest interest rate first</h3>
+      <p>With the debt avalanche, you rank your debts by <strong>APR, from highest to lowest</strong>, and send every extra dollar to the most expensive debt first. Once it is cleared, you roll its payment onto the next-highest-rate debt. Because the avalanche removes the debt that grows fastest, it is the mathematically cheapest order: for the same monthly budget, it almost always produces the lowest total interest and the earliest debt-free date.</p>
+
+      <h3>How this calculator runs the numbers</h3>
+      <p>For each month, the calculator adds one month of interest (APR ÷ 12) to every remaining balance, pays each debt’s minimum, and applies the rest of your monthly budget to the target debt. When a debt hits zero, its minimum payment automatically moves to the next target, so your budget stays the same. Every amount is rounded to the cent each month, and a plan that would take more than 50 years is marked as “not paid off” instead of pretending the debt disappears. Results are planning estimates — not a loan payoff quote or financial advice.</p>
+
+      <h2 id="comparison">Snowball vs avalanche: side-by-side comparison</h2>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <caption class="sr-only">Comparison of debt snowball and debt avalanche payoff strategies</caption>
+          <thead>
+            <tr><th scope="col">Criteria</th><th scope="col">Debt Snowball</th><th scope="col">Debt Avalanche</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>First target</td><td>Smallest balance</td><td>Highest interest rate (APR)</td></tr>
+            <tr><td>Order after that</td><td>Next-smallest balance, then the next…</td><td>Next-highest APR, then the next…</td></tr>
+            <tr><td>Monthly payment</td><td>All minimums + extra to the target; freed minimums roll over</td><td>All minimums + extra to the target; freed minimums roll over</td></tr>
+            <tr><td>Total interest</td><td>Usually higher than avalanche</td><td>Usually the lowest possible</td></tr>
+            <tr><td>Time to debt-free</td><td>Often similar; can lag the avalanche by a few months</td><td>Usually the fastest with the same budget</td></tr>
+            <tr><td>Psychological payoff</td><td>Quick early wins — small debts vanish fast</td><td>Slow start if the highest-rate debt is large</td></tr>
+            <tr><td>Best for</td><td>People who need momentum and have several small debts</td><td>People motivated by paying the least money overall</td></tr>
+            <tr><td>Watch out for</td><td>Letting a high-rate debt grow while you chase a small, low-rate balance</td><td>Losing motivation when the first debt takes months to clear</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="how-to-use">How to use this calculator</h2>
+      <ol>
+        <li><strong>Enter each debt</strong> — name, current balance, APR and the minimum monthly payment shown on your statement. Add as many debts as you like.</li>
+        <li><strong>Set an extra monthly payment</strong> — use the slider or type an amount. Even $50 extra can cut months of interest.</li>
+        <li><strong>Compare snowball and avalanche</strong> — check the debt-free date, total interest, savings banner and the balance-over-time chart.</li>
+        <li><strong>Review the payoff order and monthly schedule</strong> — switch the schedule toggle between Snowball and Avalanche, then download the CSV to open in Excel or Google Sheets.</li>
+        <li><strong>Revisit every month</strong> — your entries are saved in this browser only. Update balances, repeat, and watch the finish line get closer.</li>
+      </ol>
+
+      <h2 id="choose">Which strategy should you choose?</h2>
+      <h3>Choose the avalanche if…</h3>
+      <ul>
+        <li>Your highest-APR debt is large and is costing you the most every month (credit cards are the classic example).</li>
+        <li>You are motivated by numbers and want the lowest total interest and earliest debt-free date.</li>
+        <li>You are comfortable waiting a little longer for your first “debt cleared” moment.</li>
+      </ul>
+      <h3>Choose the snowball if…</h3>
+      <ul>
+        <li>You have several small debts and need quick wins to stay consistent.</li>
+        <li>You have started payoff plans before and lost steam.</li>
+        <li>The interest difference between the two methods is small for your specific debts — consistency beats optimization.</li>
+      </ul>
+      <h3>Or try a hybrid</h3>
+      <p>If your smallest debt has a very high interest rate, the snowball and avalanche are the same plan. If the difference in total interest shown above is only a few hundred dollars, pick the order you will actually stick with. Some people snowball one small debt for an early win, then switch to the avalanche for the rest. Either way, the most important input is the extra monthly payment.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is this debt snowball vs avalanche calculator free?</h3>
+          <p>Yes. The calculator is completely free and requires no signup, email address, or account. It runs entirely in your browser, so you can use it as often as you like — there is no paywall and no limit on how many debts you compare.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between the debt snowball and avalanche methods?</h3>
+          <p>Both methods pay the minimum on every debt and put all extra money toward one target debt, then roll the freed payment onto the next. The snowball targets the smallest balance first for quick wins, while the avalanche targets the highest interest rate first to minimize total interest. The calculator shows the exact cost and timeline of each for your debts.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which strategy is better — snowball or avalanche?</h3>
+          <p>Mathematically, the avalanche usually saves the most interest because it eliminates your most expensive debt first. The snowball can still be the better choice if early wins keep you motivated to stay on plan. Enter your own debts above to see how much the avalanche actually saves you — when the difference is small, pick the strategy you will stick with.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the calculator apply extra payments?</h3>
+          <p>Your extra monthly payment goes to the target debt each month after every minimum is paid. When a debt is cleared, its minimum payment is added to the amount attacking the next target automatically, so your monthly budget stays the same until every debt is paid off.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I include my mortgage in the payoff plan?</h3>
+          <p>Usually no. Most people get better results focusing this calculator on credit cards, personal loans, car loans, and student loans. A large, low-rate mortgage can take decades to clear and may hide the progress you are making on higher-rate consumer debt. You can always add it separately to see the effect.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the calculator account for fees, late charges, or new purchases?</h3>
+          <p>No. It assumes fixed APRs, on-time payments, and no new charges. It is a planning estimate — check your statements to confirm your real minimum payments and rates, and stop adding new debt to cards while you pay them off.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my financial information stored or sent anywhere?</h3>
+          <p>No. Your entries are saved only in your browser's local storage on your own device so the calculator remembers them next time you visit. Nothing is uploaded, and you can erase everything at any time with the Reset all button.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the calculator say my debt will not be paid off?</h3>
+          <p>That happens when your payments do not cover the monthly interest, or when the payoff would take longer than 50 years at the current payments. Add an extra monthly payment or increase your minimums, and the plan will update immediately. A budget that does not beat interest will grow your balance instead of shrinking it.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, tax, or investment advice. Results are estimates based on the numbers you enter and assume fixed APRs, on-time payments and no new charges. Consider speaking with a qualified financial counselor about your situation.</p>
+    </div>
+  </article>
+
+  <!-- ================= BOTTOM CTA BAND ================= -->
+  <section class="band" aria-label="Get the full Debt Freedom OS">
+    <div class="wrap band-in">
+      <div>
+        <p class="cta-kicker">The full system · $16.99 one-time</p>
+        <h2>Ready to finish the job?</h2>
+        <p>Get the Debt Payoff, Emergency Fund &amp; Net Worth OS: 9 linked Excel sheets with 7,400 live formulas, an 18-page playbook, an offline web studio, and 3 printable tracker sets — including the Snowball vs Avalanche engine on steroids.</p>
+      </div>
+      <a class="cta-btn" href="https://edgenius.gumroad.com/l/debt-payoff-emergency-fund-net-worth-os?offer_code=WINTER30" target="_blank" rel="noopener sponsored">
+        Get the Full OS — $16.99
+        <small>Instant download · Single-user commercial licence</small>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../mortgage-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Mortgage &amp; Closing Cost Calculator</strong>
+        <span class="hub-rel-q">P&amp;I, property tax, PMI, HOA, closing costs and extra-payment savings.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../take-home-pay-calculator/">
+        <span class="hub-rel-cat">Income &amp; Tax</span>
+        <strong>Take-Home Pay &amp; Salary-to-Hourly Calculator</strong>
+        <span class="hub-rel-q">Net pay for US, UK and Korea presets, effective tax rate and true hourly wage.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../compound-dividend-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound &amp; DRIP Calculator</strong>
+        <span class="hub-rel-q">DRIP on vs off, dividend tax, nominal vs real and Scenario A/B comparison.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 9 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free debt payoff calculators with no signup and no tracking scripts — your numbers stay in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#comparison">Snowball vs Avalanche</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/l/debt-payoff-emergency-fund-net-worth-os?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS — $16.99</a>
+      </nav>
+    </div>
+    <p class="fine">Educational tool only — not financial, tax, or investment advice. Results are estimates based on the inputs you provide and assume fixed APRs, on-time payments and no new charges. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 FinCraft Tools. All rights reserved.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#FBF1DC;border:1px solid #E7D3AE;border-radius:10px;font-size:13px">
+    This debt payoff calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG
+   ============================================================ */
+var STORAGE_KEY = 'debt-payoff-calc-v1';
+var MAX_MONTHS = 600; /* 50 years */
+var MAX_CHART_NEVER = 120; /* show first 10 years when a plan doesn't clear in 50 years */
+var DEMO_DEBTS = [
+  { name: 'Credit Card',  balance: 7200,  apr: 27.99, min: 160 },
+  { name: 'Medical Bill', balance: 1900,  apr: 0,     min: 60 },
+  { name: 'Car Loan',     balance: 11400, apr: 8.25,  min: 260 },
+  { name: 'Student Loan', balance: 15200, apr: 5.5,   min: 170 }
+];
+var DEMO_EXTRA = 180;
+var COLORS = { snowball: '#C08A3E', avalanche: '#24425C' };
+var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+function num(v, lo, hi, def){
+  var n = parseFloat(v);
+  if (!isFinite(n)) { n = def; }
+  return clamp(n, lo, hi);
+}
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function usd0(x){ return '$' + Math.round(Number(x) || 0).toLocaleString('en-US'); }
+function usd2(x){
+  var v = Math.round((Number(x) || 0) * 100) / 100;
+  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function usdShort(x){
+  x = Number(x) || 0;
+  if (x >= 1000000) { return '$' + (Math.round(x / 100000) / 10) + 'M'; }
+  if (x >= 1000) { return '$' + (Math.round(x / 100) / 10) + 'k'; }
+  return '$' + Math.round(x);
+}
+function plural(n, word){ return n + ' ' + word + (Math.abs(n) === 1 ? '' : 's'); }
+function fmtYM(months){
+  var y = Math.floor(months / 12), m = months % 12, parts = [];
+  if (y) parts.push(y + ' yr');
+  if (m || !y) parts.push(m + ' mo');
+  return parts.join(' ');
+}
+function monthDate(k){
+  var now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + k, 1);
+}
+function dateLabel(k){
+  if (k === 0) return 'Now';
+  var d = monthDate(k);
+  return MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+}
+function dateISO(k){
+  var d = monthDate(k);
+  var mm = String(d.getMonth() + 1);
+  return d.getFullYear() + '-' + (mm.length < 2 ? '0' + mm : mm);
+}
+function todayISO(){
+  var d = new Date();
+  var mm = String(d.getMonth() + 1), dd = String(d.getDate());
+  return d.getFullYear() + '-' + (mm.length < 2 ? '0' + mm : mm) + '-' + (dd.length < 2 ? '0' + dd : dd);
+}
+function fmtNum(n){
+  if (!isFinite(n)) return '0';
+  return String(Math.round(n * 100) / 100);
+}
+
+/* ============================================================
+   PAYOFF ENGINE
+   (Independent Python reference model: qa/model.py)
+   ============================================================ */
+function simulate(debts, extra, strategy){
+  var ds = [];
+  for (var i = 0; i < debts.length; i++){
+    var d = debts[i];
+    var bal = r2(Math.max(0, Number(d.balance) || 0));
+    if (bal <= 0) continue;
+    ds.push({
+      idx: i,
+      name: String(d.name == null ? '' : d.name) || 'Debt',
+      balance: bal,
+      start: bal,
+      apr: Math.max(0, Number(d.apr) || 0),
+      min: r2(Math.max(0, Number(d.min_payment) || 0)),
+      interest: 0,
+      payoff_month: null
+    });
+  }
+  var ex = r2(Math.max(0, Number(extra) || 0));
+  var totalMin = 0;
+  for (var j = 0; j < ds.length; j++) totalMin = r2(totalMin + ds[j].min);
+  var budget = r2(totalMin + ex);
+  var startTotal = 0;
+  for (var k = 0; k < ds.length; k++) startTotal = r2(startTotal + ds[k].start);
+
+  var result = {
+    strategy: strategy, extra: ex,
+    start_balance: startTotal, total_min: totalMin, budget: budget,
+    debts: ds, rows: [], curve: [],
+    months: null, finished: false, empty: ds.length === 0,
+    total_interest: 0, total_paid: 0
+  };
+  if (ds.length === 0){
+    result.finished = true; result.months = 0; result.empty = true; result.curve = [0];
+    return result;
+  }
+  result.curve = [startTotal];
+  if (budget <= 0) return result;
+
+  var month = 0, totalInterest = 0, totalPaid = 0;
+
+  while (month < MAX_MONTHS){
+    var active = [];
+    for (var a = 0; a < ds.length; a++){ if (ds[a].balance > 0) active.push(ds[a]); }
+    if (active.length === 0) break;
+
+    var order = active.slice().sort(function(x, y){
+      if (strategy === 'snowball'){
+        if (x.balance !== y.balance) return x.balance - y.balance;
+        if (y.apr !== x.apr) return y.apr - x.apr;
+        return x.idx - y.idx;
+      }
+      if (y.apr !== x.apr) return y.apr - x.apr;
+      if (x.balance !== y.balance) return x.balance - y.balance;
+      return x.idx - y.idx;
+    });
+    month++;
+
+    /* 1. interest on every active debt */
+    var mInterest = 0;
+    for (var b = 0; b < active.length; b++){
+      var db = active[b];
+      var int = r2(db.balance * db.apr / 1200);
+      db.balance = r2(db.balance + int);
+      db.interest = r2(db.interest + int);
+      mInterest = r2(mInterest + int);
+    }
+
+    /* 2. minimum payments */
+    var remainingBudget = budget;
+    for (var c = 0; c < active.length; c++){
+      var dc = active[c];
+      var payMin = Math.min(dc.min, dc.balance);
+      dc.balance = r2(dc.balance - payMin);
+      remainingBudget = r2(remainingBudget - payMin);
+    }
+
+    /* 3. cascade the leftover budget through the priority order */
+    if (remainingBudget > 0){
+      for (var e = 0; e < order.length; e++){
+        if (remainingBudget <= 0) break;
+        var de = order[e];
+        if (de.balance <= 0) continue;
+        var payX = Math.min(remainingBudget, de.balance);
+        de.balance = r2(de.balance - payX);
+        remainingBudget = r2(remainingBudget - payX);
+      }
+    }
+
+    /* 4. mark debts that hit zero this month */
+    for (var f = 0; f < active.length; f++){
+      var df = active[f];
+      if (df.balance <= 0){
+        df.balance = 0;
+        if (df.payoff_month === null) df.payoff_month = month;
+      }
+    }
+
+    var paid = r2(budget - remainingBudget);
+    var principal = r2(paid - mInterest);
+    totalInterest = r2(totalInterest + mInterest);
+    totalPaid = r2(totalPaid + paid);
+    var rem = 0;
+    for (var g = 0; g < ds.length; g++) rem = r2(rem + ds[g].balance);
+
+    result.rows.push({
+      month: month,
+      focus: order[0].name,
+      focus_idx: order[0].idx,
+      payment: paid,
+      interest: mInterest,
+      principal: principal,
+      remaining: rem
+    });
+    result.curve.push(rem);
+    if (rem <= 0) break;
+  }
+
+  var finished = true;
+  for (var h = 0; h < ds.length; h++){ if (ds[h].balance > 0) { finished = false; break; } }
+  result.finished = finished;
+  result.months = finished ? month : null;
+  result.total_interest = totalInterest;
+  result.total_paid = totalPaid;
+  return result;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+var state = { debts: [], extra: DEMO_EXTRA, tab: 'snowball' };
+var idSeq = 0;
+var last = null;
+
+function newId(){
+  idSeq += 1;
+  return 'd' + Date.now().toString(36) + idSeq;
+}
+function cleanDebt(d){
+  return {
+    id: d && d.id ? String(d.id) : newId(),
+    name: String(d && d.name != null ? d.name : '').slice(0, 40),
+    balance: Math.max(0, num(d && d.balance, 0, 1000000000, 0)),
+    apr: num(d && d.apr, 0, 200, 0),
+    min: Math.max(0, num(d && d.min, 0, 10000000, 0))
+  };
+}
+function demoState(){
+  return {
+    debts: DEMO_DEBTS.map(function(d){ return { id: newId(), name: d.name, balance: d.balance, apr: d.apr, min: d.min }; }),
+    extra: DEMO_EXTRA,
+    tab: 'snowball'
+  };
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.debts)) return false;
+    state.debts = p.debts.slice(0, 30).map(cleanDebt);
+    state.extra = Math.max(0, num(p.extra, 0, 50000, DEMO_EXTRA));
+    state.tab = p.tab === 'avalanche' ? 'avalanche' : 'snowball';
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+function save(){
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ debts: state.debts, extra: state.extra, tab: state.tab }));
+  } catch (err) { /* storage may be unavailable (private mode) — the calculator still works */ }
+}
+
+/* ============================================================
+   DEBT LIST
+   ============================================================ */
+var debtList = document.getElementById('debt-list');
+
+function renderDebts(focusId){
+  if (state.debts.length === 0){
+    debtList.innerHTML = '<div class="empty-debts"><p>No debts yet. Add your first debt, or click <strong>Load demo data</strong> to see how the calculator works.</p></div>';
+  } else {
+    var html = '';
+    for (var i = 0; i < state.debts.length; i++){
+      var d = state.debts[i];
+      var id = esc(d.id);
+      var nm = d.name || ('Debt ' + (i + 1));
+      html += '<div class="debt-row" data-id="' + id + '">'
+        + '<div class="field name-field"><label for="' + id + '-name">Debt name</label>'
+        + '<input id="' + id + '-name" data-field="name" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. Visa Card" value="' + esc(d.name) + '" aria-label="Debt ' + (i + 1) + ' name"></div>'
+        + '<div class="field"><label for="' + id + '-balance">Balance ($)</label>'
+        + '<input id="' + id + '-balance" data-field="balance" type="number" inputmode="decimal" min="0" step="50" value="' + esc(fmtNum(d.balance)) + '"></div>'
+        + '<div class="field"><label for="' + id + '-apr">APR (%)</label>'
+        + '<input id="' + id + '-apr" data-field="apr" type="number" inputmode="decimal" min="0" max="200" step="0.01" value="' + esc(fmtNum(d.apr)) + '"></div>'
+        + '<div class="field"><label for="' + id + '-min">Min pay ($)</label>'
+        + '<input id="' + id + '-min" data-field="min" type="number" inputmode="decimal" min="0" step="5" value="' + esc(fmtNum(d.min)) + '"></div>'
+        + '<button type="button" class="del-btn" data-action="delete" aria-label="Remove ' + esc(nm) + '" title="Remove debt">'
+        + '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>'
+        + '</div>';
+    }
+    debtList.innerHTML = html;
+  }
+  var countEl = document.getElementById('debt-count');
+  countEl.textContent = state.debts.length + (state.debts.length === 1 ? ' debt' : ' debts');
+  countEl.hidden = state.debts.length === 0;
+  if (focusId){
+    var el = document.getElementById(focusId);
+    if (el) el.focus();
+  }
+}
+
+function findDebt(id){
+  for (var i = 0; i < state.debts.length; i++){ if (state.debts[i].id === id) return state.debts[i]; }
+  return null;
+}
+
+debtList.addEventListener('input', function(e){
+  var inp = e.target;
+  if (!inp || !inp.getAttribute || inp.getAttribute('data-field') == null) return;
+  var row = inp.closest('.debt-row');
+  if (!row) return;
+  var d = findDebt(row.getAttribute('data-id'));
+  if (!d) return;
+  var field = inp.getAttribute('data-field');
+  if (field === 'name'){
+    d.name = inp.value.slice(0, 40);
+    var btn = row.querySelector('.del-btn');
+    if (btn) btn.setAttribute('aria-label', 'Remove ' + (d.name || 'debt'));
+  } else if (field === 'balance'){
+    d.balance = Math.max(0, num(inp.value, 0, 1000000000, 0));
+  } else if (field === 'apr'){
+    d.apr = num(inp.value, 0, 200, 0);
+  } else if (field === 'min'){
+    d.min = Math.max(0, num(inp.value, 0, 10000000, 0));
+  }
+  save();
+  recalc();
+});
+
+/* Normalise numeric fields on blur (empty or out-of-range values snap back to the stored number) */
+debtList.addEventListener('focusout', function(e){
+  var inp = e.target;
+  if (!inp || !inp.matches || !inp.matches('input[type=number][data-field]')) return;
+  var row = inp.closest('.debt-row');
+  if (!row) return;
+  var d = findDebt(row.getAttribute('data-id'));
+  if (!d) return;
+  var field = inp.getAttribute('data-field');
+  inp.value = fmtNum(d[field]);
+}, true);
+
+debtList.addEventListener('click', function(e){
+  var btn = e.target.closest ? e.target.closest('button[data-action="delete"]') : null;
+  if (!btn) return;
+  var row = btn.closest('.debt-row');
+  if (!row) return;
+  var id = row.getAttribute('data-id');
+  state.debts = state.debts.filter(function(x){ return x.id !== id; });
+  save();
+  renderDebts();
+  recalc();
+});
+
+document.getElementById('add-debt').addEventListener('click', function(){
+  if (state.debts.length >= 30) return;
+  var d = { id: newId(), name: '', balance: 0, apr: 0, min: 0 };
+  state.debts.push(d);
+  save();
+  renderDebts(d.id + '-name');
+  recalc();
+});
+
+document.getElementById('load-demo').addEventListener('click', function(){
+  var s = demoState();
+  state.debts = s.debts;
+  state.extra = s.extra;
+  state.tab = s.tab;
+  save();
+  syncExtraUI();
+  renderDebts();
+  renderTabs();
+  recalc();
+});
+
+document.getElementById('reset-all').addEventListener('click', function(){
+  state.debts = [];
+  state.extra = 0;
+  state.tab = 'snowball';
+  save();
+  syncExtraUI();
+  renderDebts();
+  renderTabs();
+  recalc();
+});
+
+/* ============================================================
+   EXTRA MONTHLY PAYMENT
+   ============================================================ */
+var extraInput = document.getElementById('extra-input');
+var extraRange = document.getElementById('extra-range');
+var extraChips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-extra]'));
+
+function syncExtraUI(){
+  extraInput.value = fmtNum(state.extra);
+  extraRange.value = String(Math.min(1500, state.extra));
+  for (var i = 0; i < extraChips.length; i++){
+    var v = Number(extraChips[i].getAttribute('data-extra'));
+    extraChips[i].classList.toggle('active', v === state.extra);
+  }
+}
+function setExtra(v){
+  state.extra = Math.max(0, num(v, 0, 50000, 0));
+  extraRange.value = String(Math.min(1500, state.extra));
+  for (var i = 0; i < extraChips.length; i++){
+    var cv = Number(extraChips[i].getAttribute('data-extra'));
+    extraChips[i].classList.toggle('active', cv === state.extra);
+  }
+  save();
+  recalc();
+}
+extraInput.addEventListener('input', function(){
+  state.extra = Math.max(0, num(extraInput.value, 0, 50000, 0));
+  extraRange.value = String(Math.min(1500, state.extra));
+  for (var i = 0; i < extraChips.length; i++){
+    var cv = Number(extraChips[i].getAttribute('data-extra'));
+    extraChips[i].classList.toggle('active', cv === state.extra);
+  }
+  save();
+  recalc();
+});
+extraInput.addEventListener('focusout', function(){
+  extraInput.value = fmtNum(state.extra);
+});
+extraRange.addEventListener('input', function(){
+  extraInput.value = extraRange.value;
+  setExtra(extraRange.value);
+});
+extraChips.forEach(function(chip){
+  chip.addEventListener('click', function(){
+    extraInput.value = chip.getAttribute('data-extra');
+    setExtra(chip.getAttribute('data-extra'));
+    syncExtraUI();
+  });
+});
+
+/* ============================================================
+   TABS (schedule strategy)
+   ============================================================ */
+var tabSnow = document.getElementById('tab-snowball');
+var tabAval = document.getElementById('tab-avalanche');
+
+function renderTabs(){
+  var snow = state.tab === 'snowball';
+  tabSnow.classList.toggle('active', snow);
+  tabAval.classList.toggle('active', !snow);
+  tabSnow.setAttribute('aria-pressed', snow ? 'true' : 'false');
+  tabAval.setAttribute('aria-pressed', snow ? 'false' : 'true');
+}
+tabSnow.addEventListener('click', function(){ state.tab = 'snowball'; save(); renderTabs(); renderAnalysis(); publishResultJson(); });
+tabAval.addEventListener('click', function(){ state.tab = 'avalanche'; save(); renderTabs(); renderAnalysis(); publishResultJson(); });
+
+/* ============================================================
+   RECALCULATE + RENDER
+   ============================================================ */
+function activeDebts(){
+  return state.debts.map(function(d){
+    return { name: String(d.name || '').trim() || 'Debt', balance: d.balance, apr: d.apr, min_payment: d.min };
+  });
+}
+
+function recalc(){
+  var debts = activeDebts();
+  var snow = simulate(debts, state.extra, 'snowball');
+  var aval = simulate(debts, state.extra, 'avalanche');
+  var base = simulate(debts, 0, 'avalanche');
+  last = { snow: snow, aval: aval, base: base, debts: debts, extra: state.extra };
+  renderSummaryPills(snow);
+  renderResults(snow, aval, base);
+  renderChart(snow, aval);
+  renderAnalysis();
+  publishResultJson();
+  renderTabs();
+}
+
+function renderSummaryPills(snow){
+  document.getElementById('pill-total').textContent = usd0(snow.start_balance);
+  document.getElementById('pill-min').textContent = usd0(snow.total_min) + '/mo';
+  document.getElementById('pill-budget').textContent = usd0(snow.budget) + '/mo';
+}
+
+function fillCard(prefix, r, isEmpty){
+  var card = document.getElementById(prefix === 'snow' ? 'card-snowball' : 'card-avalanche');
+  var monthsEl = document.getElementById(prefix + '-months');
+  var dateEl = document.getElementById(prefix + '-date');
+  var intEl = document.getElementById(prefix + '-interest');
+  var paidEl = document.getElementById(prefix + '-paid');
+  if (isEmpty){
+    card.classList.remove('never');
+    monthsEl.textContent = '—';
+    dateEl.textContent = 'Add a debt to see your payoff date';
+    intEl.textContent = '—';
+    paidEl.textContent = '—';
+    return;
+  }
+  if (r.finished){
+    card.classList.remove('never');
+    monthsEl.textContent = String(r.months);
+    dateEl.innerHTML = 'Debt-free by <b>' + esc(dateLabel(r.months)) + '</b> · ' + esc(fmtYM(r.months));
+    intEl.textContent = usd0(r.total_interest);
+    paidEl.textContent = usd0(r.total_paid);
+  } else {
+    card.classList.add('never');
+    monthsEl.textContent = '50+';
+    dateEl.textContent = r.rows.length === 0
+      ? 'Add minimum payments or an extra payment to start'
+      : 'Not paid off within 50 years at these payments';
+    intEl.textContent = r.rows.length ? usd0(r.total_interest) + ' so far' : '—';
+    paidEl.textContent = r.rows.length ? usd0(r.total_paid) + ' so far' : '—';
+  }
+}
+
+function renderResults(snow, aval, base){
+  var isEmpty = !(snow.start_balance > 0);
+  fillCard('snow', snow, isEmpty);
+  fillCard('aval', aval, isEmpty);
+
+  var snowRibbon = document.getElementById('snow-ribbon');
+  var avalRibbon = document.getElementById('aval-ribbon');
+  var snowBadges = [], avalBadges = [];
+  if (!isEmpty){
+    var sf = snow.finished, af = aval.finished;
+    if (sf && af){
+      var di = r2(snow.total_interest - aval.total_interest);
+      var dm = snow.months - aval.months;
+      if (di >= 0.01) avalBadges.push('Lowest interest');
+      else if (di <= -0.01) snowBadges.push('Lowest interest');
+      if (dm > 0) avalBadges.push(plural(dm, 'mo') + ' faster');
+      else if (dm < 0) snowBadges.push(plural(-dm, 'mo') + ' faster');
+    } else if (sf && !af){
+      snowBadges.push('Pays off within 50 years');
+    } else if (!sf && af){
+      avalBadges.push('Pays off within 50 years');
+    }
+  }
+  snowRibbon.hidden = snowBadges.length === 0;
+  avalRibbon.hidden = avalBadges.length === 0;
+  snowRibbon.textContent = snowBadges.join(' · ');
+  avalRibbon.textContent = avalBadges.join(' · ');
+
+  /* savings banner */
+  var mainEl = document.getElementById('sb-main');
+  var subEl = document.getElementById('sb-sub');
+  var banner = document.getElementById('savings-banner');
+  var main = '', sub = '', warn = false;
+
+  if (isEmpty){
+    main = 'Add a debt to compare Snowball and Avalanche.';
+    sub = 'Load the demo data to try it instantly — your entries are saved only in this browser.';
+  } else {
+    var sf2 = snow.finished, af2 = aval.finished;
+    if (!sf2 && !af2){
+      warn = true;
+      main = 'At these payments, your balances don’t clear within 50 years.';
+      sub = 'Add an extra monthly payment or increase the minimum payments above to see a payoff date.';
+    } else if (sf2 && af2){
+      var dInt = r2(snow.total_interest - aval.total_interest);
+      var dMon = snow.months - aval.months;
+      if (Math.abs(dInt) < 0.01 && dMon === 0){
+        main = 'Snowball and Avalanche cost about the same for these debts.';
+        sub = 'Both finish in ' + plural(snow.months, 'month') + ' with ' + usd0(snow.total_interest) + ' of interest. Pick whichever keeps you motivated.';
+      } else if (dInt > 0){
+        main = 'Avalanche saves <b>' + usd0(dInt) + '</b> in interest' + (dMon > 0 ? ' and <b>' + plural(dMon, 'month') + '</b>' : '') + ' vs. Snowball.';
+      } else if (dInt < 0){
+        main = 'Snowball saves <b>' + usd0(-dInt) + '</b> in interest' + (dMon < 0 ? ' and <b>' + plural(-dMon, 'month') + '</b>' : '') + ' vs. Avalanche.';
+      } else {
+        main = (dMon > 0 ? 'Avalanche' : 'Snowball') + ' finishes <b>' + plural(Math.abs(dMon), 'month') + '</b> sooner — total interest is nearly identical.';
+      }
+    } else {
+      warn = true;
+      var fin = sf2 ? snow : aval;
+      var other = sf2 ? 'Snowball' : 'Avalanche';
+      var lost = sf2 ? 'Avalanche' : 'Snowball';
+      main = other + ' pays off in <b>' + plural(fin.months, 'month') + '</b> (' + usd0(fin.total_interest) + ' interest); ' + lost + ' doesn’t clear within 50 years at these payments.';
+    }
+
+    if (!warn){
+      var best = (sf2 && af2) ? (aval.total_interest <= snow.total_interest ? aval : snow) : (sf2 ? snow : aval);
+      var baseFin = base.finished && base.start_balance > 0;
+      if (baseFin){
+        if (state.extra > 0){
+          var savedInt = r2(base.total_interest - best.total_interest);
+          var savedMon = base.months - best.months;
+          if (savedInt >= 1 || savedMon > 0){
+            sub = 'Your <b>' + usd0(state.extra) + '/mo</b> extra payment saves <b>' + usd0(savedInt) + '</b> and <b>' + plural(savedMon, 'month') + '</b> vs. minimums only (' + base.months + ' months).';
+          } else {
+            sub = 'Minimums only would take ' + base.months + ' months and ' + usd0(base.total_interest) + ' in interest.';
+          }
+        } else {
+          sub = 'Minimums only: ' + base.months + ' months and ' + usd0(base.total_interest) + ' in interest. Add an extra monthly payment above to see how much you’d save.';
+        }
+      } else {
+        sub = 'Minimum payments alone would take more than 50 years' + (state.extra > 0 ? ' — your extra ' + usd0(state.extra) + '/mo is what makes this plan work.' : ' — add an extra payment to clear the balances faster.');
+      }
+    }
+  }
+  mainEl.innerHTML = main;
+  subEl.innerHTML = sub;
+  banner.classList.toggle('warn', warn);
+
+  document.getElementById('csv-btn').disabled = isEmpty;
+}
+
+/* ============================================================
+   CHART (inline SVG)
+   ============================================================ */
+function pickXStep(total, maxTicks){
+  var cands = [1, 2, 3, 4, 6, 12, 24, 36, 48, 60, 120];
+  for (var i = 0; i < cands.length; i++){
+    if (total / cands[i] <= maxTicks) return cands[i];
+  }
+  return 120;
+}
+function niceStep(x){
+  if (!(x > 0)) return 100;
+  var exp = Math.pow(10, Math.floor(Math.log(x) / Math.LN10));
+  var f = x / exp;
+  var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+  return nf * exp;
+}
+
+function renderChart(snow, aval){
+  var host = document.getElementById('chart-wrap');
+  var legend = document.getElementById('chart-legend');
+  var subEl = document.getElementById('chart-sub');
+  var empty = !(snow.start_balance > 0);
+
+  if (empty){
+    host.innerHTML = '<div class="chart-empty">Your balance curve will appear here once you add a debt.</div>';
+    legend.innerHTML = '';
+    subEl.textContent = 'Remaining total balance, month by month';
+    return;
+  }
+  if (snow.rows.length === 0 && aval.rows.length === 0){
+    host.innerHTML = '<div class="chart-empty">Add minimum payments or an extra monthly payment to see the balance curve.</div>';
+    legend.innerHTML = '';
+    subEl.textContent = 'Remaining total balance, month by month';
+    return;
+  }
+
+  var small = host.clientWidth > 0 && host.clientWidth < 520;
+  var W = small ? 380 : 720;
+  var H = small ? 262 : 300;
+  var L = small ? 46 : 62, R = small ? 12 : 20, T = 16, B = small ? 32 : 40;
+  var iw = W - L - R, ih = H - T - B;
+
+  var cs = snow.curve.slice(0, (snow.finished ? snow.months : MAX_CHART_NEVER) + 1);
+  var ca = aval.curve.slice(0, (aval.finished ? aval.months : MAX_CHART_NEVER) + 1);
+  var totalMonths = Math.max(1, cs.length - 1, ca.length - 1);
+
+  var maxVal = 0;
+  for (var i = 0; i < cs.length; i++){ if (cs[i] > maxVal) maxVal = cs[i]; }
+  for (var j = 0; j < ca.length; j++){ if (ca[j] > maxVal) maxVal = ca[j]; }
+  var step = niceStep(maxVal / 4);
+  var yMax = step * 4;
+
+  function X(k){ return L + iw * (k / totalMonths); }
+  function Y(v){ return T + ih * (1 - v / yMax); }
+
+  var svg = '';
+  svg += '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-labelledby="chart-svg-title" xmlns="http://www.w3.org/2000/svg">';
+  svg += '<title id="chart-svg-title">Balance over time: Snowball vs Avalanche</title>';
+
+  /* horizontal grid + y labels */
+  var tickFont = small ? 10.5 : 10.5;
+  var monoFont = 'ui-monospace,Menlo,Consolas,monospace';
+  for (var t = 0; t <= 4; t++){
+    var v = step * t;
+    var gy = Y(v);
+    svg += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + iw) + '" y2="' + gy.toFixed(1) + '" stroke="' + (t === 0 ? '#C9C1B1' : '#E9E3D6') + '" stroke-width="1"/>';
+    svg += '<text x="' + (L - 7) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + tickFont + '" fill="#6E7B88" font-family="' + monoFont + '">' + esc(usdShort(v)) + '</text>';
+  }
+
+  /* x ticks */
+  var xStep = pickXStep(totalMonths, small ? 4 : 6);
+  for (var k = 0; k <= totalMonths; k += xStep){
+    var gx = X(k);
+    var lbl = k === 0 ? 'Now' : (xStep % 12 === 0 ? (k / 12) + 'y' : k + 'mo');
+    var anchor = k === 0 ? 'start' : (k === totalMonths ? 'end' : 'middle');
+    svg += '<line x1="' + gx.toFixed(1) + '" y1="' + (T + ih) + '" x2="' + gx.toFixed(1) + '" y2="' + (T + ih + 5) + '" stroke="#C9C1B1" stroke-width="1"/>';
+    svg += '<text x="' + gx.toFixed(1) + '" y="' + (T + ih + 19) + '" text-anchor="' + anchor + '" font-size="' + tickFont + '" fill="#6E7B88" font-family="' + monoFont + '">' + lbl + '</text>';
+  }
+
+  function linePath(curve){
+    var dd = '';
+    for (var c = 0; c < curve.length; c++){
+      var px = X(c), py = Y(curve[c]);
+      dd += (c === 0 ? 'M' : 'L') + px.toFixed(1) + ' ' + py.toFixed(1);
+    }
+    return dd;
+  }
+  function endDot(curve, color){
+    var idx = curve.length - 1;
+    return '<circle cx="' + X(idx).toFixed(1) + '" cy="' + Y(curve[idx]).toFixed(1) + '" r="' + (small ? 3.4 : 4) + '" fill="' + color + '" stroke="#FFFFFF" stroke-width="1.5"/>';
+  }
+  function areaPath(curve){
+    var dd = linePath(curve);
+    var idx = curve.length - 1;
+    dd += 'L' + X(idx).toFixed(1) + ' ' + (T + ih) + 'L' + X(0).toFixed(1) + ' ' + (T + ih) + 'Z';
+    return dd;
+  }
+
+  /* soft area fills, then lines (avalanche solid navy, snowball dashed gold on top so both stay visible) */
+  var sw = small ? 2.4 : 2.8;
+  svg += '<path d="' + areaPath(cs) + '" fill="#C08A3E" opacity=".08"/>';
+  svg += '<path d="' + areaPath(ca) + '" fill="#24425C" opacity=".07"/>';
+  svg += '<path d="' + linePath(ca) + '" fill="none" stroke="' + COLORS.avalanche + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round"/>';
+  svg += '<path d="' + linePath(cs) + '" fill="none" stroke="' + COLORS.snowball + '" stroke-width="' + sw + '" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="' + (small ? '6 4' : '8 5') + '"/>';
+  svg += endDot(cs, COLORS.snowball);
+  svg += endDot(ca, COLORS.avalanche);
+  svg += '</svg>';
+
+  host.innerHTML = svg;
+
+  var snowTxt = snow.finished ? (snow.months + ' mo') : 'not paid off in 50 yrs';
+  var avalTxt = aval.finished ? (aval.months + ' mo') : 'not paid off in 50 yrs';
+  legend.innerHTML = '<span><i style="background:repeating-linear-gradient(90deg,' + COLORS.snowball + ' 0 5px,transparent 5px 8px)"></i>Snowball — <b>' + esc(snowTxt) + '</b></span>'
+    + '<span><i style="background:' + COLORS.avalanche + '"></i>Avalanche — <b>' + esc(avalTxt) + '</b></span>';
+
+  var anyNever = !snow.finished || !aval.finished;
+  subEl.textContent = anyNever
+    ? 'Remaining balance — plans over 50 years show their first 10 years'
+    : 'Remaining total balance, month by month';
+
+  /* Update the accessible description */
+  var titleEl = host.querySelector('#chart-svg-title');
+  if (titleEl){
+    titleEl.textContent = 'Balance over time. Starting balance ' + usd0(snow.start_balance) + '. '
+      + 'Snowball: ' + (snow.finished ? ('debt-free in ' + snow.months + ' months with ' + usd0(snow.total_interest) + ' total interest') : 'not paid off within 50 years') + '. '
+      + 'Avalanche: ' + (aval.finished ? ('debt-free in ' + aval.months + ' months with ' + usd0(aval.total_interest) + ' total interest') : 'not paid off within 50 years') + '.';
+  }
+}
+
+var resizeTimer = null;
+window.addEventListener('resize', function(){
+  if (resizeTimer) clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){
+    if (last) renderChart(last.snow, last.aval);
+  }, 150);
+});
+
+/* ============================================================
+   ANALYSIS TABLES
+   ============================================================ */
+function renderAnalysis(){
+  if (!last) return;
+  var r = state.tab === 'avalanche' ? last.aval : last.snow;
+  var label = state.tab === 'avalanche' ? 'Avalanche' : 'Snowball';
+  var isEmpty = !(r.start_balance > 0);
+
+  var orderBody = document.getElementById('order-body');
+  var orderFoot = document.getElementById('order-foot');
+  var orderMeta = document.getElementById('order-meta');
+  var orderSub = document.getElementById('order-sub');
+  var schedBody = document.getElementById('sched-body');
+  var schedMeta = document.getElementById('sched-meta');
+  var schedSub = document.getElementById('sched-sub');
+
+  orderSub.textContent = label + ' — who gets cleared first';
+  schedSub.textContent = label + ' — month by month';
+
+  if (isEmpty){
+    orderBody.innerHTML = '<tr><td colspan="7" class="tbl-empty">Add a debt to see the payoff order.</td></tr>';
+    orderFoot.innerHTML = '';
+    orderMeta.textContent = '';
+    schedBody.innerHTML = '<tr><td colspan="7" class="tbl-empty">Add a debt to see the monthly schedule.</td></tr>';
+    schedMeta.textContent = '';
+    return;
+  }
+
+  /* payoff order: cleared first -> last */
+  var debtsSorted = r.debts.slice().sort(function(a, b){
+    var am = a.payoff_month === null ? 999999 : a.payoff_month;
+    var bm = b.payoff_month === null ? 999999 : b.payoff_month;
+    if (am !== bm) return am - bm;
+    return b.interest - a.interest;
+  });
+  var oh = '';
+  for (var i = 0; i < debtsSorted.length; i++){
+    var d = debtsSorted[i];
+    oh += '<tr>'
+      + '<td class="num">' + (i + 1) + '</td>'
+      + '<td class="name">' + esc(d.name) + '</td>'
+      + '<td class="num">' + usd0(d.start) + '</td>'
+      + '<td class="num">' + esc(fmtNum(d.apr)) + '%</td>'
+      + '<td class="num">' + usd0(d.min) + '</td>'
+      + '<td>' + (d.payoff_month !== null ? ('Mo ' + d.payoff_month + ' · ' + esc(dateLabel(d.payoff_month))) : 'Not within 50 yrs') + '</td>'
+      + '<td class="num">' + usd0(d.interest) + '</td>'
+      + '</tr>';
+  }
+  orderBody.innerHTML = oh;
+  orderFoot.innerHTML = '<tr>'
+    + '<td colspan="2">Total</td>'
+    + '<td class="num">' + usd0(r.start_balance) + '</td>'
+    + '<td></td>'
+    + '<td class="num">' + usd0(r.total_min) + '</td>'
+    + '<td>' + (r.finished ? (r.months + ' mo') : 'Not paid off') + '</td>'
+    + '<td class="num">' + usd0(r.total_interest) + '</td>'
+    + '</tr>';
+
+  if (r.finished){
+    orderMeta.textContent = 'Target order for ' + label + ': extra money goes to #1 first, then rolls down the list. Total interest ' + usd2(r.total_interest) + '.';
+  } else {
+    orderMeta.textContent = r.rows.length === 0
+      ? 'No payments are being made — add minimum payments or an extra payment above.'
+      : 'Not paid off within 50 years at these payments. Figures show the first 50 years of interest.';
+  }
+
+  /* monthly schedule */
+  var rows = r.rows;
+  var shown = r.finished ? rows : rows.slice(0, MAX_CHART_NEVER);
+  var sh = '';
+  for (var s = 0; s < shown.length; s++){
+    var row = shown[s];
+    var isFinal = (s === shown.length - 1) && r.finished;
+    sh += '<tr' + (isFinal ? ' class="final"' : '') + '>'
+      + '<td class="num">' + row.month + '</td>'
+      + '<td>' + esc(dateLabel(row.month)) + '</td>'
+      + '<td>' + esc(row.focus) + (isFinal ? ' <span class="free-flag">Debt-free</span>' : '') + '</td>'
+      + '<td class="num">' + usd2(row.payment) + '</td>'
+      + '<td class="num">' + usd2(row.interest) + '</td>'
+      + '<td class="num">' + usd2(row.principal) + '</td>'
+      + '<td class="num">' + usd2(row.remaining) + '</td>'
+      + '</tr>';
+  }
+  if (!sh) sh = '<tr><td colspan="7" class="tbl-empty">No payments scheduled yet.</td></tr>';
+  schedBody.innerHTML = sh;
+
+  if (r.finished){
+    schedMeta.textContent = label + ': ' + plural(r.months, 'payment') + ' · debt-free ' + dateLabel(r.months) + ' (' + fmtYM(r.months) + ') · interest ' + usd2(r.total_interest);
+  } else if (rows.length > shown.length){
+    schedMeta.textContent = 'Not paid off within 50 years — showing the first ' + shown.length + ' months.';
+  } else {
+    schedMeta.textContent = 'Not paid off within 50 years at these payments.';
+  }
+}
+
+/* ============================================================
+   RESULT JSON (for CSV tooling / verification)
+   ============================================================ */
+function ser(r){
+  return {
+    strategy: r.strategy, extra: r.extra,
+    start_balance: r.start_balance, total_min: r.total_min, budget: r.budget,
+    months: r.months, finished: r.finished, total_interest: r.total_interest, total_paid: r.total_paid,
+    curve: r.curve, rows: r.rows,
+    debts: r.debts.map(function(d){
+      return { name: d.name, start: d.start, apr: d.apr, min: d.min, interest: d.interest, payoff_month: d.payoff_month };
+    })
+  };
+}
+function publishResultJson(){
+  if (!last) return;
+  var payload = {
+    empty: !(last.snow.start_balance > 0),
+    extra: last.extra,
+    debts: last.debts,
+    tab: state.tab,
+    snowball: ser(last.snow),
+    avalanche: ser(last.aval),
+    baseline: ser(last.base)
+  };
+  var el = document.getElementById('calc-result-json');
+  if (el) el.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
+}
+
+/* ============================================================
+   CSV EXPORT
+   ============================================================ */
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function buildCsv(){
+  var s = last.snow, a = last.aval, b = last.base, ex = last.extra;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+
+  row(['DEBT PAYOFF CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Currency', 'USD']);
+  row(['Extra monthly payment', ex.toFixed(2)]);
+  row(['Total starting balance', s.start_balance.toFixed(2)]);
+  row(['Total minimum payments', s.total_min.toFixed(2)]);
+  row(['Monthly budget', s.budget.toFixed(2)]);
+  row([]);
+  row(['SUMMARY']);
+  row(['Strategy', 'Months to debt-free', 'Debt-free date', 'Total interest', 'Total paid']);
+  row(['Snowball', s.finished ? s.months : 'Not paid off', s.finished ? dateISO(s.months) : '', s.total_interest.toFixed(2), s.total_paid.toFixed(2)]);
+  row(['Avalanche', a.finished ? a.months : 'Not paid off', a.finished ? dateISO(a.months) : '', a.total_interest.toFixed(2), a.total_paid.toFixed(2)]);
+  row(['Minimums only', b.finished ? b.months : 'Not paid off', b.finished ? dateISO(b.months) : '', b.total_interest.toFixed(2), b.total_paid.toFixed(2)]);
+  row([]);
+  row(['COMPARISON']);
+  row(['Metric', 'Value']);
+  if (s.finished && a.finished){
+    row(['Avalanche vs Snowball — interest saved', r2(s.total_interest - a.total_interest).toFixed(2)]);
+    row(['Avalanche vs Snowball — months sooner', s.months - a.months]);
+  } else {
+    row(['Avalanche vs Snowball — interest saved', 'n/a']);
+    row(['Avalanche vs Snowball — months sooner', 'n/a']);
+  }
+  [['Snowball', s], ['Avalanche', a]].forEach(function(pair){
+    var name = pair[0], r = pair[1];
+    if (b.finished && r.finished){
+      row(['Extra payment vs minimums (' + name + ') — interest saved', r2(b.total_interest - r.total_interest).toFixed(2)]);
+      row(['Extra payment vs minimums (' + name + ') — months sooner', b.months - r.months]);
+    } else {
+      row(['Extra payment vs minimums (' + name + ') — interest saved', 'n/a']);
+      row(['Extra payment vs minimums (' + name + ') — months sooner', 'n/a']);
+    }
+  });
+
+  [['SNOWBALL', s], ['AVALANCHE', a]].forEach(function(pair){
+    var title = pair[0], r = pair[1];
+    row([]);
+    row([title + ' — PAYOFF ORDER']);
+    row(['Rank', 'Debt', 'Starting balance', 'APR (%)', 'Minimum payment', 'Payoff month', 'Debt-free date', 'Interest paid']);
+    var sorted = r.debts.slice().sort(function(x, y){
+      var xm = x.payoff_month === null ? 999999 : x.payoff_month;
+      var ym = y.payoff_month === null ? 999999 : y.payoff_month;
+      if (xm !== ym) return xm - ym;
+      return y.interest - x.interest;
+    });
+    sorted.forEach(function(d, i){
+      row([i + 1, d.name, d.start.toFixed(2), d.apr, d.min.toFixed(2), d.payoff_month === null ? 'Not within 50 yrs' : d.payoff_month, d.payoff_month === null ? '' : dateISO(d.payoff_month), d.interest.toFixed(2)]);
+    });
+    row([]);
+    row([title + ' — MONTHLY SCHEDULE']);
+    row(['Month', 'Date', 'Focus debt', 'Payment', 'Interest', 'Principal', 'Remaining balance']);
+    r.rows.forEach(function(rec){
+      row([rec.month, dateISO(rec.month), rec.focus, rec.payment.toFixed(2), rec.interest.toFixed(2), rec.principal.toFixed(2), rec.remaining.toFixed(2)]);
+    });
+  });
+
+  return lines.join('\r\n') + '\r\n';
+}
+
+var csvBtn = document.getElementById('csv-btn');
+csvBtn.addEventListener('click', function(){
+  if (!last || !(last.snow.start_balance > 0)) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'debt-payoff-schedule.csv';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = document.getElementById('csv-status');
+  st.textContent = 'Saved debt-payoff-schedule.csv';
+  setTimeout(function(){ if (st.textContent === 'Saved debt-payoff-schedule.csv') st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  if (!loadSaved()){
+    var s = demoState();
+    state.debts = s.debts;
+    state.extra = s.extra;
+    state.tab = s.tab;
+    save();
+  }
+  syncExtraUI();
+  renderDebts();
+  renderTabs();
+  recalc();
+})();
+
+})();
+</script>
+
+<!-- FinCraft Tools: remember this tool as recently used on the hub (localStorage only) -->
+<script>
+(function(){try{var k='fincraft-recent-v1',slug='debt-payoff',a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a=a.filter(function(x){return x&&x.slug!==slug});a.unshift({slug:slug,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,6)));}catch(e){}})();
+</script>
+
+</body>
+</html>

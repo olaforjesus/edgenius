@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator — Free</title>
+<meta name="description" content="Free compound interest and DRIP calculator: enter an initial investment, monthly contribution, price growth, dividend yield, dividend growth and dividend tax to see DRIP on vs off, nominal vs real value, year-by-year dividends, a Scenario A/B comparison, charts and CSV export.">
+<meta name="keywords" content="compound interest calculator, drip calculator, dividend reinvestment calculator, dividend calculator, compound dividend calculator, dividend growth calculator, dividend tax calculator, inflation adjusted calculator, real return calculator, yield on cost calculator, investment growth calculator, monthly contribution calculator, snowball dividend calculator, swp vs drip">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/compound-dividend-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/compound-dividend-calculator/">
+<meta property="og:title" content="Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator — Free">
+<meta property="og:description" content="See what compound growth and reinvested dividends really add: DRIP on vs off, price growth vs dividend snowball, dividend tax, inflation-adjusted value, year-by-year breakdown and a Scenario A/B comparison.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Compound Interest &amp; DRIP Calculator — end value, DRIP advantage and a compound growth chart">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator — Free">
+<meta name="twitter:description" content="Initial investment, monthly contributions, price growth, dividend yield, dividend growth and dividend tax — with DRIP on/off, real vs nominal value, charts, CSV and Scenario A/B.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Compound Interest &amp; DRIP Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Cpath d='M13 46h38' stroke='%236F84A0' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='15' y='34' width='9' height='12' rx='2' fill='%235B9DFF'/%3E%3Crect x='27.5' y='26' width='9' height='20' rx='2' fill='%23F5B94A'/%3E%3Crect x='40' y='15' width='9' height='31' rx='2' fill='%233DDC97'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest & Dividend Reinvestment (DRIP) Calculator",
+  "url": "https://olaforjesus.github.io/edgenius/tools/compound-dividend-calculator/",
+  "description": "Free compound interest and dividend reinvestment calculator. Enter an initial investment, monthly contribution, investment period, annual price growth, starting dividend yield, dividend growth rate, dividend tax rate and inflation to simulate year-by-year portfolio growth. Toggle DRIP (dividend reinvestment) on or off, switch between nominal and inflation-adjusted real values, compare a Scenario A and Scenario B side by side, and view three inline charts plus a full year-by-year portfolio and dividend table with CSV export.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Compound interest, dividend reinvestment and investment growth calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Initial investment, monthly contribution and investment period in years",
+    "Annual price growth (capital appreciation), starting dividend yield and dividend growth rate",
+    "Dividend tax rate applied to every dividend payment",
+    "DRIP on/off toggle with a side-by-side comparison of reinvested vs cash dividends",
+    "Nominal vs inflation-adjusted (real) value toggle with a configurable inflation rate",
+    "Four starting presets: S&P 500 Index Builder, Dividend Growth DRIP, High-Yield Income and Conservative Bond Mix",
+    "USD, EUR and KRW display currency",
+    "Scenario A/B comparison table with an editable Scenario B",
+    "Year-by-year portfolio value, dividends, tax, cash and real value table",
+    "Three inline SVG charts: compound growth vs contributions, annual dividend bars, and DRIP on vs off",
+    "Growth attribution: contributions, price growth and the dividend effect",
+    "CSV export, print-friendly view, dark and light theme and automatic saving in browser localStorage"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is DRIP and how does dividend reinvestment work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DRIP stands for Dividend Reinvestment Plan. Instead of paying each dividend out to you as cash, the dividend is used to buy more shares (or more fund units) of the same holding. Those new units then pay dividends of their own in later years, so the dividend income starts to compound: more units buy more units. The calculator models this once a year — net dividends after tax are reinvested at the year-end price — and always runs the same plan a second time with DRIP off so you can see exactly what reinvestment adds."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this compound interest and DRIP calculator work year by year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each year the share price grows by your price growth rate, dividends are paid on the units you held at the start of the year (year-1 dividend per unit = starting yield, growing by your dividend growth rate each year), tax is withheld at your dividend tax rate, and the net dividend is either reinvested at the year-end price (DRIP on) or kept as cash (DRIP off). Your monthly contribution times 12 is added at the year end and starts earning dividends the following year. The portfolio value is units multiplied by the year-end price, and the real value divides the total by (1 + inflation) raised to the number of years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between DRIP on and DRIP off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With DRIP on, net dividends buy more units, so every future dividend is paid on a larger share count and the portfolio compounds faster. With DRIP off, dividends go to a cash pile that earns nothing and is not taxed again; only price growth compounds. In the default S&P 500 Index Builder sample ($10,000 start, $500 a month, 20 years, 7% price growth, 1.5% yield growing 6% a year, 15% tax), DRIP ends at $326,867.46 versus $309,540.18 with DRIP off — $17,327.28, or 5.6%, more. With a higher yield such as the High-Yield Income preset the gap becomes much larger (36.5% over 15 years)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do dividend taxes affect compounding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dividend tax is withheld from every dividend payment before anything is reinvested, so the tax rate directly shrinks the amount of new capital the dividend snowball can buy. At a 15% rate, $100 of dividends becomes $85 of reinvestment. Because the lost $15 would itself have earned dividends in every later year, the cost over decades is larger than the headline tax paid. The calculator reports total dividend tax paid and the final-year dividend income so you can see both the annual drag and the cumulative cost. In the default sample the total tax is $4,806.63 on $32,044.20 of gross dividends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between nominal and real (inflation-adjusted) value?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nominal value is the number of currency units you would see in the account at the end of the period. Real value is that figure converted into today's purchasing power by dividing by (1 + inflation) to the power of the number of years. At 2.5% inflation over 20 years, $1 becomes $1.64, so the default sample's $326,867.46 nominal end value is worth $199,477.71 in today's money. Use the Nominal / Real toggle to change the headline figure; the year-by-year table and the CSV always show both columns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are realistic inputs for price growth, dividend yield and dividend growth?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The presets are illustrative, not forecasts. They span a broad index fund (7% price growth, 1.5% yield, 6% dividend growth), a dividend growth portfolio (5%, 3.2%, 7%), a high-yield income portfolio (2%, 7.5%, 2%) and a conservative bond mix (1.5%, 4%, 2% taxed at 22%). A useful sanity check: over the long run total return is roughly price growth plus dividend yield, so 7% + 1.5% is about 8.5% a year before tax and inflation. If you want a more conservative plan, lower price growth or dividend growth and watch how much the end value changes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is yield on cost calculated, and why is the return multiple so high?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yield on cost is the final-year gross dividend divided by the total amount you contributed (initial investment plus every monthly contribution). It rises over time because the dividend per unit grows and because reinvested dividends add units. Return multiple is the end value divided by the total contributed. It can look surprisingly high because the money was not all invested on day one — monthly contributions go in over the whole period, and the end value includes price growth, reinvested dividends and their compounding. The Scenario A/B table and the attribution table break the number down so you can check where it came from."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator handle fees, foreign withholding tax, currency conversion or monthly compounding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a simplified annual model: no fund expense ratio, no trading fees, no foreign withholding tax beyond the single dividend tax rate you enter, and no currency conversion — the USD / EUR / KRW selector only changes the symbol. Contributions are added once a year (monthly contribution x 12) and dividends are compounded annually. Real funds pay dividends quarterly or monthly and prices move every day, so treat the output as a planning estimate and not as a forecast, investment advice or a tax return."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-ink:#A9C8FF; --blue-b:rgba(91,157,255,.28);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32); --amber-ink:#F5B94A;
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32); --coral-ink:#FF9B9B;
+  --violet:#A78BFA;
+  --btn-ink:#052218; --btn-mint-hi:#63E7AE; --btn-blue-ink:#06152E; --btn-blue-hi:#79B0FF;
+  --thead-bg:#1B2C46; --thead-ink:#DCE8F5;
+  --grid:#1E304B; --zero:#5E738F;
+  --chart-text:#8FA3BF; --chart-ax:#7E93AF; --chart-lab:#EAF1FB; --chart-mint:#3DDC97; --chart-coral:#FF8A8A; --chart-blue:#7FB2FF; --chart-amber:#F5B94A; --chart-violet:#B9A4FF;
+  --row-hl:rgba(245,185,74,.12); --row-final:rgba(61,220,151,.07); --row-grand:rgba(91,157,255,.09);
+  --glass:rgba(10,17,30,.9);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+  --input-bg:var(--bg2);
+  --focus-ring:rgba(61,220,151,.2);
+  --code-bg:#0C1627;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-ink:#1D4ED8; --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34); --amber-ink:#9A5B00;
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3); --coral-ink:#C22626;
+  --violet:#6D4AE0;
+  --btn-ink:#FFFFFF; --btn-mint-hi:#0A7D56; --btn-blue-ink:#FFFFFF; --btn-blue-hi:#1D4ED8;
+  --thead-bg:#E6EDF6; --thead-ink:#1B2C46;
+  --grid:#DDE5EF; --zero:#94A3B8;
+  --chart-text:#566A82; --chart-ax:#6B7C90; --chart-lab:#0F1F35; --chart-mint:#0B8F62; --chart-coral:#D93838; --chart-blue:#2563EB; --chart-amber:#B06A00; --chart-violet:#6D4AE0;
+  --row-hl:rgba(196,122,10,.11); --row-final:rgba(11,143,98,.08); --row-grand:rgba(37,99,235,.07);
+  --glass:rgba(243,246,250,.9);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+  --input-bg:#FFFFFF;
+  --focus-ring:rgba(11,143,98,.22);
+  --code-bg:#F1F5FA;
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 16px 34px -24px rgba(15,31,53,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-weight:700;font-size:12px;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+.theme-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.theme-btn svg{display:block;flex:0 0 auto}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--btn-ink);text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:var(--btn-mint-hi)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:980px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:860px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:var(--blue-ink);border:1px solid var(--blue-b);white-space:nowrap}
+.badge.warn{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.badge.bad{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.badge.good{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.cur-sel option{background:var(--surface);color:var(--ink)}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--input-bg);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:var(--dim);font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:var(--btn-ink)}
+.seg-btn.active.alt{background:var(--amber);color:var(--btn-ink)}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:var(--btn-ink);transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--btn-mint-hi)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:var(--btn-blue-ink)}
+.btn.blue:hover{background:var(--btn-blue-hi)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:var(--coral-ink)}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.neg b{color:var(--coral-ink)}
+.pill.pos b{color:var(--mint)}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.below{border-top-color:var(--amber)}
+.result-card.loss{border-top-color:var(--coral)}
+.result-card.none{border-top-color:var(--line2)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.below .res-kicker{color:var(--amber-ink)}
+.result-card.loss .res-kicker{color:var(--coral-ink)}
+.result-card.none .res-kicker{color:var(--muted)}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.pos{color:var(--mint)}
+.res-big.neg{color:var(--coral-ink)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.below{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.res-badge.loss{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.res-badge.none{background:var(--surface2);color:var(--muted);border-color:var(--line2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:var(--coral-ink)}
+.stat-grid .pos{color:var(--mint)}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px;white-space:normal}
+.monthly-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.monthly-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-strip b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.monthly-strip b.neg{color:var(--coral-ink)}
+.monthly-strip b.pos{color:var(--mint)}
+.monthly-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:var(--chart-text)}
+.chart-svg .ax{font-size:10px;fill:var(--chart-ax);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.chart-svg .lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-lab)}
+.chart-svg .lab-mint{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-mint)}
+.chart-svg .lab-coral{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-coral)}
+.chart-svg .lab-blue{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-blue)}
+.chart-svg .lab-amber{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-amber)}
+.chart-svg .lab-violet{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-violet)}
+.chart-svg .sh-grid{stroke:var(--grid);stroke-width:1}
+.chart-svg .sh-zero{stroke:var(--zero);stroke-width:1.3;stroke-dasharray:5 4}
+.chart-svg .sh-dash{stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-blue-d{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .fl-mint{fill:var(--mint)}
+.chart-svg .fl-coral{fill:var(--coral)}
+.chart-svg .fl-blue{fill:var(--blue)}
+.chart-svg .fl-amber{fill:var(--amber)}
+.chart-svg .fl-violet{fill:var(--violet)}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-coral{fill:var(--coral)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-mint{background:var(--mint)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-zero{background:var(--zero)}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#3DDC97;color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:var(--thead-bg);color:var(--thead-ink);font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:var(--row-final)}
+tr.hl td{background:var(--row-hl);font-weight:700;color:var(--ink)}
+tr.neg td{color:var(--coral-ink)}
+tr.neg td.name{color:var(--coral-ink)}
+td.neg{color:var(--coral-ink)}
+td.pos{color:var(--mint)}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--row-hl)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--row-grand)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.roas-table{min-width:520px}
+.sku-table{min-width:860px}
+.sku-table td,.sku-table th{padding:5px 6px}
+.sku-table thead th{position:relative}
+.sku-table .sort-btn{border:0;background:transparent;color:inherit;font:inherit;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.sku-table .sort-btn:hover{color:var(--mint)}
+.sku-table .sort-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.sku-table .sort-btn .arr{opacity:.35;font-size:8px}
+.sku-table th.sorted .sort-btn{color:var(--mint)}
+.sku-table th.sorted .sort-btn .arr{opacity:1}
+.sku-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 5px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sku-in:hover{border-color:var(--line2)}
+.sku-in:focus{outline:none;border-color:var(--mint);background:var(--input-bg);box-shadow:0 0 0 2px var(--focus-ring)}
+.sku-name{min-width:132px;text-align:left}
+.sku-num{width:74px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.sku-num::-webkit-outer-spin-button,.sku-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sku-del{border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;cursor:pointer;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sku-del:hover{color:var(--coral-ink);border-color:var(--coral-b);background:var(--coral-l)}
+.sku-del:focus-visible{outline:2px solid var(--coral-ink);outline-offset:1px}
+.sku-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sku-count{font-size:11px;color:var(--muted)}
+.sku-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:9px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .monthly-strip{grid-template-columns:1fr;gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .theme-btn{padding:7px 8px}
+  .theme-btn .theme-text{display:none}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+  .theme-btn{padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.theme-btn,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub,.sku-actions,.sku-del{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select,.sku-in{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table,.roas-table,.sku-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber,.chart-svg .lab-violet{fill:#111!important}
+}
+
+/* ---------- v8 additions ---------- */
+.period-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.period-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.period-strip b.pos{color:var(--mint)}
+.period-strip b.neg{color:var(--coral-ink)}
+.period-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.toggle-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.seg .seg-btn small{font-size:8.8px}
+.chart-svg .gap{fill:var(--mint);opacity:.16}
+.chart-svg .ar-blue{fill:var(--blue);opacity:.6}
+.chart-svg .ar-amber{fill:var(--amber);opacity:.68}
+.chart-svg .ar-mint{fill:var(--mint);opacity:.62}
+.chart-svg .fl-line-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-amber{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-coral-soft{fill:var(--coral);opacity:.75}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-mint{fill:var(--mint)}
+.d-amber{background:var(--amber)}.d-blue{background:var(--blue)}.d-mint{background:var(--mint)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}
+.year-table{min-width:880px}
+.scn-table{min-width:1080px}
+.scn-table td.name{min-width:120px}
+.scn-table .scn-tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-right:5px}
+.attrib-table tr.grand th,.attrib-table tr.grand td{font-weight:800;color:var(--ink)}
+.attrib-table tr.hl th,.attrib-table tr.hl td{font-weight:800;color:var(--ink)}
+.plan-table td{white-space:normal}
+.b-editor{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2)}
+.b-editor .fs-title{margin-bottom:7px}
+.b-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.b-actions .hint{margin:0}
+.signed-pos{color:var(--mint);font-weight:800}
+.signed-neg{color:var(--coral-ink);font-weight:800}
+.drip-adv{font-weight:800}
+.drip-adv.pos{color:var(--mint)}
+.drip-adv.zero{color:var(--muted)}
+.pill.pos b{color:var(--mint)}
+.pill.neg b{color:var(--coral-ink)}
+.stat-grid dd.small{font-size:15.5px}
+.stage-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+@media (max-width:1080px){
+  .site-nav{gap:12px}
+  .site-nav a{font-size:12px}
+  .brand-kicker{display:none}
+}
+@media (max-width:980px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+}
+@media (max-width:640px){
+  .period-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .toggle-pair{grid-template-columns:minmax(0,1fr)}
+  .seg.seg2 .seg-btn{font-size:11px}
+  .hdr-in{gap:6px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .hdr-cta{font-size:11px;padding:7px 9px}
+  .theme-btn{padding:7px 8px}
+  .autosave{margin-left:0}
+  .chart-legend .hl-item{white-space:normal}
+  .chart-legend .hl-item .hl-dot,.chart-legend .hl-item .hl-line{flex:0 0 auto}
+  .cta-card ul{grid-template-columns:1fr}
+  .scn-editor .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:360px){
+  .hdr-cta{font-size:10.5px;padding:6px 8px}
+  .brand-name{font-size:14px}
+}
+@media print{
+  .year-table,.scn-table,.attrib-table{min-width:0}
+  .period-strip{break-inside:avoid}
+  .b-editor{display:none!important}
+}
+
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group B / navy theme) ===== */
+.hub-topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:var(--muted);text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:30px 0 10px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-size:22px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--mint);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.hub-rel-card strong{font-size:14.5px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--mint)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--ink);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../fire-calculator/">FIRE Calculator</a>
+      <a href="../rental-property-calculator/">Rental Property Calculator</a>
+      <a href="../debt-payoff/">Debt Payoff Calculator</a>
+    </span>
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><path d="M8 30h24" stroke="#6F84A0" stroke-width="2.6" stroke-linecap="round"/><rect x="10" y="21" width="5.4" height="9" rx="1.4" fill="#5B9DFF"/><rect x="17.6" y="15.5" width="5.4" height="14.5" rx="1.4" fill="#F5B94A"/><rect x="25.2" y="9" width="5.4" height="21" rx="1.4" fill="#3DDC97"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free compound interest &amp; DRIP calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#compound-growth">How it grows</a>
+      <a href="#drip-math">DRIP math</a>
+      <a href="#dividend-tax">Tax &amp; inflation</a>
+      <a href="#scenario-compare">Scenarios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="theme-text" id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free compound interest &amp; dividend reinvestment (DRIP) calculator · No signup</p>
+      <h1>Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator</h1>
+      <p class="lead">Enter an initial investment, a monthly contribution and how long you will stay invested. Then set <strong>price growth</strong>, a starting <strong>dividend yield</strong>, <strong>dividend growth</strong>, the <strong>dividend tax rate</strong> and inflation. See your portfolio grow year by year, flip <strong>DRIP on or off</strong> to measure what reinvesting dividends really adds, switch between <strong>nominal and inflation-adjusted</strong> values, compare <strong>Scenario A and B</strong>, and read the full year-by-year dividend table. Free, private, and everything runs in your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free &amp; private</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>DRIP on vs off</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nominal ↔ real (inflation)</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Scenario A/B · CSV · print</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>USD · EUR · KRW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — TOP LEADERBOARD (commented until AdSense approval)
+  <div class="wrap" style="margin:14px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Compound interest and dividend reinvestment calculator</h2>
+      <div class="calc-grid">
+
+        <!-- ---------- input column ---------- -->
+        <div class="input-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your investment plan</h2>
+              <span class="badge" id="panel-badge">DRIP on · 20 yr</span>
+              <label class="cur-sel" for="currency-select">Currency
+                <select id="currency-select" aria-label="Display currency">
+                  <option value="USD" selected>USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="KRW">KRW ₩</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-sub">Amounts use the selected currency symbol only — no FX conversion is applied. Growth and dividends compound <strong>once a year</strong>: dividends are paid at the start of the year on the units you hold, and monthly contributions (× 12) are added at each year end. Estimates are simplified for planning — nothing is sent to a server.</p>
+
+            <div class="fs">
+              <p class="fs-title">1 · Preset</p>
+              <div class="quick-chips">
+                <button type="button" class="chip preset-chip" data-preset="sp500">S&amp;P 500 Index Builder</button>
+                <button type="button" class="chip preset-chip" data-preset="dividend-growth">Dividend Growth DRIP</button>
+                <button type="button" class="chip preset-chip" data-preset="high-yield">High-Yield Income</button>
+                <button type="button" class="chip preset-chip" data-preset="bond-mix">Conservative Bond Mix</button>
+              </div>
+              <p class="hint" id="preset-blurb" style="margin-top:8px">S&amp;P 500 Index Builder — $10,000 start plus $500 a month for 20 years: 7% price growth, a 1.5% starting dividend yield growing 6% a year, 15% dividend tax, DRIP on, 2.5% inflation. Scenario B is the same plan with DRIP off.</p>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">2 · Investment</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-initial" id="f-initial-label">Initial investment ($)</label><input id="f-initial" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off"></div>
+                <div class="field"><label for="f-monthly" id="f-monthly-label">Monthly contribution ($)</label><input id="f-monthly" type="number" inputmode="decimal" min="0" step="any" value="500" autocomplete="off"></div>
+                <div class="field"><label for="f-years">Years invested</label><input id="f-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="20" autocomplete="off"></div>
+                <span class="mini span-3" id="invest-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">3 · Growth &amp; income</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-growth">Price growth / yr (%)</label><input id="f-growth" type="number" inputmode="decimal" min="0" max="50" step="any" value="7" autocomplete="off" title="Annual capital appreciation of the share or fund price, excluding dividends"></div>
+                <div class="field"><label for="f-yield">Dividend yield / yr (%)</label><input id="f-yield" type="number" inputmode="decimal" min="0" max="30" step="any" value="1.5" autocomplete="off" title="Starting dividend yield on the share price in year 1"></div>
+                <div class="field"><label for="f-div-growth">Dividend growth / yr (%)</label><input id="f-div-growth" type="number" inputmode="decimal" min="0" max="50" step="any" value="6" autocomplete="off" title="Annual growth of the dividend per share / per unit"></div>
+                <div class="field"><label for="f-tax">Dividend tax (%)</label><input id="f-tax" type="number" inputmode="decimal" min="0" max="60" step="any" value="15" autocomplete="off" title="Tax withheld on each dividend payment (withholding or qualified dividend rate)"></div>
+                <div class="field"><label for="f-inflation">Inflation / yr (%)</label><input id="f-inflation" type="number" inputmode="decimal" min="0" max="30" step="any" value="2.5" autocomplete="off" title="Used for the inflation-adjusted (real) value and the Nominal/Real toggle"></div>
+                <span class="mini span-3" id="growth-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">4 · Mechanics</p>
+              <div class="toggle-pair">
+                <div class="field">
+                  <span class="flabel" id="drip-label">Dividend reinvestment (DRIP)</span>
+                  <div class="seg seg2" role="group" aria-labelledby="drip-label">
+                    <button type="button" class="seg-btn" id="drip-on" aria-pressed="true">DRIP ON<small>reinvest net dividends</small></button>
+                    <button type="button" class="seg-btn" id="drip-off" aria-pressed="false">DRIP OFF<small>take dividends as cash</small></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="flabel" id="basis-label">Value basis</span>
+                  <div class="seg seg2" role="group" aria-labelledby="basis-label">
+                    <button type="button" class="seg-btn" id="basis-nominal" aria-pressed="true">Nominal<small>future dollars</small></button>
+                    <button type="button" class="seg-btn" id="basis-real" aria-pressed="false">Real<small>today's money</small></button>
+                  </div>
+                </div>
+              </div>
+              <p class="mini" id="mech-note" style="margin-top:6px">&nbsp;</p>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the S&amp;P 500 Index Builder sample">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear the investment and start fresh">Reset all</button>
+              <span class="autosave" id="autosave"><i></i>Saved in this browser</span>
+            </div>
+
+            <div class="extra-box">
+              <div class="extra-head">
+                <div>
+                  <span class="lbl">Plan summary</span>
+                  <p class="hint" id="summary-hint">Everything below updates as you type. The value basis toggle changes the headline figure; the table and CSV always show both nominal and real values.</p>
+                </div>
+              </div>
+              <div class="summary-pills">
+                <span class="pill">End value (nominal) <b id="pill-total">$326,867.46</b></span>
+                <span class="pill">Real value <b id="pill-real">$199,477.71</b></span>
+                <span class="pill">Net dividends <b id="pill-div">$27,237.57</b></span>
+                <span class="pill pos">DRIP advantage <b id="pill-adv">+$17,327.28</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gl-card">
+            <div class="card-head">
+              <h3>New to compounding? Start with these four topics</h3>
+            </div>
+            <ul class="gl-list">
+              <li><a href="#compound-growth">How compound growth works</a><span>Why the growth curve bends upward, and what price growth alone looks like.</span></li>
+              <li><a href="#drip-math">The math of dividend reinvestment</a><span>What DRIP on vs off changes, and when the gap becomes large.</span></li>
+              <li><a href="#dividend-tax">Dividend tax and inflation</a><span>Why a 15% withholding rate is a real drag, and how to read real values.</span></li>
+              <li><a href="#scenario-compare">Comparing two plans</a><span>Use Scenario B to test DRIP off, a lower return, or one more year.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ---------- results column ---------- -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" id="result-card" aria-live="polite">
+            <span class="res-badge" id="verdict-badge">S&amp;P 500 Index Builder · DRIP on</span>
+            <p class="res-kicker" id="res-kicker">End value · compound growth</p>
+            <div class="res-big" id="res-big">$326,867.46</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+
+            <dl class="stat-grid">
+              <div>
+                <dt>Total contributed</dt>
+                <dd id="stat-contrib">$130,000.00</dd>
+                <span class="stat-sub" id="stat-contrib-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Total dividends (net)</dt>
+                <dd id="stat-div">$27,237.57</dd>
+                <span class="stat-sub" id="stat-div-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>End portfolio value</dt>
+                <dd id="stat-port">$326,867.46</dd>
+                <span class="stat-sub" id="stat-port-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Real value (today's money)</dt>
+                <dd id="stat-real">$199,477.71</dd>
+                <span class="stat-sub" id="stat-real-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Final-year dividends</dt>
+                <dd id="stat-finaldiv">$3,726.02</dd>
+                <span class="stat-sub" id="stat-finaldiv-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Dividend tax paid</dt>
+                <dd id="stat-tax">$4,806.63</dd>
+                <span class="stat-sub" id="stat-tax-sub">&nbsp;</span>
+              </div>
+            </dl>
+
+            <div class="period-strip">
+              <div><span class="ms-k">DRIP ON · end value</span><b id="pill-on">$326,867.46</b><span class="ms-n" id="pill-on-sub">&nbsp;</span></div>
+              <div><span class="ms-k">DRIP OFF · end value</span><b id="pill-off">$309,540.18</b><span class="ms-n" id="pill-off-sub">&nbsp;</span></div>
+              <div><span class="ms-k">DRIP advantage</span><b id="pill-dripadv" class="pos">+$17,327.28</b><span class="ms-n" id="pill-dripadv-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Return multiple</span><b id="pill-multiple">2.51×</b><span class="ms-n" id="pill-multiple-sub">&nbsp;</span></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Compound growth vs contributions &amp; reinvested dividends</h3>
+              <span class="sub" id="growth-sub">nominal · USD · DRIP on</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-growth"></div>
+            <div class="chart-legend" id="growth-legend">
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Contributions (principal)</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Price growth</span>
+              <span class="hl-item"><i class="hl-dot d-mint"></i>Reinvested dividends</span>
+              <span class="hl-item"><i class="hl-line d-mint"></i>Total value</span>
+            </div>
+            <p class="plan-note" id="chart-growth-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Annual dividends: net reinvested vs tax</h3>
+              <span class="sub" id="divs-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-divs"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-mint"></i>Net dividends</span>
+              <span class="hl-item"><i class="hl-dot d-coral"></i>Dividend tax</span>
+            </div>
+            <p class="plan-note" id="chart-divs-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>DRIP ON vs OFF: end value by year</h3>
+              <span class="sub" id="drip-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-drip"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-mint"></i>DRIP ON (reinvested)</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>DRIP OFF (cash dividends)</span>
+            </div>
+            <p class="plan-note" id="chart-drip-note">&nbsp;</p>
+          </div>
+
+          <!-- Gumroad upgrade CTA (link #2 of 4) -->
+          <div class="cta-card">
+            <div>
+              <p class="cta-kicker">Gumroad · Full version · $17.99</p>
+              <h3>Turn this projection into a dividend snowball OS</h3>
+              <p>The free calculator gives you one plan at a time. The <strong style="color:#fff">Dividend Compound &amp; DRIP OS</strong> is a spreadsheet system that tracks your real holdings, projects the dividend snowball year by year, logs every payment and tax with monthly layout, and keeps your yield on cost and Scenario A/B plans in one place.</p>
+              <ul>
+                <li>8-sheet Excel workbook with live formulas</li>
+                <li>DRIP snowball simulator (monthly contributions, dividend growth, tax)</li>
+                <li>Dividend income calendar &amp; payment log</li>
+                <li>Tax tracker (qualified / ordinary / foreign withholding)</li>
+                <li>Yield-on-cost &amp; position tracker</li>
+                <li>Scenario A/B planner with real-value view</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Dividend Compound OS<small>One-time · Instant download</small></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — MID-CONTENT (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= DETAILED BREAKDOWN ================= -->
+  <section class="analysis" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="analysis-head">
+        <h2 id="plan-title">Your compound &amp; dividend breakdown</h2>
+        <div class="analysis-tools">
+          <button type="button" class="btn" id="csv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn blue" id="print-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+          <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Your plan at a glance</h3>
+              <span class="sub" id="plan-sub">All figures in USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table plan-table" id="plan-table" aria-label="Your investment plan inputs">
+                <tbody id="plan-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>How the end value is built</h3>
+              <span class="sub" id="attrib-sub">Attribution · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table attrib-table" id="attrib-table" aria-label="Growth and dividend attribution">
+                <tbody id="attrib-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="attrib-note">&nbsp;</p>
+          </div>
+        </div>
+
+        <div class="analysis-main">
+          <div class="card" id="scenario-card">
+            <div class="card-head">
+              <h3>Scenario B inputs</h3>
+              <span class="sub" id="scenario-b-sub">Same engine, your assumptions</span>
+            </div>
+            <p class="tbl-meta">The comparison table below runs Scenario B through the same engine with its own inputs — the default is Scenario A with DRIP switched off. Edit B here; the comparison updates as you type.</p>
+            <div class="form-grid">
+              <div class="field"><label for="b-initial">Initial (B)</label><input id="b-initial" type="number" inputmode="decimal" min="0" step="any" value="10000" autocomplete="off"></div>
+              <div class="field"><label for="b-monthly">Monthly (B)</label><input id="b-monthly" type="number" inputmode="decimal" min="0" step="any" value="500" autocomplete="off"></div>
+              <div class="field"><label for="b-years">Years (B)</label><input id="b-years" type="number" inputmode="numeric" min="0" max="50" step="1" value="20" autocomplete="off"></div>
+              <div class="field"><label for="b-growth">Price growth (B, %)</label><input id="b-growth" type="number" inputmode="decimal" min="0" max="50" step="any" value="7" autocomplete="off"></div>
+              <div class="field"><label for="b-yield">Dividend yield (B, %)</label><input id="b-yield" type="number" inputmode="decimal" min="0" max="30" step="any" value="1.5" autocomplete="off"></div>
+              <div class="field"><label for="b-div-growth">Dividend growth (B, %)</label><input id="b-div-growth" type="number" inputmode="decimal" min="0" max="50" step="any" value="6" autocomplete="off"></div>
+              <div class="field"><label for="b-tax">Dividend tax (B, %)</label><input id="b-tax" type="number" inputmode="decimal" min="0" max="60" step="any" value="15" autocomplete="off"></div>
+              <div class="field"><label for="b-inflation">Inflation (B, %)</label><input id="b-inflation" type="number" inputmode="decimal" min="0" max="30" step="any" value="2.5" autocomplete="off"></div>
+              <div class="field">
+                <span class="flabel" id="b-drip-label">DRIP (B)</span>
+                <div class="seg seg2" role="group" aria-labelledby="b-drip-label">
+                  <button type="button" class="seg-btn" id="b-drip-on" aria-pressed="false">ON</button>
+                  <button type="button" class="seg-btn" id="b-drip-off" aria-pressed="true">OFF</button>
+                </div>
+              </div>
+            </div>
+            <div class="b-actions">
+              <button type="button" class="btn ghost" id="b-copy-a">Copy Scenario A → B</button>
+              <span class="hint" id="b-hint">Changes save automatically.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>DRIP on vs off</h3>
+              <span class="sub" id="drip-table-sub">&nbsp;</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table" id="drip-table" aria-label="DRIP on versus DRIP off">
+                <tbody id="drip-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="drip-table-note">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="scenario-table-card" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Scenario A vs Scenario B</h3>
+          <span class="sub" id="scenario-sub">Both scenarios · USD</span>
+        </div>
+        <p class="tbl-meta" id="scenario-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table scn-table" id="scenario-table" aria-label="Scenario A and B comparison">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th class="num">Initial</th>
+                <th class="num">Monthly</th>
+                <th class="num">Years</th>
+                <th class="num">Growth %</th>
+                <th class="num">Yield %</th>
+                <th class="num">Div growth %</th>
+                <th class="num">Tax %</th>
+                <th>DRIP</th>
+                <th class="num">Contributed</th>
+                <th class="num">End value</th>
+                <th class="num">Real value</th>
+                <th class="num">Net dividends</th>
+                <th class="num">vs A</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Scenario A is always the plan in the calculator above. Scenario B runs through the same engine with its own inputs — the default is Scenario A with DRIP switched off. Edit B in the Scenario B inputs card above; all figures are nominal unless marked real.</p>
+      </div>
+
+      <div class="card" id="yearly" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Year-by-year portfolio &amp; dividend breakdown</h3>
+          <span class="sub" id="year-sub">DRIP on · USD</span>
+        </div>
+        <p class="tbl-meta" id="year-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table year-table" id="year-table" aria-label="Year-by-year portfolio and dividend breakdown">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Contributed (cum.)</th>
+                <th class="num">Gross dividends</th>
+                <th class="num">Dividend tax</th>
+                <th class="num">Net dividends</th>
+                <th class="num">Portfolio value</th>
+                <th class="num">Cash dividends</th>
+                <th class="num">Total value</th>
+                <th class="num">Real value</th>
+              </tr>
+            </thead>
+            <tbody id="year-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Portfolio value is the market value of all units (including units bought with reinvested dividends when DRIP is on). Cash dividends is the running total of net dividends taken out when DRIP is off, and earns nothing. Total value = portfolio + cash. Real value discounts the total at your inflation rate to today's money. Contributions are added at the end of each year, so they start earning dividends the following year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-title" style="margin-top:6px">Compound interest and dividend reinvestment (DRIP), explained with the numbers the calculator produces</h2>
+      <p>Two investors start with the same $10,000 and add $500 a month for 20 years to the same index fund. One reinvests every dividend; the other takes the dividends as cash and leaves them sitting in a checking account. After 20 years the reinvestor has <strong>$326,867</strong> and the cash-taker has <strong>$309,540</strong> — a gap of $17,327 that came from nothing more than what happened to the dividend checks. Change the plan to a higher-yielding portfolio and the same difference grows past a third of the final balance. This guide walks through the math the calculator runs in your browser, year by year, so you can check every number by hand.</p>
+      <p>The short version of the whole idea: <strong>compound growth is the result of return earning return</strong>. Price growth compounds because each year's gain is added to the base the next year's gain is calculated on. Dividends compound only when they are reinvested, because a dividend paid out as cash stops earning for you the moment it leaves the account. The calculator shows both paths side by side so you can see what DRIP actually adds — and what it does not.</p>
+
+      <h2 id="compound-growth">1. How compound growth works: price, dividends and contributions</h2>
+      <p>A share is a claim on a business. Over time it produces value in two ways: the price tends to rise as earnings grow (called <strong>price growth</strong> or capital appreciation), and the company pays out some of its earnings as <strong>dividends</strong>. The calculator keeps those two streams separate on purpose, because they behave differently.</p>
+      <div class="formula">Price at end of year t:     p(t) = (1 + g)^t              (p0 = 1, g = annual price growth)
+Dividend per unit, year t:  d(t) = y0 x (1 + dg)^(t-1)     (y0 = starting yield, dg = dividend growth)
+Dividends paid, year t:     D(t) = units(t-1) x d(t)
+Tax on dividends:           T(t) = D(t) x tax rate
+Net dividend:               N(t) = D(t) - T(t)
+
+If DRIP is on:   units after reinvesting = units(t-1) + N(t) / p(t)
+                 units after contributing = ... + (monthly x 12) / p(t)
+Portfolio value at year t:  units(t) x p(t)
+Total value:                portfolio value + cash dividends (DRIP off only)</div>
+      <p>Notice what the starting yield means here. A 1.5% yield on a $1 price is $0.015 per unit in year 1. The following year the dividend per unit grows by the dividend growth rate — 6% — to $0.0159, while the price has grown by the price growth rate to $1.07. In other words, <strong>yield on price drifts</strong>: if dividends grow faster than the price, the yield rises over time; if they grow slower, it falls. That is why the calculator asks for the dividend <em>per unit</em> growth (6% in the default) rather than holding a yield fixed forever. The annual dividend bar chart shows this snowball directly: each year the bar starts from a bigger share count and a bigger dividend per share.</p>
+      <p>Monthly contributions are handled simply: the calculator adds <strong>monthly contribution × 12 at each year end</strong>, buying units at that year's year-end price. Those units start earning dividends the following year. This keeps the arithmetic annual and easy to check; a fund that pays monthly dividends and receives contributions every month will produce a slightly smoother curve, but the difference over decades is small compared with the effect of return and time.</p>
+
+      <h3>A worked first year: S&amp;P 500 Index Builder</h3>
+      <p>Default inputs: $10,000 initial, $500 a month, 20 years, 7% price growth, 1.5% starting yield, 6% dividend growth, 15% dividend tax, DRIP on, 2.5% inflation.</p>
+      <div class="formula">Year 1
+  Price:            1 x 1.07 = 1.07
+  Dividend/unit:    0.015                      -> gross = 10,000 x 0.015 = $150.00
+  Tax (15%):        150 x 0.15 = $22.50       -> net = $127.50
+  Reinvested units: 127.50 / 1.07 = 119.16
+  Contribution:     500 x 12 = 6,000 -> 6,000 / 1.07 = 5,607.48 units
+  Units after:      10,000 + 119.16 + 5,607.48 = 15,726.64
+  Portfolio value:  15,726.64 x 1.07 = $16,827.50
+  Real value:       16,827.50 / 1.025 = $16,417.07</div>
+      <p>Year 2 starts from 15,726.64 units, pays a dividend of 0.0159 per unit — $250.05 gross, $37.51 of tax, $212.55 net — and the year-end contribution buys fewer units at the higher $1.1449 price. By year 5 the annual gross dividend is $590.46, by year 10 it is $1,322.78, and by year 20 it is <strong>$3,726.02</strong>. That last figure is the one that surprises people: the dividend paid in the final year is $3,726.02 — more than 60% of the $6,000 they contribute that year — and they never set the yield higher than 1.5%.</p>
+
+      <h2 id="drip-math">2. The math of dividend reinvestment: DRIP on vs off</h2>
+      <p>DRIP — a dividend reinvestment plan — is the decision to use every dividend to buy more units of the same holding instead of receiving it as cash. Mechanically it is one line in the model: with DRIP on, the net dividend is divided by the current price and added to your unit count; with DRIP off, it goes into a cash bucket that earns no return (and is not taxed again).</p>
+      <div class="formula">DRIP ON:   units += N(t) / p(t)        -> the next dividend is paid on more units
+DRIP OFF:  cash  += N(t)               -> cash earns 0%, no further tax
+Advantage = end value (DRIP on) - end value (DRIP off)
+Advantage % = advantage / end value (DRIP off) x 100</div>
+      <p>In the default sample, DRIP on ends at <strong>$326,867.46</strong> and DRIP off ends at <strong>$309,540.18</strong>. The DRIP-off path holds $284,669.80 of portfolio value plus <strong>$24,870.38</strong> of accumulated cash dividends. Those cash dollars are exactly the net dividends the reinvestor used to buy units — and in the reinvestor's hands those units earned their own dividends and price growth for every remaining year. The advantage is <strong>$17,327.28</strong>, or <strong>5.6%</strong> of the DRIP-off ending value. In real terms the gap is $10,574.33 ($199,477.71 versus $188,903.38).</p>
+      <p>Why is the gap "only" 5.6% here even though the total dividend effect is $42,197.66? Because there are two effects mixed together, and the attribution table separates them. Price growth on contributions alone would have produced $284,669.80 — that is the portfolio with no dividends at all. The remaining $42,197.66 is the <strong>dividend effect</strong>: all the net dividends and everything they earned after reinvestment. Leaving the dividend checks in cash gives you $24,870.38 of that effect and loses the $17,327.28 of compounding on top. In the early years each dividend is small, so the loss is small; in the last five years the dividend is large and the lost compounding is at its most expensive. That is why waiting makes DRIP more valuable, not less.</p>
+      <p>When the yield is higher, the gap explodes. In the High-Yield Income preset ($50,000, no monthly contributions, 15 years, 7.5% yield), DRIP on ends at $167,073.15 versus $122,416.18 with DRIP off — an advantage of <strong>$44,656.97, or 36.5%</strong>. In the Dividend Growth DRIP preset the advantage is <strong>$117,548.48 (32.5%)</strong> over 25 years. A useful rule of thumb: the lower the starting yield and the shorter the horizon, the smaller the DRIP advantage; the higher the yield and the longer the horizon, the more of the final balance came from reinvestment rather than from you.</p>
+
+      <h3>What DRIP is not</h3>
+      <p>DRIP does not create a dividend out of nothing. It converts a cash distribution into new units at whatever the market price is that day, which could be higher or lower than your average cost. It also does not eliminate tax — in most countries the dividend is taxable when it is paid, whether you receive cash or more shares (some brokers let you reinvest net of withholding, which is exactly how the calculator models it). And DRIP does not protect you from a falling price: if the share price drops, the units you bought with reinvested dividends fall with everything else. DRIP amplifies whatever return the underlying holding delivers — up or down.</p>
+
+      <h2 id="dividend-tax">3. Dividend tax: what withholding really costs the snowball</h2>
+      <p>Tax is withheld from every dividend before anything is reinvested. In the model, the gross dividend is multiplied by the dividend tax rate, the tax is subtracted, and only the net amount is reinvested or banked. That one line changes the compounding base for every future year, so the true cost of the tax is larger than the cheque you write.</p>
+      <div class="formula">Net dividend reinvested = gross dividend x (1 - tax rate)
+Example, year 1:  $150.00 gross -> 15% tax = $22.50 -> $127.50 reinvested
+Total tax in the default sample: $4,806.63 on $32,044.20 of gross dividends
+Same plan with 0% tax: end value $335,027.59 vs $326,867.46 at 15%</div>
+      <p>The default sample pays <strong>$4,806.63</strong> of dividend tax over 20 years. But the plan with a 0% tax rate ends at $335,027.59, which is <strong>$8,160.13</strong> more — the $4,806.63 of tax plus the $3,353.50 of compounding those tax dollars would have earned if they had been reinvested. The same asymmetry works in reverse: a higher tax rate hurts more than its face value. At a 25% rate the same plan ends at $321,551.93, which is $5,315.53 below the 15% case even though the extra 10 points of tax only cost about $2,900 in direct payments.</p>
+      <p>What rate should you enter? It depends on where you live and what kind of account holds the investment. In the United States, qualified dividends are taxed at long-term capital gains rates (0%, 15% or 20% depending on income) plus a 3.8% net investment income tax for high earners; ordinary dividends and bond interest are taxed at income rates, which is why the Conservative Bond Mix preset uses 22%. Many other countries withhold tax at source: the calculator's single rate can stand in for that withholding, or for the difference between the withholding and your local tax rate if you claim a credit. If you hold a tax-advantaged account where dividends are not taxed at that point, enter 0% and remember that withdrawals or sales may be taxed later. The calculator cannot give tax advice — it just shows the arithmetic of whatever rate you choose.</p>
+
+      <h2 id="inflation">4. Nominal vs real: what inflation does to your end value</h2>
+      <p>A dollar in 2046 will not buy what a dollar buys today. The calculator therefore keeps two versions of every figure: the <strong>nominal</strong> value (the number printed on the statement) and the <strong>real</strong> value (that number translated into today's purchasing power). The real value divides the nominal value by (1 + inflation) raised to the number of years.</p>
+      <div class="formula">Real value at year t = nominal value at year t / (1 + inflation)^t
+Default sample: 326,867.46 / 1.025^20 = 326,867.46 / 1.6386 = $199,477.71
+Inflation 4% instead of 2.5%: 326,867.46 / 1.04^20 = $149,178.04
+Inflation 0%: real value = nominal value = $326,867.46</div>
+      <p>This is the single most important sanity check in the whole calculator. The default plan looks like it more than doubled the $130,000 contributed — a 2.51× return multiple — but at 2.5% inflation the end value is worth <strong>$199,477.71</strong> in today's money, not $326,867.46. At 4% inflation it is worth $149,178.04. You can flip the headline figure between nominal and real with the <em>Value basis</em> toggle; the year-by-year table and the CSV export always carry both columns, so you can see the erosion happen year by year.</p>
+      <p>Two practical notes. First, price growth and dividend growth in this calculator are nominal rates: they already include the inflation you expect. If you want to think in real terms, keep the inflation rate at your assumption and read the real columns — do not also subtract inflation from the growth rates, or you will double-count it. Second, inflation compounds on the same schedule as the portfolio, so a 20-year horizon turns 2.5% a year into a 39% cumulative loss of purchasing power; over 30 years it is 52%. Time does the same compounding work against you that it does for you.</p>
+
+      <h2 id="presets">5. The four presets, worked through</h2>
+      <p>The four presets are not forecasts. They are realistic shapes of four common ways people own dividend-paying assets, so you can see how the same engine behaves when the mix of price growth and income changes.</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Preset</th><th class="num">Contributed</th><th class="num">End value (nominal)</th><th class="num">Real value</th><th class="num">Net dividends</th><th class="num">DRIP advantage</th><th class="num">Final-year dividend</th></tr></thead>
+          <tbody>
+            <tr><td>S&amp;P 500 Index Builder</td><td class="num">$130,000</td><td class="num">$326,867.46</td><td class="num">$199,477.71</td><td class="num">$27,237.57</td><td class="num">+$17,327.28 (5.6%)</td><td class="num">$3,726.02</td></tr>
+            <tr><td>Dividend Growth DRIP</td><td class="num">$115,000</td><td class="num">$478,930.28</td><td class="num">$258,330.49</td><td class="num">$156,503.12</td><td class="num">+$117,548.48 (32.5%)</td><td class="num">$21,891.75</td></tr>
+            <tr><td>High-Yield Income</td><td class="num">$50,000</td><td class="num">$167,073.15</td><td class="num">$115,358.26</td><td class="num">$89,115.38</td><td class="num">+$44,656.97 (36.5%)</td><td class="num">$11,562.16</td></tr>
+            <tr><td>Conservative Bond Mix</td><td class="num">$124,000</td><td class="num">$187,936.09</td><td class="num">$146,815.37</td><td class="num">$43,523.16</td><td class="num">+$8,412.60 (4.7%)</td><td class="num">$7,404.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>S&amp;P 500 Index Builder</strong> — $10,000 start, $500 a month, 20 years, 7% price growth, 1.5% yield growing 6%, 15% tax. This is the broad-index shape: most of the return arrives as price growth, and dividends are a thin but growing stream. Contributions of $130,000 become $326,867.46. Price growth accounts for $154,669.80, the dividend effect for $42,197.66, of which $17,327.28 is the DRIP advantage. Final-year dividends of $3,726.02 work out to a 2.87% yield on cost — a yield on the money you put in, not on today's price.</p>
+      <p><strong>Dividend Growth DRIP</strong> — $25,000 start, $300 a month, 25 years, 5% price growth, 3.2% yield growing 7%, 15% tax. Here the dividend does the heavy lifting: gross dividends over 25 years total $184,121.32 and the dividend effect is $222,453.85, larger than the price growth ($141,476.43). Final-year gross dividends are $21,891.75 — a 19.04% yield on the $115,000 contributed. This is the snowball at full speed: after a quarter century the yearly dividend of $21,891.75 is six times the $3,600 you put in that year.</p>
+      <p><strong>High-Yield Income</strong> — $50,000, no monthly contributions, 15 years, 2% price growth, 7.5% yield growing 2%, 15% tax. The income stream is large from day one ($3,750 in year 1) but grows slowly. Without contributions, nearly everything depends on reinvestment: $104,841.63 of gross dividends become $89,115.38 net, and the DRIP advantage is $44,656.97 — 36.5% of what you would have with cash dividends. The final-year dividend of $11,562.16 is a 23.12% yield on cost.</p>
+      <p><strong>Conservative Bond Mix</strong> — $100,000 start, $200 a month, 10 years, 1.5% price growth, 4% yield growing 2%, 22% tax. Bond interest is ordinary income, so the tax rate is higher and the price growth lower. The portfolio ends at $187,936.09 on $124,000 contributed, with $43,523.16 of net dividends and a more modest 4.7% DRIP advantage over a 10-year window. This preset is a reminder that the engine is agnostic about the asset: it only cares how much comes as price growth, how much as income, and how much is taxed along the way.</p>
+
+      <h2 id="scenario-compare">6. Scenario A/B: how to compare two plans</h2>
+      <p>The comparison table runs a second plan — Scenario B — through exactly the same engine. By default, when you pick a preset, Scenario B is the same plan with DRIP switched off, so the first thing the table answers is "what is reinvestment worth?" You can then edit any Scenario B field: drop the price growth assumption, raise the dividend growth, add ten years, or change the tax rate. The table shows each scenario's inputs, total contributed, end value, real value, net dividends, and the nominal difference versus Scenario A. The <em>Copy Scenario A → B</em> button resets B to a copy of A so you can change one assumption at a time.</p>
+      <div class="formula">Benefit of one more year (default plan):  year 19 -> $296,916.21
+                                            year 20 -> $326,867.46
+                                            year 21 -> $359,202.19   (+$32,334.73)
+Benefit of one more point of growth:     6% -> $294,221.92  vs  7% -> $326,867.46
+Benefit of 1 point more yield:            1.5% -> $326,867.46  vs  2.5% -> $358,921.72</div>
+      <p>That is the point of the comparison: small changes in the assumptions move the end value by tens of thousands, and the biggest single lever is usually time. Moving from 15 to 20 years adds $129,197.43 to the default plan; going from 20 to 25 years adds $189,453.36. A one-point change in price growth (7% to 6%) costs $32,645.54, and a one-point change in the starting yield (1.5% to 2.5%) adds $32,054.26. None of those numbers is a promise about the future — they simply show which assumptions matter most, and how sensitive the result is to each one.</p>
+      <p>Use Scenario B for the questions you actually ask. "What if I keep DRIP off and spend the dividends?" — leave B at its default. "What if I retire five years earlier?" — set B's years to 15. "What if my fund charges more tax because it is not in a tax-advantaged account?" — raise B's tax to 25%. "What if dividends grow 8% instead of 6%?" — change that one field. Because every scenario is computed year by year, the table and charts never disagree, and the CSV export carries both rows so you can keep the comparison.</p>
+
+      <h2 id="mistakes">7. Nine compound &amp; DRIP mistakes that cost people money</h2>
+      <ol>
+        <li><strong>Looking at the nominal number and forgetting inflation.</strong> The default sample's $326,867.46 is worth $199,477.71 in today's money at 2.5% inflation. Always check the real column before deciding whether a plan is enough.</li>
+        <li><strong>Treating the dividend yield as fixed forever.</strong> A 1.5% yield growing 6% a year is a very different thing from a flat 1.5% on a growing price. The calculator grows the dividend per unit; use a dividend growth rate you can defend.</li>
+        <li><strong>Spending the dividends without noticing what it costs.</strong> DRIP off is not "free income" — in the default sample it gives up $17,327.28, and in a high-yield plan it gives up more than a third of the end value.</li>
+        <li><strong>Forgetting that dividends are taxed when paid.</strong> Tax is withheld before reinvestment, so the real cost is the tax plus everything it would have earned. Enter your actual rate, not zero, unless the account really is tax-free.</li>
+        <li><strong>Assuming a high yield is automatically better.</strong> A 7.5% yield with 2% growth and 15% tax grows much more slowly than a 3.2% yield growing 7%. Compare the whole plan, not the yield headline.</li>
+        <li><strong>Ignoring the fees and taxes the model leaves out.</strong> Fund expense ratios, trading costs, foreign withholding and currency conversion all reduce the real result. Subtract a realistic expense ratio from price growth when you want a conservative estimate.</li>
+        <li><strong>Starting late "to wait for a better entry".</strong> In the default plan the last year alone adds $32,334.73, and every year you delay removes the most valuable year at the end of the compounding chain.</li>
+        <li><strong>Forgetting contributions.</strong> $10,000 invested alone for 20 years ends at $48,080.24; adding $500 a month takes it to $326,867.46. Contributions are not the "boring" part of the plan; they are most of the capital.</li>
+        <li><strong>Trusting one number as a promise.</strong> Every input here is an assumption. Scenario A/B exists so you can see a range, not a single answer — treat the result as a planning estimate and revisit it as rates, taxes and your own life change.</li>
+      </ol>
+
+      <h2 id="how-to-use">8. How to use this calculator in five minutes</h2>
+      <ol>
+        <li><strong>Pick a preset or type your own numbers.</strong> The four chips load realistic starting points; editing any field switches the label to Custom plan.</li>
+        <li><strong>Enter the investment.</strong> Initial amount, monthly contribution and how many years — up to 50. Everything compounds once a year, with contributions added at year end.</li>
+        <li><strong>Set growth and income.</strong> Price growth, starting dividend yield, dividend growth, dividend tax and inflation. Watch the headline figure, the DRIP advantage and the real value move as you type.</li>
+        <li><strong>Flip the mechanics.</strong> DRIP on/off shows the reinvestment effect; Nominal/Real changes the headline figure to today's money. The three charts update immediately.</li>
+        <li><strong>Compare and export.</strong> Edit Scenario B to test one change at a time, read the year-by-year table, then download the CSV or print the page. Everything saves in your browser automatically.</li>
+      </ol>
+      <p>If the result looks too good to be true, check three things in order: the price growth assumption (7% is an assumption, not a guarantee), the inflation rate (is the real value enough?), and the tax rate (are you using the rate that really applies to your account?). Then flip DRIP off for a moment: the difference tells you how much of your plan depends on reinvesting the income rather than on the price going up.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is DRIP and how does dividend reinvestment work?</h3>
+          <p>DRIP stands for Dividend Reinvestment Plan. Instead of paying each dividend out to you as cash, the dividend is used to buy more shares (or more fund units) of the same holding. Those new units then pay dividends of their own in later years, so the dividend income starts to compound: more units buy more units. The calculator models this once a year — net dividends after tax are reinvested at the year-end price — and always runs the same plan a second time with DRIP off so you can see exactly what reinvestment adds.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does this compound interest and DRIP calculator work year by year?</h3>
+          <p>Each year the share price grows by your price growth rate, dividends are paid on the units you held at the start of the year (year-1 dividend per unit = starting yield, growing by your dividend growth rate each year), tax is withheld at your dividend tax rate, and the net dividend is either reinvested at the year-end price (DRIP on) or kept as cash (DRIP off). Your monthly contribution times 12 is added at the year end and starts earning dividends the following year. The portfolio value is units multiplied by the year-end price, and the real value divides the total by (1 + inflation) raised to the number of years.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between DRIP on and DRIP off?</h3>
+          <p>With DRIP on, net dividends buy more units, so every future dividend is paid on a larger share count and the portfolio compounds faster. With DRIP off, dividends go to a cash pile that earns nothing and is not taxed again; only price growth compounds. In the default S&amp;P 500 Index Builder sample ($10,000 start, $500 a month, 20 years, 7% price growth, 1.5% yield growing 6% a year, 15% tax), DRIP ends at $326,867.46 versus $309,540.18 with DRIP off — $17,327.28, or 5.6%, more. With a higher yield such as the High-Yield Income preset the gap becomes much larger (36.5% over 15 years).</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do dividend taxes affect compounding?</h3>
+          <p>Dividend tax is withheld from every dividend payment before anything is reinvested, so the tax rate directly shrinks the amount of new capital the dividend snowball can buy. At a 15% rate, $100 of dividends becomes $85 of reinvestment. Because the lost $15 would itself have earned dividends in every later year, the cost over decades is larger than the headline tax paid. The calculator reports total dividend tax paid and the final-year dividend income so you can see both the annual drag and the cumulative cost. In the default sample the total tax is $4,806.63 on $32,044.20 of gross dividends.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between nominal and real (inflation-adjusted) value?</h3>
+          <p>Nominal value is the number of currency units you would see in the account at the end of the period. Real value is that figure converted into today's purchasing power by dividing by (1 + inflation) to the power of the number of years. At 2.5% inflation over 20 years, $1 becomes $1.64, so the default sample's $326,867.46 nominal end value is worth $199,477.71 in today's money. Use the Nominal / Real toggle to change the headline figure; the year-by-year table and the CSV always show both columns.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What are realistic inputs for price growth, dividend yield and dividend growth?</h3>
+          <p>The presets are illustrative, not forecasts. They span a broad index fund (7% price growth, 1.5% yield, 6% dividend growth), a dividend growth portfolio (5%, 3.2%, 7%), a high-yield income portfolio (2%, 7.5%, 2%) and a conservative bond mix (1.5%, 4%, 2% taxed at 22%). A useful sanity check: over the long run total return is roughly price growth plus dividend yield, so 7% + 1.5% is about 8.5% a year before tax and inflation. If you want a more conservative plan, lower price growth or dividend growth and watch how much the end value changes.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is yield on cost calculated, and why is the return multiple so high?</h3>
+          <p>Yield on cost is the final-year gross dividend divided by the total amount you contributed (initial investment plus every monthly contribution). It rises over time because the dividend per unit grows and because reinvested dividends add units. Return multiple is the end value divided by the total contributed. It can look surprisingly high because the money was not all invested on day one — monthly contributions go in over the whole period, and the end value includes price growth, reinvested dividends and their compounding. The Scenario A/B table and the attribution table break the number down so you can check where it came from.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the calculator handle fees, foreign withholding tax, currency conversion or monthly compounding?</h3>
+          <p>No. It is a simplified annual model: no fund expense ratio, no trading fees, no foreign withholding tax beyond the single dividend tax rate you enter, and no currency conversion — the USD / EUR / KRW selector only changes the symbol. Contributions are added once a year (monthly contribution x 12) and dividends are compounded annually. Real funds pay dividends quarterly or monthly and prices move every day, so treat the output as a planning estimate and not as a forecast, investment advice or a tax return.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, investment, tax, accounting or legal advice. All results are simplified annual projections based on the figures you enter; they ignore fees, fund expense ratios, foreign withholding beyond the rate you enter, currency conversion and daily price movement, and they say nothing about how any actual investment will perform. Presets are illustrative examples, not forecasts or recommendations. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 FinCraft Tools. All rights reserved.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ================= BOTTOM CTA BAND (link #3 of 4) ================= -->
+<section class="band" aria-label="Get the Dividend Compound &amp; DRIP OS">
+  <div class="wrap band-in">
+    <div>
+      <h2>Ready to build your own dividend snowball?</h2>
+      <p>The <strong style="color:#fff">Dividend Compound &amp; DRIP OS</strong> turns this projection into an 8-sheet spreadsheet: DRIP snowball simulator, dividend income calendar, payment log, tax tracker, yield-on-cost monitor, position tracker and a Scenario A/B planner with a real-value view.</p>
+    </div>
+    <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Dividend Compound OS — $17.99<small>One-time · Instant download · Single-user licence</small></a>
+  </div>
+</section>
+
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../fire-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound Interest &amp; FIRE Calculator</strong>
+        <span class="hub-rel-q">FIRE number, Coast/Lean/Full FIRE dates and principal vs compound growth.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../rental-property-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Rental Property &amp; Cap Rate Calculator</strong>
+        <span class="hub-rel-q">NOI, cap rate, cash-on-cash, DSCR, the 1% rule and a 10–30 year projection.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../debt-payoff/">
+        <span class="hub-rel-cat">Debt &amp; Payoff</span>
+        <strong>Debt Snowball vs Avalanche Calculator</strong>
+        <span class="hub-rel-q">Compare payoff dates, total interest, savings and a month-by-month schedule.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 9 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free compound interest, dividend reinvestment and investment growth calculators. Private by design — everything runs in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#compound-growth">How it grows</a>
+        <a href="#drip-math">DRIP math</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Dividend Compound OS ($17.99)</a>
+      </nav>
+    </div>
+    <p class="fine">FinCraft Tools — free compound interest and dividend reinvestment (DRIP) calculator. Results are simplified projections based on the inputs you provide and are not financial, investment or tax advice. Your numbers stay in your own browser (localStorage) and are never sent to a server. © 2026 FinCraft Tools.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This compound interest and DRIP calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+{{SCRIPT}}
+
+<!-- FinCraft Tools: remember this tool as recently used on the hub (localStorage only) -->
+<script>
+(function(){try{var k='fincraft-recent-v1',slug='compound-dividend-calculator',a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a=a.filter(function(x){return x&&x.slug!==slug});a.unshift({slug:slug,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,6)));}catch(e){}})();
+</script>
+
+</body>
+</html>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'compound-drip-calc-v1';
+var THEME_KEY = 'compound-drip-theme';
+var SYMBOL = { USD: '$', EUR: '€', KRW: '₩' };
+var CURRENCIES = ['USD', 'EUR', 'KRW'];
+var DECIMALS = { USD: 2, EUR: 2, KRW: 0 };
+var BASES = ['nominal', 'real'];
+var NUM_KEYS = ['initial', 'monthly', 'years', 'growth', 'yield_pct', 'div_growth', 'tax', 'inflation'];
+var LIMITS = { initial: [0, 1e12], monthly: [0, 1e9], years: [0, 50], growth: [0, 50], yield_pct: [0, 30], div_growth: [0, 50], tax: [0, 60], inflation: [0, 30] };
+
+var PRESETS = {
+  sp500: {
+    key: 'sp500', label: 'S&P 500 Index Builder',
+    blurb: 'S&P 500 Index Builder — $10,000 start plus $500 a month for 20 years: 7% price growth, a 1.5% starting dividend yield growing 6% a year, 15% dividend tax, DRIP on, 2.5% inflation. Scenario B is the same plan with DRIP off.',
+    initial: 10000, monthly: 500, years: 20, growth: 7, yield_pct: 1.5, div_growth: 6, tax: 15, inflation: 2.5, drip: true
+  },
+  'dividend-growth': {
+    key: 'dividend-growth', label: 'Dividend Growth DRIP',
+    blurb: 'Dividend Growth DRIP — $25,000 start plus $300 a month for 25 years: 5% price growth, a 3.2% yield whose dividend per share grows 7% a year, 15% dividend tax, DRIP on, 2.5% inflation.',
+    initial: 25000, monthly: 300, years: 25, growth: 5, yield_pct: 3.2, div_growth: 7, tax: 15, inflation: 2.5, drip: true
+  },
+  'high-yield': {
+    key: 'high-yield', label: 'High-Yield Income',
+    blurb: 'High-Yield Income — $50,000 invested for 15 years: 2% price growth, a 7.5% yield growing 2% a year, 15% dividend tax, DRIP on, 2.5% inflation. No monthly contributions — pure income compounding.',
+    initial: 50000, monthly: 0, years: 15, growth: 2, yield_pct: 7.5, div_growth: 2, tax: 15, inflation: 2.5, drip: true
+  },
+  'bond-mix': {
+    key: 'bond-mix', label: 'Conservative Bond Mix',
+    blurb: 'Conservative Bond Mix — $100,000 start plus $200 a month for 10 years: 1.5% price growth, a 4% yield growing 2% a year, taxed at 22% as ordinary income, DRIP on, 2.5% inflation.',
+    initial: 100000, monthly: 200, years: 10, growth: 1.5, yield_pct: 4.0, div_growth: 2, tax: 22, inflation: 2.5, drip: true
+  }
+};
+var PRESET_KEYS = ['sp500', 'dividend-growth', 'high-yield', 'bond-mix'];
+
+var EMPTY_STATE = {
+  initial: 0, monthly: 0, years: 20, growth: 7, yield_pct: 1.5, div_growth: 6, tax: 15, inflation: 2.5,
+  drip: true, basis: 'nominal', currency: 'USD',
+  b: { initial: 0, monthly: 0, years: 20, growth: 7, yield_pct: 1.5, div_growth: 6, tax: 15, inflation: 2.5, drip: false }
+};
+
+var state = presetState('sp500');
+var last = null;
+var theme = 'dark';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function cloneB(b){
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = numOr(b[NUM_KEYS[i]], 0);
+  out.drip = !!b.drip;
+  return out;
+}
+function cloneState(s){
+  var out = { basis: BASES.indexOf(s.basis) >= 0 ? s.basis : 'nominal', currency: CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD', b: cloneB(s.b || {}) };
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = numOr(s[NUM_KEYS[i]], 0);
+  out.drip = !!s.drip;
+  return out;
+}
+function presetState(key){
+  var p = PRESETS[key];
+  var s = { basis: 'nominal', currency: 'USD', b: {} };
+  for (var i = 0; i < NUM_KEYS.length; i++){ s[NUM_KEYS[i]] = p[NUM_KEYS[i]]; s.b[NUM_KEYS[i]] = p[NUM_KEYS[i]]; }
+  s.drip = !!p.drip;
+  s.b.drip = !p.drip;
+  return s;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function inpVal(x){ return String(Math.round(x * 100) / 100); }
+function trimNum(x){ return String(Math.round(x * 10000) / 10000); }
+function fmt1(x){ return rnd(x, 1).toFixed(1); }
+function fmt2(x){ return rnd(x, 2).toFixed(2); }
+function fmtPct(x){ return (x === null || x === undefined) ? '—' : fmt1(x) + '%'; }
+function fmtDec(x){ return String(rnd(x, 2)); }
+function fmtInt(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function money(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + Math.round(a).toLocaleString('en-US');
+  return (neg ? '−' : '') + SYMBOL[cur] + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function shortMoney(x, cur){
+  cur = cur || state.currency;
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + Math.round(a).toLocaleString('en-US');
+  if (a >= 100) return (neg ? '−' : '') + SYMBOL[cur] + Math.round(a).toLocaleString('en-US');
+  return (neg ? '−' : '') + SYMBOL[cur] + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function compact(v, cur){
+  cur = cur || state.currency;
+  var neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + SYMBOL[cur];
+  if (a >= 1e9) return s + trimNum(Math.round(a / 1e9 * 10) / 10) + 'B';
+  if (a >= 1e6) return s + trimNum(Math.round(a / 1e6 * 10) / 10) + 'M';
+  if (a >= 1e3) return s + trimNum(Math.round(a / 1e3 * 10) / 10) + 'k';
+  return s + Math.round(a).toLocaleString('en-US');
+}
+function signedMoney(x, cur){ return (x > 0 ? '+' : '') + money(x, cur); }
+function signedPct(x){ return (x > 0 ? '+' : '') + fmt1(x) + '%'; }
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function niceStep(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function norm(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var cur = CURRENCIES.indexOf(raw.currency) >= 0 ? raw.currency : 'USD';
+  var basis = BASES.indexOf(raw.basis) >= 0 ? raw.basis : 'nominal';
+  var dv = raw.drip;
+  var drip = (dv === undefined || dv === null) ? true : !!dv;
+  return {
+    initial: r2(clamp(numOr(raw.initial, 0), 0, 1e12)),
+    monthly: r2(clamp(numOr(raw.monthly, 0), 0, 1e9)),
+    years: Math.floor(clamp(Math.floor(numOr(raw.years, 0) + 0.5), 0, 50)),
+    growth: clamp(numOr(raw.growth, 0), 0, 50),
+    yield_pct: clamp(numOr(raw.yield_pct, 0), 0, 30),
+    div_growth: clamp(numOr(raw.div_growth, 0), 0, 50),
+    tax: clamp(numOr(raw.tax, 0), 0, 60),
+    inflation: clamp(numOr(raw.inflation, 0), 0, 30),
+    drip: drip, basis: basis, currency: cur
+  };
+}
+function normB(rb){
+  rb = (rb && typeof rb === 'object') ? rb : {};
+  var dv = rb.drip;
+  return {
+    initial: r2(clamp(numOr(rb.initial, 0), 0, 1e12)),
+    monthly: r2(clamp(numOr(rb.monthly, 0), 0, 1e9)),
+    years: Math.floor(clamp(Math.floor(numOr(rb.years, 0) + 0.5), 0, 50)),
+    growth: clamp(numOr(rb.growth, 0), 0, 50),
+    yield_pct: clamp(numOr(rb.yield_pct, 0), 0, 30),
+    div_growth: clamp(numOr(rb.div_growth, 0), 0, 50),
+    tax: clamp(numOr(rb.tax, 0), 0, 60),
+    inflation: clamp(numOr(rb.inflation, 0), 0, 30),
+    drip: (dv === undefined || dv === null) ? false : !!dv
+  };
+}
+
+function simulate(inp, drip){
+  var g = inp.growth / 100, y0 = inp.yield_pct / 100, dg = inp.div_growth / 100, tx = inp.tax / 100, inf = inp.inflation / 100;
+  var years = inp.years, contribYear = inp.monthly * 12;
+  var units = inp.initial, unitsNd = inp.initial, cash = 0;
+  var p = 1, divUnit = y0, infF = 1;
+  var cumContrib = inp.initial, cumGross = 0, cumTax = 0, cumNet = 0;
+  var rows = [];
+  var portfolio = units, total = portfolio, nodiv = portfolio, real = total;
+  for (var t = 1; t <= years; t++){
+    p = p * (1 + g);
+    infF = infF * (1 + inf);
+    var gross = units * divUnit;
+    var tax = gross * tx;
+    var net = gross - tax;
+    cumGross += gross; cumTax += tax; cumNet += net;
+    if (drip) units += net / p;
+    else cash += net;
+    units += contribYear / p;
+    unitsNd += contribYear / p;
+    cumContrib += contribYear;
+    portfolio = units * p;
+    total = portfolio + cash;
+    nodiv = unitsNd * p;
+    real = total / infF;
+    rows.push({
+      year: t,
+      contrib: r2(contribYear),
+      cum_contrib: r2(cumContrib),
+      gross_div: r2(gross),
+      tax: r2(tax),
+      net_div: r2(net),
+      portfolio: r2(portfolio),
+      cash: r2(cash),
+      total: r2(total),
+      real: r2(real),
+      nodiv: r2(nodiv)
+    });
+    divUnit = divUnit * (1 + dg);
+  }
+  var endPortfolio = portfolio, endCash = cash, endTotal = total;
+  var endReal = years > 0 ? (endTotal / infF) : endTotal;
+  var lastGross = rows.length ? rows[rows.length - 1].gross_div : 0;
+  var lastNet = rows.length ? rows[rows.length - 1].net_div : 0;
+  var yieldOnCost = cumContrib > 0 ? (lastGross / cumContrib * 100) : 0;
+  var returnMultiple = cumContrib > 0 ? (endTotal / cumContrib) : 0;
+  return {
+    rows: rows,
+    end_portfolio: r2(endPortfolio),
+    end_cash: r2(endCash),
+    end_total: r2(endTotal),
+    end_real: r2(endReal),
+    total_contrib: r2(cumContrib),
+    total_gross_div: r2(cumGross),
+    total_tax: r2(cumTax),
+    total_net_div: r2(cumNet),
+    final_year_gross: r2(lastGross),
+    final_year_net: r2(lastNet),
+    yield_on_cost: r2(yieldOnCost),
+    return_multiple: r2(returnMultiple),
+    nodiv_end: r2(nodiv),
+    price_growth: r2(nodiv - cumContrib),
+    dividend_effect: r2(endTotal - nodiv)
+  };
+}
+
+function zeroSum(){
+  return {
+    rows: [], end_portfolio: 0, end_cash: 0, end_total: 0, end_real: 0,
+    total_contrib: 0, total_gross_div: 0, total_tax: 0, total_net_div: 0,
+    final_year_gross: 0, final_year_net: 0, yield_on_cost: 0,
+    return_multiple: 0, nodiv_end: 0, price_growth: 0, dividend_effect: 0
+  };
+}
+
+function analyze(raw){
+  var inp = norm(raw);
+  var years = inp.years;
+  var empty = (inp.initial <= 0 && inp.monthly <= 0) || years <= 0;
+  var on, off, main, compare;
+  if (empty){
+    on = zeroSum(); off = zeroSum(); main = zeroSum(); compare = null;
+  } else {
+    on = simulate(inp, true);
+    off = simulate(inp, false);
+    main = inp.drip ? on : off;
+    var bIn = normB(raw && typeof raw === 'object' ? raw.b : null);
+    var bEmpty = (bIn.initial <= 0 && bIn.monthly <= 0) || bIn.years <= 0;
+    var bSum = null;
+    if (!bEmpty){
+      var bs = simulate(bIn, bIn.drip);
+      bSum = {
+        end_portfolio: bs.end_portfolio, end_cash: bs.end_cash, end_total: bs.end_total, end_real: bs.end_real,
+        total_contrib: bs.total_contrib, total_gross_div: bs.total_gross_div, total_tax: bs.total_tax,
+        total_net_div: bs.total_net_div, final_year_gross: bs.final_year_gross, final_year_net: bs.final_year_net,
+        yield_on_cost: bs.yield_on_cost, return_multiple: bs.return_multiple, nodiv_end: bs.nodiv_end,
+        price_growth: bs.price_growth, dividend_effect: bs.dividend_effect
+      };
+    }
+    compare = {
+      a: { end_total: main.end_total, end_real: main.end_real, total_contrib: main.total_contrib, total_net_div: main.total_net_div, total_tax: main.total_tax, end_portfolio: main.end_portfolio },
+      b_inputs: bIn,
+      b: bSum
+    };
+    if (bSum !== null){
+      compare.vs_a = r2(bSum.end_total - main.end_total);
+      compare.vs_a_pct = main.end_total > 0 ? r2((bSum.end_total - main.end_total) / main.end_total * 100) : 0;
+    } else {
+      compare.vs_a = null; compare.vs_a_pct = null;
+    }
+  }
+  var adv = r2(on.end_total - off.end_total);
+  var advPct = off.end_total > 0 ? r2(adv / off.end_total * 100) : 0;
+  var display = inp.basis === 'real' ? main.end_real : main.end_total;
+  var advDisp = r2((inp.basis === 'real') ? (on.end_real - off.end_real) : adv);
+  return {
+    empty: !!empty,
+    currency: inp.currency,
+    basis: inp.basis,
+    inputs: inp,
+    summary: {
+      display_value: display,
+      end_portfolio: main.end_portfolio, end_cash: main.end_cash, end_total: main.end_total, end_real: main.end_real,
+      total_contrib: main.total_contrib, total_gross_div: main.total_gross_div, total_tax: main.total_tax, total_net_div: main.total_net_div,
+      final_year_gross: main.final_year_gross, final_year_net: main.final_year_net, yield_on_cost: main.yield_on_cost,
+      return_multiple: main.return_multiple, nodiv_end: main.nodiv_end, price_growth: main.price_growth, dividend_effect: main.dividend_effect
+    },
+    drip: {
+      on_total: on.end_total, off_total: off.end_total, on_real: on.end_real, off_real: off.end_real,
+      on_portfolio: on.end_portfolio, off_portfolio: off.end_portfolio, off_cash: off.end_cash,
+      advantage: adv, advantage_pct: advPct, advantage_display: advDisp,
+      series_on: on.rows.map(function(r){ return [r.year, r.total]; }),
+      series_off: off.rows.map(function(r){ return [r.year, r.total]; })
+    },
+    rows: main.rows,
+    compare: compare
+  };
+}
+
+/* ============================================================
+   TEXT HELPERS (all displayed wording lives here)
+   ============================================================ */
+function mny(a, x){ return money(x, a.currency); }
+function resSubText(a){
+  if (a.empty) return 'Enter an initial investment or a monthly contribution to see how compound growth and reinvested dividends build your portfolio.';
+  var s = a.summary, inp = a.inputs, d = a.drip;
+  var t = 'After ' + inp.years + ' year' + (inp.years === 1 ? '' : 's') + ', ' + mny(a, s.total_contrib) + ' invested becomes ' + mny(a, s.display_value) + (inp.basis === 'real' ? " in today's money" : '') + ' with DRIP ' + (inp.drip ? 'on' : 'off') + '. ';
+  if (d.advantage > 0) t += 'Reinvesting dividends adds ' + mny(a, d.advantage_display) + (inp.basis === 'real' ? " in today's money" : '') + ' more than taking them as cash.';
+  else t += 'With a 0% dividend yield, DRIP makes no difference.';
+  return t;
+}
+function contribSub(a){ return a.empty ? '—' : mny(a, a.inputs.initial) + ' initial + ' + mny(a, a.inputs.monthly) + '/mo × ' + a.inputs.years + ' yr'; }
+function divSub(a){ return a.empty ? '—' : 'gross ' + mny(a, a.summary.total_gross_div) + ' · tax ' + mny(a, a.summary.total_tax); }
+function portSub(a){ return a.empty ? '—' : (a.inputs.drip ? 'all dividends reinvested' : 'plus ' + mny(a, a.summary.end_cash) + ' cash dividends'); }
+function realSub(a){ return a.empty ? '—' : 'discounted at ' + fmtDec(a.inputs.inflation) + '% for ' + a.inputs.years + ' yr'; }
+function finalDivSub(a){ return a.empty ? '—' : 'final-year gross · yield on cost ' + fmtPct(a.summary.yield_on_cost); }
+function taxSub(a){ return a.empty ? '—' : 'at ' + fmtDec(a.inputs.tax) + '% on dividends'; }
+function onSub(a){ return a.empty ? '—' : 'dividends reinvested (nominal)'; }
+function offSub(a){ return a.empty ? '—' : 'dividends taken as cash'; }
+function advSub(a){ return a.empty ? '—' : fmtPct(a.drip.advantage_pct) + ' more than DRIP off'; }
+function multipleSub(a){ return a.empty ? '—' : 'end value ÷ total contributed'; }
+function investNote(a){
+  if (a.empty) return 'Enter an initial investment and/or a monthly contribution to start.';
+  return 'Annual contribution ' + mny(a, a.inputs.monthly * 12) + ' · total contributed ' + mny(a, a.summary.total_contrib) + ' over ' + a.inputs.years + ' yr';
+}
+function growthNote(a){
+  var inp = a.inputs;
+  return 'Dividend yield ' + fmtDec(inp.yield_pct) + '% on year-1 price; the dividend per unit then grows ' + fmtDec(inp.div_growth) + '%/yr while price grows ' + fmtDec(inp.growth) + '%/yr.';
+}
+function mechNote(a){
+  var inp = a.inputs;
+  var t = inp.drip
+    ? 'DRIP ON: net dividends buy more units at the year-end price, so next year\'s dividend is paid on more units.'
+    : 'DRIP OFF: net dividends are kept as cash, earn nothing and are not taxed again; only price growth compounds.';
+  return t + ' Real values discount by ' + fmtDec(inp.inflation) + '% a year.';
+}
+function growthSub(a){ return 'nominal · ' + a.currency + ' · DRIP ' + (a.inputs.drip ? 'on' : 'off'); }
+function divsSub(a){ return 'gross dividends per year · ' + a.currency; }
+function dripSub(a){ return 'end value by year · nominal · ' + a.currency; }
+function growthChartNote(a){
+  if (a.empty) return 'Enter an investment to chart compound growth, price growth and reinvested dividends.';
+  var s = a.summary, inp = a.inputs;
+  return 'Stacked areas at year ' + inp.years + ': contributions ' + mny(a, s.total_contrib) + ', price growth ' + mny(a, s.price_growth) + ', ' + (inp.drip ? 'reinvested dividends' : 'cash dividends') + ' ' + mny(a, s.dividend_effect) + '. The line is the total value (nominal ' + a.currency + ').';
+}
+function divsChartNote(a){
+  if (a.empty) return 'Enter an investment to see annual dividends and the tax on them.';
+  var s = a.summary;
+  return 'Total gross dividends ' + mny(a, s.total_gross_div) + ' · tax ' + mny(a, s.total_tax) + ' · net ' + mny(a, s.total_net_div) + '. Each bar is the dividend paid in that year on the units held at the start of the year.';
+}
+function dripChartNote(a){
+  if (a.empty) return 'Enter an investment to compare DRIP on versus DRIP off.';
+  var d = a.drip, inp = a.inputs;
+  if (d.advantage > 0) return 'By year ' + inp.years + ', DRIP is worth ' + mny(a, d.advantage) + ' more (' + fmtPct(d.advantage_pct) + '): ' + mny(a, d.on_total) + ' with DRIP on vs ' + mny(a, d.off_total) + ' with dividends taken as cash.';
+  return 'At a 0% dividend yield the two lines are identical — there is nothing to reinvest.';
+}
+function attribNote(a){
+  if (a.empty) return 'Enter an investment to see how the end value is built.';
+  var s = a.summary;
+  return 'Check: ' + mny(a, s.total_contrib) + ' + ' + mny(a, s.price_growth) + ' + ' + mny(a, s.dividend_effect) + ' = ' + mny(a, s.end_total) + ' (nominal ' + a.currency + ').';
+}
+function scenarioMeta(a){
+  if (a.empty) return 'Enter an investment in Scenario A to compare two plans.';
+  var c = a.compare;
+  if (!c || c.b === null) return 'Scenario B has no investment yet — fill in the Scenario B inputs below.';
+  return 'Scenario B ends ' + signedMoney(c.vs_a, a.currency) + ' (' + signedPct(c.vs_a_pct) + ') versus Scenario A.';
+}
+function yearMeta(a){
+  if (a.empty) return 'Enter an initial investment or monthly contribution to see the year-by-year breakdown.';
+  return 'Nominal and real values at each year end · ' + a.inputs.years + ' rows · contributions total ' + mny(a, a.summary.total_contrib) + '.';
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function tickYears(N){
+  var out = [], k, y;
+  if (N <= 5){ for (y = 0; y <= N; y++) out.push(y); return out; }
+  for (k = 0; k <= 4; k++){
+    y = Math.round(N * k / 4);
+    if (out.length === 0 || out[out.length - 1] !== y) out.push(y);
+  }
+  return out;
+}
+
+function svgGrowth(a){
+  var rows = a.rows, N = a.inputs.years, cur = a.currency;
+  var W = 720, H = 306, L = 62, R = 14, T = 28, B = 44;
+  var PW = W - L - R, PH = H - T - B;
+  var pts = [{ y: 0, principal: a.inputs.initial, nodiv: a.inputs.initial, total: a.inputs.initial }];
+  for (var i = 0; i < rows.length; i++){
+    pts.push({ y: rows[i].year, principal: rows[i].cum_contrib, nodiv: rows[i].nodiv, total: rows[i].total });
+  }
+  var hi0 = 0;
+  for (var k = 0; k < pts.length; k++){ if (pts[k].total > hi0) hi0 = pts[k].total; }
+  if (!(hi0 > 0)) hi0 = 1;
+  var step = niceStep(hi0 * 1.06 / 4);
+  var ymax = Math.ceil(hi0 * 1.06 / step - 1e-9) * step;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var t = 0; t * step <= ymax + 1e-6; t++){
+    var gv = step * t, gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  function topPath(getter){ var s = ''; for (var j = 0; j < pts.length; j++){ s += (j === 0 ? 'M' : 'L') + X(pts[j].y).toFixed(1) + ' ' + Y(getter(pts[j])).toFixed(1) + ' '; } return s; }
+  function areaPath(getTop, getBase){
+    var s = topPath(getTop);
+    for (var j = pts.length - 1; j >= 0; j--){ s += 'L' + X(pts[j].y).toFixed(1) + ' ' + Y(getBase(pts[j])).toFixed(1) + ' '; }
+    return s + 'Z';
+  }
+  g += '<path class="ar-blue" data-layer="principal" d="' + areaPath(function(p){ return p.principal; }, function(){ return 0; }) + '"/>';
+  g += '<path class="ar-amber" data-layer="price" d="' + areaPath(function(p){ return p.nodiv; }, function(p){ return p.principal; }) + '"/>';
+  g += '<path class="ar-mint" data-layer="div" d="' + areaPath(function(p){ return p.total; }, function(p){ return p.nodiv; }) + '"/>';
+  g += '<path class="fl-line-mint" data-line="total" d="' + topPath(function(p){ return p.total; }) + '"/>';
+  var lastP = pts[pts.length - 1];
+  g += '<circle cx="' + X(lastP.y).toFixed(1) + '" cy="' + Y(lastP.total).toFixed(1) + '" r="4.2" class="dot-mint dot-ring"/>';
+  g += '<text x="' + (X(lastP.y) - 6).toFixed(1) + '" y="' + (Y(lastP.total) - 9).toFixed(1) + '" text-anchor="end" class="lab-mint">' + esc(shortMoney(lastP.total, cur)) + '</text>';
+  var tt = 'Compound growth chart over ' + N + ' years: contributions ' + money(a.summary.total_contrib, cur) + ', price growth ' + money(a.summary.price_growth, cur) + ', dividends ' + money(a.summary.dividend_effect, cur) + ', total value ' + money(a.summary.end_total, cur) + '.';
+  return '<svg viewBox="0 0 720 306" role="img" aria-labelledby="growth-chart-title"><title id="growth-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgDivs(a){
+  var rows = a.rows, N = rows.length, cur = a.currency;
+  var W = 720, H = 292, L = 62, R = 14, T = 28, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var hi0 = 0;
+  for (var i = 0; i < N; i++){ if (rows[i].gross_div > hi0) hi0 = rows[i].gross_div; }
+  if (!(hi0 > 0)) hi0 = 1;
+  var step = niceStep(hi0 * 1.08 / 4);
+  var ymax = Math.ceil(hi0 * 1.08 / step - 1e-9) * step;
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var t = 0; t * step <= ymax + 1e-6; t++){
+    var gv = step * t, gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var band = PW / N, barW = Math.min(30, band * 0.62);
+  var every = Math.max(1, Math.ceil(N / 6));
+  for (var j = 0; j < N; j++){
+    var r = rows[j], cx = L + band * (j + 0.5);
+    var hNet = Math.max(1, Y(0) - Y(r.net_div));
+    var hTax = Y(r.net_div) - Y(r.gross_div);
+    if (hTax < 0) hTax = 0;
+    g += '<rect class="fl-mint dv-bar" data-k="net" data-year="' + r.year + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + Y(r.net_div).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hNet.toFixed(1) + '" rx="2"/>';
+    if (r.tax > 0) g += '<rect class="fl-coral-soft dv-bar" data-k="tax" data-year="' + r.year + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + Y(r.gross_div).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hTax.toFixed(1) + '" rx="2"/>';
+    if (j % every === 0 || j === N - 1){
+      g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" class="ax">Yr ' + r.year + '</text>';
+    }
+  }
+  var last = rows[N - 1];
+  g += '<text x="' + (L + PW) .toFixed(1) + '" y="' + (Y(last.gross_div) - 7).toFixed(1) + '" text-anchor="end" class="lab-mint">' + esc(shortMoney(last.gross_div, cur)) + '</text>';
+  var tt = 'Annual dividend bars: final year ' + money(last.gross_div, cur) + ' gross, total gross dividends ' + money(a.summary.total_gross_div, cur) + ', tax ' + money(a.summary.total_tax, cur) + '.';
+  return '<svg viewBox="0 0 720 292" role="img" aria-labelledby="divs-chart-title"><title id="divs-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgDrip(a){
+  var N = a.inputs.years, cur = a.currency;
+  var on = [[0, a.inputs.initial]].concat(a.drip.series_on);
+  var off = [[0, a.inputs.initial]].concat(a.drip.series_off);
+  var W = 720, H = 292, L = 62, R = 16, T = 34, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var hi0 = 0;
+  for (var i = 0; i < on.length; i++){ if (on[i][1] > hi0) hi0 = on[i][1]; if (off[i][1] > hi0) hi0 = off[i][1]; }
+  if (!(hi0 > 0)) hi0 = 1;
+  var step = niceStep(hi0 * 1.06 / 4);
+  var ymax = Math.ceil(hi0 * 1.06 / step - 1e-9) * step;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var t = 0; t * step <= ymax + 1e-6; t++){
+    var gv = step * t, gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  function pathOf(series){ var s = ''; for (var j = 0; j < series.length; j++){ s += (j === 0 ? 'M' : 'L') + X(series[j][0]).toFixed(1) + ' ' + Y(series[j][1]).toFixed(1) + ' '; } return s; }
+  var gap = pathOf(on);
+  for (var k = off.length - 1; k >= 0; k--){ gap += 'L' + X(off[k][0]).toFixed(1) + ' ' + Y(off[k][1]).toFixed(1) + ' '; }
+  gap += 'Z';
+  g += '<path class="gap" data-gap="1" d="' + gap + '"/>';
+  g += '<path class="fl-line-amber" data-line="off" d="' + pathOf(off) + '"/>';
+  g += '<path class="fl-line-mint" data-line="on" d="' + pathOf(on) + '"/>';
+  var onN = on[on.length - 1], offN = off[off.length - 1];
+  g += '<circle cx="' + X(onN[0]).toFixed(1) + '" cy="' + Y(onN[1]).toFixed(1) + '" r="4.2" class="dot-mint dot-ring"/>';
+  g += '<circle cx="' + X(offN[0]).toFixed(1) + '" cy="' + Y(offN[1]).toFixed(1) + '" r="4.2" class="dot-amber dot-ring"/>';
+  g += '<text x="' + (X(onN[0]) - 8).toFixed(1) + '" y="' + (Y(onN[1]) - 8).toFixed(1) + '" text-anchor="end" class="lab-mint">ON ' + esc(shortMoney(onN[1], cur)) + '</text>';
+  g += '<text x="' + (X(offN[0]) - 8).toFixed(1) + '" y="' + (Y(offN[1]) + 34).toFixed(1) + '" text-anchor="end" class="lab-amber">OFF ' + esc(shortMoney(offN[1], cur)) + '</text>';
+  if (a.drip.advantage > 0){
+    g += '<text x="' + (L + PW).toFixed(1) + '" y="' + (T - 12) + '" text-anchor="end" class="lab-mint">DRIP adds ' + esc(signedMoney(a.drip.advantage, cur)) + ' (' + esc(signedPct(a.drip.advantage_pct)) + ')</text>';
+  }
+  var tt = 'DRIP on versus DRIP off: after ' + N + ' years ' + money(a.drip.on_total, cur) + ' with reinvestment versus ' + money(a.drip.off_total, cur) + ' with cash dividends.';
+  return '<svg viewBox="0 0 720 292" role="img" aria-labelledby="drip-chart-title"><title id="drip-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   TABLE ROWS
+   ============================================================ */
+function planRows(a){
+  var inp = a.inputs, b = a.basis;
+  return [
+    ['Initial investment', mny(a, inp.initial), 'invested at year 0', ''],
+    ['Monthly contribution', mny(a, inp.monthly), mny(a, inp.monthly * 12) + ' per year, added at each year end', ''],
+    ['Years invested', String(inp.years), 'annual compounding periods', ''],
+    ['Price growth', fmtDec(inp.growth) + '% / yr', 'capital appreciation, excluding dividends', ''],
+    ['Dividend yield (year 1)', fmtDec(inp.yield_pct) + '% / yr', 'yield on price at the start', ''],
+    ['Dividend growth', fmtDec(inp.div_growth) + '% / yr', 'growth of the dividend per unit', ''],
+    ['Dividend tax', fmtDec(inp.tax) + '%', 'withheld from every dividend payment', ''],
+    ['Inflation', fmtDec(inp.inflation) + '% / yr', "used for real (today's money) values", ''],
+    ['Dividend reinvestment', inp.drip ? 'DRIP ON' : 'DRIP OFF', inp.drip ? 'net dividends buy more units each year' : 'net dividends kept as cash', 'grand'],
+    ['Value basis', b === 'real' ? "Real (today's money)" : 'Nominal', b === 'real' ? 'headline figure discounted at ' + fmtDec(inp.inflation) + '%' : 'headline figure in future money', '']
+  ];
+}
+function attribRows(a){
+  var s = a.summary, inp = a.inputs;
+  return [
+    ['Total contributed', mny(a, s.total_contrib), mny(a, inp.initial) + ' initial + ' + mny(a, inp.monthly * 12 * inp.years) + ' contributions', 'grand'],
+    ['Price growth (no dividends)', mny(a, s.price_growth), 'growth on contributions alone: ' + mny(a, s.nodiv_end) + ' without any dividend', ''],
+    [inp.drip ? 'Reinvested dividends & their growth' : 'Cash dividends (not reinvested)', mny(a, s.dividend_effect), inp.drip ? 'total value minus the no-dividend path' : 'sum of net dividends kept as cash', ''],
+    ['End value (nominal)', mny(a, s.end_total), 'contributed + price growth + dividend effect', 'hl'],
+    ['End value (real)', mny(a, s.end_real), 'discounted at ' + fmtDec(inp.inflation) + '% for ' + inp.years + ' yr', ''],
+    ['Total dividend tax paid', mny(a, s.total_tax), 'on ' + mny(a, s.total_gross_div) + ' of gross dividends', '']
+  ];
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){ $('calc-result-json').textContent = JSON.stringify(res); }
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+function setHtml(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+
+function matchesPreset(key){
+  var p = PRESETS[key];
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    if (Math.abs(numOr(state[k], 0) - p[k]) > 0.005) return false;
+  }
+  return true;
+}
+function activePresetKey(){
+  for (var i = 0; i < PRESET_KEYS.length; i++){ if (matchesPreset(PRESET_KEYS[i])) return PRESET_KEYS[i]; }
+  return null;
+}
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPreset(key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom plan — your own numbers. Pick a preset to load a realistic example.';
+}
+function updateLabels(){
+  var s = SYMBOL[state.currency];
+  setText('f-initial-label', 'Initial investment (' + s + ')');
+  setText('f-monthly-label', 'Monthly contribution (' + s + ')');
+}
+function syncToggles(){
+  $('drip-on').classList.toggle('active', !!state.drip);
+  $('drip-off').classList.toggle('active', !state.drip);
+  $('drip-on').setAttribute('aria-pressed', state.drip ? 'true' : 'false');
+  $('drip-off').setAttribute('aria-pressed', state.drip ? 'false' : 'true');
+  $('basis-nominal').classList.toggle('active', state.basis !== 'real');
+  $('basis-real').classList.toggle('active', state.basis === 'real');
+  $('basis-nominal').setAttribute('aria-pressed', state.basis !== 'real' ? 'true' : 'false');
+  $('basis-real').setAttribute('aria-pressed', state.basis === 'real' ? 'true' : 'false');
+  $('b-drip-on').classList.toggle('active', !!state.b.drip);
+  $('b-drip-off').classList.toggle('active', !state.b.drip);
+  $('b-drip-on').setAttribute('aria-pressed', state.b.drip ? 'true' : 'false');
+  $('b-drip-off').setAttribute('aria-pressed', state.b.drip ? 'false' : 'true');
+}
+function syncFields(){
+  $('f-initial').value = inpVal(state.initial);
+  $('f-monthly').value = inpVal(state.monthly);
+  $('f-years').value = String(state.years);
+  $('f-growth').value = inpVal(state.growth);
+  $('f-yield').value = inpVal(state.yield_pct);
+  $('f-div-growth').value = inpVal(state.div_growth);
+  $('f-tax').value = inpVal(state.tax);
+  $('f-inflation').value = inpVal(state.inflation);
+  $('b-initial').value = inpVal(state.b.initial);
+  $('b-monthly').value = inpVal(state.b.monthly);
+  $('b-years').value = String(state.b.years);
+  $('b-growth').value = inpVal(state.b.growth);
+  $('b-yield').value = inpVal(state.b.yield_pct);
+  $('b-div-growth').value = inpVal(state.b.div_growth);
+  $('b-tax').value = inpVal(state.b.tax);
+  $('b-inflation').value = inpVal(state.b.inflation);
+  $('currency-select').value = state.currency;
+  updateLabels();
+  syncToggles();
+  updatePresetChips();
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('initial' in s)) return false;
+    state = cloneState(EMPTY_STATE);
+    state.basis = BASES.indexOf(s.basis) >= 0 ? s.basis : 'nominal';
+    state.currency = CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD';
+    for (var n = 0; n < NUM_KEYS.length; n++){
+      var k = NUM_KEYS[n];
+      state[k] = (s[k] === undefined || s[k] === null) ? EMPTY_STATE[k] : numOr(s[k], EMPTY_STATE[k]);
+    }
+    state.drip = (s.drip === undefined || s.drip === null) ? true : !!s.drip;
+    var sb = s.b;
+    if (sb && typeof sb === 'object'){
+      for (var m = 0; m < NUM_KEYS.length; m++){
+        var bk = NUM_KEYS[m];
+        state.b[bk] = (sb[bk] === undefined || sb[bk] === null) ? EMPTY_STATE.b[bk] : numOr(sb[bk], EMPTY_STATE.b[bk]);
+      }
+      state.b.drip = (sb.drip === undefined || sb.drip === null) ? false : !!sb.drip;
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+function render(res){
+  var a = res, empty = a.empty, cur = a.currency;
+  var card = $('result-card');
+  card.className = 'result-card' + (empty ? ' none' : '');
+  var activeKey = activePresetKey();
+  var label = activeKey ? PRESETS[activeKey].label : 'Custom plan';
+  var badge = $('verdict-badge');
+  badge.textContent = empty ? 'Awaiting investment' : (label + ' · DRIP ' + (a.inputs.drip ? 'on' : 'off'));
+  badge.className = 'res-badge' + (empty ? ' none' : '');
+  setText('res-kicker', empty ? 'End value' : (a.basis === 'real' ? "End value · inflation-adjusted (today's money)" : 'End value · nominal (future ' + cur + ')'));
+  var big = $('res-big');
+  big.textContent = empty ? '—' : money(a.summary.display_value, cur);
+  big.className = 'res-big' + (empty ? '' : (a.summary.display_value > 0 ? ' pos' : ''));
+  setText('res-sub', resSubText(a));
+  var pb = $('panel-badge');
+  pb.textContent = empty ? 'Awaiting investment' : ('DRIP ' + (a.inputs.drip ? 'on' : 'off') + ' · ' + a.inputs.years + ' yr');
+  pb.className = 'badge' + (empty ? '' : ' good');
+
+  var s = a.summary, d = a.drip;
+  setText('stat-contrib', empty ? '—' : money(s.total_contrib, cur)); setText('stat-contrib-sub', contribSub(a));
+  setText('stat-div', empty ? '—' : money(s.total_net_div, cur)); setText('stat-div-sub', divSub(a));
+  setText('stat-port', empty ? '—' : money(s.end_portfolio, cur)); setText('stat-port-sub', portSub(a));
+  setText('stat-real', empty ? '—' : money(s.end_real, cur)); setText('stat-real-sub', realSub(a));
+  setText('stat-finaldiv', empty ? '—' : money(s.final_year_gross, cur)); setText('stat-finaldiv-sub', finalDivSub(a));
+  setText('stat-tax', empty ? '—' : money(s.total_tax, cur)); setText('stat-tax-sub', taxSub(a));
+
+  setText('pill-on', empty ? '—' : money(d.on_total, cur)); setText('pill-on-sub', onSub(a));
+  setText('pill-off', empty ? '—' : money(d.off_total, cur)); setText('pill-off-sub', offSub(a));
+  setText('pill-dripadv', empty ? '—' : signedMoney(d.advantage, cur)); setText('pill-dripadv-sub', advSub(a));
+  setText('pill-multiple', empty ? '—' : fmt2(s.return_multiple) + '×'); setText('pill-multiple-sub', multipleSub(a));
+  var pad = $('pill-dripadv');
+  pad.className = empty ? '' : (d.advantage > 0 ? 'pos' : '');
+
+  setText('pill-total', empty ? '—' : money(s.end_total, cur));
+  setText('pill-real', empty ? '—' : money(s.end_real, cur));
+  setText('pill-div', empty ? '—' : money(s.total_net_div, cur));
+  setText('pill-adv', empty ? '—' : signedMoney(d.advantage, cur));
+  var padv = $('pill-adv').parentNode;
+  padv.classList.toggle('pos', !empty && d.advantage > 0);
+
+  setText('invest-note', investNote(a));
+  setText('growth-note', growthNote(a));
+  setText('mech-note', mechNote(a));
+
+  /* charts */
+  setText('growth-sub', growthSub(a));
+  setText('divs-sub', divsSub(a));
+  setText('drip-sub', dripSub(a));
+  if (empty){
+    setHtml('chart-growth', '<div class="chart-empty">Enter an investment to see compound growth, price growth and reinvested dividends.</div>');
+    setHtml('chart-divs', '<div class="chart-empty">Enter an investment to see annual dividends and the tax on them.</div>');
+    setHtml('chart-drip', '<div class="chart-empty">Enter an investment to compare DRIP on versus DRIP off.</div>');
+  } else {
+    setHtml('chart-growth', svgGrowth(a));
+    setHtml('chart-divs', svgDivs(a));
+    setHtml('chart-drip', svgDrip(a));
+  }
+  setText('chart-growth-note', growthChartNote(a));
+  setText('chart-divs-note', divsChartNote(a));
+  setText('chart-drip-note', dripChartNote(a));
+
+  /* plan table */
+  setText('plan-sub', 'All figures in ' + cur);
+  if (empty){
+    setHtml('plan-body', '<tr><td class="tbl-empty" colspan="2">Enter an initial investment or monthly contribution to see your plan.</td></tr>');
+    setHtml('attrib-body', '<tr><td class="tbl-empty" colspan="2">Enter an investment to see how the end value is built.</td></tr>');
+  } else {
+    var prs = planRows(a), ph = '';
+    for (var i = 0; i < prs.length; i++){
+      ph += '<tr' + (prs[i][3] ? ' class="' + prs[i][3] + '"' : '') + ' data-row="' + esc(prs[i][0]) + '"><th scope="row">' + esc(prs[i][0]) + '<span class="note">' + esc(prs[i][2]) + '</span></th><td>' + esc(prs[i][1]) + '</td></tr>';
+    }
+    setHtml('plan-body', ph);
+    var ars = attribRows(a), ah = '';
+    for (var j = 0; j < ars.length; j++){
+      ah += '<tr' + (ars[j][3] ? ' class="' + ars[j][3] + '"' : '') + ' data-row="' + esc(ars[j][0]) + '"><th scope="row">' + esc(ars[j][0]) + '<span class="note">' + esc(ars[j][2]) + '</span></th><td>' + esc(ars[j][1]) + '</td></tr>';
+    }
+    setHtml('attrib-body', ah);
+  }
+  setText('attrib-sub', 'Attribution · ' + cur);
+  setText('attrib-note', attribNote(a));
+
+  /* DRIP on vs off table */
+  setText('drip-table-sub', 'Same plan · dividends reinvested vs cash');
+  if (empty){
+    setHtml('drip-body', '<tr><td class="tbl-empty" colspan="2">Enter an investment to compare DRIP on and off.</td></tr>');
+    setText('drip-table-note', 'Advantage = DRIP ON end value − DRIP OFF end value.');
+  } else {
+    var dr = [
+      ['DRIP ON · end value (nominal)', mny(a, d.on_total), 'net dividends reinvested each year', ''],
+      ['DRIP OFF · end value (nominal)', mny(a, d.off_total), 'net dividends kept as cash', ''],
+      ['DRIP advantage', signedMoney(d.advantage, cur), fmtPct(d.advantage_pct) + ' more than DRIP off', 'hl'],
+      ['DRIP ON · real value', mny(a, d.on_real), "today's money", ''],
+      ['DRIP OFF · real value', mny(a, d.off_real), "today's money", ''],
+      ['DRIP OFF · cash dividends', mny(a, d.off_cash), 'accumulated net dividends, earning nothing', '']
+    ];
+    var dh = '';
+    for (var z = 0; z < dr.length; z++){
+      dh += '<tr' + (dr[z][3] ? ' class="' + dr[z][3] + '"' : '') + ' data-row="' + esc(dr[z][0]) + '"><th scope="row">' + esc(dr[z][0]) + '<span class="note">' + esc(dr[z][2]) + '</span></th><td>' + esc(dr[z][1]) + '</td></tr>';
+    }
+    setHtml('drip-body', dh);
+    setText('drip-table-note', 'Advantage = DRIP ON end value − DRIP OFF end value: the extra growth from the units bought with net dividends.');
+  }
+
+  /* scenarios */
+  setText('scenario-sub', 'Both scenarios · ' + cur);
+  setText('scenario-meta', scenarioMeta(a));
+  if (empty){
+    setHtml('scenario-body', '<tr><td class="tbl-empty" colspan="14">Enter an investment in Scenario A to compare two plans.</td></tr>');
+  } else {
+    var c = a.compare, rowsHtml = '';
+    function scnCells(tag, name, inp, sum, vsText, vsCls){
+      var h = '<tr data-scn="' + tag + '">' +
+        '<td class="name"><span class="scn-tag">' + tag.toUpperCase() + '</span> ' + esc(name) + '</td>' +
+        '<td class="num">' + esc(money(inp.initial, cur)) + '</td>' +
+        '<td class="num">' + esc(money(inp.monthly, cur)) + '</td>' +
+        '<td class="num">' + esc(String(inp.years)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp.growth)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp.yield_pct)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp.div_growth)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp.tax)) + '</td>' +
+        '<td>' + (inp.drip ? 'ON' : 'OFF') + '</td>' +
+        '<td class="num">' + esc(money(sum.total_contrib, cur)) + '</td>' +
+        '<td class="num">' + esc(money(sum.end_total, cur)) + '</td>' +
+        '<td class="num">' + esc(money(sum.end_real, cur)) + '</td>' +
+        '<td class="num">' + esc(money(sum.total_net_div, cur)) + '</td>' +
+        '<td class="num' + (vsCls ? ' ' + vsCls : '') + ' scn-vs">' + esc(vsText) + '</td></tr>';
+      return h;
+    }
+    rowsHtml += scnCells('a', 'Current plan', a.inputs, a.summary, '—', '');
+    if (c.b !== null){
+      var vs = c.vs_a, vp = c.vs_a_pct;
+      var vsText = signedMoney(vs, cur) + ' (' + signedPct(vp) + ')';
+      var vsCls = vs > 0 ? 'signed-pos' : (vs < 0 ? 'signed-neg' : '');
+      rowsHtml += scnCells('b', 'Scenario B', c.b_inputs, c.b, vsText, vsCls);
+    } else {
+      var bi = c.b_inputs;
+      rowsHtml += '<tr data-scn="b"><td class="name"><span class="scn-tag">B</span> Scenario B</td>' +
+        '<td class="num">' + esc(money(bi.initial, cur)) + '</td><td class="num">' + esc(money(bi.monthly, cur)) + '</td><td class="num">' + esc(String(bi.years)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(bi.growth)) + '</td><td class="num">' + esc(fmtDec(bi.yield_pct)) + '</td><td class="num">' + esc(fmtDec(bi.div_growth)) + '</td><td class="num">' + esc(fmtDec(bi.tax)) + '</td>' +
+        '<td>' + (bi.drip ? 'ON' : 'OFF') + '</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num scn-vs">—</td></tr>';
+    }
+    setHtml('scenario-body', rowsHtml);
+  }
+
+  /* year table */
+  setText('year-sub', 'DRIP ' + (a.inputs.drip ? 'on' : 'off') + ' · ' + cur + ' · ' + a.inputs.years + ' rows');
+  setText('year-meta', yearMeta(a));
+  if (empty){
+    setHtml('year-body', '<tr><td class="tbl-empty" colspan="9">Enter an initial investment or monthly contribution to see the year-by-year breakdown.</td></tr>');
+  } else {
+    var yh = '';
+    for (var y = 0; y < a.rows.length; y++){
+      var r = a.rows[y];
+      yh += '<tr data-year="' + r.year + '"' + (y === a.rows.length - 1 ? ' class="hl"' : '') + '>' +
+        '<td class="name">Year ' + r.year + '</td>' +
+        '<td class="num">' + esc(money(r.cum_contrib, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.gross_div, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.tax, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.net_div, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.portfolio, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.cash, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.total, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.real, cur)) + '</td></tr>';
+    }
+    setHtml('year-body', yh);
+  }
+}
+
+function recalc(){
+  var res = analyze(state);
+  last = res;
+  updateJson(res);
+  render(res);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+var MAIN_BINDINGS = [
+  ['f-initial', 'initial'], ['f-monthly', 'monthly'], ['f-years', 'years'], ['f-growth', 'growth'],
+  ['f-yield', 'yield_pct'], ['f-div-growth', 'div_growth'], ['f-tax', 'tax'], ['f-inflation', 'inflation']
+];
+function readField(el, key){
+  var raw = numOr(el.value, 0);
+  if (key === 'years') return clamp(Math.floor(raw + 0.5), 0, 50);
+  var lim = LIMITS[key];
+  return clamp(raw, lim[0], lim[1]);
+}
+for (var bi = 0; bi < MAIN_BINDINGS.length; bi++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(MAIN_BINDINGS[bi]);
+}
+var B_BINDINGS = [
+  ['b-initial', 'initial'], ['b-monthly', 'monthly'], ['b-years', 'years'], ['b-growth', 'growth'],
+  ['b-yield', 'yield_pct'], ['b-div-growth', 'div_growth'], ['b-tax', 'tax'], ['b-inflation', 'inflation']
+];
+for (var ci = 0; ci < B_BINDINGS.length; ci++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state.b[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(B_BINDINGS[ci]);
+}
+
+$('drip-on').addEventListener('click', function(){ state.drip = true; syncToggles(); recalc(); });
+$('drip-off').addEventListener('click', function(){ state.drip = false; syncToggles(); recalc(); });
+$('basis-nominal').addEventListener('click', function(){ state.basis = 'nominal'; syncToggles(); recalc(); });
+$('basis-real').addEventListener('click', function(){ state.basis = 'real'; syncToggles(); recalc(); });
+$('b-drip-on').addEventListener('click', function(){ state.b.drip = true; syncToggles(); recalc(); });
+$('b-drip-off').addEventListener('click', function(){ state.b.drip = false; syncToggles(); recalc(); });
+
+function applyPreset(key){
+  if (!PRESETS.hasOwnProperty(key)) return;
+  var currency = state.currency, basis = state.basis;
+  state = cloneState(presetState(key));
+  state.currency = currency;
+  state.basis = basis;
+  syncFields();
+  recalc();
+}
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var qi = 0; qi < presetEls.length; qi++){
+  presetEls[qi].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+}
+$('load-demo').addEventListener('click', function(){ applyPreset('sp500'); });
+$('reset-all').addEventListener('click', function(){
+  var currency = state.currency, basis = state.basis;
+  state = cloneState(EMPTY_STATE);
+  state.currency = currency;
+  state.basis = basis;
+  syncFields();
+  recalc();
+});
+$('b-copy-a').addEventListener('click', function(){
+  for (var i = 0; i < NUM_KEYS.length; i++){ state.b[NUM_KEYS[i]] = state[NUM_KEYS[i]]; }
+  state.b.drip = state.drip;
+  syncFields();
+  recalc();
+});
+$('currency-select').addEventListener('change', function(){
+  var nc = $('currency-select').value;
+  if (CURRENCIES.indexOf(nc) < 0) return;
+  state.currency = nc;
+  updateLabels();
+  recalc();
+});
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined) return '';
+  return Number(x).toFixed(DECIMALS[cur]);
+}
+function pctCsv(x){ return x === null || x === undefined ? '' : rnd(x, 2).toFixed(2); }
+function buildCsv(){
+  var a = last, inp = a.inputs, cur = inp.currency, s = a.summary, d = a.drip;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['COMPOUND INTEREST & DIVIDEND REINVESTMENT (DRIP) CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Currency', cur]);
+  row(['Value basis', inp.basis]);
+  row([]);
+  row(['INPUTS']);
+  row(['Initial investment', csvNum(inp.initial, cur)]);
+  row(['Monthly contribution', csvNum(inp.monthly, cur)]);
+  row(['Years invested', String(inp.years)]);
+  row(['Price growth (%)', pctCsv(inp.growth)]);
+  row(['Dividend yield (%)', pctCsv(inp.yield_pct)]);
+  row(['Dividend growth (%)', pctCsv(inp.div_growth)]);
+  row(['Dividend tax (%)', pctCsv(inp.tax)]);
+  row(['Inflation (%)', pctCsv(inp.inflation)]);
+  row(['DRIP', inp.drip ? 'ON' : 'OFF']);
+  row([]);
+  row(['SUMMARY']);
+  row(['Total contributed', csvNum(s.total_contrib, cur)]);
+  row(['Total dividends (gross)', csvNum(s.total_gross_div, cur)]);
+  row(['Dividend tax', csvNum(s.total_tax, cur)]);
+  row(['Net dividends', csvNum(s.total_net_div, cur)]);
+  row(['End portfolio value', csvNum(s.end_portfolio, cur)]);
+  row(['Cash dividends', csvNum(s.end_cash, cur)]);
+  row(['End value (nominal)', csvNum(s.end_total, cur)]);
+  row(['End value (real)', csvNum(s.end_real, cur)]);
+  row(['Final-year gross dividends', csvNum(s.final_year_gross, cur)]);
+  row(['Yield on cost (%)', pctCsv(s.yield_on_cost)]);
+  row(['Return multiple', fmtDec(s.return_multiple)]);
+  row([]);
+  row(['DRIP COMPARISON', 'End value (nominal)', 'End value (real)']);
+  row(['DRIP ON', csvNum(d.on_total, cur), csvNum(d.on_real, cur)]);
+  row(['DRIP OFF', csvNum(d.off_total, cur), csvNum(d.off_real, cur)]);
+  row(['DRIP advantage', csvNum(d.advantage, cur), csvNum(d.advantage_display, cur)]);
+  row(['DRIP advantage (%)', pctCsv(d.advantage_pct)]);
+  row([]);
+  row(['GROWTH ATTRIBUTION', 'Amount', 'Note']);
+  row(['Total contributed', csvNum(s.total_contrib, cur), '']);
+  row(['Price growth (no dividends)', csvNum(s.price_growth, cur), 'value without dividends ' + csvNum(s.nodiv_end, cur)]);
+  row(['Dividend effect', csvNum(s.dividend_effect, cur), inp.drip ? 'net dividends reinvested' : 'net dividends as cash']);
+  row(['End value (nominal)', csvNum(s.end_total, cur), '']);
+  row([]);
+  row(['YEARLY BREAKDOWN', 'Contributed (cum.)', 'Gross dividends', 'Dividend tax', 'Net dividends', 'Portfolio value', 'Cash dividends', 'Total value', 'Real value']);
+  for (var i = 0; i < a.rows.length; i++){
+    var r = a.rows[i];
+    row([String(r.year), csvNum(r.cum_contrib, cur), csvNum(r.gross_div, cur), csvNum(r.tax, cur), csvNum(r.net_div, cur), csvNum(r.portfolio, cur), csvNum(r.cash, cur), csvNum(r.total, cur), csvNum(r.real, cur)]);
+  }
+  row([]);
+  row(['SCENARIOS', 'Initial', 'Monthly', 'Years', 'Growth %', 'Yield %', 'Div growth %', 'Tax %', 'DRIP', 'Contributed', 'End value (nominal)', 'Real value', 'Net dividends', 'Dividend tax', 'vs A']);
+  row(['Scenario A', csvNum(inp.initial, cur), csvNum(inp.monthly, cur), String(inp.years), fmtDec(inp.growth), fmtDec(inp.yield_pct), fmtDec(inp.div_growth), fmtDec(inp.tax), inp.drip ? 'ON' : 'OFF',
+    csvNum(s.total_contrib, cur), csvNum(s.end_total, cur), csvNum(s.end_real, cur), csvNum(s.total_net_div, cur), csvNum(s.total_tax, cur), '0.00']);
+  var c = a.compare;
+  if (c && c.b !== null){
+    var bi = c.b_inputs, bs = c.b;
+    row(['Scenario B', csvNum(bi.initial, cur), csvNum(bi.monthly, cur), String(bi.years), fmtDec(bi.growth), fmtDec(bi.yield_pct), fmtDec(bi.div_growth), fmtDec(bi.tax), bi.drip ? 'ON' : 'OFF',
+      csvNum(bs.total_contrib, cur), csvNum(bs.end_total, cur), csvNum(bs.end_real, cur), csvNum(bs.total_net_div, cur), csvNum(bs.total_tax, cur), csvNum(c.vs_a, cur)]);
+  } else {
+    row(['Scenario B', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
+  }
+  row([]);
+  row(['NOTE: Simplified projection for planning only — not financial, investment or tax advice.']);
+  return lines.join('\r\n') + '\r\n';
+}
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'compound-drip-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   THEME (dark / light)
+   ============================================================ */
+function applyTheme(t){
+  theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn){
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){
+  try {
+    var t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') theme = t;
+  } catch (e) { /* storage unavailable */ }
+}
+function saveTheme(){
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+}
+$('theme-toggle').addEventListener('click', function(){
+  applyTheme(theme === 'light' ? 'dark' : 'light');
+  saveTheme();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  loadTheme();
+  applyTheme(theme);
+  if (!loadSaved()){
+    state = cloneState(presetState('sp500'));
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>

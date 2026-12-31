@@ -1,112 +1,1270 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Financial &amp; SaaS Calculators — Edgenius</title>
-<meta name="description" content="Six free, no-signup financial and SaaS calculators: debt payoff, mortgage &amp; closing costs, FIRE &amp; compound interest, freelance rate, SaaS runway, and ecommerce ROAS. Everything runs offline in your browser.">
+<title>FinCraft Tools — 9 Free Personal Finance &amp; Business Calculators (No Signup)</title>
+<meta name="description" content="Nine free calculators for debt payoff, mortgage, FIRE, freelance rates, SaaS runway, e-commerce ROAS, take-home pay, dividend reinvesting and rental property. No signup — every calculation runs in your browser.">
+<meta name="keywords" content="free financial calculators, personal finance calculator, debt snowball calculator, mortgage calculator, FIRE calculator, freelance rate calculator, SaaS runway calculator, ROAS calculator, take-home pay calculator, dividend reinvestment calculator, rental property calculator, cap rate calculator, no signup calculator">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#24425C">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
 <link rel="canonical" href="https://olaforjesus.github.io/edgenius/">
+
+<!-- Open Graph / social sharing -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Edgenius Free Tools">
+<meta property="og:site_name" content="FinCraft Tools">
 <meta property="og:url" content="https://olaforjesus.github.io/edgenius/">
-<meta property="og:title" content="Free Financial &amp; SaaS Calculators — Edgenius">
-<meta property="og:description" content="Six free, no-signup calculators for debt, mortgages, FIRE, freelance rates, SaaS runway and ecommerce ROAS.">
+<meta property="og:title" content="FinCraft Tools — 9 Free Personal Finance &amp; Business Calculators">
+<meta property="og:description" content="Debt payoff, mortgage, FIRE, freelance rates, SaaS runway, e-commerce ROAS, take-home pay, DRIP and rental property calculators — free, private, no signup. Every result shows the math.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FinCraft Tools — nine free personal finance and business calculators">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Free Financial &amp; SaaS Calculators — Edgenius">
-<meta name="twitter:description" content="Six free, no-signup calculators for debt, mortgages, FIRE, freelance rates, SaaS runway and ecommerce ROAS.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324425C'/%3E%3Ccircle cx='21' cy='45' r='14' fill='%23C08A3E'/%3E%3Ccircle cx='38' cy='31' r='8.5' fill='%23FAF6EF'/%3E%3Ccircle cx='47' cy='18' r='5' fill='%23C08A3E'/%3E%3C/svg%3E">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FinCraft Tools — 9 Free Personal Finance &amp; Business Calculators">
+<meta name="twitter:description" content="Nine focused calculators that show the math: debt payoff, mortgage, FIRE, freelance rates, SaaS runway, e-commerce ROAS, take-home pay, DRIP and rental property.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="FinCraft Tools — 9 free calculators">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Crect x='14' y='36' width='9' height='15' rx='2' fill='%235B9DFF'/%3E%3Crect x='27.5' y='27' width='9' height='24' rx='2' fill='%23F5B94A'/%3E%3Crect x='41' y='17' width='9' height='34' rx='2' fill='%233DDC97'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  After AdSense approves this site, add the site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then paste an ad unit inside any of the "ADSENSE SLOT" comments below (search for "ADSENSE SLOT").
+  The publisher ID placeholder ca-pub-XXXXXXXXXXXXXXXX / pub-XXXXXXXXXXXXXXXX is in ads.txt.
+  AdSense also requires public Privacy Policy, About, Contact and Terms pages — all included.
+-->
+
+<!-- Structured data: WebSite -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "FinCraft Tools",
+  "alternateName": "FinCraft",
+  "url": "https://olaforjesus.github.io/edgenius/",
+  "description": "Nine free personal finance and business calculators that run entirely in the browser: debt payoff, mortgage, FIRE, freelance rates, SaaS runway, e-commerce ROAS, take-home pay, dividend reinvesting and rental property.",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools",
+    "url": "https://olaforjesus.github.io/edgenius/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://olaforjesus.github.io/edgenius/?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- Structured data: CollectionPage + ItemList of the 9 calculators -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://olaforjesus.github.io/edgenius/#collection",
+  "name": "FinCraft Tools — Free Personal Finance & Business Calculators",
+  "url": "https://olaforjesus.github.io/edgenius/",
+  "description": "A collection of nine free browser-based calculators for debt payoff, mortgages, FIRE, freelance rates, SaaS runway, e-commerce unit economics, take-home pay, dividend reinvesting and rental property analysis.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "FinCraft Tools",
+    "url": "https://olaforjesus.github.io/edgenius/"
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": 9,
+    "itemListOrder": "https://schema.org/ItemListOrderAscending",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Debt Snowball vs Avalanche Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/debt-payoff/",
+          "description": "Which payoff order clears my debts sooner — snowball or avalanche — and how much interest does each method save?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Mortgage & Closing Cost Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/mortgage-calculator/",
+          "description": "What will my monthly housing payment really be — P&I, taxes, insurance, PMI and HOA — and how much cash do I need at closing?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Compound Interest & FIRE Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/fire-calculator/",
+          "description": "What is my FIRE number, and when do Coast FIRE, Lean FIRE and Full FIRE arrive?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Freelance Rate Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/freelance-rate-calculator/",
+          "description": "What hourly rate should I charge so my take-home pay, taxes and business costs are actually covered?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "WebApplication",
+          "name": "SaaS Runway Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/saas-runway-calculator/",
+          "description": "How many months of runway do I have, and what MRR do I need to break even before the cash runs out?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Ecommerce Profit Margin & Break-Even ROAS Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/ecommerce-roas-calculator/",
+          "description": "What is my profit per order, my break-even ROAS and the most I can pay to acquire a customer?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Take-Home Pay & Salary-to-Hourly Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/take-home-pay-calculator/",
+          "description": "What do I actually take home after tax — and what is my salary really worth per hour?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Compound Interest & Dividend Reinvestment (DRIP) Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/compound-dividend-calculator/",
+          "description": "How much do dividend reinvestment, dividend tax and inflation change what my portfolio is worth at the end?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 9,
+        "item": {
+          "@type": "WebApplication",
+          "name": "Rental Property & Cap Rate Calculator",
+          "url": "https://olaforjesus.github.io/edgenius/tools/rental-property-calculator/",
+          "description": "Does this rental property cash-flow — and what are its cap rate, cash-on-cash return and DSCR?",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "Any web browser",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        }
+      }
+    ]
+  }
+}
+</script>
+
+<!-- Structured data: FAQPage (matches the visible FAQ word for word) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are all nine calculators free, and do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every calculator on FinCraft Tools is free to use without a signup, email address or account. There is no paywall and no daily limit — open a calculator, enter your numbers and get the result. Optional paid spreadsheet workbooks are available on Gumroad, but the web calculators are complete on their own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my numbers get sent to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations run with JavaScript inside your browser. Your inputs and settings are saved only in your browser's localStorage so you can come back to them later, and clearing your browser data erases them. Nothing you type into a calculator is uploaded to us or anyone else. Like most sites that show ads, Google AdSense may set advertising cookies on the site — see the Privacy Policy for details — but your calculator inputs are never part of that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculators use standard closed-form finance formulas (such as the amortization formula for a mortgage) or deterministic month-by-month simulations. Each one was tested against hand-calculated examples before launch, and its default preset is checked again on every release. Results are still educational estimates: real rates, fees, tax rules and market returns vary, so treat the output as a planning guide rather than a guarantee."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use the debt snowball or the debt avalanche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are built into the debt payoff calculator. The avalanche targets the highest interest rate first and usually minimizes total interest; the snowball targets the smallest balance first and can keep you motivated with quick wins. Enter your debts once and the calculator shows the debt-free date and total interest for each method side by side, so you can see how much the avalanche actually saves you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which costs do the mortgage and rental property calculators include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The mortgage calculator includes principal and interest, property tax, homeowners insurance, PMI (when the down payment is under 20%), HOA dues, closing costs, cash to close and optional extra principal payments. The rental property calculator includes vacancy, taxes, insurance, HOA, maintenance, property management, mortgage amortization, cap rate, cash-on-cash return, DSCR, the 1% rule and GRM, plus a 10–40 year projection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the take-home pay and tax estimates right for my country?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The take-home pay calculator has quick presets for the United States, the United Kingdom and South Korea, plus a custom effective-rate mode for freelancers and other countries. The presets use indicative 2025/2026 tax parameters with simplified assumptions such as a single filer and the standard deduction. They are good for comparing offers and estimating a paycheck, but they are not tax advice — check the official tables or a tax professional before you rely on a number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I save, export or compare my results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every calculator saves your inputs in your browser automatically. Most also export a UTF-8 CSV of the schedule or projection, and several offer print-friendly output and a Scenario A vs B (or Property A vs B, or job offer) comparison. Nothing is uploaded; exports are generated on your own device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is FinCraft Tools funded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free calculators are supported by advertising (Google AdSense) and by optional paid spreadsheet workbooks sold through Gumroad. Ads and paid bundles never change the numbers a calculator shows — the math is the same for everyone, and every tool works fully without buying anything."
+      }
+    }
+  ]
+}
+</script>
+
 <style>
-:root{--navy:#24425C;--gold:#C08A3E;--cream:#FAF6EF;--ink:#1B2A38;--muted:#5C6B79;--line:#E4DCCF;--card:#FFFFFF}
+/* ============================================================
+   FinCraft Tools — hub design tokens (dark default / light toggle)
+   ============================================================ */
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-d:#062A1E; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-b:rgba(91,157,255,.3);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32);
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32);
+  --violet:#A78BFA; --violet-l:rgba(167,139,250,.12); --violet-b:rgba(167,139,250,.32);
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --glass:rgba(10,17,30,.86);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-d:#FFFFFF; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34);
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3);
+  --violet:#6D4AE0; --violet-l:rgba(109,74,224,.09); --violet-b:rgba(109,74,224,.3);
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 18px 34px -22px rgba(15,31,53,.28);
+  --glass:rgba(243,246,250,.88);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{background:var(--navy);color:#fff;padding:44px 0 40px}
-header .eyebrow{color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
-header h1{font-size:2rem;line-height:1.2;margin:0 0 12px}
-header p{margin:0;max-width:640px;color:#D9E2EA;font-size:1.02rem}
-main{padding:36px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
-.card:hover,.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(36,66,92,.12);border-color:var(--gold);outline:none}
-.card .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
-.card h2{font-size:1.08rem;margin:0 0 8px;color:var(--navy)}
-.card p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-.card .go{font-size:.88rem;font-weight:700;color:var(--navy)}
-.card .go::after{content:" →"}
-.store{margin:34px 0 8px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.store h2{font-size:1.05rem;margin:0 0 4px;color:var(--navy)}
-.store p{margin:0;color:var(--muted);font-size:.93rem}
-.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;padding:11px 18px;border-radius:10px;white-space:nowrap}
-.btn:hover,.btn:focus-visible{background:#1A3247;outline:none}
-footer{padding:26px 0 40px;color:var(--muted);font-size:.85rem}
-footer p{margin:0 0 4px}
-@media (max-width:520px){header h1{font-size:1.55rem}.store{padding:18px}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);
+  background-repeat:no-repeat;
+  color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+}
+button,input{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);margin:0}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--mint);color:var(--mint-d);font-weight:800;padding:9px 14px;border-radius:0 0 10px 0;z-index:100;text-decoration:none}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto;min-width:0}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px;white-space:nowrap}
+.site-nav{display:flex;align-items:center;gap:18px;margin-left:auto}
+.site-nav a{color:var(--muted);font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--ink)}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#1A1200;text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{filter:brightness(1.06)}
+@media (max-width:1020px){.site-nav{display:none}}
+@media (max-width:660px){.brand-kicker{display:none}.hdr-cta{display:none}.hdr{height:56px;gap:10px}.theme-btn{margin-left:auto}}
+
+/* ---------- hero ---------- */
+.hero{padding:46px 0 22px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 10px}
+.hero h1{font-size:clamp(33px,5.2vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:800;max-width:960px;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+.hero .lead{font-size:clamp(14.5px,1.45vw,17.5px);line-height:1.58;color:var(--ink2);max-width:780px;margin:0 0 16px}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip svg{flex:0 0 auto}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:11px;padding:11px 17px;font-weight:800;font-size:13.5px;text-decoration:none;cursor:pointer;line-height:1.2;white-space:nowrap}
+.btn.primary{background:var(--mint);color:var(--mint-d)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--surface);border-color:var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--mint)}
+.btn.amber{background:var(--amber);color:#1A1200}
+.btn.amber:hover{filter:brightness(1.06)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:820px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 14px 10px;min-width:0}
+.stat .v{font-size:24px;font-weight:800;color:var(--ink);line-height:1.05;letter-spacing:-.02em}
+.stat .v em{font-style:normal;color:var(--mint)}
+.stat .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-top:4px;line-height:1.4}
+@media (max-width:620px){.hero{padding:30px 0 16px}.hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.btn{padding:10px 14px;font-size:13px}}
+
+/* ---------- bundle / store CTA band ---------- */
+.bundle{padding:8px 0 6px}
+.bundle-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 24px;align-items:center;background:linear-gradient(135deg,var(--amber-l),transparent 55%),var(--surface);border:1px solid var(--amber-b);border-radius:22px;padding:20px 22px}
+.bundle .kicker{color:var(--amber);margin-bottom:6px}
+.bundle h2{font-size:clamp(19px,2.1vw,25px);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:0 0 7px}
+.bundle p.bd{font-size:13px;line-height:1.6;color:var(--ink2);margin:0;max-width:720px}
+.bundle p.bd b{color:var(--ink)}
+.bundle .bc{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.bundle .fine-mini{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:700}
+@media (max-width:820px){.bundle-in{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- recently used ---------- */
+#recent{padding:14px 0 0}
+.recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:9px}
+.recent-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.recent-clear{background:transparent;border:1px solid var(--line2);color:var(--muted);font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;cursor:pointer}
+.recent-clear:hover{border-color:var(--mint);color:var(--ink)}
+.recent-list{display:flex;flex-wrap:wrap;gap:8px}
+.recent-chip{display:inline-flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.recent-chip span{font-family:var(--mono);font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.recent-chip strong{font-size:12.5px;color:var(--ink);font-weight:700;line-height:1.3}
+.recent-chip:hover{border-color:var(--mint)}
+
+/* ---------- sections ---------- */
+.section{padding:40px 0 6px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 18px;margin-bottom:4px}
+.sec-title{font-size:clamp(25px,2.8vw,34px);line-height:1.08;letter-spacing:-.028em;font-weight:800}
+.sec-sub{font-size:13.5px;line-height:1.62;color:var(--muted);max-width:780px;margin:10px 0 18px}
+.sec-sub b{color:var(--ink2)}
+.result-count{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:0 0 4px;white-space:nowrap}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:16px 0 16px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;min-width:0}
+.filter{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);color:var(--ink2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.filter .cnt{font-family:var(--mono);font-size:9.5px;color:var(--dim);font-weight:700}
+.filter:hover{border-color:var(--mint);color:var(--ink)}
+.filter.is-active{background:var(--mint);border-color:var(--mint);color:var(--mint-d)}
+.filter.is-active .cnt{color:var(--mint-d);opacity:.75}
+.searchbox{position:relative;flex:1 1 250px;max-width:360px;min-width:0}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.searchbox input{width:100%;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 64px 9px 35px;font-size:13px;font-weight:600}
+.searchbox input::placeholder{color:var(--dim);font-weight:400}
+.searchbox input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--mint-l)}
+.search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--surface2);color:var(--muted);font-size:11px;font-weight:700;border-radius:8px;padding:5px 8px;cursor:pointer}
+.search-clear:hover{color:var(--ink)}
+@media (max-width:620px){.searchbox{max-width:none;flex-basis:100%}}
+
+/* ---------- tool cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool-card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 14px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.tool-card:hover{border-color:var(--mint-b);transform:translateY(-2px);box-shadow:var(--shadow)}
+.tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cat-badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
+.cat-debt{background:var(--coral-l);color:var(--coral);border-color:var(--coral-b)}
+.cat-invest{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cat-business{background:var(--blue-l);color:var(--blue);border-color:var(--blue-b)}
+.cat-realestate{background:var(--amber-l);color:var(--amber);border-color:var(--amber-b)}
+.cat-income{background:var(--violet-l);color:var(--violet);border-color:var(--violet-b)}
+.tc-time{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-weight:700;white-space:nowrap}
+.tc-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--line2);color:var(--mint);margin-bottom:11px}
+.tc-icon svg{display:block}
+.tool-card h3{font-size:17px;line-height:1.22;letter-spacing:-.015em;font-weight:800;margin:0 0 7px}
+.tool-card h3 a{color:var(--ink);text-decoration:none}
+.tool-card h3 a:hover{color:var(--mint)}
+.tc-q{font-size:12.5px;line-height:1.52;color:var(--ink2);margin:0 0 12px}
+.tc-q b{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:3px}
+.tc-metrics{margin:0 0 13px;padding:10px 0 0;border-top:1px dashed var(--line2);font-size:12px}
+.tc-metrics div{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.tc-metrics dt{font-family:var(--mono);font-size:8px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);font-weight:700;white-space:nowrap;flex:0 0 auto}
+.tc-metrics dd{margin:0;color:var(--ink);font-weight:700;font-size:11.5px;line-height:1.45;text-align:right;min-width:0}
+.tc-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--mint);text-decoration:none}
+.tc-link:hover{text-decoration:underline;text-underline-offset:3px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1px dashed var(--line2);border-radius:var(--radius);padding:34px 20px;color:var(--muted);margin-top:2px}
+.empty strong{color:var(--ink);font-size:16px}
+.empty p{margin:0;font-size:13px;max-width:520px}
+@media (max-width:1040px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- formula index ---------- */
+.formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.formula-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 13px}
+.fc-head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.fc-num{font-family:var(--mono);font-size:10px;font-weight:800;color:var(--mint);background:var(--mint-l);border:1px solid var(--mint-b);border-radius:7px;padding:2px 6px;line-height:1.25;flex:0 0 auto}
+.fc-head h3{font-size:15px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.fc-eq{font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin:0 0 9px;overflow-wrap:anywhere;white-space:pre-wrap}
+.fc-eq b{color:var(--mint);font-weight:700}
+.formula-card p.fc-note{font-size:12.5px;line-height:1.58;color:var(--ink2);margin:0 0 9px}
+.fc-link{font-size:12px;font-weight:800;color:var(--mint);text-decoration:none}
+.fc-link:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:820px){.formula-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- methodology ---------- */
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.method-item{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px 13px}
+.method-item h3{font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3;margin:0 0 6px}
+.method-item p{font-size:12.5px;line-height:1.62;color:var(--ink2);margin:0 0 7px}
+.method-item p:last-child{margin-bottom:0}
+.method-item ul{margin:0;padding:0 0 0 18px;font-size:12.5px;line-height:1.62;color:var(--ink2)}
+.method-item li{margin:0 0 4px}
+.method-item code{font-family:var(--mono);font-size:11px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--ink)}
+.reviewed{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:14px 0 0}
+@media (max-width:820px){.method{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:900px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 8px;overflow:hidden}
+.faq-item summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;line-height:1.4}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font-family:var(--mono);font-size:19px;color:var(--mint);font-weight:700;line-height:1;flex:0 0 auto}
+.faq-item[open] summary::after{content:"−"}
+.faq-item summary:hover{color:var(--mint)}
+.faq-a{padding:0 16px 15px;font-size:13px;line-height:1.66;color:var(--ink2);margin:0;max-width:820px}
+
+/* ---------- footer ---------- */
+.footer{margin-top:48px;border-top:1px solid var(--line);padding:26px 0 30px;background:var(--bg2)}
+.foot-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.7fr);gap:22px 28px;margin-bottom:16px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 5px}
+.foot-tag{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 10px;max-width:380px}
+.foot-h{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:0 0 8px}
+.foot-links{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600}
+.foot-links a{color:var(--ink2);text-decoration:none}
+.foot-links a:hover{color:var(--mint)}
+.foot-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.foot-ads{font-size:11.5px;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px;margin:0 0 8px}
+.fine{font-size:11.5px;line-height:1.6;color:var(--dim);margin:0}
+@media (max-width:900px){.foot-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-top > div:first-child{grid-column:1 / -1}}
+@media (max-width:560px){.foot-top{grid-template-columns:minmax(0,1fr)}.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Edgenius Free Tools</p>
-    <h1>Free Financial &amp; SaaS Calculators</h1>
-    <p>Six straightforward calculators that run entirely in your browser. No signup, no accounts, no tracking scripts — your numbers stay on your device.</p>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="brand" href="./" aria-label="FinCraft Tools — home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><rect x="8.5" y="22.5" width="5.5" height="9.5" rx="1.4" fill="#5B9DFF"/><rect x="17.2" y="16.5" width="5.5" height="15.5" rx="1.4" fill="#F5B94A"/><rect x="26" y="9.5" width="5.5" height="22.5" rx="1.4" fill="#3DDC97"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free finance &amp; business calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculators">Calculators</a>
+      <a href="#formulas">Formula index</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#faq">FAQ</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Pro bundles</a>
   </div>
 </header>
-<main class="wrap">
-  <div class="grid">
-    <a class="card" href="debt-payoff-calculator/">
-      <span class="tag">Personal Finance</span>
-      <h2>Debt Snowball vs Avalanche Calculator</h2>
-      <p>Compare payoff strategies side by side: payoff dates, total interest, savings, a month-by-month schedule and CSV export.</p>
-      <span class="go">Open calculator</span>
-    </a>
-    <a class="card" href="mortgage-cost-calculator/">
-      <span class="tag">Home Buying</span>
-      <h2>Mortgage &amp; Closing Cost Calculator</h2>
-      <p>Estimate principal &amp; interest, property tax, insurance, PMI, HOA and closing costs, plus what extra monthly payments save.</p>
-      <span class="go">Open calculator</span>
-    </a>
-    <a class="card" href="fire-calculator/">
-      <span class="tag">Investing</span>
-      <h2>Compound Interest &amp; FIRE Calculator</h2>
-      <p>Find your FIRE number, Coast, Lean and Full FIRE dates, with a principal vs growth chart and yearly table.</p>
-      <span class="go">Open calculator</span>
-    </a>
-    <a class="card" href="freelance-rate-calculator/">
-      <span class="tag">Freelancing</span>
-      <h2>Freelance Rate Calculator</h2>
-      <p>Turn your income goal, taxes and billable hours into a minimum hourly rate, day rate, retainer and project quote.</p>
-      <span class="go">Open calculator</span>
-    </a>
-    <a class="card" href="saas-runway-calculator/">
-      <span class="tag">SaaS</span>
-      <h2>SaaS Runway Calculator</h2>
-      <p>Enter cash, MRR, growth, churn and costs to see burn rate, runway date, break-even MRR, LTV:CAC and a 24-month projection.</p>
-      <span class="go">Open calculator</span>
-    </a>
-    <a class="card" href="ecommerce-roas-calculator/">
-      <span class="tag">Ecommerce</span>
-      <h2>Ecommerce Profit Margin &amp; Break-Even ROAS Calculator</h2>
-      <p>Add price, COGS, fees, shipping, returns and ad spend to see profit per order, break-even ROAS, target ROAS and max CPA.</p>
-      <span class="go">Open calculator</span>
-    </a>
-  </div>
 
-  <section class="store">
-    <div>
-      <h2>Want the full toolkit?</h2>
-      <p>Printable workbooks, spreadsheets and trackers from Edgenius are available in the store.</p>
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="kicker">9 free calculators · 5 categories · No signup</p>
+      <h1 id="hero-title">Nine free calculators that <em>show the math</em> behind your money.</h1>
+      <p class="lead">Debt payoff, mortgage, FIRE, freelance rates, SaaS runway, e-commerce ROAS, take-home pay, dividend reinvesting and rental property — one clean toolkit of <strong>nine focused calculators</strong>. Free, private and built to run entirely in your browser: nothing you type is uploaded.</p>
+      <div class="chips">
+        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free, no account</span>
+        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing uploaded — saved in your browser</span>
+        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Charts &amp; CSV export</span>
+        <span class="chip"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Formulas published</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#calculators">Browse the 9 calculators</a>
+        <a class="btn ghost" href="#formulas">See the formula index</a>
+      </div>
+      <div class="hero-stats" aria-label="At a glance">
+        <div class="stat"><div class="v"><em>9</em></div><div class="k">Free calculators</div></div>
+        <div class="stat"><div class="v">5</div><div class="k">Topic categories</div></div>
+        <div class="stat"><div class="v">0</div><div class="k">Signups required</div></div>
+        <div class="stat"><div class="v">0</div><div class="k">Numbers sent to a server</div></div>
+      </div>
     </div>
-    <a class="btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30">Visit the Edgenius store</a>
   </section>
+
+  <!-- ================= GUMROAD STORE / BUNDLE CTA ================= -->
+  <section class="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <div class="bundle-in">
+        <div>
+          <p class="kicker">FinCraft Pro · Gumroad store</p>
+          <h2 id="bundle-title">Want the full spreadsheet OS behind each calculator?</h2>
+          <p class="bd">Every free calculator has a matching paid workbook — <b>9 spreadsheet OS packs</b> for debt payoff, home buying, FIRE, freelance pricing, SaaS runway, e-commerce unit economics, salary negotiation, dividend compounding and rental property analysis. One-time purchase, instant download, live formulas.</p>
+        </div>
+        <div class="bc">
+          <a class="btn amber" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Visit the Gumroad store →</a>
+          <span class="fine-mini">One-time purchase · Instant download</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECENTLY USED (localStorage) ================= -->
+  <section id="recent" hidden aria-labelledby="recent-title">
+    <div class="wrap">
+      <div class="recent-head">
+        <h2 id="recent-title">Recently used</h2>
+        <button type="button" class="recent-clear" id="recent-clear">Clear history</button>
+      </div>
+      <div class="recent-list" id="recent-list"></div>
+    </div>
+  </section>
+
+  <!-- ================= CALCULATORS ================= -->
+  <section class="section" id="calculators" aria-labelledby="calculators-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">The toolkit</p>
+          <h2 class="sec-title" id="calculators-title">9 calculators, 5 categories</h2>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite">Showing 9 of 9 calculators</p>
+      </div>
+      <p class="sec-sub">Filter by category or search by what you are trying to figure out. Every tool opens as a full page with its own plain-English guide, FAQ, charts, CSV export and saved inputs — <b>no signup, nothing uploaded</b>.</p>
+
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filter calculators by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span class="cnt">9</span></button>
+          <button type="button" class="filter" data-filter="debt" aria-pressed="false">Debt &amp; Payoff <span class="cnt">2</span></button>
+          <button type="button" class="filter" data-filter="invest" aria-pressed="false">Investing &amp; Retirement <span class="cnt">3</span></button>
+          <button type="button" class="filter" data-filter="business" aria-pressed="false">Freelance &amp; Business <span class="cnt">3</span></button>
+          <button type="button" class="filter" data-filter="realestate" aria-pressed="false">Real Estate <span class="cnt">2</span></button>
+          <button type="button" class="filter" data-filter="income" aria-pressed="false">Income &amp; Tax <span class="cnt">1</span></button>
+        </div>
+        <div class="searchbox">
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <label class="sr-only" for="tool-search">Search calculators</label>
+          <input id="tool-search" name="search_term_string" type="search" placeholder="Search: mortgage, ROAS, FIRE…" autocomplete="off" spellcheck="false">
+          <button type="button" class="search-clear" id="search-clear" hidden>Clear</button>
+        </div>
+      </div>
+
+      <div class="grid" id="tool-grid">
+        <article class="tool-card" data-slug="debt-payoff" data-cats="debt" data-search="debt snowball vs avalanche calculator debt snowball vs avalanche calculator debt &amp; payoff debt snowball avalanche credit card loan payoff interest minimum payment debt free payoff date extra payment schedule which payoff order clears my debts sooner — snowball or avalanche — and how much interest does each method save?">
+          <div class="tc-top">
+            <span class="cat-badge cat-debt">Debt &amp; Payoff</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~2 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="6.5" ry="2.5"/><path d="M5.5 5.5v4c0 1.38 2.9 2.5 6.5 2.5s6.5-1.12 6.5-2.5v-4"/><path d="M5.5 9.5v4c0 1.38 2.9 2.5 6.5 2.5s6.5-1.12 6.5-2.5v-4"/><path d="M5.5 13.5v4c0 1.38 2.9 2.5 6.5 2.5s6.5-1.12 6.5-2.5v-4"/></svg></span>
+          <h3><a href="tools/debt-payoff/" data-slug="debt-payoff">Debt Snowball vs Avalanche Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>Which payoff order clears my debts sooner — snowball or avalanche — and how much interest does each method save?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Debt-free date · Total interest saved</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/debt-payoff/" data-slug="debt-payoff">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="mortgage-calculator" data-cats="realestate debt" data-search="mortgage &amp; closing cost calculator mortgage &amp; closing cost calculator real estate mortgage home house closing cost pmi amortization refinance loan rate property tax insurance hoa down payment cash to close what will my monthly housing payment really be — p&amp;i, taxes, insurance, pmi and hoa — and how much cash do i need at closing?">
+          <div class="tc-top">
+            <span class="cat-badge cat-realestate">Real Estate</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+          <h3><a href="tools/mortgage-calculator/" data-slug="mortgage-calculator">Mortgage &amp; Closing Cost Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>What will my monthly housing payment really be — P&amp;I, taxes, insurance, PMI and HOA — and how much cash do I need at closing?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Monthly payment (PITI) · Cash to close</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/mortgage-calculator/" data-slug="mortgage-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="fire-calculator" data-cats="invest" data-search="compound interest &amp; fire calculator compound interest &amp; fire calculator investing &amp; retirement fire financial independence retire retirement compound interest coast fire lean fire safe withdrawal rate swr 4% rule portfolio what is my fire number, and when do coast fire, lean fire and full fire arrive?">
+          <div class="tc-top">
+            <span class="cat-badge cat-invest">Investing &amp; Retirement</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c1 3.2 4.5 4.8 4.5 9a4.5 4.5 0 0 1-9 0c0-2 .8-3.3 1.8-4.4.4 1.2 1 1.9 1.7 2.2.3-2.6-.4-4.5 1-6.8z"/><path d="M12 20v1.5"/></svg></span>
+          <h3><a href="tools/fire-calculator/" data-slug="fire-calculator">Compound Interest &amp; FIRE Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>What is my FIRE number, and when do Coast FIRE, Lean FIRE and Full FIRE arrive?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>FIRE number · Years to financial independence</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/fire-calculator/" data-slug="fire-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="freelance-rate-calculator" data-cats="business" data-search="freelance rate calculator freelance rate calculator freelance &amp; business freelance rate hourly day rate retainer project quote pricing invoice contractor utilization tax krw eur what hourly rate should i charge so my take-home pay, taxes and business costs are actually covered?">
+          <div class="tc-top">
+            <span class="cat-badge cat-business">Freelance &amp; Business</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5V5a1.5 1.5 0 0 1 1.5-1.5h6.5l9 9-7.5 7.5z"/><circle cx="7.8" cy="7.8" r="1.3"/></svg></span>
+          <h3><a href="tools/freelance-rate-calculator/" data-slug="freelance-rate-calculator">Freelance Rate Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>What hourly rate should I charge so my take-home pay, taxes and business costs are actually covered?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Recommended hourly rate · Day rate · Project quote</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/freelance-rate-calculator/" data-slug="freelance-rate-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="saas-runway-calculator" data-cats="business" data-search="saas runway calculator saas runway calculator freelance &amp; business saas runway burn rate mrr arr churn ltv cac startup break-even default alive cash flow mrr growth how many months of runway do i have, and what mrr do i need to break even before the cash runs out?">
+          <div class="tc-top">
+            <span class="cat-badge cat-business">Freelance &amp; Business</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 1.4 5 4.4 5 8.2l-5 3-5-3c0-3.8 2-6.8 5-8.2z"/><circle cx="12" cy="9.3" r="1.5"/><path d="M9 15l-2.3 2.3M15 15l2.3 2.3M12 16.5v4"/></svg></span>
+          <h3><a href="tools/saas-runway-calculator/" data-slug="saas-runway-calculator">SaaS Runway Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>How many months of runway do I have, and what MRR do I need to break even before the cash runs out?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Runway (months) · Net burn · Break-even MRR</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/saas-runway-calculator/" data-slug="saas-runway-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="ecommerce-roas-calculator" data-cats="business" data-search="ecommerce profit margin &amp; break-even roas calculator ecommerce margin &amp; roas calculator freelance &amp; business ecommerce roas profit margin shopify amazon fba etsy cogs cpa ads sku unit economics contribution margin returns what is my profit per order, my break-even roas and the most i can pay to acquire a customer?">
+          <div class="tc-top">
+            <span class="cat-badge cat-business">Freelance &amp; Business</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
+          <h3><a href="tools/ecommerce-roas-calculator/" data-slug="ecommerce-roas-calculator">Ecommerce Profit Margin &amp; Break-Even ROAS Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>What is my profit per order, my break-even ROAS and the most I can pay to acquire a customer?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Break-even ROAS · Max CPA · Profit per order</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/ecommerce-roas-calculator/" data-slug="ecommerce-roas-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="take-home-pay-calculator" data-cats="income" data-search="take-home pay &amp; salary-to-hourly calculator take-home pay &amp; salary-to-hourly calculator income &amp; tax salary take-home pay tax hourly paycheck net pay 401k national insurance korea income tax effective rate marginal job offer converter what do i actually take home after tax — and what is my salary really worth per hour?">
+          <div class="tc-top">
+            <span class="cat-badge cat-income">Income &amp; Tax</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 10v4M17.8 10v4"/></svg></span>
+          <h3><a href="tools/take-home-pay-calculator/" data-slug="take-home-pay-calculator">Take-Home Pay &amp; Salary-to-Hourly Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>What do I actually take home after tax — and what is my salary really worth per hour?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Net annual pay · True hourly wage · Effective tax rate</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/take-home-pay-calculator/" data-slug="take-home-pay-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="compound-dividend-calculator" data-cats="invest" data-search="compound interest &amp; dividend reinvestment (drip) calculator compound &amp; drip calculator investing &amp; retirement compound interest dividend drip reinvestment investment portfolio yield inflation growth etf index sp500 snowball dividend tax real value how much do dividend reinvestment, dividend tax and inflation change what my portfolio is worth at the end?">
+          <div class="tc-top">
+            <span class="cat-badge cat-invest">Investing &amp; Retirement</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M7.5 20v-6M12 20V9.5M16.5 20V5.5"/><path d="M5.5 9.5 10 6l3 2.5L19 3.5"/></svg></span>
+          <h3><a href="tools/compound-dividend-calculator/" data-slug="compound-dividend-calculator">Compound Interest &amp; Dividend Reinvestment (DRIP) Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>How much do dividend reinvestment, dividend tax and inflation change what my portfolio is worth at the end?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>End value · DRIP on vs off · Real (inflation-adjusted) value</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/compound-dividend-calculator/" data-slug="compound-dividend-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tool-card" data-slug="rental-property-calculator" data-cats="realestate invest" data-search="rental property &amp; cap rate calculator rental property &amp; cap rate calculator real estate rental property cap rate cash on cash return dscr noi 1% rule grm real estate investment property cash flow landlord vacancy mortgage equity does this rental property cash-flow — and what are its cap rate, cash-on-cash return and dscr?">
+          <div class="tc-top">
+            <span class="cat-badge cat-realestate">Real Estate</span>
+            <span class="tc-time"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>~3 min</span>
+          </div>
+          <span class="tc-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 20V6.5L12 4l5.5 2.5V20"/><path d="M9.5 9.5h1.3M13.2 9.5h1.3M9.5 13h1.3M13.2 13h1.3M10.5 20v-3.5h3V20"/></svg></span>
+          <h3><a href="tools/rental-property-calculator/" data-slug="rental-property-calculator">Rental Property &amp; Cap Rate Calculator</a></h3>
+          <p class="tc-q"><b>Core question</b>Does this rental property cash-flow — and what are its cap rate, cash-on-cash return and DSCR?</p>
+          <dl class="tc-metrics">
+            <div><dt>Key metric</dt><dd>Cap rate · Monthly cash flow · DSCR · Cash-on-cash</dd></div>
+          </dl>
+          <a class="tc-link" href="tools/rental-property-calculator/" data-slug="rental-property-calculator">Open calculator <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+
+      <div class="empty" id="empty-state" hidden>
+        <strong>No calculator matches that search</strong>
+        <p id="empty-msg">Try a different word, or reset the filters to see all 9 calculators.</p>
+        <button type="button" class="btn ghost" id="reset-filters">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — BETWEEN SECTIONS (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= FORMULA INDEX ================= -->
+  <section class="section" id="formulas" aria-labelledby="formulas-title">
+    <div class="wrap">
+      <p class="kicker">Editorial · Formula index</p>
+      <h2 class="sec-title" id="formulas-title">Personal finance &amp; business formula index</h2>
+      <p class="sec-sub">Every number a FinCraft calculator shows comes from one of the formulas below. They are the standard definitions used by lenders, accountants and investors, written out in plain English so you can check the work yourself — nothing is hidden inside a black box.</p>
+
+      <div class="formula-grid">
+        <article class="formula-card" id="formula-debt-payoff">
+          <div class="fc-head"><span class="fc-num">01</span><h3>Debt payoff — snowball &amp; avalanche</h3></div>
+          <p class="fc-eq"><b>Interestₜ</b> = Bₜ × APR ÷ 12
+<b>Bₜ₊₁</b> = Bₜ + Interestₜ − Paymentₜ
+<b>Total interest</b> = Σ Paymentₜ − Σ B₀</p>
+          <p class="fc-note">Each month interest is charged on the remaining balance. You pay the minimum on every debt and send the extra amount — plus any minimum freed when a debt closes — to the target debt: the smallest balance in the snowball, the highest APR in the avalanche. The payoff month is the first month every balance reaches zero.</p>
+          <a class="fc-link" href="tools/debt-payoff/">Open the Debt Payoff Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-mortgage">
+          <div class="fc-head"><span class="fc-num">02</span><h3>Mortgage payment &amp; cash to close</h3></div>
+          <p class="fc-eq"><b>M</b> = P × r(1 + r)ⁿ ÷ ((1 + r)ⁿ − 1)
+r = annual rate ÷ 12, n = term years × 12
+<b>PITI</b> = M + tax ÷ 12 + insurance ÷ 12 + PMI + HOA
+<b>Cash to close</b> = down payment + closing costs</p>
+          <p class="fc-note">M is the principal-and-interest payment on a loan of P at monthly rate r over n months. PMI applies while the down payment is under 20% of the price and is removed once the loan balance reaches 80% loan-to-value. Extra principal is applied to the balance every month, and the interest saved is the difference between the original and new total interest.</p>
+          <a class="fc-link" href="tools/mortgage-calculator/">Open the Mortgage Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-fire">
+          <div class="fc-head"><span class="fc-num">03</span><h3>FIRE number, Coast FIRE &amp; compound growth</h3></div>
+          <p class="fc-eq"><b>FIRE number</b> = annual spending ÷ withdrawal rate
+4% SWR → 25× annual spending
+<b>Lean FIRE</b> = FIRE number × lean %
+<b>Coast FIRE</b> = FIRE number ÷ (1 + r)^(retire age − current age)
+<b>Vₜ₊₁</b> = Vₜ × (1 + r) + 12 × monthly contribution</p>
+          <p class="fc-note">The projection compounds starting assets and monthly contributions until the portfolio first reaches the FIRE number (Full FIRE) or the Lean and Coast thresholds. With the inflation-adjusted toggle on, the nominal return is converted with the Fisher formula (1 + nominal) ÷ (1 + inflation) − 1, so every target and balance is shown in today&rsquo;s dollars.</p>
+          <a class="fc-link" href="tools/fire-calculator/">Open the FIRE Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-freelance">
+          <div class="fc-head"><span class="fc-num">04</span><h3>Freelance rate, day rate &amp; project quote</h3></div>
+          <p class="fc-eq"><b>Billable hours</b> = weeks × days/week × hours/day × utilization
+<b>Pre-tax profit</b> = take-home ÷ (1 − tax rate)
+<b>Minimum revenue</b> = pre-tax profit + business costs
+<b>Minimum hourly</b> = minimum revenue ÷ billable hours
+<b>Recommended hourly</b> = minimum hourly × (1 + margin %)
+<b>Day rate</b> = recommended hourly × billable hours/day
+<b>Fixed quote</b> = (estimated hours + buffer %) × recommended hourly</p>
+          <p class="fc-note">Your rate has to carry three things: the take-home pay you want, the tax on that profit, and your business costs. Divide the revenue needed by the hours you can actually bill — not by 40 hours a week — and then add your margin. The retainer is the recommended annual revenue divided by 12.</p>
+          <a class="fc-link" href="tools/freelance-rate-calculator/">Open the Freelance Rate Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-saas">
+          <div class="fc-head"><span class="fc-num">05</span><h3>SaaS runway, burn rate &amp; break-even MRR</h3></div>
+          <p class="fc-eq"><b>Net burn</b> = monthly costs − MRR × gross margin
+<b>Runway</b> = cash ÷ net burn  (then simulated month by month)
+<b>MRRₜ₊₁</b> = MRRₜ × (1 + growth − churn)
+<b>Break-even MRR</b> = monthly costs ÷ gross margin
+<b>LTV</b> = (ARPU × billing factor × gross margin) ÷ monthly churn
+<b>CAC payback</b> = CAC ÷ (ARPU × gross margin)</p>
+          <p class="fc-note">Runway is the number of months until cash hits zero. Because growth and churn compound against each other, the calculator steps month by month with your growth and churn rates rather than dividing once — which is why it can show the exact month and date the cash runs out. Gross margin is the share of revenue left to pay fixed costs and marketing.</p>
+          <a class="fc-link" href="tools/saas-runway-calculator/">Open the SaaS Runway Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-ecommerce">
+          <div class="fc-head"><span class="fc-num">06</span><h3>E-commerce margin, break-even ROAS &amp; max CPA</h3></div>
+          <p class="fc-eq"><b>Net selling price</b> = price × (1 − discount)
+<b>Contribution margin</b> = net price − COGS − fees − shipping − returns − packaging
+<b>Break-even ROAS</b> = net selling price ÷ contribution margin
+<b>Target profit</b> = realized revenue × target net margin %
+<b>Max CPA</b> = contribution margin − target profit
+<b>Target-margin ROAS</b> = net selling price ÷ max CPA
+<b>Orders needed</b> = (fixed costs + profit goal) ÷ contribution margin</p>
+          <p class="fc-note">Break-even ROAS is the exact ad return at which ad spend stops losing money; expressed on realized revenue it is the same as 1 ÷ contribution margin %. Max CPA is the most you can pay for one order and still keep the target margin. When you buy clicks instead of reported ROAS, CPA = CPC ÷ conversion rate.</p>
+          <a class="fc-link" href="tools/ecommerce-roas-calculator/">Open the Ecommerce ROAS Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-paycheck">
+          <div class="fc-head"><span class="fc-num">07</span><h3>Take-home pay &amp; salary-to-hourly</h3></div>
+          <p class="fc-eq"><b>Net pay</b> = gross − income tax − FICA / National Insurance / 4대보험 − retirement contribution
+<b>Effective rate</b> = total deductions ÷ gross
+<b>Hourly</b> = annual salary ÷ (hours/week × weeks/year)
+40 h × 52 weeks = 2,080 hours
+<b>True hourly wage</b> = annual net pay ÷ hours actually worked</p>
+          <p class="fc-note">Gross pay becomes take-home pay after three layers: pre-tax retirement contributions, income tax (brackets, allowance or deduction) and payroll taxes such as FICA, National Insurance or Korea&rsquo;s 4대보험. The marginal rate applies to your next dollar of income; the effective rate is total tax divided by gross pay. For an hourly rate, divide by the paid hours (2,080 baseline) or by the hours you really work after vacation and overtime.</p>
+          <a class="fc-link" href="tools/take-home-pay-calculator/">Open the Take-Home Pay Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-drip">
+          <div class="fc-head"><span class="fc-num">08</span><h3>Compound interest &amp; dividend reinvestment (DRIP)</h3></div>
+          <p class="fc-eq"><b>Dividendₜ</b> = units held × dividend per unit
+<b>Net dividend</b> = Dividendₜ × (1 − dividend tax rate)
+<b>DRIP ON</b>: units += Net dividendₜ ÷ priceₜ
+<b>DRIP OFF</b>: cash += Net dividendₜ  (no further growth)
+<b>Vₜ₊₁</b> = Vₜ × (1 + price growth) + 12 × monthly contribution
+<b>Real value</b> = nominal value ÷ (1 + inflation)ⁿ</p>
+          <p class="fc-note">The model compounds once a year: dividends are paid at the start of the year on the units you hold, then monthly contributions are added at year end. With DRIP on, after-tax dividends buy more units so next year&rsquo;s dividend is paid on a larger position; with DRIP off they sit in cash earning nothing. The gap between the two end values is the DRIP advantage.</p>
+          <a class="fc-link" href="tools/compound-dividend-calculator/">Open the Compound &amp; DRIP Calculator →</a>
+        </article>
+
+        <article class="formula-card" id="formula-rental">
+          <div class="fc-head"><span class="fc-num">09</span><h3>Rental property cap rate, cash flow &amp; DSCR</h3></div>
+          <p class="fc-eq"><b>EGI</b> = gross rent × (1 − vacancy)
+<b>NOI</b> = EGI − operating expenses (tax, insurance, HOA, maintenance, management)
+<b>Cap rate</b> = NOI ÷ purchase price
+<b>Annual cash flow</b> = NOI − annual debt service
+<b>Cash-on-cash</b> = cash flow ÷ (down payment + closing &amp; rehab)
+<b>DSCR</b> = NOI ÷ annual debt service
+<b>1% rule</b> = monthly rent ÷ price;  <b>GRM</b> = price ÷ annual gross rent</p>
+          <p class="fc-note">NOI is what the property earns before financing. Cap rate compares NOI with the purchase price; cash-on-cash compares year-1 cash flow with the cash you invested; DSCR shows how many times NOI covers the mortgage payment. Over 10–40 years, rent and expenses grow at their own rates while the loan amortizes monthly, building equity and total return.</p>
+          <a class="fc-link" href="tools/rental-property-calculator/">Open the Rental Property Calculator →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHODOLOGY ================= -->
+  <section class="section" id="methodology" aria-labelledby="methodology-title">
+    <div class="wrap">
+      <p class="kicker">Editorial · Methodology</p>
+      <h2 class="sec-title" id="methodology-title">Methodology &amp; accuracy note</h2>
+      <p class="sec-sub">How the calculators are built, what has been checked, and where the limits are. Read this before you rely on a number for a real decision.</p>
+
+      <div class="method">
+        <div class="method-item">
+          <h3>How the numbers are calculated</h3>
+          <p>Each calculator is a self-contained page whose JavaScript runs a closed-form finance formula (amortization, compound growth, annuity) or a deterministic month-by-month simulation. The formula index above lists the exact equations. Rates are annual percentages converted to monthly rates where the payment period is monthly (<code>r = APR ÷ 12</code>); growth and churn in the SaaS model compound monthly; the DRIP model compounds once a year, as stated on the page.</p>
+        </div>
+        <div class="method-item">
+          <h3>What has been checked</h3>
+          <p>Every calculator ships with a default preset that is recalculated on load and written to the page&rsquo;s result block so it can be inspected. Before release, each tool was tested against hand-calculated examples (for example a $320,000 rental with 25% down producing a 6.35% cap rate and 1.09× DSCR, or a $299,200 mortgage at 6.375% producing a $1,866.31 principal-and-interest payment) and smoke-tested in Chromium at 360, 390, 768 and 1440 px widths with zero console errors and zero external network requests.</p>
+        </div>
+        <div class="method-item">
+          <h3>Rounding &amp; display</h3>
+          <p>Intermediate values are kept at full floating-point precision; only the displayed figures are rounded (whole currency units for large totals, cents for per-order and monthly amounts). CSV exports and the result block carry the unrounded values. Because of rounding, a figure you add up by hand from the screen may differ from the total by one unit in the last digit.</p>
+        </div>
+        <div class="method-item">
+          <h3>Assumptions and limits</h3>
+          <ul>
+            <li>Returns, interest rates, inflation, rent growth and fees stay constant at the values you enter.</li>
+            <li>Tax presets (US, UK, South Korea) are simplified indicative 2025/2026 estimates — single filer, standard deduction or basic allowance — not tax advice.</li>
+            <li>Currency switches change the symbol only; there is no currency conversion.</li>
+            <li>Models ignore transaction costs unless a field exists for them, and past market returns do not guarantee future results.</li>
+            <li>Nothing is sent to a server. Inputs are stored only in your browser&rsquo;s localStorage and can be cleared at any time.</li>
+          </ul>
+        </div>
+        <div class="method-item">
+          <h3>Independence &amp; corrections</h3>
+          <p>FinCraft Tools is an independent publisher. We do not sell financial products, take referral fees from lenders or brokers, or accept payment to change a result. Optional paid spreadsheet workbooks sold on Gumroad fund the site alongside advertising; they never alter the free calculators&rsquo; math.</p>
+          <p>Found a formula error, an outdated tax parameter or a confusing screen? Email <a href="mailto:olaforjesus@gmail.com">olaforjesus@gmail.com</a> with the tool name and your inputs — corrections are reviewed and published in the change log on the About page.</p>
+        </div>
+        <div class="method-item">
+          <h3>Not financial, tax or legal advice</h3>
+          <p>Every calculator is an educational tool. Results are estimates that depend entirely on the assumptions and inputs you supply, and they are not a recommendation to borrow, lend, invest, buy, sell or take any tax position. Consult a licensed professional before making a decision that affects your money.</p>
+        </div>
+      </div>
+      <p class="reviewed">Last reviewed: December 30, 2026</p>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="kicker">FAQ</p>
+      <h2 class="sec-title" id="faq-title">Frequently asked questions</h2>
+      <p class="sec-sub">Eight short answers about how FinCraft Tools works, what it costs and how far you can trust the numbers.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Are all nine calculators free, and do I need an account?</summary>
+          <p class="faq-a">Yes. Every calculator on FinCraft Tools is free to use without a signup, email address or account. There is no paywall and no daily limit — open a calculator, enter your numbers and get the result. Optional paid spreadsheet workbooks are available on Gumroad, but the web calculators are complete on their own.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do my numbers get sent to a server?</summary>
+          <p class="faq-a">No. All calculations run with JavaScript inside your browser. Your inputs and settings are saved only in your browser's localStorage so you can come back to them later, and clearing your browser data erases them. Nothing you type into a calculator is uploaded to us or anyone else. Like most sites that show ads, Google AdSense may set advertising cookies on the site — see the Privacy Policy for details — but your calculator inputs are never part of that.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How accurate are the results?</summary>
+          <p class="faq-a">The calculators use standard closed-form finance formulas (such as the amortization formula for a mortgage) or deterministic month-by-month simulations. Each one was tested against hand-calculated examples before launch, and its default preset is checked again on every release. Results are still educational estimates: real rates, fees, tax rules and market returns vary, so treat the output as a planning guide rather than a guarantee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Should I use the debt snowball or the debt avalanche?</summary>
+          <p class="faq-a">Both are built into the debt payoff calculator. The avalanche targets the highest interest rate first and usually minimizes total interest; the snowball targets the smallest balance first and can keep you motivated with quick wins. Enter your debts once and the calculator shows the debt-free date and total interest for each method side by side, so you can see how much the avalanche actually saves you.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which costs do the mortgage and rental property calculators include?</summary>
+          <p class="faq-a">The mortgage calculator includes principal and interest, property tax, homeowners insurance, PMI (when the down payment is under 20%), HOA dues, closing costs, cash to close and optional extra principal payments. The rental property calculator includes vacancy, taxes, insurance, HOA, maintenance, property management, mortgage amortization, cap rate, cash-on-cash return, DSCR, the 1% rule and GRM, plus a 10–40 year projection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are the take-home pay and tax estimates right for my country?</summary>
+          <p class="faq-a">The take-home pay calculator has quick presets for the United States, the United Kingdom and South Korea, plus a custom effective-rate mode for freelancers and other countries. The presets use indicative 2025/2026 tax parameters with simplified assumptions such as a single filer and the standard deduction. They are good for comparing offers and estimating a paycheck, but they are not tax advice — check the official tables or a tax professional before you rely on a number.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I save, export or compare my results?</summary>
+          <p class="faq-a">Yes. Every calculator saves your inputs in your browser automatically. Most also export a UTF-8 CSV of the schedule or projection, and several offer print-friendly output and a Scenario A vs B (or Property A vs B, or job offer) comparison. Nothing is uploaded; exports are generated on your own device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How is FinCraft Tools funded?</summary>
+          <p class="faq-a">The free calculators are supported by advertising (Google AdSense) and by optional paid spreadsheet workbooks sold through Gumroad. Ads and paid bundles never change the numbers a calculator shows — the math is the same for everyone, and every tool works fully without buying anything.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="wrap">
-  <p>All calculators work offline and never send your data anywhere.</p>
-  <p>Edgenius &middot; <a href="https://edgenius.gumroad.com/?offer_code=WINTER30">edgenius.gumroad.com</a></p>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Nine free personal finance and business calculators with no signup and no tracking scripts — your numbers stay in your browser.</p>
+        <nav class="foot-links" aria-label="Site links">
+          <a href="about.html">About &amp; editorial policy</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Use</a>
+        </nav>
+      </div>
+      <div>
+        <p class="foot-h">Calculators</p>
+        <nav class="foot-cols" aria-label="All calculators">
+          <a href="tools/debt-payoff/">Debt Payoff Calculator</a>
+          <a href="tools/mortgage-calculator/">Mortgage Calculator</a>
+          <a href="tools/fire-calculator/">FIRE Calculator</a>
+          <a href="tools/freelance-rate-calculator/">Freelance Rate Calculator</a>
+          <a href="tools/saas-runway-calculator/">SaaS Runway Calculator</a>
+          <a href="tools/ecommerce-roas-calculator/">Ecommerce ROAS Calculator</a>
+          <a href="tools/take-home-pay-calculator/">Take-Home Pay Calculator</a>
+          <a href="tools/compound-dividend-calculator/">DRIP Calculator</a>
+          <a href="tools/rental-property-calculator/">Rental Property Calculator</a>
+        </nav>
+      </div>
+      <div>
+        <p class="foot-h">On this page</p>
+        <nav class="foot-links" aria-label="Page sections">
+          <a href="#calculators">All 9 calculators</a>
+          <a href="#formulas">Formula index</a>
+          <a href="#methodology">Methodology</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Gumroad store ↗</a>
+        </nav>
+      </div>
+    </div>
+    <p class="foot-ads">Advertising notice: FinCraft Tools is supported by Google AdSense advertising and optional paid downloads. Google and its partners may use cookies or device identifiers to serve ads based on your visits to this and other sites; see the <a href="privacy.html">Privacy Policy</a> for how to opt out. Advertising does not influence the calculators, rankings or editorial content.</p>
+    <p class="fine">Educational tools only — not financial, tax, legal or investment advice. Results are estimates based on the inputs you provide and on stated assumptions, and actual outcomes will differ. All calculations run in your browser; inputs are saved only in your browser&rsquo;s localStorage. © 2026 FinCraft Tools. All rights reserved.</p>
+  </div>
 </footer>
+
+<script>
+(function(){
+'use strict';
+
+var THEME_KEY = 'fincraft-theme-v1';
+var RECENT_KEY = 'fincraft-recent-v1';
+var MAX_RECENT = 6;
+var CAT_LABEL = {all:'All', debt:'Debt & Payoff', invest:'Investing & Retirement', business:'Freelance & Business', realestate:'Real Estate', income:'Income & Tax'};
+var TOOLS = [
+  {slug:'debt-payoff', title:'Debt Snowball vs Avalanche Calculator', cat:'Debt & Payoff'},
+  {slug:'mortgage-calculator', title:'Mortgage & Closing Cost Calculator', cat:'Real Estate'},
+  {slug:'fire-calculator', title:'Compound Interest & FIRE Calculator', cat:'Investing & Retirement'},
+  {slug:'freelance-rate-calculator', title:'Freelance Rate Calculator', cat:'Freelance & Business'},
+  {slug:'saas-runway-calculator', title:'SaaS Runway Calculator', cat:'Freelance & Business'},
+  {slug:'ecommerce-roas-calculator', title:'Ecommerce Margin & ROAS Calculator', cat:'Freelance & Business'},
+  {slug:'take-home-pay-calculator', title:'Take-Home Pay & Salary-to-Hourly Calculator', cat:'Income & Tax'},
+  {slug:'compound-dividend-calculator', title:'Compound & DRIP Calculator', cat:'Investing & Retirement'},
+  {slug:'rental-property-calculator', title:'Rental Property & Cap Rate Calculator', cat:'Real Estate'}
+];
+var TOOL_BY_SLUG = {};
+for (var ti = 0; ti < TOOLS.length; ti++) TOOL_BY_SLUG[TOOLS[ti].slug] = TOOLS[ti];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* ---------------- theme ---------------- */
+var theme = 'dark';
+function applyTheme(t){
+  theme = (t === 'light') ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){ try { var t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') theme = t; } catch (e) {} }
+function saveTheme(){ try { localStorage.setItem(THEME_KEY, theme); } catch (e) {} }
+
+/* ---------------- recently used (localStorage only) ---------------- */
+function readRecent(){
+  var out = [];
+  try {
+    var raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (Array.isArray(raw)) {
+      for (var i = 0; i < raw.length && out.length < MAX_RECENT; i++) {
+        var it = raw[i];
+        var slug = (it && typeof it === 'object') ? it.slug : it;
+        if (typeof slug === 'string' && TOOL_BY_SLUG[slug] && out.indexOf(slug) < 0) out.push(slug);
+      }
+    }
+  } catch (e) {}
+  return out;
+}
+function writeRecent(list){
+  try {
+    var arr = [];
+    for (var i = 0; i < list.length; i++) arr.push({slug: list[i], at: Date.now()});
+    localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
+  } catch (e) {}
+}
+function renderRecent(){
+  var sec = $('recent'), box = $('recent-list');
+  if (!sec || !box) return;
+  var list = readRecent();
+  if (!list.length) { sec.hidden = true; box.innerHTML = ''; return; }
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var t = TOOL_BY_SLUG[list[i]];
+    html += '<a class="recent-chip" href="tools/' + t.slug + '/" data-slug="' + t.slug + '">'
+          + '<span>' + esc(t.cat) + '</span><strong>' + esc(t.title) + '</strong></a>';
+  }
+  box.innerHTML = html;
+  sec.hidden = false;
+}
+function remember(slug){
+  if (!TOOL_BY_SLUG[slug]) return;
+  var list = readRecent().filter(function(s){ return s !== slug; });
+  list.unshift(slug);
+  writeRecent(list.slice(0, MAX_RECENT));
+  renderRecent();
+}
+
+/* ---------------- category filter + live search ---------------- */
+var state = {cat: 'all', q: ''};
+var cards = [];
+function applyFilters(){
+  var tokens = state.q ? state.q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+  var shown = 0;
+  for (var i = 0; i < cards.length; i++) {
+    var card = cards[i];
+    var cats = (card.getAttribute('data-cats') || '').split(' ');
+    var ok = (state.cat === 'all' || cats.indexOf(state.cat) >= 0);
+    if (ok && tokens.length) {
+      var hay = (card.getAttribute('data-search') || '').toLowerCase();
+      for (var k = 0; k < tokens.length; k++) {
+        if (hay.indexOf(tokens[k]) < 0) { ok = false; break; }
+      }
+    }
+    card.hidden = !ok;
+    if (ok) shown++;
+  }
+  var count = $('result-count');
+  if (count) {
+    if (state.q) count.textContent = shown + ' of ' + cards.length + ' calculators match \u201c' + state.q + '\u201d';
+    else if (state.cat === 'all') count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' calculators';
+    else count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' calculators \u00b7 ' + (CAT_LABEL[state.cat] || state.cat);
+  }
+  var empty = $('empty-state');
+  if (empty) {
+    empty.hidden = shown !== 0;
+    var msg = $('empty-msg');
+    if (msg && shown === 0) {
+      msg.textContent = 'Nothing matches \u201c' + state.q + '\u201d' + (state.cat === 'all' ? '' : ' in ' + (CAT_LABEL[state.cat] || state.cat)) + '. Try \u201cmortgage\u201d, \u201cROAS\u201d, \u201cFIRE\u201d or \u201ctax\u201d.';
+    }
+  }
+  var btns = document.querySelectorAll('.filter');
+  for (var j = 0; j < btns.length; j++) {
+    var on = btns[j].getAttribute('data-filter') === state.cat;
+    btns[j].classList.toggle('is-active', on);
+    btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var clr = $('search-clear');
+  if (clr) clr.hidden = !state.q;
+  syncURL();
+}
+function syncURL(){
+  try {
+    var p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    if (state.cat !== 'all') p.set('cat', state.cat);
+    var qs = p.toString();
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  } catch (e) {}
+}
+
+function init(){
+  loadTheme();
+  applyTheme(theme);
+
+  cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+
+  try {
+    var p = new URLSearchParams(location.search);
+    var q0 = p.get('q');
+    var c0 = p.get('cat');
+    if (q0) state.q = q0;
+    if (c0 && Object.prototype.hasOwnProperty.call(CAT_LABEL, c0)) state.cat = c0;
+  } catch (e) {}
+
+  var input = $('tool-search');
+  if (input && state.q) input.value = state.q;
+
+  var fbtns = document.querySelectorAll('.filter');
+  for (var i = 0; i < fbtns.length; i++) {
+    fbtns[i].addEventListener('click', function(){
+      state.cat = this.getAttribute('data-filter') || 'all';
+      applyFilters();
+    });
+  }
+
+  if (input) {
+    input.addEventListener('input', function(){ state.q = input.value.trim(); applyFilters(); });
+    input.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape') { input.value = ''; state.q = ''; applyFilters(); }
+    });
+  }
+  var clr = $('search-clear');
+  if (clr) clr.addEventListener('click', function(){
+    if (input) { input.value = ''; input.focus(); }
+    state.q = '';
+    applyFilters();
+  });
+  var reset = $('reset-filters');
+  if (reset) reset.addEventListener('click', function(){
+    state.cat = 'all'; state.q = '';
+    if (input) input.value = '';
+    applyFilters();
+  });
+
+  document.addEventListener('click', function(ev){
+    var el = ev.target;
+    var a = (el && el.closest) ? el.closest('a[data-slug]') : null;
+    if (a) remember(a.getAttribute('data-slug'));
+  });
+
+  var rc = $('recent-clear');
+  if (rc) rc.addEventListener('click', function(){
+    try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+    renderRecent();
+  });
+
+  var tb = $('theme-toggle');
+  if (tb) tb.addEventListener('click', function(){
+    applyTheme(theme === 'light' ? 'dark' : 'light');
+    saveTheme();
+  });
+
+  applyFilters();
+  renderRecent();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+
 </body>
 </html>

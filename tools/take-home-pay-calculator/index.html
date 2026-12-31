@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take-Home Pay &amp; Salary-to-Hourly Calculator (US, UK, KR) — Free</title>
+<meta name="description" content="Free take-home pay calculator and salary-to-hourly converter for the US, UK and South Korea: enter salary, hours, paid leave, overtime and 401(k)/pension to see net pay, effective and marginal tax rate, true hourly wage and a job offer comparison.">
+<meta name="keywords" content="take home pay calculator, salary to hourly calculator, hourly to salary calculator, net pay calculator, paycheck calculator, us take home pay calculator, uk take home pay calculator, south korea salary calculator, salary converter, effective tax rate calculator, marginal tax rate calculator, true hourly rate, job offer comparison calculator, 401k calculator, annual to monthly salary, monthly to hourly">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/take-home-pay-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/take-home-pay-calculator/">
+<meta property="og:title" content="Take-Home Pay &amp; Salary-to-Hourly Calculator (US, UK, KR) — Free">
+<meta property="og:description" content="Convert salary to hourly, monthly, weekly and daily pay, then see take-home pay after federal/state tax, FICA, UK income tax &amp; NI, Korean 4대보험, 401(k) or pension — plus effective and marginal tax rates, a true hourly wage and a job offer comparison.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Take-Home Pay &amp; Salary-to-Hourly Calculator — annual net pay, effective tax rate and a gross-to-take-home waterfall chart">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Take-Home Pay &amp; Salary-to-Hourly Calculator (US, UK, KR) — Free">
+<meta name="twitter:description" content="Salary to hourly, monthly and weekly conversion plus take-home pay for the US, UK and South Korea — effective and marginal tax rates, true hourly wage and a job offer comparison, all in your browser.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Take-Home Pay &amp; Salary-to-Hourly Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%233DDC97' stroke-width='5'/%3E%3Cpath d='M32 21v22M25.5 27.5h9.5a4.75 4.75 0 0 1 0 9.5h-6a4.75 4.75 0 0 0 0 9.5H39' fill='none' stroke='%23F5B94A' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Take-Home Pay & Salary-to-Hourly Calculator (US, UK, KR)",
+  "url": "https://olaforjesus.github.io/edgenius/tools/take-home-pay-calculator/",
+  "description": "Free take-home pay calculator and salary-to-hourly converter. Converts annual, monthly, weekly, daily and hourly pay both ways, accounts for hours per week, paid and unpaid leave and overtime, and estimates take-home pay with US federal/state tax and FICA, UK income tax and National Insurance, South Korean four major insurances and income tax, or a custom effective rate. Shows total deductions, effective and marginal tax rates, take-home pay per year, month, week, day and hour, a true hourly wage, three charts and a job offer comparison with commuting cost, work-from-home savings and employer pension match.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Take-home pay, tax and salary conversion calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Bidirectional salary conversion between annual, monthly, weekly, daily and hourly pay",
+    "Hours per week, working days per week, annual paid leave, unpaid leave, overtime hours and overtime multiplier",
+    "US simplified take-home pay: 2025 single-filer federal brackets, standard deduction, FICA Social Security and Medicare, flat state rate and pre-tax 401(k) contribution",
+    "UK simplified take-home pay: personal allowance and taper, 20/40/45% bands, Class 1 National Insurance and workplace pension",
+    "South Korea simplified estimate: National Pension, health insurance, long-term care, employment insurance, earned-income deduction, 6-45% income tax and local income tax",
+    "Custom effective rate mode for any other country or a freelancer's own estimate",
+    "Gross annual income, total deductions, effective tax rate and marginal tax rate",
+    "Take-home pay per year, month, week, day and hour plus a true hourly wage based on hours actually worked",
+    "Job offer comparison table (A, B, C and more) with bonus, employer match, commuting cost, remote days and real hourly pay",
+    "Three inline SVG charts: gross-to-take-home waterfall, effective and marginal tax rate curve by salary band, and offer real hourly comparison",
+    "CSV export, print-friendly view, dark and light theme and automatic saving in browser localStorage"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this take-home pay calculator free and private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator is completely free and needs no signup, email address or account. Every calculation runs in your browser with JavaScript, and your salary, work schedule, tax settings and job offers are saved only in your own browser's localStorage — nothing is uploaded to a server. You can try as many salary figures, countries and offer scenarios as you like."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert an annual salary to an hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the annual salary by the paid hours in a year: weekly hours × 52. For a $85,000 salary at 40 hours a week that is 85,000 ÷ 2,080 = $40.87 an hour; monthly is 85,000 ÷ 12 = $7,083.33, weekly is 85,000 ÷ 52 = $1,634.62 and daily is 85,000 ÷ 260 working days = $326.92. That is the paid-hour basis payroll uses. Because 15 paid vacation days mean you actually work about 1,960 hours (not 2,080), your true hourly rate is higher: 85,000 ÷ 1,960 = $43.37. The calculator shows both numbers and lets you type any of the five periods to convert to the others."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is take-home pay calculated in the US preset?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The US preset is a simplified single-filer estimate. It takes gross pay, subtracts your pre-tax 401(k) percentage (5% of $85,000 = $4,250) and the $15,000 standard deduction, then applies the 2025 federal brackets to the $65,750 that remains: $1,192.50 at 10%, $4,386 at 12% and $3,800.50 at 22%, for $9,379 of federal tax. A flat 5% state rate adds $3,287.50. FICA is 6.2% Social Security ($5,270) plus 1.45% Medicare ($1,232.50), or $6,502.50. Total deductions are $23,419, leaving $61,581 a year — $5,131.75 a month — an effective rate of 27.6% and a marginal rate of 33.3%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my marginal tax rate higher than my effective tax rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The effective rate is total deductions divided by gross pay: in the US sample $23,419 ÷ $85,000 = 27.55%. The marginal rate is what the next dollar of gross pay would cost: 22% federal × 0.95 after the 401(k) share, plus 5% state × 0.95, plus 7.65% FICA, which comes to 33.3%. Bracket thresholds, the standard deduction and the Social Security wage cap all make the marginal rate change as income rises, which is why the rate curve chart shows the two lines separately. A raise is always taxed at the marginal rate, never at the effective rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the UK preset handle the personal allowance and National Insurance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The UK preset (England and Wales, simplified) subtracts your workplace pension percentage first, giving adjusted pay. The personal allowance is £12,570, reduced by £1 for every £2 of adjusted pay above £100,000. Income tax is then 20% on the first £37,700 of taxable pay, 40% up to £125,140 and 45% above. Class 1 National Insurance is 8% on earnings between £12,570 and £50,270 and 2% above £50,270. For £55,000 with a 5% pension: £2,750 pension, £8,332 income tax and £3,055.60 NI leave £40,862.40 a year — an effective rate of 25.7% and a marginal rate of 39.9%. In the £100,000–£125,140 band the allowance taper pushes the marginal rate up to about 62%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the South Korea take-home estimate calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The South Korea preset is a simplified employee estimate in won. It deducts the four major social insurances — National Pension 4.5%, health insurance 3.545%, long-term care 12.95% of the health premium and employment insurance 0.9% — then applies the statutory earned-income deduction, a 1.5 million won basic deduction and the National Pension deduction before the 6%–45% income tax brackets and the 10% local income tax. The sample salary of 60,000,000 won plus 4 overtime hours a week at 1.5× gives 69,000,000 won gross: 7,179,480 won of income and local tax and 6,488,813 won of social insurance leave 55,331,707 won, an effective rate of 19.8% and a marginal rate of 33.3%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do paid leave, unpaid leave and overtime affect my hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paid leave keeps your salary but reduces the hours you actually work, so it raises your true hourly rate: 15 paid days on a 40-hour, 5-day week cut worked hours from 2,080 to 1,960 and lift the $85,000 sample from $40.87 to $43.37 an hour (the 15 days are worth about $4,904 at the base hourly rate). Unpaid leave removes salary in proportion to working days — each day costs annual salary ÷ 260 — and also reduces worked hours. Overtime adds hours × hourly rate × multiplier to gross pay (4 hours a week at 1.5× adds $9,000 a year to the Korean sample of 28,846.15 won an hour). The calculator folds all three into gross income, worked hours and the true hourly figures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare job offers by real hourly pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The offer comparison table turns each offer into a real hourly rate. It adds your bonus and employer pension match to pay, runs the same tax engine on the cash salary plus bonus to get take-home pay, subtracts the commuting cost that remains after your work-from-home days, and divides by the hours you give up — work hours plus commute hours. In the US sample, Offer A (the $85,000 current role with a 4% match, $1,800 commute and one remote day) comes out at $27.77 an hour, Offer C (hybrid corporate, $90,000 plus 5% bonus, 5% match, two remote days) at $32.44, and Offer B (remote startup, $95,000 plus 10% bonus) at $36.76. The chart shows nominal and real hourly pay side by side for every offer."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-ink:#A9C8FF; --blue-b:rgba(91,157,255,.28);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32); --amber-ink:#F5B94A;
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32); --coral-ink:#FF9B9B;
+  --violet:#A78BFA;
+  --btn-ink:#052218; --btn-mint-hi:#63E7AE; --btn-blue-ink:#06152E; --btn-blue-hi:#79B0FF;
+  --thead-bg:#1B2C46; --thead-ink:#DCE8F5;
+  --grid:#1E304B; --zero:#5E738F;
+  --chart-text:#8FA3BF; --chart-ax:#7E93AF; --chart-lab:#EAF1FB; --chart-mint:#3DDC97; --chart-coral:#FF8A8A; --chart-blue:#7FB2FF; --chart-amber:#F5B94A; --chart-violet:#B9A4FF;
+  --row-hl:rgba(245,185,74,.12); --row-final:rgba(61,220,151,.07); --row-grand:rgba(91,157,255,.09);
+  --glass:rgba(10,17,30,.9);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+  --input-bg:var(--bg2);
+  --focus-ring:rgba(61,220,151,.2);
+  --code-bg:#0C1627;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-ink:#1D4ED8; --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34); --amber-ink:#9A5B00;
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3); --coral-ink:#C22626;
+  --violet:#6D4AE0;
+  --btn-ink:#FFFFFF; --btn-mint-hi:#0A7D56; --btn-blue-ink:#FFFFFF; --btn-blue-hi:#1D4ED8;
+  --thead-bg:#E6EDF6; --thead-ink:#1B2C46;
+  --grid:#DDE5EF; --zero:#94A3B8;
+  --chart-text:#566A82; --chart-ax:#6B7C90; --chart-lab:#0F1F35; --chart-mint:#0B8F62; --chart-coral:#D93838; --chart-blue:#2563EB; --chart-amber:#B06A00; --chart-violet:#6D4AE0;
+  --row-hl:rgba(196,122,10,.11); --row-final:rgba(11,143,98,.08); --row-grand:rgba(37,99,235,.07);
+  --glass:rgba(243,246,250,.9);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+  --input-bg:#FFFFFF;
+  --focus-ring:rgba(11,143,98,.22);
+  --code-bg:#F1F5FA;
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 16px 34px -24px rgba(15,31,53,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-weight:700;font-size:12px;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+.theme-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.theme-btn svg{display:block;flex:0 0 auto}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--btn-ink);text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:var(--btn-mint-hi)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:980px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:860px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:var(--blue-ink);border:1px solid var(--blue-b);white-space:nowrap}
+.badge.warn{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.badge.bad{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.badge.good{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.cur-sel option{background:var(--surface);color:var(--ink)}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--input-bg);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:var(--dim);font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:var(--btn-ink)}
+.seg-btn.active.alt{background:var(--amber);color:var(--btn-ink)}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:var(--btn-ink);transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--btn-mint-hi)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:var(--btn-blue-ink)}
+.btn.blue:hover{background:var(--btn-blue-hi)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:var(--coral-ink)}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.neg b{color:var(--coral-ink)}
+.pill.pos b{color:var(--mint)}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.below{border-top-color:var(--amber)}
+.result-card.loss{border-top-color:var(--coral)}
+.result-card.none{border-top-color:var(--line2)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.below .res-kicker{color:var(--amber-ink)}
+.result-card.loss .res-kicker{color:var(--coral-ink)}
+.result-card.none .res-kicker{color:var(--muted)}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.pos{color:var(--mint)}
+.res-big.neg{color:var(--coral-ink)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.below{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.res-badge.loss{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.res-badge.none{background:var(--surface2);color:var(--muted);border-color:var(--line2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:var(--coral-ink)}
+.stat-grid .pos{color:var(--mint)}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px;white-space:normal}
+.monthly-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.monthly-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-strip b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.monthly-strip b.neg{color:var(--coral-ink)}
+.monthly-strip b.pos{color:var(--mint)}
+.monthly-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:var(--chart-text)}
+.chart-svg .ax{font-size:10px;fill:var(--chart-ax);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.chart-svg .lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-lab)}
+.chart-svg .lab-mint{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-mint)}
+.chart-svg .lab-coral{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-coral)}
+.chart-svg .lab-blue{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-blue)}
+.chart-svg .lab-amber{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-amber)}
+.chart-svg .lab-violet{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-violet)}
+.chart-svg .sh-grid{stroke:var(--grid);stroke-width:1}
+.chart-svg .sh-zero{stroke:var(--zero);stroke-width:1.3;stroke-dasharray:5 4}
+.chart-svg .sh-dash{stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-blue-d{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .fl-mint{fill:var(--mint)}
+.chart-svg .fl-coral{fill:var(--coral)}
+.chart-svg .fl-blue{fill:var(--blue)}
+.chart-svg .fl-amber{fill:var(--amber)}
+.chart-svg .fl-violet{fill:var(--violet)}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-coral{fill:var(--coral)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-mint{background:var(--mint)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-zero{background:var(--zero)}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#3DDC97;color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:var(--thead-bg);color:var(--thead-ink);font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:var(--row-final)}
+tr.hl td{background:var(--row-hl);font-weight:700;color:var(--ink)}
+tr.neg td{color:var(--coral-ink)}
+tr.neg td.name{color:var(--coral-ink)}
+td.neg{color:var(--coral-ink)}
+td.pos{color:var(--mint)}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--row-hl)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--row-grand)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.roas-table{min-width:520px}
+.sku-table{min-width:860px}
+.sku-table td,.sku-table th{padding:5px 6px}
+.sku-table thead th{position:relative}
+.sku-table .sort-btn{border:0;background:transparent;color:inherit;font:inherit;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.sku-table .sort-btn:hover{color:var(--mint)}
+.sku-table .sort-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.sku-table .sort-btn .arr{opacity:.35;font-size:8px}
+.sku-table th.sorted .sort-btn{color:var(--mint)}
+.sku-table th.sorted .sort-btn .arr{opacity:1}
+.sku-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 5px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sku-in:hover{border-color:var(--line2)}
+.sku-in:focus{outline:none;border-color:var(--mint);background:var(--input-bg);box-shadow:0 0 0 2px var(--focus-ring)}
+.sku-name{min-width:132px;text-align:left}
+.sku-num{width:74px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.sku-num::-webkit-outer-spin-button,.sku-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sku-del{border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;cursor:pointer;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sku-del:hover{color:var(--coral-ink);border-color:var(--coral-b);background:var(--coral-l)}
+.sku-del:focus-visible{outline:2px solid var(--coral-ink);outline-offset:1px}
+.sku-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sku-count{font-size:11px;color:var(--muted)}
+.sku-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:9px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .monthly-strip{grid-template-columns:1fr;gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .theme-btn{padding:7px 8px}
+  .theme-btn .theme-text{display:none}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+  .theme-btn{padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.theme-btn,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub,.sku-actions,.sku-del{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select,.sku-in{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table,.roas-table,.sku-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber,.chart-svg .lab-violet{fill:#111!important}
+}
+
+/* ---------- v7 additions ---------- */
+.seg.seg4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.seg4 .seg-btn small{font-size:8.6px}
+.period-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.period-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.period-strip b.pos{color:var(--mint)}
+.period-strip b.neg{color:var(--coral-ink)}
+.period-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.chart-svg .fl-line-amber{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .mk-cur{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.offer-table{min-width:1090px}
+.period-table{min-width:460px}
+.bracket-table{min-width:600px}
+.bracket-table td.name{white-space:nowrap}
+.bracket-table td.name .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.detail-table.three td{padding-left:6px}
+.detail-table.three td.pct{text-align:right;font-weight:600;color:var(--muted);white-space:nowrap;min-width:62px}
+.detail-table.three tr.sub th,.detail-table.three tr.sub td{font-weight:800;color:var(--ink)}
+.detail-table.three tr.grand th,.detail-table.three tr.grand td{font-weight:800;color:var(--ink)}
+.detail-table .grp{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:8px 0 2px}
+.addr-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+.off-cmp{font-weight:700}
+.off-cmp.pos{color:var(--mint)}
+.off-cmp.neg{color:var(--coral-ink)}
+@media (max-width:640px){
+  .period-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .seg.seg4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hdr-in{gap:6px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .hdr-cta{font-size:11px;padding:7px 9px}
+  .theme-btn{padding:7px 8px}
+  .autosave{margin-left:0}
+  .chart-legend .hl-item{white-space:normal}
+  .chart-legend .hl-item .hl-dot,.chart-legend .hl-item .hl-line{flex:0 0 auto}
+}
+@media (max-width:360px){
+  .hdr-cta{font-size:10.5px;padding:6px 8px}
+  .brand-name{font-size:14px}
+}
+@media print{
+  .offer-table,.period-table,.bracket-table{min-width:0}
+  .period-strip{break-inside:avoid}
+  .sku-in{background:#fff!important}
+}
+
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group B / navy theme) ===== */
+.hub-topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:var(--muted);text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:30px 0 10px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-size:22px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--mint);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.hub-rel-card strong{font-size:14.5px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--mint)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--ink);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../freelance-rate-calculator/">Freelance Rate Calculator</a>
+      <a href="../debt-payoff/">Debt Payoff Calculator</a>
+      <a href="../mortgage-calculator/">Mortgage Calculator</a>
+    </span>
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><circle cx="20" cy="20" r="11.5" fill="none" stroke="#3DDC97" stroke-width="3"/><path d="M20 12.5v15M16 17.2h5.6a3.1 3.1 0 0 1 0 6.2h-3.6a3.1 3.1 0 0 0 0 6.2H24" fill="none" stroke="#F5B94A" stroke-width="2.8" stroke-linecap="round"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free paycheck &amp; salary calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#salary-to-hourly">Salary → hourly</a>
+      <a href="#take-home">Take-home</a>
+      <a href="#tax-curve">Tax rates</a>
+      <a href="#offers-compare">Offers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="theme-text" id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS · $19.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free take-home pay &amp; salary-to-hourly calculator · No signup</p>
+      <h1>Take-Home Pay &amp; Salary-to-Hourly Calculator</h1>
+      <p class="lead">Type your salary in <strong>any</strong> of five boxes — annual, monthly, weekly, daily or hourly — and see them all convert both ways. Then turn gross pay into <strong>take-home pay</strong> with a US, UK or South Korea quick estimate: total deductions, <strong>effective and marginal tax rates</strong>, net pay per year, month, week, day and hour, a <strong>true hourly wage</strong>, three charts and a <strong>job offer comparison</strong> that includes commuting cost, work-from-home savings and employer pension match. Free, private, and everything runs in your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free &amp; private</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>US · UK · South Korea · Custom</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Salary ↔ hourly, both ways</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Offer compare · CSV · print</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Dark &amp; light theme</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — TOP LEADERBOARD (commented until AdSense approval)
+  <div class="wrap" style="margin:14px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Take-home pay and salary-to-hourly calculator</h2>
+      <div class="calc-grid">
+
+        <!-- ---------- input column ---------- -->
+        <div class="input-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your salary</h2>
+              <span class="badge" id="panel-badge">US · Single filer</span>
+              <label class="cur-sel" for="custom-currency" id="currency-wrap" hidden>Currency
+                <select id="custom-currency" aria-label="Currency for the custom rate">
+                  <option value="USD" selected>USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="KRW">KRW ₩</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-sub">Every figure is <strong>annual take-home pay</strong> unless marked monthly, weekly or hourly. Type salary in <strong>any</strong> of the five boxes and the rest convert instantly. Estimates are simplified for planning — nothing is sent to a server.</p>
+
+            <div class="fs">
+              <p class="fs-title">1 · Country &amp; tax preset</p>
+              <div class="field">
+                <span class="flabel" id="country-label">Tax system</span>
+                <div class="seg seg4" role="group" aria-labelledby="country-label">
+                  <button type="button" class="seg-btn country-chip active" id="country-us" data-country="us" aria-pressed="true">US<small>Federal + FICA + state</small></button>
+                  <button type="button" class="seg-btn country-chip" id="country-uk" data-country="uk" aria-pressed="false">UK<small>Income tax + NI</small></button>
+                  <button type="button" class="seg-btn country-chip" id="country-kr" data-country="kr" aria-pressed="false">South Korea<small>4대보험 + income tax</small></button>
+                  <button type="button" class="seg-btn country-chip" id="country-custom" data-country="custom" aria-pressed="false">Custom<small>Effective rate</small></button>
+                </div>
+                <p class="mini" id="country-note">&nbsp;</p>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">2 · Salary — type in any box</p>
+              <div class="form-grid">
+                <div class="field"><label for="pay-annual" id="pay-annual-label">Annual salary ($)</label><input id="pay-annual" type="number" inputmode="decimal" min="0" step="any" value="85000" autocomplete="off"></div>
+                <div class="field"><label for="pay-monthly" id="pay-monthly-label">Monthly ($)</label><input id="pay-monthly" type="number" inputmode="decimal" min="0" step="any" value="7083.33" autocomplete="off"></div>
+                <div class="field"><label for="pay-weekly" id="pay-weekly-label">Weekly ($)</label><input id="pay-weekly" type="number" inputmode="decimal" min="0" step="any" value="1634.62" autocomplete="off"></div>
+                <div class="field"><label for="pay-daily" id="pay-daily-label">Daily ($)</label><input id="pay-daily" type="number" inputmode="decimal" min="0" step="any" value="326.92" autocomplete="off"></div>
+                <div class="field"><label for="pay-hourly" id="pay-hourly-label">Hourly ($)</label><input id="pay-hourly" type="number" inputmode="decimal" min="0" step="any" value="40.87" autocomplete="off"></div>
+                <span class="mini span-3" id="pay-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">3 · Work schedule &amp; leave</p>
+              <div class="form-grid">
+                <div class="field"><label for="hours-week">Hours per week</label><input id="hours-week" type="number" inputmode="decimal" min="0" max="168" step="any" value="40" autocomplete="off"></div>
+                <div class="field"><label for="days-week">Days per week</label><input id="days-week" type="number" inputmode="decimal" min="1" max="7" step="any" value="5" autocomplete="off"></div>
+                <div class="field"><label for="paid-leave">Paid leave (days/yr)</label><input id="paid-leave" type="number" inputmode="decimal" min="0" max="365" step="any" value="15" autocomplete="off"></div>
+                <div class="field"><label for="unpaid-leave">Unpaid leave (days/yr)</label><input id="unpaid-leave" type="number" inputmode="decimal" min="0" max="365" step="any" value="0" autocomplete="off"></div>
+                <div class="field"><label for="ot-hours">Overtime (h/wk)</label><input id="ot-hours" type="number" inputmode="decimal" min="0" max="168" step="any" value="0" autocomplete="off"></div>
+                <div class="field"><label for="ot-mult">Overtime multiplier (×)</label><input id="ot-mult" type="number" inputmode="decimal" min="1" max="3" step="any" value="1.5" autocomplete="off"></div>
+                <span class="mini span-3" id="schedule-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">4 · Tax &amp; retirement</p>
+              <div class="form-grid">
+                <div class="field"><label for="retire-pct" id="retire-label">401(k) contribution (%)</label><input id="retire-pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" autocomplete="off"></div>
+                <div class="field"><label for="employer-match">Employer match (%)</label><input id="employer-match" type="number" inputmode="decimal" min="0" max="100" step="any" value="4" autocomplete="off"></div>
+                <div class="field" id="f-state"><label for="state-rate">State income tax (%)</label><input id="state-rate" type="number" inputmode="decimal" min="0" max="100" step="any" value="5" autocomplete="off" title="Flat state income tax rate applied to federal taxable income"></div>
+                <div class="field" id="f-custom" hidden><label for="custom-pct">Tax + social effective rate (%)</label><input id="custom-pct" type="number" inputmode="decimal" min="0" max="100" step="any" value="22" autocomplete="off" title="A single flat rate that covers income tax and social insurance"></div>
+                <span class="mini span-3" id="tax-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the US · Single filer sample">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear salary, schedule and offers and start fresh">Reset all</button>
+              <span class="autosave" id="autosave"><i></i>Saved in this browser</span>
+            </div>
+
+            <div class="extra-box">
+              <div class="extra-head">
+                <div>
+                  <span class="lbl">Start from a country preset</span>
+                  <p class="hint" id="preset-blurb">US · Single filer — 2025 federal brackets, the $15,000 standard deduction, 7.65% FICA and a flat 5% state rate; 5% of pay goes into a 401(k) with a 4% employer match.</p>
+                </div>
+              </div>
+              <div class="quick-chips">
+                <button type="button" class="chip preset-chip" data-preset="us">US · Single filer</button>
+                <button type="button" class="chip preset-chip" data-preset="uk">UK · England &amp; Wales</button>
+                <button type="button" class="chip preset-chip" data-preset="kr">South Korea · Employee</button>
+                <button type="button" class="chip preset-chip" data-preset="custom">Custom rate</button>
+              </div>
+              <div class="summary-pills">
+                <span class="pill">Annual take-home <b id="pill-net">$61,581.00</b></span>
+                <span class="pill">Monthly take-home <b id="pill-month">$5,131.75</b></span>
+                <span class="pill">Effective rate <b id="pill-eff">27.6%</b></span>
+                <span class="pill">Marginal rate <b id="pill-marg">33.3%</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gl-card">
+            <div class="card-head">
+              <h3>New to take-home pay? Start with these four topics</h3>
+            </div>
+            <ul class="gl-list">
+              <li><a href="#salary-to-hourly">Salary to hourly, both ways</a><span>Why 2,080 paid hours and 1,960 worked hours give two different hourly numbers.</span></li>
+              <li><a href="#us-take-home">US take-home pay</a><span>Federal brackets, the standard deduction, FICA, state tax and the 401(k) effect.</span></li>
+              <li><a href="#uk-take-home">UK and Korea take-home pay</a><span>Personal allowance and National Insurance in the UK; 4대보험 and local income tax in Korea.</span></li>
+              <li><a href="#offer-compare">Comparing job offers by real hourly pay</a><span>Commute cost, remote days and employer match can beat a higher salary.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ---------- results column ---------- -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" id="result-card" aria-live="polite">
+            <span class="res-badge" id="verdict-badge">US · Single filer</span>
+            <p class="res-kicker">Annual take-home pay · after tax</p>
+            <div class="res-big" id="res-big">$61,581.00</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+
+            <dl class="stat-grid">
+              <div>
+                <dt>Gross annual pay</dt>
+                <dd id="stat-gross">$85,000.00</dd>
+                <span class="stat-sub" id="stat-gross-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Total deductions</dt>
+                <dd id="stat-ded">$23,419.00</dd>
+                <span class="stat-sub" id="stat-ded-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Effective rate</dt>
+                <dd id="stat-eff">27.6%</dd>
+                <span class="stat-sub" id="stat-eff-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Marginal rate</dt>
+                <dd id="stat-marg">33.3%</dd>
+                <span class="stat-sub" id="stat-marg-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Monthly take-home</dt>
+                <dd id="stat-month">$5,131.75</dd>
+                <span class="stat-sub" id="stat-month-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Hourly take-home</dt>
+                <dd id="stat-hour">$29.61</dd>
+                <span class="stat-sub" id="stat-hour-sub">&nbsp;</span>
+              </div>
+            </dl>
+
+            <div class="period-strip">
+              <div><span class="ms-k">Weekly take-home</span><b id="pill-week">$1,184.25</b><span class="ms-n" id="pill-week-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Daily take-home</span><b id="pill-day">$236.85</b><span class="ms-n" id="pill-day-sub">&nbsp;</span></div>
+              <div><span class="ms-k">True hourly (worked)</span><b id="pill-truehour">$31.42</b><span class="ms-n" id="pill-truehour-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Employer match / yr</span><b id="pill-match">$3,400.00</b><span class="ms-n" id="pill-match-sub">&nbsp;</span></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Where your gross pay goes</h3>
+              <span class="sub" id="wf-sub">waterfall · USD per year</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-wf"></div>
+            <div class="chart-legend" id="wf-legend">
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Gross pay</span>
+              <span class="hl-item"><i class="hl-dot d-coral"></i>Income tax</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Social insurance</span>
+              <span class="hl-item"><i class="hl-dot d-violet"></i>Retirement</span>
+              <span class="hl-item"><i class="hl-dot d-mint"></i>Take-home</span>
+            </div>
+            <p class="plan-note" id="wf-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Effective vs marginal tax rate by salary</h3>
+              <span class="sub" id="rate-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-rate"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-mint"></i>Effective rate</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Marginal rate</span>
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Your salary</span>
+            </div>
+            <p class="plan-note" id="rate-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Job offers: nominal vs real hourly pay</h3>
+              <span class="sub" id="offers-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-offers"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Nominal hourly (cash gross ÷ work hours)</span>
+              <span class="hl-item"><i class="hl-dot d-mint"></i>Real hourly (take-home + match − commute) ÷ work + commute hours</span>
+            </div>
+            <p class="plan-note" id="offers-note">&nbsp;</p>
+          </div>
+
+          <!-- Gumroad upgrade CTA (link #2 of 4) -->
+          <div class="cta-card">
+            <div>
+              <p class="cta-kicker">Gumroad · Full version · $19.99</p>
+              <h3>Turn your number into a salary negotiation &amp; offer OS</h3>
+              <p>The free calculator gives you one figure. The <strong style="color:#fff">Salary Negotiation &amp; Offer OS</strong> is a spreadsheet system that benchmarks your pay, scripts the counter-offer and compares every offer by real hourly value.</p>
+              <ul>
+                <li>8-sheet Excel workbook with live formulas</li>
+                <li>Market pay benchmark &amp; target-range worksheet</li>
+                <li>Counter-offer script and email templates</li>
+                <li>Offer comparison model (bonus, equity, commute, match)</li>
+                <li>Raise &amp; promotion negotiation tracker</li>
+                <li>30-60-90 day raise plan and review checklist</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Salary Negotiation OS<small>One-time · Instant download</small></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — MID-CONTENT (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= DETAILED BREAKDOWN ================= -->
+  <section class="analysis" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="analysis-head">
+        <h2 id="plan-title">Your salary, tax &amp; offer breakdown</h2>
+        <div class="analysis-tools">
+          <button type="button" class="btn" id="csv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn blue" id="print-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+          <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Take-home pay by period</h3>
+              <span class="sub" id="period-sub">All figures in USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="term-table period-table" id="period-table" aria-label="Take-home pay by period">
+                <thead>
+                  <tr><th>Period</th><th class="num">Gross</th><th class="num">Deductions</th><th class="num">Take-home</th></tr>
+                </thead>
+                <tbody id="period-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note">Hourly uses the paid-hour basis (weekly hours × 52). Deductions per period are gross minus take-home in that period, so every row adds up.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Salary conversion &amp; work schedule</h3>
+              <span class="sub" id="conv-sub">How your annual salary splits</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table" id="conv-table" aria-label="Salary conversion and work schedule">
+                <tbody id="conv-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-main">
+          <div class="card">
+            <div class="card-head">
+              <h3>Tax &amp; deduction breakdown</h3>
+              <span class="sub" id="breakdown-sub">Annual · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table three" id="breakdown-table" aria-label="Tax and deduction breakdown">
+                <thead>
+                  <tr><th>Line</th><th class="num">Amount / yr</th><th class="num">% of gross</th></tr>
+                </thead>
+                <tbody id="breakdown-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Tax brackets &amp; rates</h3>
+              <span class="sub" id="brackets-sub">&nbsp;</span>
+            </div>
+            <p class="tbl-meta" id="brackets-meta">&nbsp;</p>
+            <div class="tbl-wrap">
+              <table class="term-table bracket-table" id="brackets-table" aria-label="Tax brackets and rates">
+                <thead>
+                  <tr><th>Band</th><th class="num">Rate</th><th class="num">Income in band</th><th class="num">Tax</th></tr>
+                </thead>
+                <tbody id="brackets-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="brackets-note">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="offers-compare" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Job offer comparison</h3>
+          <span class="sub" id="offer-sub">Real hourly pay after tax, commute and match</span>
+        </div>
+        <p class="tbl-meta" id="offer-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table offer-table sku-table" id="offer-table" aria-label="Job offer comparison">
+            <thead>
+              <tr>
+                <th>Offer</th>
+                <th class="num">Base salary</th>
+                <th class="num">Bonus %</th>
+                <th class="num">Match %</th>
+                <th class="num">Commute /yr</th>
+                <th class="num">Commute h/wk</th>
+                <th class="num">Remote days</th>
+                <th class="num">Take-home /yr</th>
+                <th class="num">Commute left</th>
+                <th class="num">Time /yr (h)</th>
+                <th class="num">Real hourly</th>
+                <th class="num">vs best</th>
+                <th class="num"><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="offer-body"></tbody>
+          </table>
+        </div>
+        <div class="sku-actions">
+          <button type="button" class="btn ghost" id="offer-add">+ Add offer</button>
+          <span class="sku-count" id="offer-count">3 offers · best: Offer B — Startup (remote) at $36.76/h</span>
+        </div>
+        <p class="sku-note">Each offer runs through the same tax engine as the main calculator (country preset, retirement %, tax settings and your work schedule above). Real hourly = (take-home + employer match − commuting cost left after remote days) ÷ (work hours + commuting hours). Remote days cut both commuting cost and commuting time proportionally. Changes save automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-title" style="margin-top:6px">How take-home pay really works — and how to turn a salary into an hourly number you can compare</h2>
+      <p>Two job offers, two salaries, two very different paychecks. One pays $85,000 with a 4% 401(k) match, a $1,800 commute and one remote day; the other pays $95,000 plus a 10% bonus and is fully remote. On paper the second wins by $10,000. After tax, commuting cost and the hours spent travelling, the gap in real hourly pay is far wider — $27.77 an hour against $36.76. This guide walks through the same math the calculator runs in your browser, step by step, with a worked example for each country preset, so you can check every figure by hand.</p>
+      <p>The short version: a salary is not what you earn, and an hourly rate is not one number. What you earn is <strong>take-home pay</strong> — gross pay minus income tax, social insurance and retirement contributions. What an hour of your life is worth depends on how many hours you actually work and what you pay to get there. The calculator shows both, and this guide explains how each number is built.</p>
+
+      <h2 id="salary-to-hourly">1. Salary to hourly: the five numbers and the 2,080-hour rule</h2>
+      <p>A salary converts into four other periods with simple arithmetic on the contracted annual base salary:</p>
+      <div class="formula">Monthly = Annual ÷ 12
+Weekly  = Annual ÷ 52
+Daily   = Annual ÷ (52 × days per week)
+Hourly  = Annual ÷ (52 × hours per week)     ← paid-hour basis
+
+Example: $85,000, 40 h/week, 5 days/week
+  Monthly $7,083.33 · Weekly $1,634.62 · Daily $326.92 · Hourly $40.87</div>
+      <p>The <strong>2,080 hours</strong> in the hourly line (52 weeks × 40 hours) is the basis payroll teams, lenders and job postings use, because it treats paid vacation as paid time. That is why the calculator lets you type in <em>any</em> of the five boxes: enter the hourly rate a recruiter quoted and the annual salary, monthly pay, weekly pay and daily pay fill in; change the annual figure and every period updates. The conversion back from hourly is the mirror image — hourly × 52 × hours per week — so the five boxes always agree.</p>
+      <p>But 2,080 hours is not how many hours you actually work. Fifteen days of paid vacation on a five-day week leave <strong>245 working days</strong> and <strong>1,960 hours</strong> a year. The $85,000 salary is unchanged, so every hour you really work is worth 85,000 ÷ 1,960 = <strong>$43.37</strong>, not $40.87. That is the <strong>true hourly rate</strong>, and it is the number to use when you compare a salaried job with a contract or freelance rate — the 15 paid days are worth about $4,904 at the base hourly rate.</p>
+      <p>Hours per week and days per week feed the daily and hourly conversions directly. Change the schedule to 37.5 hours (the UK preset) and the same £55,000 becomes £28.21 an hour on 1,950 paid hours, while 28 paid days leave 232 working days and 1,740 hours — a true hourly rate of £31.61.</p>
+
+      <h3>Unpaid leave, overtime and the gross annual figure</h3>
+      <p>Not every year is a clean 52 weeks. The calculator handles two adjustments before tax:</p>
+      <div class="formula">Unpaid leave deduction = Annual salary × unpaid days ÷ working days per year
+Overtime pay           = overtime hours per week × 52 × contract hourly × multiplier
+Gross annual income    = Annual salary − unpaid deduction + overtime pay</div>
+      <p>Unpaid leave costs 1 ÷ 260 of the annual salary per day for a five-day week ($326.92 on the $85,000 sample) and also removes those days from the hours you worked. Overtime adds pay at the contract hourly rate times the multiplier — in the South Korea preset, 4 overtime hours a week at 1.5× on a 60,000,000 won base (28,846.15 won an hour) adds 9,000,000 won, taking gross pay to 69,000,000 won. Gross annual income, not the contracted salary, is what the tax engine uses, and the worked hours including overtime are the denominator of the true hourly take-home.</p>
+
+      <h2 id="take-home">2. From gross pay to take-home pay: the three layers</h2>
+      <p>Take-home pay — net pay — is what lands in your bank account after three layers of deductions:</p>
+      <ol>
+        <li><strong>Income tax.</strong> Progressive brackets on taxable income (US federal and state, UK income tax, Korean national and local income tax) or a flat custom rate.</li>
+        <li><strong>Social insurance.</strong> US FICA (Social Security 6.2% and Medicare 1.45%), UK Class 1 National Insurance, or Korea's four major insurances (국민연금, 건강보험, 장기요양보험, 고용보험).</li>
+        <li><strong>Retirement contributions.</strong> The employee's own 401(k) or workplace pension percentage. It is a deduction from this paycheck, but the money is still yours — which is why the calculator reports it separately and includes the employer match as extra compensation.</li>
+      </ol>
+      <div class="formula">Total deductions = income tax + social insurance + retirement contribution
+Take-home pay    = gross annual income − total deductions
+Effective rate   = total deductions ÷ gross annual income × 100
+Marginal rate    = tax on the next $1 (or £1 / ₩1) of gross pay × 100</div>
+      <p>In the US sample, $85,000 of gross pay becomes <strong>$61,581</strong> of take-home pay: $23,419 is withheld, an effective rate of 27.6%. Per month that is $5,131.75, per week $1,184.25, per working day $236.85, and per paid hour $29.61 — or $31.42 per hour actually worked. Those are the five take-home numbers the result card shows.</p>
+
+      <h2 id="us-take-home">3. US take-home pay: federal brackets, FICA, state tax and 401(k)</h2>
+      <p>The US preset is a simplified <strong>single-filer</strong> estimate for the 2025 federal brackets. It applies your pre-tax traditional 401(k) percentage first, subtracts the $15,000 standard deduction, and taxes what remains at the seven federal rates. Then it adds a flat state income tax on the same taxable base and FICA on the full gross wage.</p>
+      <div class="formula">Taxable income = gross − 401(k) contribution − $15,000 standard deduction
+Federal tax    = 10% to $11,925 | 12% to $48,475 | 22% to $103,350 | 24% to $197,300
+                 32% to $250,525 | 35% to $626,350 | 37% above
+State tax      = taxable income × state rate
+Social Security = 6.2% of gross, up to the $176,100 wage base
+Medicare        = 1.45% of gross + 0.9% of gross above $200,000</div>
+      <p>Walk through the default $85,000 salary with 5% into a 401(k):</p>
+      <ul>
+        <li><strong>401(k):</strong> 5% × $85,000 = <strong>$4,250</strong> (pre-tax, so it lowers income tax but not FICA).</li>
+        <li><strong>Taxable income:</strong> 85,000 − 4,250 − 15,000 = <strong>$65,750</strong>.</li>
+        <li><strong>Federal tax:</strong> $1,192.50 at 10% + $4,386 at 12% + $3,800.50 at 22% = <strong>$9,379</strong>.</li>
+        <li><strong>State tax at 5%:</strong> 65,750 × 5% = <strong>$3,287.50</strong>.</li>
+        <li><strong>FICA:</strong> Social Security 6.2% ($5,270) + Medicare 1.45% ($1,232.50) = <strong>$6,502.50</strong>.</li>
+        <li><strong>Total deductions:</strong> 9,379 + 3,287.50 + 6,502.50 + 4,250 = <strong>$23,419</strong> → take-home <strong>$61,581</strong>.</li>
+      </ul>
+      <p>Two details matter more than they look. First, the 401(k) cuts your income tax by 27% of what you contribute (22% federal + 5% state) but not your FICA, which is why the marginal rate in the sample is 33.3% rather than 35%: 22% × 0.95 + 5% × 0.95 + 7.65% = 0.209 + 0.0475 + 0.0765 = 0.333. Second, Social Security stops at the wage base, so a high earner's marginal rate drops once gross pay passes $176,100, and Medicare adds 0.9% above $200,000. The rate curve chart shows both bends.</p>
+      <p>What the preset leaves out is deliberate: filing status, itemised deductions, credits, 401(k) annual limits, local taxes, and each state's own brackets. A flat state rate lets you pick a number close to your state — 0% for no-income-tax states such as Texas or Florida, around 5% for many middle states, higher for California or New York. Treat the result as a planning estimate, then check a paycheck with your employer's withholding tables or the IRS Tax Withholding Estimator.</p>
+
+      <h2 id="uk-take-home">4. UK take-home pay: personal allowance, National Insurance and the 60% trap</h2>
+      <p>The UK preset (England and Wales, simplified) works from <em>adjusted pay</em> — gross pay minus the employee's workplace pension contribution, because a net-pay or salary-sacrifice pension reduces both taxable income and National Insurance.</p>
+      <div class="formula">Adjusted pay  = gross − employee pension contribution
+Allowance     = £12,570 − £1 for every £2 of adjusted pay over £100,000 (floor 0)
+Taxable pay   = adjusted pay − allowance
+Income tax    = 20% to £37,700 | 40% to £125,140 | 45% above
+National Ins. = 8% of adjusted pay between £12,570 and £50,270 + 2% above £50,270</div>
+      <p>The default £55,000 salary with a 5% workplace pension gives £2,750 of pension and £52,250 of adjusted pay. The personal allowance is the full £12,570, so taxable pay is £39,680: 20% on the first £37,700 is £7,540 and 40% on the remaining £1,980 is £792 — <strong>£8,332</strong> of income tax. National Insurance is 8% of £37,700 (£3,016) plus 2% of the £1,980 above £50,270 (£39.60), or <strong>£3,055.60</strong>. Total deductions come to £14,137.60, leaving <strong>£40,862.40</strong> a year — £3,405.20 a month, £20.96 an hour on 1,950 paid hours and £23.48 per hour actually worked after 28 paid days.</p>
+      <p>The famous UK quirk lives between £100,000 and £125,140 of adjusted pay: every £2 above £100,000 costs £1 of personal allowance, which is itself taxed at 40%, so the effective marginal income tax rate in that band is 60%, plus 2% National Insurance — about 62%. Above £125,140 the allowance is gone and the additional 45% rate plus 2% NI applies. Scotland has its own bands and rates, and employer pension contributions are at least 3% under auto-enrolment; the calculator's employer match field records whatever your employer adds without changing your take-home.</p>
+
+      <h2 id="korea-take-home">5. South Korea: 4대보험, earned-income deduction and local income tax</h2>
+      <p>The South Korea preset is a simplified employee estimate in won. It first deducts the employee share of the four major social insurances, then works through the statutory earned-income deduction and the income tax brackets, and finally adds the local income tax.</p>
+      <div class="formula">National Pension    = 4.5% of gross
+Health insurance    = 3.545% of gross
+Long-term care      = 12.95% of the health premium
+Employment insurance = 0.9% of gross
+Earned deduction    = 70% up to 5M | 3.5M + 40% of 5–15M | 7.5M + 15% of 15–45M
+                      12M + 5% of 45–100M | 14.75M + 2% above 100M
+Taxable income      = gross − earned deduction − 1,500,000 personal deduction − National Pension
+Income tax          = 6% to 14M | 15% to 50M | 24% to 88M | 35% to 150M
+                      38% to 300M | 40% to 500M | 42% to 1B | 45% above
+Local income tax    = 10% of income tax</div>
+      <p>The default 60,000,000 won salary with 4 overtime hours a week at 1.5× gives 69,000,000 won of gross pay. The earned-income deduction is 12,000,000 + 5% of 24,000,000 = 13,200,000 won; subtracting the 1,500,000 won personal deduction and the 3,105,000 won National Pension contribution leaves 51,195,000 won of taxable income. Income tax is 840,000 won at 6% + 5,400,000 won at 15% + 286,800 won at 24% = 6,526,800 won, plus 652,680 won of local income tax — <strong>7,179,480 won</strong>. The four insurances add 3,105,000 + 2,446,050 + 316,763 + 621,000 = <strong>6,488,813 won</strong>. Total deductions are 13,668,293 won, leaving <strong>55,331,707 won</strong> a year — 4,610,976 won a month and 26,602 won an hour on 2,080 paid hours (25,522 won per hour actually worked across 2,168 hours including overtime). The effective rate is 19.8% and the marginal rate 33.3%.</p>
+      <p>This is an estimate, not a year-end tax return. It leaves out the pension income cap, the health-insurance cap, dependents, credit cards, housing and medical deductions, and year-end refunds. Its job is to give you a realistic monthly figure in seconds — and to show how much of each raise survives the next bracket.</p>
+
+      <h2 id="custom-rate">6. Custom effective rate: freelancers and other countries</h2>
+      <p>If you live somewhere else, or you already know the share of income you lose to tax and social contributions (a freelancer's own tax reserve, for instance), choose <strong>Custom</strong>. Enter a single effective rate that covers tax and social insurance — 22% in the sample — and add any retirement contribution you want to see separately. The engine simply multiplies gross pay by the rate:</p>
+      <div class="formula">Tax + social = gross × custom effective rate
+Total deductions = tax + social + retirement contribution</div>
+      <p>The 72,000 USD sample at 22% loses 15,840 to tax and social plus 3,600 to retirement, leaving 52,560 a year — 4,380 a month, 25.27 an hour on paid hours and 26.82 per hour actually worked after 15 paid days. The rate curve flattens at your custom rate on the marginal line and creeps up toward it on the effective line as fixed thresholds stop mattering. Freelancers should set the rate to cover both halves of social insurance and income tax, since the self-employed pay both; employees can use it to read a payslip from a country the presets do not cover.</p>
+
+      <h2 id="tax-curve">7. Reading the tax-rate curve: effective vs marginal</h2>
+      <p>The second chart plots two lines against gross salary: the <strong>effective rate</strong> (total deductions ÷ gross) and the <strong>marginal rate</strong> (tax on the next unit of gross). The gap between them is the single most misunderstood part of take-home pay.</p>
+      <ul>
+        <li>The <strong>effective rate</strong> is an average. In the US sample, $23,419 ÷ $85,000 = 27.55% counts the standard deduction, the lower brackets and the 401(k) deduction, so it is always lower than the top rate you are in.</li>
+        <li>The <strong>marginal rate</strong> is what a raise actually costs. The same $85,000 sits in the 22% federal bracket, pays 5% state and 7.65% FICA, so each extra dollar of gross pay is taxed at 33.3% (22% × 0.95 + 5% × 0.95 + 7.65%).</li>
+        <li>Marginal rates move in steps. The US line jumps at each bracket and drops at the Social Security wage base; the UK line jumps at £50,270, spikes to about 62% between £100,000 and £125,140, then falls to 47%; Korea climbs from 6% to 45% of taxable income plus 10% local tax and 9.4% social insurance.</li>
+      </ul>
+      <p>The calculator computes the marginal rate by a finite difference: it runs the same tax function at gross + 1 and takes the change. That automatically captures every interaction — pre-tax retirement cutting the income-tax share of a raise, the Social Security cap, the Medicare surtax, the UK allowance taper — so the number on the card matches the slope of the curve.</p>
+
+      <h2 id="offer-compare">8. Comparing job offers: commute, remote days and the employer match</h2>
+      <p>A higher salary is not always a higher hourly rate. The offer comparison table turns each offer into a <strong>real hourly rate</strong> that accounts for four things a salary figure hides: bonus, employer pension match, commuting cost, and the unpaid hours spent travelling.</p>
+      <div class="formula">Cash gross         = salary × (1 + bonus %)
+Take-home          = net annual pay from the same tax engine on cash gross
+Employer match     = salary × match %
+Commute factor     = 1 − remote days ÷ working days per week
+Commuting cost left = commute cost × commute factor
+Hours committed    = 52 × (weekly work hours + commute hours × commute factor)
+Real hourly        = (take-home + employer match − commuting cost left) ÷ hours committed</div>
+      <p>In the US preset, the three sample offers tell a different story from their salaries:</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Offer</th><th class="num">Cash gross</th><th class="num">Take-home</th><th class="num">Match</th><th class="num">Commute left</th><th class="num">Hours /yr</th><th class="num">Real hourly</th></tr></thead>
+          <tbody>
+            <tr><td>Offer A — Current role</td><td class="num">$85,000</td><td class="num">$61,581.00</td><td class="num">$3,400</td><td class="num">$1,440</td><td class="num">2,288</td><td class="num">$27.77</td></tr>
+            <tr><td>Offer B — Startup (remote)</td><td class="num">$104,500</td><td class="num">$73,612.50</td><td class="num">$2,850</td><td class="num">$0</td><td class="num">2,080</td><td class="num">$36.76</td></tr>
+            <tr><td>Offer C — Hybrid corporate</td><td class="num">$94,500</td><td class="num">$67,442.50</td><td class="num">$4,500</td><td class="num">$1,440</td><td class="num">2,174</td><td class="num">$32.44</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Offer B's $95,000 base plus a 10% bonus is worth $19,500 more in cash than Offer A, but the real gap is $8.99 an hour — more than a third again. Three forces do that: the bonus raises cash gross to $104,500; five remote days remove the commute entirely, saving $1,440 and 208 hours a year; and the extra $12,638.50 of take-home is spread over fewer committed hours. Offer C sits between the two: a big 5% match and two remote days soften a lower salary, but its 1.8 hours of weekly commuting leave it $4.32 an hour behind Offer B.</p>
+      <p>Use the same idea when a raise is offered. A 10% raise on Offer A adds $8,500 of gross pay; at a 33.3% marginal rate that is about $5,667 of take-home, which lifts the real hourly rate from $27.77 to $30.25 — still below the remote offer. If a job lets you drop one commute day, that can be worth more than a 3–4% raise, and the calculator shows it instantly when you change the remote-days box.</p>
+
+      <h2 id="mistakes">9. Nine take-home pay mistakes that cost people money</h2>
+      <ol>
+        <li><strong>Comparing gross salaries across cities or countries.</strong> Tax structures, social insurance and state or local taxes differ, so the same number yields very different take-home pay. Compare net pay, then compare real hourly pay.</li>
+        <li><strong>Using the effective rate to judge a raise.</strong> A raise is taxed at the marginal rate (33.3% in the US sample, 39.9% in the UK sample), not at the 27.6% average.</li>
+        <li><strong>Forgetting the 2,080 vs actual hours gap.</strong> Paid leave makes your true hourly rate higher than the payroll rate; unpaid leave and overtime change both pay and hours. Divide by the hours you really work.</li>
+        <li><strong>Ignoring the employer match.</strong> A 4–5% match is real compensation. Leaving it out undervalues an offer — and not contributing enough to get it is leaving money on the table.</li>
+        <li><strong>Counting the 401(k) as lost money.</strong> It is a deduction from the paycheck, not a cost: it lowers your income tax and stays yours. The calculator shows it separately and includes it in the effective rate only because it leaves the current account.</li>
+        <li><strong>Ignoring the UK allowance taper.</strong> Between £100,000 and £125,140 of adjusted pay the marginal rate is about 62%. Paying more into a pension can be far cheaper than the tax it saves.</li>
+        <li><strong>Trusting a flat state rate for a real life decision.</strong> State brackets, credits and local taxes vary. Use the preset for planning, then confirm with an official calculator or a tax professional.</li>
+        <li><strong>Treating the bonus as salary.</strong> Bonuses are often discretionary and taxed at your marginal rate. Compare base salary separately and use the bonus as upside, not as a certainty.</li>
+        <li><strong>Under-counting the commute.</strong> 5 hours a week is 260 hours a year — six and a half working weeks — plus fuel, transit and the cost of convenience. It belongs in the hourly comparison.</li>
+      </ol>
+
+      <h2 id="how-to-use">10. How to use this calculator in five minutes</h2>
+      <ol>
+        <li><strong>Pick your country or custom rate.</strong> US, UK, South Korea or Custom. The preset loads a realistic sample salary and its tax rules.</li>
+        <li><strong>Enter your salary in any box.</strong> Type the annual figure, or the monthly, weekly, daily or hourly number you were quoted — the other four convert automatically.</li>
+        <li><strong>Set your work schedule.</strong> Hours per week, days per week, paid and unpaid leave, overtime hours and multiplier. Watch the true hourly rate and the worked hours move.</li>
+        <li><strong>Adjust tax &amp; retirement.</strong> Your 401(k) or pension percentage, the employer match, the state rate (US) or the custom effective rate.</li>
+        <li><strong>Read the result card and charts.</strong> Annual, monthly, weekly, daily and hourly take-home pay, effective and marginal rates, the waterfall and the rate curve. Then add your offers to the comparison table, download the CSV or print the page. Everything saves in your browser automatically.</li>
+      </ol>
+      <p>If the result looks lower than you expected, the fastest levers are usually the retirement contribution (it lowers taxable pay but stays yours), where you live (state or country), and how much of your week goes to the commute. The calculator lets you test each one in seconds, without sending any personal data anywhere.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is this take-home pay calculator free and private?</h3>
+          <p>Yes. The calculator is completely free and needs no signup, email address or account. Every calculation runs in your browser with JavaScript, and your salary, work schedule, tax settings and job offers are saved only in your own browser's localStorage — nothing is uploaded to a server. You can try as many salary figures, countries and offer scenarios as you like.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I convert an annual salary to an hourly rate?</h3>
+          <p>Divide the annual salary by the paid hours in a year: weekly hours × 52. For a $85,000 salary at 40 hours a week that is 85,000 ÷ 2,080 = $40.87 an hour; monthly is 85,000 ÷ 12 = $7,083.33, weekly is 85,000 ÷ 52 = $1,634.62 and daily is 85,000 ÷ 260 working days = $326.92. That is the paid-hour basis payroll uses. Because 15 paid vacation days mean you actually work about 1,960 hours (not 2,080), your true hourly rate is higher: 85,000 ÷ 1,960 = $43.37. The calculator shows both numbers and lets you type any of the five periods to convert to the others.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is take-home pay calculated in the US preset?</h3>
+          <p>The US preset is a simplified single-filer estimate. It takes gross pay, subtracts your pre-tax 401(k) percentage (5% of $85,000 = $4,250) and the $15,000 standard deduction, then applies the 2025 federal brackets to the $65,750 that remains: $1,192.50 at 10%, $4,386 at 12% and $3,800.50 at 22%, for $9,379 of federal tax. A flat 5% state rate adds $3,287.50. FICA is 6.2% Social Security ($5,270) plus 1.45% Medicare ($1,232.50), or $6,502.50. Total deductions are $23,419, leaving $61,581 a year — $5,131.75 a month — an effective rate of 27.6% and a marginal rate of 33.3%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why is my marginal tax rate higher than my effective tax rate?</h3>
+          <p>The effective rate is total deductions divided by gross pay: in the US sample $23,419 ÷ $85,000 = 27.55%. The marginal rate is what the next dollar of gross pay would cost: 22% federal × 0.95 after the 401(k) share, plus 5% state × 0.95, plus 7.65% FICA, which comes to 33.3%. Bracket thresholds, the standard deduction and the Social Security wage cap all make the marginal rate change as income rises, which is why the rate curve chart shows the two lines separately. A raise is always taxed at the marginal rate, never at the effective rate.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the UK preset handle the personal allowance and National Insurance?</h3>
+          <p>The UK preset (England and Wales, simplified) subtracts your workplace pension percentage first, giving adjusted pay. The personal allowance is £12,570, reduced by £1 for every £2 of adjusted pay above £100,000. Income tax is then 20% on the first £37,700 of taxable pay, 40% up to £125,140 and 45% above. Class 1 National Insurance is 8% on earnings between £12,570 and £50,270 and 2% above £50,270. For £55,000 with a 5% pension: £2,750 pension, £8,332 income tax and £3,055.60 NI leave £40,862.40 a year — an effective rate of 25.7% and a marginal rate of 39.9%. In the £100,000–£125,140 band the allowance taper pushes the marginal rate up to about 62%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is the South Korea take-home estimate calculated?</h3>
+          <p>The South Korea preset is a simplified employee estimate in won. It deducts the four major social insurances — National Pension 4.5%, health insurance 3.545%, long-term care 12.95% of the health premium and employment insurance 0.9% — then applies the statutory earned-income deduction, a 1.5 million won basic deduction and the National Pension deduction before the 6%–45% income tax brackets and the 10% local income tax. The sample salary of 60,000,000 won plus 4 overtime hours a week at 1.5× gives 69,000,000 won gross: 7,179,480 won of income and local tax and 6,488,813 won of social insurance leave 55,331,707 won, an effective rate of 19.8% and a marginal rate of 33.3%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do paid leave, unpaid leave and overtime affect my hourly rate?</h3>
+          <p>Paid leave keeps your salary but reduces the hours you actually work, so it raises your true hourly rate: 15 paid days on a 40-hour, 5-day week cut worked hours from 2,080 to 1,960 and lift the $85,000 sample from $40.87 to $43.37 an hour (the 15 days are worth about $4,904 at the base hourly rate). Unpaid leave removes salary in proportion to working days — each day costs annual salary ÷ 260 — and also reduces worked hours. Overtime adds hours × hourly rate × multiplier to gross pay (4 hours a week at 1.5× adds $9,000 a year to the Korean sample of 28,846.15 won an hour). The calculator folds all three into gross income, worked hours and the true hourly figures.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I compare job offers by real hourly pay?</h3>
+          <p>The offer comparison table turns each offer into a real hourly rate. It adds your bonus and employer pension match to pay, runs the same tax engine on the cash salary plus bonus to get take-home pay, subtracts the commuting cost that remains after your work-from-home days, and divides by the hours you give up — work hours plus commute hours. In the US sample, Offer A (the $85,000 current role with a 4% match, $1,800 commute and one remote day) comes out at $27.77 an hour, Offer C (hybrid corporate, $90,000 plus 5% bonus, 5% match, two remote days) at $32.44, and Offer B (remote startup, $95,000 plus 10% bonus) at $36.76. The chart shows nominal and real hourly pay side by side for every offer.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, tax, accounting or legal advice. All results are simplified estimates based on the figures you enter and on 2025/2026 tax parameters for a single US filer, England &amp; Wales, or a Korean employee; real tax depends on your full circumstances (filing status, deductions, credits, local taxes, pension limits and year-end adjustments) and on rules that change. Tax rates, thresholds and contribution rates are indicative examples, not live quotes from any tax authority. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 FinCraft Tools. All rights reserved.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ================= BOTTOM CTA BAND (link #3 of 4) ================= -->
+<section class="band" aria-label="Get the Salary Negotiation OS">
+  <div class="wrap band-in">
+    <div>
+      <h2>Ready to turn your number into a better offer?</h2>
+      <p>The <strong style="color:#fff">Salary Negotiation &amp; Offer OS</strong> turns these formulas into an 8-sheet spreadsheet: market pay benchmark, target range, counter-offer scripts, offer comparison model with bonus, equity, commute and match, raise tracker and a 30-60-90 day plan.</p>
+    </div>
+    <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Salary Negotiation OS — $19.99<small>One-time · Instant download · Single-user licence</small></a>
+  </div>
+</section>
+
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../freelance-rate-calculator/">
+        <span class="hub-rel-cat">Freelance &amp; Business</span>
+        <strong>Freelance Rate Calculator</strong>
+        <span class="hub-rel-q">Minimum and recommended hourly rate, day rate, retainer and project quote.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../debt-payoff/">
+        <span class="hub-rel-cat">Debt &amp; Payoff</span>
+        <strong>Debt Snowball vs Avalanche Calculator</strong>
+        <span class="hub-rel-q">Compare payoff dates, total interest, savings and a month-by-month schedule.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../mortgage-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Mortgage &amp; Closing Cost Calculator</strong>
+        <span class="hub-rel-q">P&amp;I, property tax, PMI, HOA, closing costs and extra-payment savings.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 9 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free take-home pay, tax and salary-to-hourly calculators for the US, UK and South Korea. Private by design — everything runs in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#salary-to-hourly">Salary → hourly</a>
+        <a href="#take-home">Take-home pay</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Salary Negotiation OS ($19.99)</a>
+      </nav>
+    </div>
+    <p class="fine">FinCraft Tools — free take-home pay and salary-to-hourly calculator. Results are simplified estimates based on the inputs you provide and on indicative 2025/2026 tax parameters; they are not tax, financial or legal advice. Your numbers stay in your own browser (localStorage) and are never sent to a server. © 2026 FinCraft Tools.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This take-home pay and salary-to-hourly calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+{{SCRIPT}}
+
+<!-- FinCraft Tools: remember this tool as recently used on the hub (localStorage only) -->
+<script>
+(function(){try{var k='fincraft-recent-v1',slug='take-home-pay-calculator',a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a=a.filter(function(x){return x&&x.slug!==slug});a.unshift({slug:slug,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,6)));}catch(e){}})();
+</script>
+
+</body>
+</html>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'takehome-pay-calc-v1';
+var THEME_KEY = 'takehome-pay-theme';
+var SYMBOL = { USD: '$', GBP: '£', EUR: '€', KRW: '₩' };
+var CURRENCIES = ['USD', 'EUR', 'GBP', 'KRW'];
+var DECIMALS = { USD: 2, GBP: 2, EUR: 2, KRW: 0 };
+var COUNTRIES = ['us', 'uk', 'kr', 'custom'];
+var MAX_OFFERS = 6;
+var COUNTRY_LABEL = { us: 'US · Single filer', uk: 'UK · England & Wales', kr: 'South Korea · Employee', custom: 'Custom rate' };
+
+var US_FED_BRACKETS = [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [null, 0.37]];
+var US_STANDARD_DEDUCTION = 15000;
+var US_SS_BASE = 176100, US_SS_RATE = 0.062, US_MEDICARE_RATE = 0.0145, US_ADDL_MEDICARE_RATE = 0.009, US_ADDL_MEDICARE_THRESHOLD = 200000;
+var UK_PA = 12570, UK_TAPER_START = 100000, UK_BANDS = [[37700, 0.20], [125140, 0.40], [null, 0.45]];
+var UK_NI_PT = 12570, UK_NI_UEL = 50270, UK_NI_MAIN = 0.08, UK_NI_UPPER = 0.02;
+var KR_BRACKETS = [[14000000, 0.06], [50000000, 0.15], [88000000, 0.24], [150000000, 0.35], [300000000, 0.38], [500000000, 0.40], [1000000000, 0.42], [null, 0.45]];
+var KR_PENSION_RATE = 0.045, KR_HEALTH_RATE = 0.03545, KR_LTC_RATE = 0.1295, KR_EMPLOYMENT_RATE = 0.009, KR_BASIC_DEDUCTION = 1500000, KR_LOCAL_RATE = 0.10;
+
+var NUM_KEYS = ['salary_base', 'hours_week', 'days_week', 'paid_leave_days', 'unpaid_leave_days', 'ot_hours_week', 'ot_multiplier', 'retire_pct', 'employer_match_pct', 'state_rate', 'custom_pct'];
+var OFFER_NUM_KEYS = ['salary', 'bonus_pct', 'match_pct', 'commute_cost', 'commute_hours', 'remote_days'];
+var OFFER_MAX = { salary: 1e12, bonus_pct: 500, match_pct: 100, commute_cost: 1e9, commute_hours: 168, remote_days: 7 };
+
+function offer(id, name, salary, bonus, match, commuteCost, commuteHours, remoteDays){
+  return { id: id, name: name, salary: salary, bonus_pct: bonus, match_pct: match, commute_cost: commuteCost, commute_hours: commuteHours, remote_days: remoteDays };
+}
+
+var PRESETS = {
+  us: {
+    label: 'US · Single filer',
+    blurb: 'US · Single filer — 2025 federal brackets, the $15,000 standard deduction, 7.65% FICA and a flat 5% state rate; 5% of pay goes into a 401(k) with a 4% employer match.',
+    country: 'us', custom_currency: 'USD',
+    salary_base: 85000, hours_week: 40, days_week: 5, paid_leave_days: 15, unpaid_leave_days: 0, ot_hours_week: 0, ot_multiplier: 1.5,
+    retire_pct: 5, employer_match_pct: 4, state_rate: 5, custom_pct: 22,
+    offers: [
+      offer('o1', 'Offer A — Current role', 85000, 0, 4, 1800, 5, 1),
+      offer('o2', 'Offer B — Startup (remote)', 95000, 10, 3, 0, 0, 5),
+      offer('o3', 'Offer C — Hybrid corporate', 90000, 5, 5, 2400, 3, 2)
+    ]
+  },
+  uk: {
+    label: 'UK · England & Wales',
+    blurb: 'UK · England & Wales — personal allowance £12,570, 20/40/45% income tax, Class 1 National Insurance and a 5% workplace pension with a 3% employer contribution.',
+    country: 'uk', custom_currency: 'USD',
+    salary_base: 55000, hours_week: 37.5, days_week: 5, paid_leave_days: 28, unpaid_leave_days: 0, ot_hours_week: 0, ot_multiplier: 1.5,
+    retire_pct: 5, employer_match_pct: 3, state_rate: 0, custom_pct: 22,
+    offers: [
+      offer('o1', 'Offer A — Current role', 55000, 0, 3, 1500, 4.5, 2),
+      offer('o2', 'Offer B — Remote scale-up', 62000, 8, 3, 0, 0, 5),
+      offer('o3', 'Offer C — City firm (hybrid)', 58000, 5, 6, 2100, 3, 1)
+    ]
+  },
+  kr: {
+    label: 'South Korea · Employee',
+    blurb: 'South Korea · Employee — 4대보험 (pension, health, long-term care, employment), the earned-income deduction and the 6–45% income tax plus 10% local income tax, with 4 overtime hours a week at 1.5×.',
+    country: 'kr', custom_currency: 'USD',
+    salary_base: 60000000, hours_week: 40, days_week: 5, paid_leave_days: 15, unpaid_leave_days: 0, ot_hours_week: 4, ot_multiplier: 1.5,
+    retire_pct: 0, employer_match_pct: 0, state_rate: 0, custom_pct: 22,
+    offers: [
+      offer('o1', 'Offer A — Current role', 60000000, 0, 0, 1200000, 5, 1),
+      offer('o2', 'Offer B — Fully remote', 66000000, 0, 0, 0, 0, 5),
+      offer('o3', 'Offer C — Large group (hybrid)', 63000000, 15, 0, 1800000, 3, 2)
+    ]
+  },
+  custom: {
+    label: 'Custom effective rate',
+    blurb: 'Custom effective rate — a flat rate of your choice for tax and social insurance, plus any retirement contribution you want to show. Works for any country or a freelancer\'s own estimate.',
+    country: 'custom', custom_currency: 'USD',
+    salary_base: 72000, hours_week: 40, days_week: 5, paid_leave_days: 15, unpaid_leave_days: 0, ot_hours_week: 0, ot_multiplier: 1.5,
+    retire_pct: 5, employer_match_pct: 3, state_rate: 0, custom_pct: 22,
+    offers: [
+      offer('o1', 'Offer A — Current role', 72000, 0, 3, 1200, 4, 1),
+      offer('o2', 'Offer B — Remote contract', 80000, 5, 2, 0, 0, 5),
+      offer('o3', 'Offer C — Local firm (hybrid)', 76000, 0, 4, 1500, 2, 2)
+    ]
+  }
+};
+var PRESET_KEYS = ['us', 'uk', 'kr', 'custom'];
+
+var EMPTY_STATE = {
+  country: 'us', custom_currency: 'USD',
+  salary_base: 0, hours_week: 40, days_week: 5, paid_leave_days: 0, unpaid_leave_days: 0, ot_hours_week: 0, ot_multiplier: 1.5,
+  retire_pct: 0, employer_match_pct: 0, state_rate: 5, custom_pct: 0, offers: []
+};
+
+var state = cloneState(PRESETS.us);
+var last = null;
+var theme = 'dark';
+var offerSeq = 0;
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function copyInto(target){
+  for (var i = 1; i < arguments.length; i++){
+    var src = arguments[i];
+    if (!src) continue;
+    for (var k in src){ if (Object.prototype.hasOwnProperty.call(src, k)) target[k] = src[k]; }
+  }
+  return target;
+}
+function cloneOffer(o){
+  return { id: String(o.id), name: String(o.name), salary: o.salary, bonus_pct: o.bonus_pct, match_pct: o.match_pct,
+    commute_cost: o.commute_cost, commute_hours: o.commute_hours, remote_days: o.remote_days };
+}
+function cloneState(s){
+  var out = {};
+  for (var k in s){ if (Object.prototype.hasOwnProperty.call(s, k) && k !== 'offers') out[k] = s[k]; }
+  out.offers = [];
+  for (var i = 0; i < (s.offers || []).length; i++) out.offers.push(cloneOffer(s.offers[i]));
+  return out;
+}
+function presetState(key){
+  var p = PRESETS[key];
+  var s = { country: p.country, custom_currency: p.custom_currency || 'USD', offers: [] };
+  for (var i = 0; i < NUM_KEYS.length; i++) s[NUM_KEYS[i]] = p[NUM_KEYS[i]];
+  for (var j = 0; j < p.offers.length; j++) s.offers.push(cloneOffer(p.offers[j]));
+  return s;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function inpVal(x){ return String(Math.round(x * 100) / 100); }
+function plainNum(x){ return String(rnd(x, 2)); }
+function trimNum(x){ return String(Math.round(x * 10000) / 10000); }
+function fmt1(x){ return rnd(x, 1).toFixed(1); }
+function fmt2(x){ return rnd(x, 2).toFixed(2); }
+function fmtPct(x){ return (x === null || x === undefined) ? '—' : fmt1(x) + '%'; }
+function fmtDec(x){ return String(rnd(x, 2)); }
+function fmtInt(x){ return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtPctTick(x){ return trimNum(rnd(x, 1)) + '%'; }
+function rateTxt(x){ return trimNum(rnd(x, 4)) + '%'; }
+function pctTxt(x){ var v = rnd(x, 2); return String(v); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function currencyOf(s){
+  if (s.country === 'us') return 'USD';
+  if (s.country === 'uk') return 'GBP';
+  if (s.country === 'kr') return 'KRW';
+  return CURRENCIES.indexOf(s.custom_currency) >= 0 ? s.custom_currency : 'USD';
+}
+function money(x, cur){
+  cur = cur || currencyOf(state);
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + Math.round(a).toLocaleString('en-US');
+  return (neg ? '−' : '') + SYMBOL[cur] + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function intMoney(x, cur){
+  cur = cur || currencyOf(state);
+  return (x < 0 ? '−' : '') + SYMBOL[cur] + Math.round(Math.abs(x)).toLocaleString('en-US');
+}
+function shortMoney(x, cur){
+  cur = cur || currencyOf(state);
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + Math.round(a).toLocaleString('en-US');
+  if (a >= 100) return (neg ? '−' : '') + SYMBOL[cur] + Math.round(a).toLocaleString('en-US');
+  return (neg ? '−' : '') + SYMBOL[cur] + a.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function compact(v){
+  var cur = currencyOf(state), neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + SYMBOL[cur];
+  if (a >= 1e9) return s + trimNum(Math.round(a / 1e9 * 10) / 10) + 'B';
+  if (a >= 1e6) return s + trimNum(Math.round(a / 1e6 * 10) / 10) + 'M';
+  if (a >= 1e3) return s + trimNum(Math.round(a / 1e3 * 10) / 10) + 'k';
+  return s + Math.round(a).toLocaleString('en-US');
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function niceStep(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function norm(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var country = COUNTRIES.indexOf(raw.country) >= 0 ? raw.country : 'us';
+  var cc = CURRENCIES.indexOf(raw.custom_currency) >= 0 ? raw.custom_currency : 'USD';
+  var currency = country === 'us' ? 'USD' : country === 'uk' ? 'GBP' : country === 'kr' ? 'KRW' : cc;
+  function nm(v){ return r2(clamp(numOr(v, 0), 0, 1e12)); }
+  var offers = [], rs = raw.offers || [];
+  for (var i = 0; i < rs.length && i < MAX_OFFERS; i++){
+    var o = (rs[i] && typeof rs[i] === 'object') ? rs[i] : {};
+    var on = String(o.name === undefined || o.name === null ? '' : o.name).replace(/^\s+|\s+$/g, '').slice(0, 40) || ('Offer ' + String.fromCharCode(65 + i));
+    offers.push({
+      id: String((o.id === undefined || o.id === null) ? ('o' + (i + 1)) : o.id),
+      name: on,
+      salary: r2(clamp(numOr(o.salary, 0), 0, 1e12)),
+      bonus_pct: clamp(numOr(o.bonus_pct, 0), 0, 500),
+      match_pct: clamp(numOr(o.match_pct, 0), 0, 100),
+      commute_cost: r2(clamp(numOr(o.commute_cost, 0), 0, 1e9)),
+      commute_hours: clamp(numOr(o.commute_hours, 0), 0, 168),
+      remote_days: clamp(numOr(o.remote_days, 0), 0, 7)
+    });
+  }
+  return {
+    country: country, currency: currency, custom_currency: cc,
+    salary_base: nm(raw.salary_base),
+    hours_week: clamp(numOr(raw.hours_week, 40), 0, 168),
+    days_week: clamp(numOr(raw.days_week, 5), 1, 7),
+    paid_leave_days: clamp(numOr(raw.paid_leave_days, 0), 0, 365),
+    unpaid_leave_days: clamp(numOr(raw.unpaid_leave_days, 0), 0, 365),
+    ot_hours_week: clamp(numOr(raw.ot_hours_week, 0), 0, 168),
+    ot_multiplier: clamp(numOr(raw.ot_multiplier, 1.5), 1, 3),
+    retire_pct: clamp(numOr(raw.retire_pct, 0), 0, 100),
+    employer_match_pct: clamp(numOr(raw.employer_match_pct, 0), 0, 100),
+    state_rate: clamp(numOr(raw.state_rate, 0), 0, 100),
+    custom_pct: clamp(numOr(raw.custom_pct, 0), 0, 100),
+    offers: offers
+  };
+}
+
+function bandTax(taxable, bands){
+  var tax = 0, lo = 0;
+  for (var i = 0; i < bands.length; i++){
+    var upper = bands[i][0], rate = bands[i][1];
+    if (upper === null){ tax += Math.max(0, taxable - lo) * rate; }
+    else { tax += Math.max(0, Math.min(taxable, upper) - lo) * rate; lo = upper; }
+  }
+  return tax;
+}
+function bracketRows(taxable, bands, prefix){
+  var rows = [], lo = 0;
+  for (var i = 0; i < bands.length; i++){
+    var upper = bands[i][0], rate = bands[i][1];
+    var taxed, to;
+    if (upper === null){ taxed = Math.max(0, taxable - lo); to = null; }
+    else { taxed = Math.max(0, Math.min(taxable, upper) - lo); to = upper; }
+    rows.push({ label: prefix, rate: Math.round(rate * 100 * 10000) / 10000, from: lo, to: to, taxed: r2(taxed), tax: r2(taxed * rate) });
+    if (upper !== null) lo = upper;
+  }
+  return rows;
+}
+function earnedIncomeDeduction(g){
+  if (g <= 5000000) return g * 0.70;
+  if (g <= 15000000) return 3500000 + (g - 5000000) * 0.40;
+  if (g <= 45000000) return 7500000 + (g - 15000000) * 0.15;
+  if (g <= 100000000) return 12000000 + (g - 45000000) * 0.05;
+  return 14750000 + (g - 100000000) * 0.02;
+}
+
+function taxCalc(gross, inp){
+  var country = inp.country;
+  var retire = gross * inp.retire_pct / 100;
+  var items = [], brackets = [], incomeTax = 0, social = 0, taxable = gross;
+  if (country === 'us'){
+    taxable = Math.max(0, gross - retire - US_STANDARD_DEDUCTION);
+    var frows = bracketRows(taxable, US_FED_BRACKETS, 'Federal');
+    for (var i = 0; i < frows.length; i++) brackets.push(frows[i]);
+    var federal = bandTax(taxable, US_FED_BRACKETS);
+    var stateTax = taxable * inp.state_rate / 100;
+    var ssBase = Math.min(gross, US_SS_BASE);
+    var ss = ssBase * US_SS_RATE;
+    var medicare = gross * US_MEDICARE_RATE;
+    var addl = Math.max(0, gross - US_ADDL_MEDICARE_THRESHOLD) * US_ADDL_MEDICARE_RATE;
+    brackets.push({ label: 'State income tax', rate: Math.round(inp.state_rate * 10000) / 10000, from: 0, to: null, taxed: r2(taxable), tax: r2(stateTax) });
+    brackets.push({ label: 'Social Security', rate: 6.2, from: 0, to: US_SS_BASE, taxed: r2(ssBase), tax: r2(ss) });
+    brackets.push({ label: 'Medicare', rate: 1.45, from: 0, to: null, taxed: r2(gross), tax: r2(medicare) });
+    if (addl > 0.005){
+      brackets.push({ label: 'Additional Medicare', rate: 0.9, from: US_ADDL_MEDICARE_THRESHOLD, to: null, taxed: r2(Math.max(0, gross - US_ADDL_MEDICARE_THRESHOLD)), tax: r2(addl) });
+    }
+    incomeTax = federal + stateTax;
+    social = ss + medicare + addl;
+    items.push({ group: 'income', label: 'Federal income tax', amount: r2(federal) });
+    items.push({ group: 'income', label: 'State income tax (' + pctTxt(inp.state_rate) + '%)', amount: r2(stateTax) });
+    items.push({ group: 'social', label: 'Social Security (6.2%)', amount: r2(ss) });
+    items.push({ group: 'social', label: 'Medicare (1.45%)', amount: r2(medicare) });
+    if (addl > 0.005) items.push({ group: 'social', label: 'Additional Medicare (0.9%)', amount: r2(addl) });
+  } else if (country === 'uk'){
+    var adj = Math.max(0, gross - retire);
+    var allowance = Math.max(0, UK_PA - Math.max(0, (adj - UK_TAPER_START) / 2));
+    taxable = Math.max(0, adj - allowance);
+    var urows = bracketRows(taxable, UK_BANDS, 'Income tax');
+    for (var u = 0; u < urows.length; u++) brackets.push(urows[u]);
+    incomeTax = bandTax(taxable, UK_BANDS);
+    var niMainBase = clamp(adj - UK_NI_PT, 0, UK_NI_UEL - UK_NI_PT);
+    var niUpperBase = Math.max(0, adj - UK_NI_UEL);
+    var niMain = niMainBase * UK_NI_MAIN;
+    var niUpper = niUpperBase * UK_NI_UPPER;
+    brackets.push({ label: 'National Insurance · main', rate: 8, from: UK_NI_PT, to: UK_NI_UEL, taxed: r2(niMainBase), tax: r2(niMain) });
+    brackets.push({ label: 'National Insurance · upper', rate: 2, from: UK_NI_UEL, to: null, taxed: r2(niUpperBase), tax: r2(niUpper) });
+    social = niMain + niUpper;
+    items.push({ group: 'income', label: 'Income tax (after £12,570 allowance)', amount: r2(incomeTax) });
+    items.push({ group: 'social', label: 'National Insurance · 8% main', amount: r2(niMain) });
+    items.push({ group: 'social', label: 'National Insurance · 2% upper', amount: r2(niUpper) });
+  } else if (country === 'kr'){
+    var earned = earnedIncomeDeduction(gross);
+    var pension = gross * KR_PENSION_RATE;
+    var health = gross * KR_HEALTH_RATE;
+    var ltc = health * KR_LTC_RATE;
+    var employment = gross * KR_EMPLOYMENT_RATE;
+    taxable = Math.max(0, gross - earned - KR_BASIC_DEDUCTION - pension);
+    var krows = bracketRows(taxable, KR_BRACKETS, 'Income tax');
+    for (var k = 0; k < krows.length; k++) brackets.push(krows[k]);
+    var incomeTaxRaw = bandTax(taxable, KR_BRACKETS);
+    var local = incomeTaxRaw * KR_LOCAL_RATE;
+    brackets.push({ label: 'Local income tax', rate: 10, from: 0, to: null, taxed: r2(incomeTaxRaw), tax: r2(local) });
+    incomeTax = incomeTaxRaw + local;
+    social = pension + health + ltc + employment;
+    items.push({ group: 'income', label: 'Income tax (national)', amount: r2(incomeTaxRaw) });
+    items.push({ group: 'income', label: 'Local income tax (10% of income tax)', amount: r2(local) });
+    items.push({ group: 'social', label: 'National Pension (4.5%)', amount: r2(pension) });
+    items.push({ group: 'social', label: 'Health insurance (3.545%)', amount: r2(health) });
+    items.push({ group: 'social', label: 'Long-term care (12.95% of health)', amount: r2(ltc) });
+    items.push({ group: 'social', label: 'Employment insurance (0.9%)', amount: r2(employment) });
+  } else {
+    incomeTax = gross * inp.custom_pct / 100;
+    taxable = gross;
+    brackets.push({ label: 'Custom effective rate', rate: Math.round(inp.custom_pct * 10000) / 10000, from: 0, to: null, taxed: r2(gross), tax: r2(incomeTax) });
+    items.push({ group: 'income', label: 'Tax + social (' + pctTxt(inp.custom_pct) + '% effective)', amount: r2(incomeTax) });
+  }
+  if (retire > 0.005){
+    var rl = country === 'uk' ? 'Workplace pension (employee)' : (country === 'us' ? '401(k) contribution' : 'Retirement contribution');
+    items.push({ group: 'retire', label: rl, amount: r2(retire) });
+  }
+  return { gross: gross, income_tax: incomeTax, social: social, retire: retire, tax_total: incomeTax + social,
+    total_deductions: incomeTax + social + retire, net: gross - incomeTax - social - retire, taxable: taxable, items: items, brackets: brackets };
+}
+
+function marginalRate(gross, inp){
+  var a = taxCalc(gross, inp).tax_total;
+  var b = taxCalc(gross + 1, inp).tax_total;
+  return r2((b - a) * 100);
+}
+function netOf(gross, inp){
+  var tc = taxCalc(gross, inp);
+  return r2(gross - r2(tc.tax_total) - r2(tc.retire));
+}
+
+function offerRows(inp){
+  var rows = [];
+  for (var i = 0; i < inp.offers.length; i++){
+    var o = inp.offers[i];
+    var cashGross = r2(o.salary * (1 + o.bonus_pct / 100));
+    var takeHome = netOf(cashGross, inp);
+    var matchValue = o.salary * o.match_pct / 100;
+    var factor = Math.max(0, 1 - o.remote_days / inp.days_week);
+    var commuteCostAdj = o.commute_cost * factor;
+    var commuteHoursAdj = o.commute_hours * factor;
+    var commuteSavings = o.commute_cost - commuteCostAdj;
+    var workHoursYear = 52 * inp.hours_week;
+    var totalHoursYear = 52 * (inp.hours_week + commuteHoursAdj);
+    var nominalHourly = workHoursYear > 0 ? cashGross / workHoursYear : null;
+    var realHourly = totalHoursYear > 0 ? (takeHome + matchValue - commuteCostAdj) / totalHoursYear : null;
+    var grossRealHourly = totalHoursYear > 0 ? (cashGross + matchValue - commuteCostAdj) / totalHoursYear : null;
+    rows.push({
+      idx: i, id: o.id, name: o.name,
+      salary: o.salary, bonus_pct: o.bonus_pct, match_pct: o.match_pct,
+      commute_cost: o.commute_cost, commute_hours: o.commute_hours, remote_days: o.remote_days,
+      cash_gross: cashGross, take_home: takeHome, match_value: r2(matchValue),
+      commute_factor: factor, commute_cost_adj: r2(commuteCostAdj), commute_hours_adj: r2(commuteHoursAdj), commute_savings: r2(commuteSavings),
+      total_hours_year: r2(totalHoursYear),
+      nominal_hourly: nominalHourly === null ? null : r2(nominalHourly),
+      real_hourly: realHourly === null ? null : r2(realHourly),
+      gross_real_hourly: grossRealHourly === null ? null : r2(grossRealHourly),
+      total_comp: r2(cashGross + matchValue),
+      vs_best: null, is_best: false
+    });
+  }
+  var best = null;
+  for (var b = 0; b < rows.length; b++){
+    if (rows[b].real_hourly !== null && (best === null || rows[b].real_hourly > best.real_hourly)) best = rows[b];
+  }
+  if (best !== null){
+    for (var r = 0; r < rows.length; r++){
+      if (rows[r].real_hourly !== null){
+        rows[r].vs_best = r2(rows[r].real_hourly - best.real_hourly);
+        rows[r].is_best = (rows[r] === best);
+      }
+    }
+  }
+  return { offers: rows, best_offer_id: best ? best.id : null, best_real_hourly: best ? best.real_hourly : null };
+}
+
+function engine(inp){
+  var sw = inp.salary_base, hw = inp.hours_week, dw = inp.days_week;
+  var daysYear = 52 * dw;
+  var hoursDay = dw > 0 ? hw / dw : 0;
+  var hourlyBase = hw > 0 ? sw / (52 * hw) : 0;
+  var dailyBase = daysYear > 0 ? sw / daysYear : 0;
+  var weeklyBase = sw / 52;
+  var monthlyBase = sw / 12;
+
+  var unpaidDeduction = daysYear > 0 ? sw * inp.unpaid_leave_days / daysYear : 0;
+  var baseAfterUnpaid = sw - unpaidDeduction;
+  var overtimePay = inp.ot_hours_week * 52 * hourlyBase * inp.ot_multiplier;
+  var grossAnnual = r2(baseAfterUnpaid + overtimePay);
+
+  var workedDays = Math.max(0, daysYear - inp.paid_leave_days - inp.unpaid_leave_days);
+  var workedHours = workedDays * hoursDay + inp.ot_hours_week * 52;
+  var effectiveHourly = workedHours > 0 ? grossAnnual / workedHours : null;
+  var paidLeaveValue = inp.paid_leave_days * hoursDay * hourlyBase;
+
+  var tax = taxCalc(grossAnnual, inp);
+  var incomeTaxTotal = r2(tax.income_tax);
+  var social = r2(tax.social);
+  var retireEmployee = r2(tax.retire);
+  var taxTotal = r2(incomeTaxTotal + social);
+  var totalDeductions = r2(taxTotal + retireEmployee);
+  var netAnnual = r2(grossAnnual - totalDeductions);
+  var netMonthly = netAnnual / 12;
+  var netWeekly = netAnnual / 52;
+  var netDaily = daysYear > 0 ? netAnnual / daysYear : 0;
+  var netHourly = hw > 0 ? netAnnual / (52 * hw) : null;
+  var netEffectiveHourly = workedHours > 0 ? netAnnual / workedHours : null;
+  var grossMonthly = grossAnnual / 12;
+  var grossWeekly = grossAnnual / 52;
+  var grossDaily = daysYear > 0 ? grossAnnual / daysYear : 0;
+  var grossHourly = hw > 0 ? grossAnnual / (52 * hw) : null;
+  var effectiveRate = grossAnnual > 0 ? totalDeductions / grossAnnual * 100 : null;
+  var taxRate = grossAnnual > 0 ? taxTotal / grossAnnual * 100 : null;
+  var marginal = grossAnnual > 0 ? marginalRate(grossAnnual, inp) : null;
+  var employerMatchAnnual = grossAnnual * inp.employer_match_pct / 100;
+
+  /* ---- waterfall ---- */
+  var wfDefs = [['gross', 'Gross pay', 'total', grossAnnual]];
+  if (incomeTaxTotal > 0.005) wfDefs.push(['income_tax', 'Income tax', 'delta', -incomeTaxTotal]);
+  if (social > 0.005) wfDefs.push(['social', 'Social', 'delta', -social]);
+  if (retireEmployee > 0.005) wfDefs.push(['retire', 'Retirement', 'delta', -retireEmployee]);
+  wfDefs.push(['net', 'Take-home', 'final', netAnnual]);
+  var waterfall = [], level = 0;
+  for (var d = 0; d < wfDefs.length; d++){
+    var key = wfDefs[d][0], label = wfDefs[d][1], kind = wfDefs[d][2], value = r2(wfDefs[d][3]);
+    var start, end;
+    if (kind === 'total'){ start = 0; end = value; level = value; }
+    else if (kind === 'delta'){ start = level; end = r2(level + value); level = end; }
+    else { start = 0; end = value; level = value; }
+    waterfall.push({ key: key, label: label, kind: kind, value: value, start: start, end: end });
+  }
+
+  /* ---- tax-rate curve ---- */
+  var rateCurve = null;
+  if (grossAnnual > 0.005){
+    var step = niceStep(grossAnnual * 2.5 / 5);
+    var xmax = step * 5;
+    var pts = [];
+    for (var i = 0; i < 25; i++){
+      var gx = xmax * i / 24;
+      var eff, mr;
+      if (gx <= 0){
+        var tc0 = taxCalc(0, inp);
+        eff = 0;
+        mr = (taxCalc(1, inp).tax_total - tc0.tax_total) * 100;
+      } else {
+        var tc = taxCalc(gx, inp);
+        eff = tc.total_deductions / gx * 100;
+        mr = (taxCalc(gx + 1, inp).tax_total - tc.tax_total) * 100;
+      }
+      pts.push({ g: r2(gx), eff: r2(eff), marg: r2(mr) });
+    }
+    rateCurve = { xmax: r2(xmax), step: r2(step), points: pts, cur: r2(grossAnnual) };
+  }
+
+  var ors = offerRows(inp);
+
+  return {
+    empty: grossAnnual <= 0.005,
+    country: inp.country, currency: inp.currency,
+    inputs: inp,
+    days_year: r2(daysYear), hours_day: r2(hoursDay),
+    conversion: {
+      annual: r2(sw), monthly: r2(monthlyBase), weekly: r2(weeklyBase), daily: r2(dailyBase), hourly: r2(hourlyBase),
+      worked_days: r2(workedDays), worked_hours: r2(workedHours),
+      effective_hourly: effectiveHourly === null ? null : r2(effectiveHourly),
+      paid_leave_value: r2(paidLeaveValue)
+    },
+    unpaid_deduction: r2(unpaidDeduction),
+    base_after_unpaid: r2(baseAfterUnpaid),
+    overtime_pay: r2(overtimePay),
+    gross_annual: r2(grossAnnual),
+    gross_monthly: r2(grossMonthly), gross_weekly: r2(grossWeekly), gross_daily: r2(grossDaily),
+    gross_hourly: grossHourly === null ? null : r2(grossHourly),
+    taxable_income: r2(tax.taxable),
+    income_tax_total: incomeTaxTotal, social: social, retire_employee: retireEmployee,
+    tax_total: taxTotal, total_deductions: totalDeductions, net_annual: netAnnual,
+    net_monthly: r2(netMonthly), net_weekly: r2(netWeekly), net_daily: r2(netDaily),
+    net_hourly: netHourly === null ? null : r2(netHourly),
+    net_effective_hourly: netEffectiveHourly === null ? null : r2(netEffectiveHourly),
+    effective_rate: effectiveRate === null ? null : r2(effectiveRate),
+    tax_rate: taxRate === null ? null : r2(taxRate),
+    marginal_rate: marginal === null ? null : marginal,
+    employer_match_annual: r2(employerMatchAnnual),
+    items: tax.items, brackets: tax.brackets,
+    waterfall: waterfall, rate_curve: rateCurve,
+    offers: ors.offers, best_offer_id: ors.best_offer_id, best_real_hourly: ors.best_real_hourly
+  };
+}
+
+function analyze(raw){
+  return engine(norm(raw));
+}
+
+/* ============================================================
+   TEXT HELPERS (all displayed wording lives here)
+   ============================================================ */
+function resSubText(a){
+  if (a.empty) return 'Enter a salary (annual, monthly, weekly, daily or hourly) to see your take-home pay, effective and marginal tax rates, and true hourly wage.';
+  if (a.net_annual < 0) return 'Deductions (' + money(a.total_deductions) + ') exceed gross pay (' + money(a.gross_annual) + ') — lower the custom rate or the retirement percentage.';
+  var s = 'From ' + money(a.gross_annual) + ' gross, ' + money(a.total_deductions) + ' goes to tax, social insurance and retirement (' + fmtPct(a.effective_rate) + ' effective) — leaving ' + money(a.net_annual) + ' a year and ' + money(a.net_monthly) + ' a month. Marginal rate on the next ' + money(1) + ' of gross pay: ' + fmtPct(a.marginal_rate) + '.';
+  if (a.overtime_pay > 0.005) s += ' Overtime adds ' + money(a.overtime_pay) + ' to gross pay.';
+  if (a.unpaid_deduction > 0.005) s += ' Unpaid leave removes ' + money(a.unpaid_deduction) + '.';
+  return s;
+}
+function grossSub(a){
+  if (a.empty) return '—';
+  if (a.overtime_pay > 0.005) return 'includes ' + money(a.overtime_pay) + ' overtime';
+  if (a.unpaid_deduction > 0.005) return 'after ' + money(a.unpaid_deduction) + ' unpaid leave';
+  return 'contracted salary for the year';
+}
+function dedSub(a){
+  if (a.empty) return '—';
+  var s = money(a.income_tax_total) + ' tax + ' + money(a.social) + ' social';
+  if (a.retire_employee > 0.005) s += ' + ' + money(a.retire_employee) + ' retirement';
+  return s;
+}
+function effSub(a){ return a.empty ? '—' : 'tax + social: ' + fmtPct(a.tax_rate); }
+function margSub(a){ return a.empty ? '—' : 'on the next ' + money(1) + ' of gross'; }
+function monthSub(a){ return a.empty ? '—' : 'take-home per month'; }
+function hourSub(a){ return a.empty ? '—' : 'per paid hour (' + fmtDec(a.inputs.hours_week) + ' h/wk)'; }
+function weekSub(a){ return a.empty ? '—' : 'take-home per week'; }
+function daySub(a){ return a.empty ? '—' : 'per working day (' + fmtDec(a.inputs.days_week) + '-day week)'; }
+function trueHourSub(a){
+  if (a.empty || a.net_effective_hourly === null) return '—';
+  return 'per hour actually worked (' + fmtInt(a.conversion.worked_hours) + ' h/yr)';
+}
+function matchSub(a){
+  if (a.empty) return '—';
+  return 'employer match (' + pctTxt(a.inputs.employer_match_pct) + '%) — not in take-home';
+}
+function payNote(a){
+  if (a.empty) return 'Type any one of the five salary boxes — the others convert automatically.';
+  return 'Hourly ' + money(a.conversion.hourly) + ' on ' + fmtInt(52 * a.inputs.hours_week) + ' paid hours/yr · true hourly ' + money(a.conversion.effective_hourly) + ' after ' + fmtInt(a.conversion.worked_hours) + ' h actually worked · paid leave worth ' + money(a.conversion.paid_leave_value);
+}
+function scheduleNote(a){
+  if (a.empty) return '—';
+  return 'Worked ' + fmtDec(a.conversion.worked_days) + ' days (' + fmtInt(a.conversion.worked_hours) + ' h) a year · overtime ' + money(a.overtime_pay) + ' · unpaid leave −' + money(a.unpaid_deduction);
+}
+function taxNote(a){
+  if (a.empty) return '—';
+  return 'Income tax ' + money(a.income_tax_total) + ' · social ' + money(a.social) + ' · retirement ' + money(a.retire_employee) + ' · effective ' + fmtPct(a.effective_rate) + ' · marginal ' + fmtPct(a.marginal_rate);
+}
+function wfNote(a){
+  if (a.empty) return 'Enter a salary to see where your gross pay goes.';
+  var s = 'From ' + money(a.gross_annual) + ' gross pay: income tax ' + money(a.income_tax_total) + ', social insurance ' + money(a.social);
+  if (a.retire_employee > 0.005) s += ', retirement ' + money(a.retire_employee);
+  s += ' — take-home ' + money(a.net_annual) + ' a year (' + money(a.net_monthly) + ' a month).';
+  return s;
+}
+function rateNote(a){
+  if (a.empty || !a.rate_curve) return 'Enter a salary to chart effective and marginal tax rates by salary.';
+  return 'At ' + money(a.gross_annual) + ' gross your effective rate is ' + fmtPct(a.effective_rate) + ' and your marginal rate is ' + fmtPct(a.marginal_rate) + '. The effective line averages every dollar; the marginal line is what your next dollar costs — that is the rate a raise is taxed at.';
+}
+function offersNote(a){
+  var os = a.offers;
+  if (!os.length) return 'Add an offer to compare real hourly pay side by side.';
+  if (os.length === 1) return os[0].name + ' comes out at ' + money(os[0].real_hourly) + ' per hour worked (take-home + employer match − commuting cost, over work + commute hours).';
+  var sorted = os.slice().sort(function(x, y){
+    var vx = x.real_hourly === null ? -1e12 : x.real_hourly;
+    var vy = y.real_hourly === null ? -1e12 : y.real_hourly;
+    if (vy !== vx) return vy - vx;
+    return x.idx - y.idx;
+  });
+  var b = sorted[0], second = sorted[1];
+  if (b.real_hourly === null) return 'Set working hours above 0 to compare offers by real hourly pay.';
+  if (second.real_hourly === null) return b.name + ' comes out at ' + money(b.real_hourly) + ' per hour worked.';
+  return b.name + ' pays the best real hourly rate: ' + money(b.real_hourly) + ' per hour worked — ' + money(r2(b.real_hourly - second.real_hourly)) + ' more than ' + second.name + ' (' + money(second.real_hourly) + ').';
+}
+function offersSub(a){
+  return a.offers.length ? a.offers.length + (a.offers.length === 1 ? ' offer' : ' offers') + ' · real hourly after tax, commuting cost and employer match' : 'add offers to compare';
+}
+function offersMeta(a){
+  return 'Same tax engine as the main calculator: ' + COUNTRY_LABEL[a.country] + ' · retirement ' + pctTxt(a.inputs.retire_pct) + '% · ' + fmtDec(a.inputs.hours_week) + ' h/wk over ' + fmtDec(a.inputs.days_week) + ' days. Real hourly = (take-home + match − commute left) ÷ (work + commute hours).';
+}
+function offerCount(a){
+  if (!a.offers.length) return '0 offers · press "+ Add offer" to compare a job offer';
+  var best = null;
+  for (var i = 0; i < a.offers.length; i++){ if (a.offers[i].is_best) best = a.offers[i]; }
+  return a.offers.length + (a.offers.length === 1 ? ' offer' : ' offers') + ' · best: ' + (best ? best.name : '—') + ' at ' + money(a.best_real_hourly) + '/h';
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function wfClass(step){
+  if (step.key === 'gross') return 'fl-blue';
+  if (step.key === 'income_tax') return 'fl-coral';
+  if (step.key === 'social') return 'fl-amber';
+  if (step.key === 'retire') return 'fl-violet';
+  return step.value >= 0 ? 'fl-mint' : 'fl-coral';
+}
+function svgWaterfall(a){
+  var W = 720, H = 304, L = 62, R = 12, T = 30, B = 48;
+  var PW = W - L - R, PH = H - T - B;
+  var wf = a.waterfall, n = wf.length;
+  var hiV = 0, loV = 0;
+  for (var i = 0; i < n; i++){
+    if (wf[i].start > hiV) hiV = wf[i].start;
+    if (wf[i].end > hiV) hiV = wf[i].end;
+    if (wf[i].start < loV) loV = wf[i].start;
+    if (wf[i].end < loV) loV = wf[i].end;
+  }
+  var wstep = niceStep(Math.max(hiV, 1) / 4);
+  var hi = Math.ceil(Math.max(hiV, 1) / wstep - 1e-9) * wstep;
+  if (hi < hiV) hi += wstep;
+  var lo = 0;
+  if (loV < 0){ lo = -Math.ceil(-loV / wstep) * wstep; if (lo > loV) lo -= wstep; }
+  if (hi - lo < 1) hi = lo + 1;
+  function Y(v){ return T + PH * (hi - v) / (hi - lo); }
+  var band = PW / n, barW = Math.min(52, band * 0.62);
+  var g = '';
+  var step = niceStep((hi - lo) / 5);
+  for (var k = 0; k < 30; k++){
+    var gv = lo + step * k;
+    if (gv > hi + 1e-6) break;
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv)) + '</text>';
+  }
+  if (lo < 0) g += '<line x1="' + L + '" y1="' + Y(0).toFixed(1) + '" x2="' + (L + PW) + '" y2="' + Y(0).toFixed(1) + '" class="sh-zero"/>';
+  for (var j = 0; j < n; j++){
+    var s = wf[j];
+    var cx = L + band * (j + 0.5);
+    var x = cx - barW / 2;
+    var top = Math.min(Y(s.start), Y(s.end));
+    var h = Math.abs(Y(s.start) - Y(s.end));
+    if (h < 1) h = 1;
+    g += '<rect class="wf-bar ' + wfClass(s) + '" data-k="' + s.key + '" x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3"/>';
+    var valTop = s.kind === 'delta' ? Math.max(s.start, s.end) : s.end;
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (Y(Math.max(valTop, 0)) - 5).toFixed(1) + '" text-anchor="middle" class="lab">' + esc(shortMoney(s.value)) + '</text>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 26) + '" text-anchor="middle" class="ax" style="font-size:9.5px">' + esc(s.label) + '</text>';
+    if (j < n - 1){
+      var nx = L + band * (j + 1.5);
+      g += '<line x1="' + (cx + barW / 2).toFixed(1) + '" y1="' + Y(s.end).toFixed(1) + '" x2="' + (nx - barW / 2).toFixed(1) + '" y2="' + Y(s.end).toFixed(1) + '" class="sh-conn"/>';
+    }
+  }
+  var tt = 'Waterfall chart of annual gross pay ' + money(a.gross_annual) + ' falling through income tax, social insurance and retirement to take-home pay ' + money(a.net_annual) + '.';
+  return '<svg viewBox="0 0 720 304" role="img" aria-labelledby="wf-chart-title"><title id="wf-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgRate(a){
+  var rc = a.rate_curve;
+  var W = 720, H = 280, L = 52, R = 20, T = 28, B = 36;
+  var PW = W - L - R, PH = H - T - B;
+  var pts = rc.points, n = pts.length;
+  var mx = Math.max(a.effective_rate || 0, a.marginal_rate || 0, 1);
+  for (var i = 0; i < n; i++){
+    if (pts[i].eff > mx) mx = pts[i].eff;
+    if (pts[i].marg > mx) mx = pts[i].marg;
+  }
+  var step = niceStep(mx / 5);
+  var ymax = Math.ceil(mx / step - 1e-9) * step;
+  if (ymax < 10) ymax = 10;
+  function X(g){ return L + PW * g / rc.xmax; }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var k = 0; k * step <= ymax + 1e-6; k++){
+    var gv = step * k;
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(fmtPctTick(gv)) + '</text>';
+  }
+  for (var t = 0; t <= 4; t++){
+    var gx = rc.xmax * t / 4;
+    var tx = X(gx);
+    var ta = t === 0 ? 'start' : (t === 4 ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + ta + '" class="ax">' + esc(t === 0 ? '0' : compact(gx)) + '</text>';
+  }
+  var marg = '';
+  for (var j = 0; j < n; j++){
+    var px = X(pts[j].g).toFixed(1);
+    var py = Y(pts[j].marg).toFixed(1);
+    if (j === 0) marg += 'M' + px + ' ' + py + ' ';
+    else marg += 'L' + px + ' ' + Y(pts[j - 1].marg).toFixed(1) + ' L' + px + ' ' + py + ' ';
+  }
+  g += '<path d="' + marg + '" class="fl-line-amber" data-line="marg"/>';
+  var eff = '';
+  for (var e = 0; e < n; e++){ eff += (e === 0 ? 'M' : 'L') + X(pts[e].g).toFixed(1) + ' ' + Y(pts[e].eff).toFixed(1) + ' '; }
+  g += '<path d="' + eff + '" class="fl-line-mint" data-line="eff"/>';
+  if (rc.cur <= rc.xmax){
+    var cx = X(rc.cur);
+    g += '<line x1="' + cx.toFixed(1) + '" y1="' + T + '" x2="' + cx.toFixed(1) + '" y2="' + (T + PH) + '" class="mk-cur" data-marker="cur"/>';
+    var ce = Y(a.effective_rate), cm = Y(a.marginal_rate);
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + ce.toFixed(1) + '" r="4.6" class="dot-mint dot-ring" data-marker="cur-eff"/>';
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cm.toFixed(1) + '" r="4.6" class="dot-amber dot-ring" data-marker="cur-marg"/>';
+    var anchor = cx > L + PW - 130 ? 'end' : 'start';
+    var lx = cx + (anchor === 'end' ? -8 : 8);
+    g += '<text x="' + lx.toFixed(1) + '" y="' + (Math.min(ce, cm) - 10).toFixed(1) + '" text-anchor="' + anchor + '" class="lab-blue">You ' + esc(money(rc.cur)) + '</text>';
+  }
+  var tt = 'Effective and marginal tax rate by gross salary: at ' + money(a.gross_annual) + ' the effective rate is ' + fmtPct(a.effective_rate) + ' and the marginal rate is ' + fmtPct(a.marginal_rate) + '.';
+  return '<svg viewBox="0 0 720 280" role="img" aria-labelledby="rate-chart-title"><title id="rate-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgOffers(a){
+  var os = a.offers;
+  var W = 720, H = 286, L = 58, R = 16, T = 36, B = 46;
+  var PW = W - L - R, PH = H - T - B;
+  var hi0 = 0;
+  for (var i = 0; i < os.length; i++){
+    if (os[i].nominal_hourly !== null && os[i].nominal_hourly > hi0) hi0 = os[i].nominal_hourly;
+    if (os[i].real_hourly !== null && os[i].real_hourly > hi0) hi0 = os[i].real_hourly;
+  }
+  if (!(hi0 > 0)) hi0 = 1;
+  var step = niceStep(hi0 * 1.18 / 5);
+  var ymax = Math.ceil(hi0 * 1.18 / step - 1e-9) * step;
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var k = 0; k * step <= ymax + 1e-6; k++){
+    var gv = step * k;
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv)) + '</text>';
+  }
+  var n = os.length, band = PW / n;
+  var groupW = Math.min(130, band * 0.64);
+  var barW = groupW / 2 - 3;
+  for (var j = 0; j < n; j++){
+    var o = os[j];
+    var cx = L + band * (j + 0.5);
+    var vals = [o.nominal_hourly, o.real_hourly];
+    var keys = ['nominal', 'real'];
+    var cls = ['fl-blue', 'fl-mint'];
+    for (var b = 0; b < 2; b++){
+      var v = vals[b];
+      if (v === null) continue;
+      var bx = cx - groupW / 2 + b * (groupW / 2) + 1.5;
+      var top = Y(v);
+      var hh = Math.max(1, Y(0) - Y(v));
+      g += '<rect class="off-bar ' + cls[b] + '" data-id="' + esc(o.id) + '" data-k="' + keys[b] + '" data-v="' + v + '" x="' + bx.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hh.toFixed(1) + '" rx="3"/>';
+      g += '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (top - 5).toFixed(1) + '" text-anchor="middle" class="lab' + (b === 1 ? '-mint' : '-blue') + '" style="font-size:9.5px">' + esc(shortMoney(v)) + '</text>';
+    }
+    var shortName = String(o.name).split(' — ')[0].slice(0, 16);
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 24) + '" text-anchor="middle" class="ax" style="font-size:10px">' + esc(shortName) + '</text>';
+  }
+  var tt = 'Nominal vs real hourly pay by job offer: ';
+  var parts = [];
+  for (var q = 0; q < n; q++) parts.push(os[q].name + ' ' + money(os[q].nominal_hourly) + ' nominal, ' + money(os[q].real_hourly) + ' real');
+  tt += parts.join('; ') + '.';
+  return '<svg viewBox="0 0 720 286" role="img" aria-labelledby="offers-chart-title"><title id="offers-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   DETAIL TABLE ROWS
+   ============================================================ */
+function periodRows(a){
+  var defs = [
+    ['annual', 'Annual', a.gross_annual, a.net_annual],
+    ['monthly', 'Monthly', a.gross_monthly, a.net_monthly],
+    ['weekly', 'Weekly', a.gross_weekly, a.net_weekly],
+    ['daily', 'Daily', a.gross_daily, a.net_daily],
+    ['hourly', 'Hourly', a.gross_hourly, a.net_hourly]
+  ];
+  var rows = [];
+  for (var i = 0; i < defs.length; i++){
+    var g = defs[i][2], n = defs[i][3];
+    rows.push({ key: defs[i][0], label: defs[i][1], gross: g, net: n, ded: (g === null || n === null) ? null : r2(g - n) });
+  }
+  return rows;
+}
+function convRows(a){
+  var inp = a.inputs, c = a.conversion;
+  return [
+    ['Contracted annual salary', money(c.annual), 'the annual base salary you entered', ''],
+    ['Monthly', money(c.monthly), 'annual ÷ 12', ''],
+    ['Weekly', money(c.weekly), 'annual ÷ 52', ''],
+    ['Daily', money(c.daily), 'annual ÷ ' + fmtInt(a.days_year) + ' working days', ''],
+    ['Hourly (paid-hour basis)', money(c.hourly), 'annual ÷ ' + fmtInt(52 * inp.hours_week) + ' paid hours', ''],
+    ['Paid leave', fmtDec(inp.paid_leave_days) + ' days', 'worth ' + money(c.paid_leave_value) + ' at the base hourly rate', ''],
+    ['Unpaid leave', '−' + money(a.unpaid_deduction), fmtDec(inp.unpaid_leave_days) + ' days not paid', ''],
+    ['Overtime pay', money(a.overtime_pay), fmtDec(inp.ot_hours_week) + ' h/wk × ' + fmtDec(inp.ot_multiplier) + '× multiplier', ''],
+    ['Gross annual income', money(a.gross_annual), 'annual salary − unpaid leave + overtime', 'grand'],
+    ['Days & hours actually worked', fmtDec(c.worked_days) + ' days · ' + fmtInt(c.worked_hours) + ' h', 'after paid and unpaid leave, plus overtime hours', ''],
+    ['True hourly rate (gross)', money(c.effective_hourly), 'gross annual income ÷ hours actually worked', ''],
+    ['True hourly take-home', money(a.net_effective_hourly), 'take-home pay ÷ hours actually worked', 'hl']
+  ];
+}
+function pctOf(x, gross){ return gross > 0 ? r2(x / gross * 100) : null; }
+function groupLabel(g){ return g === 'income' ? 'Income tax' : (g === 'social' ? 'Social insurance' : 'Retirement (your contribution)'); }
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){ $('calc-result-json').textContent = JSON.stringify(res); }
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+function setHtml(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+
+var PAY_FIELDS = [['pay-annual', 'annual'], ['pay-monthly', 'monthly'], ['pay-weekly', 'weekly'], ['pay-daily', 'daily'], ['pay-hourly', 'hourly']];
+
+function payValueFromBase(base, period){
+  switch (period){
+    case 'annual': return base;
+    case 'monthly': return base / 12;
+    case 'weekly': return base / 52;
+    case 'daily': return state.days_week > 0 ? base / (52 * state.days_week) : 0;
+    case 'hourly': return state.hours_week > 0 ? base / (52 * state.hours_week) : 0;
+  }
+  return base;
+}
+function baseFromPay(period, value){
+  switch (period){
+    case 'annual': return value;
+    case 'monthly': return value * 12;
+    case 'weekly': return value * 52;
+    case 'daily': return value * 52 * state.days_week;
+    case 'hourly': return state.hours_week > 0 ? value * 52 * state.hours_week : 0;
+  }
+  return value;
+}
+function syncPayFields(skipId){
+  for (var i = 0; i < PAY_FIELDS.length; i++){
+    var id = PAY_FIELDS[i][0], period = PAY_FIELDS[i][1];
+    if (id === skipId) continue;
+    $(id).value = inpVal(payValueFromBase(state.salary_base, period));
+  }
+}
+function updateLabels(){
+  var cur = currencyOf(state), s = SYMBOL[cur];
+  setText('pay-annual-label', 'Annual salary (' + s + ')');
+  setText('pay-monthly-label', 'Monthly (' + s + ')');
+  setText('pay-weekly-label', 'Weekly (' + s + ')');
+  setText('pay-daily-label', 'Daily (' + s + ')');
+  setText('pay-hourly-label', 'Hourly (' + s + ')');
+  setText('retire-label', state.country === 'us' ? '401(k) contribution (%)' : (state.country === 'uk' ? 'Workplace pension (%)' : 'Retirement contribution (%)'));
+  var note = state.country === 'us'
+    ? 'US simplified: 2025 single-filer federal brackets, $15,000 standard deduction, FICA, flat state rate. 401(k) lowers income tax (not FICA).'
+    : state.country === 'uk'
+      ? 'UK simplified (England & Wales): £12,570 personal allowance with taper, 20/40/45% income tax, Class 1 NI. Pension reduces taxable pay and NI.'
+      : state.country === 'kr'
+        ? 'South Korea simplified: 4대보험 (4.5% pension, 3.545% health, 12.95% long-term care, 0.9% employment), earned-income deduction, 6–45% income tax + 10% local tax.'
+        : 'Custom effective rate: one flat % for tax + social insurance, plus any retirement contribution you want to show. Works for any country or a freelancer estimate.';
+  setText('country-note', note);
+}
+function syncCountryUi(){
+  var chips = document.querySelectorAll('.country-chip[data-country]');
+  for (var i = 0; i < chips.length; i++){
+    var on = chips[i].getAttribute('data-country') === state.country;
+    chips[i].classList.toggle('active', on);
+    chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  $('f-state').hidden = state.country !== 'us';
+  $('f-custom').hidden = state.country !== 'custom';
+  $('currency-wrap').hidden = state.country !== 'custom';
+  $('custom-currency').value = CURRENCIES.indexOf(state.custom_currency) >= 0 ? state.custom_currency : 'USD';
+}
+function syncFields(){
+  syncPayFields(null);
+  $('hours-week').value = inpVal(state.hours_week);
+  $('days-week').value = inpVal(state.days_week);
+  $('paid-leave').value = inpVal(state.paid_leave_days);
+  $('unpaid-leave').value = inpVal(state.unpaid_leave_days);
+  $('ot-hours').value = inpVal(state.ot_hours_week);
+  $('ot-mult').value = inpVal(state.ot_multiplier);
+  $('retire-pct').value = inpVal(state.retire_pct);
+  $('employer-match').value = inpVal(state.employer_match_pct);
+  $('state-rate').value = inpVal(state.state_rate);
+  $('custom-pct').value = inpVal(state.custom_pct);
+  updateLabels();
+  syncCountryUi();
+  updatePresetChips();
+}
+function matchesPreset(key){
+  var p = presetState(key);
+  if (state.country !== p.country) return false;
+  if (key === 'custom' && currencyOf(state) !== 'USD' && state.custom_currency !== p.custom_currency) return false;
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    if (Math.abs(numOr(state[k], 0) - p[k]) > 0.005) return false;
+  }
+  if (!state.offers || state.offers.length !== p.offers.length) return false;
+  for (var j = 0; j < state.offers.length; j++){
+    var a = state.offers[j], b = p.offers[j];
+    if (String(a.name) !== String(b.name)) return false;
+    for (var m = 0; m < OFFER_NUM_KEYS.length; m++){
+      if (Math.abs(numOr(a[OFFER_NUM_KEYS[m]], 0) - b[OFFER_NUM_KEYS[m]]) > 0.005) return false;
+    }
+  }
+  return true;
+}
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPreset(key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom scenario — your own numbers. Pick a preset to load a country example.';
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('salary_base' in s)) return false;
+    state = cloneState(EMPTY_STATE);
+    state.country = COUNTRIES.indexOf(s.country) >= 0 ? s.country : 'us';
+    state.custom_currency = CURRENCIES.indexOf(s.custom_currency) >= 0 ? s.custom_currency : 'USD';
+    for (var n = 0; n < NUM_KEYS.length; n++){
+      var k = NUM_KEYS[n];
+      state[k] = (s[k] === undefined || s[k] === null) ? EMPTY_STATE[k] : numOr(s[k], EMPTY_STATE[k]);
+    }
+    state.salary_base = numOr(s.salary_base, 0);
+    state.offers = [];
+    if (Object.prototype.toString.call(s.offers) === '[object Array]'){
+      for (var i = 0; i < s.offers.length && i < MAX_OFFERS; i++){
+        var x = s.offers[i] || {};
+        state.offers.push({
+          id: String(x.id === undefined ? ('o' + (i + 1)) : x.id),
+          name: String(x.name === undefined ? 'Offer' : x.name),
+          salary: numOr(x.salary, 0), bonus_pct: numOr(x.bonus_pct, 0), match_pct: numOr(x.match_pct, 0),
+          commute_cost: numOr(x.commute_cost, 0), commute_hours: numOr(x.commute_hours, 0), remote_days: numOr(x.remote_days, 0)
+        });
+      }
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ---- offers table ---- */
+function renderOfferRows(res){
+  var rows = '';
+  for (var i = 0; i < res.offers.length; i++){
+    var o = res.offers[i], id = esc(o.id);
+    rows += '<tr data-id="' + id + '"' + (o.is_best ? ' class="hl"' : '') + '>' +
+      '<td><input class="sku-in sku-name" data-id="' + id + '" data-k="name" type="text" maxlength="40" value="' + esc(o.name) + '" aria-label="Offer name"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="salary" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.salary) + '" aria-label="Base salary"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="bonus_pct" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.bonus_pct) + '" aria-label="Bonus percent"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="match_pct" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.match_pct) + '" aria-label="Employer match percent"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="commute_cost" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.commute_cost) + '" aria-label="Annual commute cost"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="commute_hours" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.commute_hours) + '" aria-label="Commute hours per week"></td>' +
+      '<td class="num"><input class="sku-in sku-num" data-id="' + id + '" data-k="remote_days" type="number" min="0" step="any" inputmode="decimal" value="' + inpVal(o.remote_days) + '" aria-label="Remote days per week"></td>' +
+      '<td class="num off-take" data-id="' + id + '"></td>' +
+      '<td class="num off-commute" data-id="' + id + '"></td>' +
+      '<td class="num off-hours" data-id="' + id + '"></td>' +
+      '<td class="num off-real" data-id="' + id + '"></td>' +
+      '<td class="num off-vs" data-id="' + id + '"></td>' +
+      '<td class="num"><button type="button" class="sku-del" data-id="' + id + '" aria-label="Delete ' + esc(o.name) + '" title="Delete offer">✕</button></td>' +
+      '</tr>';
+  }
+  $('offer-body').innerHTML = rows;
+  if (res.offers.length === 0){
+    $('offer-body').innerHTML = '<tr><td class="tbl-empty" colspan="13">No offers yet — press "+ Add offer" to compare a job offer under these tax settings.</td></tr>';
+  }
+}
+function updateOfferCells(res){
+  var body = $('offer-body');
+  var rows = body.querySelectorAll('tr[data-id]');
+  for (var r = 0; r < rows.length; r++){
+    var row = rows[r], id = row.getAttribute('data-id');
+    var o = null;
+    for (var i = 0; i < res.offers.length; i++){ if (String(res.offers[i].id) === id) { o = res.offers[i]; break; } }
+    if (!o) continue;
+    row.classList.toggle('hl', !!o.is_best);
+    var cells = row.querySelectorAll('td[data-id="' + id + '"]');
+    for (var c = 0; c < cells.length; c++){
+      var td = cells[c];
+      if (td.classList.contains('off-take')) td.textContent = money(o.take_home);
+      else if (td.classList.contains('off-commute')) td.textContent = money(o.commute_cost_adj);
+      else if (td.classList.contains('off-hours')) td.textContent = fmtInt(o.total_hours_year);
+      else if (td.classList.contains('off-real')){
+        td.textContent = money(o.real_hourly);
+        td.classList.toggle('pos', !!o.is_best);
+        td.style.fontWeight = '800';
+      }
+      else if (td.classList.contains('off-vs')){
+        if (o.vs_best === null) td.textContent = '—';
+        else if (o.is_best) td.textContent = 'best';
+        else { td.textContent = money(o.vs_best); td.classList.add('neg'); }
+      }
+    }
+  }
+}
+
+function render(res, rebuildOffers){
+  var a = res, empty = a.empty;
+  var card = $('result-card');
+  card.className = 'result-card' + (empty ? ' none' : '');
+  var badge = $('verdict-badge');
+  badge.textContent = empty ? 'Awaiting salary' : COUNTRY_LABEL[a.country];
+  badge.className = 'res-badge' + (empty ? ' none' : '');
+  var big = $('res-big');
+  big.textContent = empty ? '—' : money(a.net_annual);
+  big.className = 'res-big' + (empty ? '' : (a.net_annual < 0 ? ' neg' : (a.net_annual > 0 ? ' pos' : '')));
+  setText('res-sub', resSubText(a));
+  var pb = $('panel-badge');
+  pb.textContent = empty ? COUNTRY_LABEL[a.country] : 'Tax + social ' + money(a.tax_total);
+  pb.className = 'badge' + (empty ? '' : ' good');
+
+  setText('stat-gross', empty ? '—' : money(a.gross_annual)); setText('stat-gross-sub', grossSub(a));
+  setText('stat-ded', empty ? '—' : money(a.total_deductions)); setText('stat-ded-sub', dedSub(a));
+  setText('stat-eff', fmtPct(a.effective_rate)); setText('stat-eff-sub', effSub(a));
+  setText('stat-marg', fmtPct(a.marginal_rate)); setText('stat-marg-sub', margSub(a));
+  setText('stat-month', empty ? '—' : money(a.net_monthly)); setText('stat-month-sub', monthSub(a));
+  setText('stat-hour', money(a.net_hourly)); setText('stat-hour-sub', hourSub(a));
+
+  setText('pill-week', money(a.net_weekly)); setText('pill-week-sub', weekSub(a));
+  setText('pill-day', money(a.net_daily)); setText('pill-day-sub', daySub(a));
+  setText('pill-truehour', money(a.net_effective_hourly)); setText('pill-truehour-sub', trueHourSub(a));
+  setText('pill-match', empty ? '—' : money(a.employer_match_annual)); setText('pill-match-sub', matchSub(a));
+  var pt = $('pill-truehour');
+  if (pt) pt.className = (!empty && a.net_effective_hourly !== null) ? 'pos' : '';
+
+  setText('pill-net', empty ? '—' : money(a.net_annual));
+  setText('pill-month', empty ? '—' : money(a.net_monthly));
+  setText('pill-eff', fmtPct(a.effective_rate));
+  setText('pill-marg', fmtPct(a.marginal_rate));
+  ['pill-net', 'pill-month'].forEach(function(id){ $(id).classList.remove('neg', 'pos'); });
+  if (!empty && a.net_annual < 0) $('pill-net').classList.add('neg');
+  if (!empty && a.net_annual > 0) $('pill-net').classList.add('pos');
+  if (!empty && a.net_monthly > 0) $('pill-month').classList.add('pos');
+
+  setText('pay-note', payNote(a));
+  setText('schedule-note', scheduleNote(a));
+  setText('tax-note', taxNote(a));
+
+  /* charts */
+  setText('wf-sub', 'waterfall · ' + a.currency + ' per year');
+  setText('rate-sub', (empty || !a.rate_curve) ? 'effective vs marginal by salary' : 'up to ' + compact(a.rate_curve.xmax) + ' gross · you at ' + money(a.rate_curve.cur));
+  setText('offers-sub', offersSub(a));
+  if (empty){
+    setHtml('chart-wf', '<div class="chart-empty">Enter a salary to see where your gross pay goes.</div>');
+    setHtml('chart-rate', '<div class="chart-empty">Enter a salary to chart effective and marginal tax rates by salary.</div>');
+  } else {
+    setHtml('chart-wf', svgWaterfall(a));
+    setHtml('chart-rate', svgRate(a));
+  }
+  if (!a.offers.length){
+    setHtml('chart-offers', '<div class="chart-empty">Add an offer to see nominal vs real hourly pay.</div>');
+  } else {
+    setHtml('chart-offers', svgOffers(a));
+  }
+  setText('wf-note', wfNote(a));
+  setText('rate-note', rateNote(a));
+  setText('offers-note', offersNote(a));
+
+  /* period table */
+  setText('period-sub', 'All figures in ' + a.currency);
+  if (empty){
+    setHtml('period-body', '<tr><td class="tbl-empty" colspan="4">Enter a salary to see take-home pay by period.</td></tr>');
+    setHtml('conv-body', '<tr><td class="tbl-empty" colspan="2">Enter a salary to see the conversion and work-schedule breakdown.</td></tr>');
+  } else {
+    var prows = periodRows(a), ph = '';
+    for (var i = 0; i < prows.length; i++){
+      var pr = prows[i];
+      ph += '<tr data-period="' + pr.key + '"' + (pr.key === 'annual' ? ' class="grand"' : '') + '>' +
+        '<td class="name">' + esc(pr.label) + '</td>' +
+        '<td class="num">' + esc(money(pr.gross)) + '</td>' +
+        '<td class="num">' + esc(money(pr.ded)) + '</td>' +
+        '<td class="num">' + esc(money(pr.net)) + '</td></tr>';
+    }
+    setHtml('period-body', ph);
+    var crows = convRows(a), ch = '';
+    for (var j = 0; j < crows.length; j++){
+      ch += '<tr' + (crows[j][3] ? ' class="' + crows[j][3] + '"' : '') + '><th scope="row">' + esc(crows[j][0]) + '<span class="note">' + esc(crows[j][2]) + '</span></th><td>' + esc(crows[j][1]) + '</td></tr>';
+    }
+    setHtml('conv-body', ch);
+  }
+
+  /* breakdown */
+  setText('breakdown-sub', 'Annual · ' + a.currency);
+  if (empty){
+    setHtml('breakdown-body', '<tr><td class="tbl-empty" colspan="3">Enter a salary to see your tax and deduction breakdown.</td></tr>');
+  } else {
+    var bh = '', lastGroup = null;
+    for (var q = 0; q < a.items.length; q++){
+      var it = a.items[q];
+      if (it.group !== lastGroup){
+        bh += '<tr class="grp-row"><th colspan="3"><span class="grp">' + esc(groupLabel(it.group)) + '</span></th></tr>';
+        lastGroup = it.group;
+      }
+      bh += '<tr data-item="' + esc(it.label) + '"><th scope="row">' + esc(it.label) + '</th><td>' + esc(money(it.amount)) + '</td><td class="pct">' + esc(fmtPct(pctOf(it.amount, a.gross_annual))) + '</td></tr>';
+    }
+    bh += '<tr class="sub" data-total="tax"><th scope="row">Total tax + social<span class="note">income tax plus social insurance</span></th><td>' + esc(money(a.tax_total)) + '</td><td class="pct">' + esc(fmtPct(a.tax_rate)) + '</td></tr>';
+    bh += '<tr class="grand" data-total="ded"><th scope="row">Total deductions<span class="note">tax + social + retirement</span></th><td>' + esc(money(a.total_deductions)) + '</td><td class="pct">' + esc(fmtPct(a.effective_rate)) + '</td></tr>';
+    bh += '<tr class="hl" data-total="net"><th scope="row">Take-home pay</th><td>' + esc(money(a.net_annual)) + '</td><td class="pct">' + esc(fmtPct(pctOf(a.net_annual, a.gross_annual))) + '</td></tr>';
+    setHtml('breakdown-body', bh);
+  }
+
+  /* brackets */
+  setText('brackets-sub', a.country === 'us' ? 'US federal bands, state & FICA' : (a.country === 'uk' ? 'UK income tax bands & National Insurance' : (a.country === 'kr' ? 'Korean income tax bands, local tax & 4대보험' : 'Custom effective rate')));
+  setText('brackets-meta', empty ? 'Enter a salary to see the brackets and rates that apply.' : 'Taxable income ' + money(a.taxable_income) + ' · income tax ' + money(a.income_tax_total) + ' · social insurance ' + money(a.social));
+  if (empty){
+    setHtml('brackets-body', '<tr><td class="tbl-empty" colspan="4">Enter a salary to see the brackets and rates that apply.</td></tr>');
+  } else {
+    var brh = '';
+    for (var b = 0; b < a.brackets.length; b++){
+      var br = a.brackets[b];
+      var range = br.to === null ? (br.from <= 0 ? 'flat on the full amount' : 'over ' + intMoney(br.from)) : (intMoney(br.from) + ' – ' + intMoney(br.to));
+      brh += '<tr data-band="' + esc(br.label) + '"><td class="name">' + esc(br.label) + '<span class="note">' + esc(range) + '</span></td>' +
+        '<td class="num">' + esc(rateTxt(br.rate)) + '</td>' +
+        '<td class="num">' + esc(money(br.taxed)) + '</td>' +
+        '<td class="num">' + esc(money(br.tax)) + '</td></tr>';
+    }
+    setHtml('brackets-body', brh);
+  }
+  setText('brackets-note', 'Rates are simplified 2025/2026 parameters. "Income in band" is how much of your taxable or contribution base falls in that band; tax is that amount × the rate.');
+
+  /* offers */
+  if (rebuildOffers !== false){
+    renderOfferRows(res);
+  }
+  updateOfferCells(res);
+  setText('offer-meta', offersMeta(a));
+  setText('offer-count', offerCount(a));
+  $('offer-add').disabled = state.offers.length >= MAX_OFFERS;
+}
+
+function recalc(rebuildOffers){
+  var res = analyze(state);
+  last = res;
+  updateJson(res);
+  render(res, rebuildOffers !== false);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+for (var pi = 0; pi < PAY_FIELDS.length; pi++){
+  (function(pf){
+    $(pf[0]).addEventListener('input', function(){
+      var v = clamp(numOr($(pf[0]).value, 0), 0, 1e12);
+      state.salary_base = r2(baseFromPay(pf[1], v));
+      syncPayFields(pf[0]);
+      recalc();
+    });
+  })(PAY_FIELDS[pi]);
+}
+
+var BINDINGS = [
+  ['hours-week', 'hours_week', 0, 168], ['days-week', 'days_week', 1, 7],
+  ['paid-leave', 'paid_leave_days', 0, 365], ['unpaid-leave', 'unpaid_leave_days', 0, 365],
+  ['ot-hours', 'ot_hours_week', 0, 168], ['ot-mult', 'ot_multiplier', 1, 3],
+  ['retire-pct', 'retire_pct', 0, 100], ['employer-match', 'employer_match_pct', 0, 100],
+  ['state-rate', 'state_rate', 0, 100], ['custom-pct', 'custom_pct', 0, 100]
+];
+for (var bi = 0; bi < BINDINGS.length; bi++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state[b[1]] = clamp(numOr($(b[0]).value, 0), b[2], b[3]);
+      if (b[1] === 'hours_week' || b[1] === 'days_week') syncPayFields(null);
+      recalc();
+    });
+  })(BINDINGS[bi]);
+}
+
+function applyPreset(key){
+  if (!PRESETS.hasOwnProperty(key)) return;
+  state = cloneState(PRESET_KEYS.indexOf(key) >= 0 ? presetState(key) : PRESETS[key]);
+  syncFields();
+  recalc();
+}
+var countryChips = document.querySelectorAll('.country-chip[data-country]');
+for (var ci = 0; ci < countryChips.length; ci++){
+  countryChips[ci].addEventListener('click', function(){ applyPreset(this.getAttribute('data-country')); });
+}
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var qi = 0; qi < presetEls.length; qi++){
+  presetEls[qi].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+}
+$('load-demo').addEventListener('click', function(){ applyPreset('us'); });
+$('reset-all').addEventListener('click', function(){
+  var country = state.country, cc = state.custom_currency;
+  state = cloneState(EMPTY_STATE);
+  state.country = country;
+  state.custom_currency = cc;
+  syncFields();
+  recalc();
+});
+$('custom-currency').addEventListener('change', function(){
+  var nc = $('custom-currency').value;
+  if (CURRENCIES.indexOf(nc) < 0) return;
+  state.custom_currency = nc;
+  updateLabels();
+  recalc();
+});
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ---- offers: inline edit, add, delete ---- */
+function findOfferIndex(id){
+  for (var i = 0; i < state.offers.length; i++){ if (String(state.offers[i].id) === String(id)) return i; }
+  return -1;
+}
+$('offer-body').addEventListener('input', function(ev){
+  var t = ev.target;
+  if (!t || !t.classList || !t.classList.contains('sku-in')) return;
+  var idx = findOfferIndex(t.getAttribute('data-id'));
+  if (idx < 0) return;
+  var k = t.getAttribute('data-k');
+  if (k === 'name'){ state.offers[idx].name = t.value.slice(0, 40); }
+  else { state.offers[idx][k] = clamp(numOr(t.value, 0), 0, OFFER_MAX[k] || 1e9); }
+  recalc(false);
+});
+$('offer-body').addEventListener('change', function(ev){
+  var t = ev.target;
+  if (!t || !t.classList || !t.classList.contains('sku-in')) return;
+  var idx = findOfferIndex(t.getAttribute('data-id'));
+  if (idx < 0) return;
+  var k = t.getAttribute('data-k');
+  if (k === 'name') state.offers[idx].name = t.value.slice(0, 40);
+  else if (k === 'salary' || k === 'commute_cost') state.offers[idx][k] = r2(clamp(numOr(t.value, 0), 0, OFFER_MAX[k]));
+  else state.offers[idx][k] = clamp(numOr(t.value, 0), 0, OFFER_MAX[k] || 1e9);
+  recalc(false);
+});
+$('offer-body').addEventListener('click', function(ev){
+  var t = ev.target;
+  var btn = t && t.closest ? t.closest('.sku-del') : null;
+  if (!btn) return;
+  var idx = findOfferIndex(btn.getAttribute('data-id'));
+  if (idx < 0) return;
+  state.offers.splice(idx, 1);
+  recalc(true);
+});
+$('offer-add').addEventListener('click', function(){
+  if (state.offers.length >= MAX_OFFERS) return;
+  offerSeq += 1;
+  var id = 'o' + Date.now().toString(36) + offerSeq;
+  var letter = 'ABCDEF'.charAt(state.offers.length % 6);
+  state.offers.push({ id: id, name: 'Offer ' + letter + ' — New', salary: state.salary_base || 0, bonus_pct: 0,
+    match_pct: state.employer_match_pct || 0, commute_cost: 0, commute_hours: 0, remote_days: 0 });
+  recalc(true);
+});
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  cur = cur || currencyOf(state);
+  if (x === null || x === undefined) return '';
+  return Number(x).toFixed(DECIMALS[cur]);
+}
+function pctCsv(x){ return x === null || x === undefined ? '' : rnd(x, 2).toFixed(2); }
+function buildCsv(){
+  var a = last, inp = a.inputs, cur = inp.currency;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['TAKE-HOME PAY & SALARY-TO-HOURLY CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Country', inp.country]);
+  row(['Currency', cur]);
+  row([]);
+  row(['INPUTS']);
+  row(['Annual base salary', csvNum(inp.salary_base, cur)]);
+  row(['Hours per week', fmtDec(inp.hours_week)]);
+  row(['Days per week', fmtDec(inp.days_week)]);
+  row(['Paid leave (days per year)', fmtDec(inp.paid_leave_days)]);
+  row(['Unpaid leave (days per year)', fmtDec(inp.unpaid_leave_days)]);
+  row(['Overtime hours per week', fmtDec(inp.ot_hours_week)]);
+  row(['Overtime multiplier', fmtDec(inp.ot_multiplier)]);
+  row(['Retirement contribution (%)', pctCsv(inp.retire_pct)]);
+  row(['Employer match (%)', pctCsv(inp.employer_match_pct)]);
+  row(['State income tax (%)', pctCsv(inp.state_rate)]);
+  row(['Custom effective rate (%)', pctCsv(inp.custom_pct)]);
+  row([]);
+  row(['SALARY CONVERSION']);
+  row(['Monthly', csvNum(a.conversion.monthly, cur)]);
+  row(['Weekly', csvNum(a.conversion.weekly, cur)]);
+  row(['Daily', csvNum(a.conversion.daily, cur)]);
+  row(['Hourly (paid-hour basis)', csvNum(a.conversion.hourly, cur)]);
+  row(['Days actually worked per year', fmtDec(a.conversion.worked_days)]);
+  row(['Hours actually worked per year', fmtDec(a.conversion.worked_hours)]);
+  row(['True hourly rate (gross)', csvNum(a.conversion.effective_hourly, cur)]);
+  row(['True hourly take-home', csvNum(a.net_effective_hourly, cur)]);
+  row(['Paid leave value', csvNum(a.conversion.paid_leave_value, cur)]);
+  row(['Unpaid leave deduction', csvNum(a.unpaid_deduction, cur)]);
+  row(['Overtime pay', csvNum(a.overtime_pay, cur)]);
+  row(['Gross annual income', csvNum(a.gross_annual, cur)]);
+  row([]);
+  row(['TAKE-HOME BY PERIOD', 'Gross', 'Deductions', 'Take-home']);
+  var prs = periodRows(a);
+  for (var i = 0; i < prs.length; i++){
+    row([prs[i].label, csvNum(prs[i].gross, cur), csvNum(prs[i].ded, cur), csvNum(prs[i].net, cur)]);
+  }
+  row([]);
+  row(['TAX & DEDUCTION BREAKDOWN', 'Amount per year', '% of gross']);
+  for (var q = 0; q < a.items.length; q++){
+    row([groupLabel(a.items[q].group) + ' · ' + a.items[q].label, csvNum(a.items[q].amount, cur), pctCsv(pctOf(a.items[q].amount, a.gross_annual))]);
+  }
+  row(['Total tax + social', csvNum(a.tax_total, cur), pctCsv(a.tax_rate)]);
+  row(['Total deductions', csvNum(a.total_deductions, cur), pctCsv(a.effective_rate)]);
+  row(['Take-home pay', csvNum(a.net_annual, cur), pctCsv(pctOf(a.net_annual, a.gross_annual))]);
+  row(['Marginal rate (%)', pctCsv(a.marginal_rate)]);
+  row(['Employer match per year', csvNum(a.employer_match_annual, cur), pctCsv(inp.employer_match_pct)]);
+  row([]);
+  row(['TAX BRACKETS', 'Range', 'Rate %', 'Income in band', 'Tax']);
+  for (var b = 0; b < a.brackets.length; b++){
+    var br = a.brackets[b];
+    var range = br.to === null ? (br.from <= 0 ? 'flat' : 'over ' + br.from) : (br.from + '-' + br.to);
+    row([br.label, range, rateTxt(br.rate).replace('%', ''), csvNum(br.taxed, cur), csvNum(br.tax, cur)]);
+  }
+  row([]);
+  row(['JOB OFFERS', 'Base salary', 'Bonus %', 'Match %', 'Commute /yr', 'Commute h/wk', 'Remote days', 'Take-home /yr', 'Commute left', 'Hours /yr', 'Nominal hourly', 'Real hourly', 'vs best']);
+  for (var o = 0; o < a.offers.length; o++){
+    var x = a.offers[o];
+    row([x.name, csvNum(x.salary, cur), fmtDec(x.bonus_pct), fmtDec(x.match_pct), csvNum(x.commute_cost, cur), fmtDec(x.commute_hours), fmtDec(x.remote_days),
+      csvNum(x.take_home, cur), csvNum(x.commute_cost_adj, cur), fmtDec(x.total_hours_year), csvNum(x.nominal_hourly, cur), csvNum(x.real_hourly, cur), csvNum(x.vs_best, cur)]);
+  }
+  row([]);
+  if (a.rate_curve){
+    row(['TAX-RATE CURVE (gross annual salary, effective %, marginal %)']);
+    for (var r = 0; r < a.rate_curve.points.length; r++){
+      var pt = a.rate_curve.points[r];
+      row([csvNum(pt.g, cur), pctCsv(pt.eff), pctCsv(pt.marg)]);
+    }
+    row([]);
+  }
+  row(['NOTE: Simplified estimate for planning only — not tax, financial or legal advice.']);
+  return lines.join('\r\n') + '\r\n';
+}
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'take-home-pay-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   THEME (dark / light)
+   ============================================================ */
+function applyTheme(t){
+  theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn){
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){
+  try {
+    var t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') theme = t;
+  } catch (e) { /* storage unavailable */ }
+}
+function saveTheme(){
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+}
+$('theme-toggle').addEventListener('click', function(){
+  applyTheme(theme === 'light' ? 'dark' : 'light');
+  saveTheme();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  loadTheme();
+  applyTheme(theme);
+  if (!loadSaved()){
+    state = cloneState(PRESETS.us);
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>

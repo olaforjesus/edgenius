@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Property &amp; Cap Rate Calculator — Cash Flow, CoC &amp; DSCR (Free)</title>
+<meta name="description" content="Free rental property and cap rate calculator: enter purchase price, down payment, mortgage rate, rent, vacancy and operating costs to see NOI, cap rate, cash-on-cash return, DSCR, the 1% rule, GRM, a 10–30 year cash flow and equity projection, a Property A vs B comparison, charts and CSV export.">
+<meta name="keywords" content="rental property calculator, cap rate calculator, cash on cash return calculator, dscr calculator, 1% rule calculator, grm calculator, rental yield calculator, real estate roi calculator, investment property calculator, noi calculator, rental cash flow calculator, property cash flow calculator, buy to let calculator, officetel calculator, rental property analysis">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/rental-property-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/rental-property-calculator/">
+<meta property="og:title" content="Rental Property &amp; Cap Rate Calculator — Cash Flow, CoC &amp; DSCR (Free)">
+<meta property="og:description" content="See a rental deal in one screen: NOI, cap rate, cash-on-cash return, DSCR, the 1% rule and GRM, then a 10–30 year cash flow, equity and total-return projection with a Property A vs B comparison.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rental Property &amp; Cap Rate Calculator — cap rate, monthly cash flow and an equity growth chart">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rental Property &amp; Cap Rate Calculator — Cash Flow, CoC &amp; DSCR (Free)">
+<meta name="twitter:description" content="Purchase price, down payment, mortgage, rent, vacancy and operating costs — with NOI, cap rate, cash-on-cash, DSCR, the 1% rule, GRM, charts, CSV and a Property A/B comparison.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Rental Property &amp; Cap Rate Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Cpath d='M12 31L32 15l20 16' fill='none' stroke='%236F84A0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='17' y='39' width='8' height='13' rx='2' fill='%235B9DFF'/%3E%3Crect x='28' y='33' width='8' height='19' rx='2' fill='%23F5B94A'/%3E%3Crect x='39' y='27' width='8' height='25' rx='2' fill='%233DDC97'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rental Property & Cap Rate Calculator",
+  "url": "https://olaforjesus.github.io/edgenius/tools/rental-property-calculator/",
+  "description": "Free rental property and cap rate calculator. Enter a purchase price, down payment, closing costs, mortgage rate and term, monthly rent, vacancy rate, property tax, insurance, HOA, maintenance, property management and growth rates to calculate NOI, cap rate, cash-on-cash return, monthly and annual cash flow, the 1% rule, GRM and DSCR. Project 10 to 40 years of cash flow, property value, loan balance, equity and total return, compare Property A and Property B side by side, and view three inline charts plus a year-by-year table with CSV export.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Rental property cap rate, cash flow and DSCR calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Purchase price, down payment %, closing and rehab costs, mortgage rate and loan term",
+    "Monthly rent, vacancy rate, property tax, insurance, HOA / building fee, maintenance and property management",
+    "Year-1 NOI, cap rate, cash-on-cash return and monthly / annual cash flow after debt service",
+    "DSCR, 1% rule and gross rent multiplier (GRM) screening metrics with a quick scorecard",
+    "Monthly mortgage amortization (12 payments a year) with interest and principal split",
+    "10 to 40 year projection of rent growth, expenses, property value, loan balance, equity and total return",
+    "Four starting presets: US Single-Family, Duplex House Hack, UK Buy-to-Let and KR Officetel 월세·반전세",
+    "USD, EUR, GBP and KRW display currency (symbol only, no FX conversion)",
+    "Property A vs Property B comparison table with an editable Property B",
+    "Year-by-year cash flow, debt service, equity and net profit table",
+    "Three inline SVG charts: monthly income and expense waterfall, annual cash flow vs debt service, and equity growth",
+    "CSV export, print-friendly view, dark and light theme and automatic saving in browser localStorage"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good cap rate, and how do I read the one this calculator gives me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap rate is the year-1 net operating income divided by the purchase price, ignoring how you finance the deal. In the default US Single-Family sample, NOI of $20,334.00 on a $320,000 price is a 6.35% cap rate. As a rough screen, 4–6% is common in expensive, low-yield markets, 6–8% is typical for many US single-family rentals, and above 8% usually means higher risk, higher expenses or a market where prices are falling. Cap rate is a property-level number: it says nothing about your mortgage, your down payment or your own cash return, so always read it next to cash-on-cash return and DSCR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is cap rate calculated, and what counts as NOI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap rate = NOI ÷ purchase price × 100. NOI (net operating income) is the effective gross income minus operating expenses. In this calculator effective gross income = gross annual rent × (1 − vacancy rate). Operating expenses are property tax, insurance, HOA or building management fees, maintenance and capex reserve (a % of effective gross income) and property management (a % of effective gross income). In the default sample: gross rent $33,000.00 − vacancy $1,650.00 = $31,350.00 effective gross income; minus $11,016.00 of operating expenses = $20,334.00 NOI; $20,334.00 ÷ $320,000 = 6.35%. Mortgage payments are deliberately excluded from NOI — that is what makes cap rates comparable between buyers with different loans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between cap rate, cash-on-cash return and total return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap rate describes the property before financing. Cash-on-cash return (CoC) describes your money after financing: year-1 cash flow divided by the cash you put in (down payment + closing and rehab). In the default sample, annual cash flow is $1,654.37 on $88,000.00 invested, so CoC is 1.88%. Total return describes the whole holding period and includes equity growth: at year 20 the property is worth $636,732.44, the loan is down to $135,566.94, cumulative cash flow is $180,743.99, and total profit is $593,909.48 — a 674.9% total return on the $88,000.00 invested. A deal can have a decent cap rate and a poor cash-on-cash return if the loan is large and the rate is high."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is DSCR, and what DSCR do lenders look for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DSCR (debt service coverage ratio) = net operating income ÷ annual debt service. It tells you how many times the property's own income covers the mortgage payment. In the default sample, NOI of $20,334.00 ÷ $18,679.63 of debt service = 1.09×. A DSCR of 1.00× means the rent exactly covers the mortgage before any vacancy surprises; below 1.00× the property loses money every month even before maintenance surprises. Many lenders want 1.20×–1.25× for investment loans, and DSCR loan programs typically set a minimum around 1.00×–1.25×. The calculator shows \"—\" when there is no mortgage (down payment 100%), because there is no debt service to cover."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 1% rule and the gross rent multiplier (GRM)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 1% rule says a rental should bring in at least 1% of the purchase price as monthly rent to stand a reasonable chance of positive cash flow. In the default sample, $2,750 ÷ $320,000 = 0.86% — below the rule, which is typical in higher-price, higher-rate markets; rent would need to reach $3,200 a month to hit 1.00%. GRM (gross rent multiplier) is purchase price ÷ gross annual rent: $320,000 ÷ $33,000 = 9.7×. Lower GRM means cheaper relative to rent. Both are quick screening rules that ignore expenses and financing, so use them to sort a shortlist and the full cap rate, cash-on-cash and DSCR analysis to decide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator handle the mortgage and amortization?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The loan is purchase price × (1 − down payment %). In the default sample, 25% down on $320,000 leaves a $240,000 loan at 6.75% for 30 years, with a monthly principal-and-interest payment of $1,556.64 ($18,679.63 a year). The calculator amortizes the loan monthly (12 payments a year): year 1 is $16,121.83 of interest and $2,557.80 of principal. The payment stays the same, but each year more goes to principal and less to interest, so the loan balance after 20 years is $135,566.94 (from $240,000). At a 0% rate the loan simply pays down evenly; at a 100% down payment there is no loan and no debt service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What vacancy, maintenance and management rates should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vacancy is a % of gross rent and covers the months empty plus credit loss: 5% (about 18 days a year) is a common planning number, and 8% is safer for a single unit where one turnover is a full month. Maintenance and capex is a % of effective gross income — the default 8% ($2,508.00 a year) is a common reserve for repairs, appliance replacement and future roof or HVAC work; older homes can justify 10–15%. Property management is a smaller share: 8% in the default ($2,508.00 a year), 10% in the UK preset, and 0% for the self-managed Duplex House Hack. Property tax, insurance and HOA are entered as your actual annual or monthly amounts, and they grow by your expense growth rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include income tax, depreciation, transaction costs or currency conversion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a simplified pre-tax projection: cash flow is before income tax, there is no depreciation deduction or recapture, no capital gains tax, no selling costs at exit, and closing and rehab are assumed paid at purchase. Rent and expenses are annualized and the property value grows at your appreciation rate; real-world rents change once a year and expenses jump unexpectedly. The USD / EUR / GBP / KRW selector only changes the currency symbol — no exchange-rate conversion is applied, and each preset is in its home currency. Treat the output as a planning estimate and not as investment, tax or legal advice."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-ink:#A9C8FF; --blue-b:rgba(91,157,255,.28);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32); --amber-ink:#F5B94A;
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32); --coral-ink:#FF9B9B;
+  --violet:#A78BFA;
+  --btn-ink:#052218; --btn-mint-hi:#63E7AE; --btn-blue-ink:#06152E; --btn-blue-hi:#79B0FF;
+  --thead-bg:#1B2C46; --thead-ink:#DCE8F5;
+  --grid:#1E304B; --zero:#5E738F;
+  --chart-text:#8FA3BF; --chart-ax:#7E93AF; --chart-lab:#EAF1FB; --chart-mint:#3DDC97; --chart-coral:#FF8A8A; --chart-blue:#7FB2FF; --chart-amber:#F5B94A; --chart-violet:#B9A4FF;
+  --row-hl:rgba(245,185,74,.12); --row-final:rgba(61,220,151,.07); --row-grand:rgba(91,157,255,.09);
+  --glass:rgba(10,17,30,.9);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+  --input-bg:var(--bg2);
+  --focus-ring:rgba(61,220,151,.2);
+  --code-bg:#0C1627;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-ink:#1D4ED8; --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34); --amber-ink:#9A5B00;
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3); --coral-ink:#C22626;
+  --violet:#6D4AE0;
+  --btn-ink:#FFFFFF; --btn-mint-hi:#0A7D56; --btn-blue-ink:#FFFFFF; --btn-blue-hi:#1D4ED8;
+  --thead-bg:#E6EDF6; --thead-ink:#1B2C46;
+  --grid:#DDE5EF; --zero:#94A3B8;
+  --chart-text:#566A82; --chart-ax:#6B7C90; --chart-lab:#0F1F35; --chart-mint:#0B8F62; --chart-coral:#D93838; --chart-blue:#2563EB; --chart-amber:#B06A00; --chart-violet:#6D4AE0;
+  --row-hl:rgba(196,122,10,.11); --row-final:rgba(11,143,98,.08); --row-grand:rgba(37,99,235,.07);
+  --glass:rgba(243,246,250,.9);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+  --input-bg:#FFFFFF;
+  --focus-ring:rgba(11,143,98,.22);
+  --code-bg:#F1F5FA;
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 16px 34px -24px rgba(15,31,53,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-weight:700;font-size:12px;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+.theme-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.theme-btn svg{display:block;flex:0 0 auto}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--btn-ink);text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:var(--btn-mint-hi)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:980px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:860px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:var(--blue-ink);border:1px solid var(--blue-b);white-space:nowrap}
+.badge.warn{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.badge.bad{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.badge.good{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.cur-sel option{background:var(--surface);color:var(--ink)}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--input-bg);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:var(--dim);font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:var(--btn-ink)}
+.seg-btn.active.alt{background:var(--amber);color:var(--btn-ink)}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:var(--btn-ink);transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--btn-mint-hi)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:var(--btn-blue-ink)}
+.btn.blue:hover{background:var(--btn-blue-hi)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:var(--coral-ink)}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.neg b{color:var(--coral-ink)}
+.pill.pos b{color:var(--mint)}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.below{border-top-color:var(--amber)}
+.result-card.loss{border-top-color:var(--coral)}
+.result-card.none{border-top-color:var(--line2)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.below .res-kicker{color:var(--amber-ink)}
+.result-card.loss .res-kicker{color:var(--coral-ink)}
+.result-card.none .res-kicker{color:var(--muted)}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.pos{color:var(--mint)}
+.res-big.neg{color:var(--coral-ink)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.below{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.res-badge.loss{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.res-badge.none{background:var(--surface2);color:var(--muted);border-color:var(--line2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:var(--coral-ink)}
+.stat-grid .pos{color:var(--mint)}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px;white-space:normal}
+.monthly-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.monthly-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-strip b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.monthly-strip b.neg{color:var(--coral-ink)}
+.monthly-strip b.pos{color:var(--mint)}
+.monthly-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:var(--chart-text)}
+.chart-svg .ax{font-size:10px;fill:var(--chart-ax);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.chart-svg .lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-lab)}
+.chart-svg .lab-mint{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-mint)}
+.chart-svg .lab-coral{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-coral)}
+.chart-svg .lab-blue{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-blue)}
+.chart-svg .lab-amber{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-amber)}
+.chart-svg .lab-violet{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-violet)}
+.chart-svg .sh-grid{stroke:var(--grid);stroke-width:1}
+.chart-svg .sh-zero{stroke:var(--zero);stroke-width:1.3;stroke-dasharray:5 4}
+.chart-svg .sh-dash{stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-blue-d{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .fl-mint{fill:var(--mint)}
+.chart-svg .fl-coral{fill:var(--coral)}
+.chart-svg .fl-blue{fill:var(--blue)}
+.chart-svg .fl-amber{fill:var(--amber)}
+.chart-svg .fl-violet{fill:var(--violet)}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-coral{fill:var(--coral)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-mint{background:var(--mint)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-zero{background:var(--zero)}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#3DDC97;color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:var(--thead-bg);color:var(--thead-ink);font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:var(--row-final)}
+tr.hl td{background:var(--row-hl);font-weight:700;color:var(--ink)}
+tr.neg td{color:var(--coral-ink)}
+tr.neg td.name{color:var(--coral-ink)}
+td.neg{color:var(--coral-ink)}
+td.pos{color:var(--mint)}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--row-hl)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--row-grand)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.roas-table{min-width:520px}
+.sku-table{min-width:860px}
+.sku-table td,.sku-table th{padding:5px 6px}
+.sku-table thead th{position:relative}
+.sku-table .sort-btn{border:0;background:transparent;color:inherit;font:inherit;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.sku-table .sort-btn:hover{color:var(--mint)}
+.sku-table .sort-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.sku-table .sort-btn .arr{opacity:.35;font-size:8px}
+.sku-table th.sorted .sort-btn{color:var(--mint)}
+.sku-table th.sorted .sort-btn .arr{opacity:1}
+.sku-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 5px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sku-in:hover{border-color:var(--line2)}
+.sku-in:focus{outline:none;border-color:var(--mint);background:var(--input-bg);box-shadow:0 0 0 2px var(--focus-ring)}
+.sku-name{min-width:132px;text-align:left}
+.sku-num{width:74px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.sku-num::-webkit-outer-spin-button,.sku-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sku-del{border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;cursor:pointer;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sku-del:hover{color:var(--coral-ink);border-color:var(--coral-b);background:var(--coral-l)}
+.sku-del:focus-visible{outline:2px solid var(--coral-ink);outline-offset:1px}
+.sku-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sku-count{font-size:11px;color:var(--muted)}
+.sku-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:9px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .monthly-strip{grid-template-columns:1fr;gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .theme-btn{padding:7px 8px}
+  .theme-btn .theme-text{display:none}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+  .theme-btn{padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.theme-btn,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub,.sku-actions,.sku-del{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select,.sku-in{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table,.roas-table,.sku-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber,.chart-svg .lab-violet{fill:#111!important}
+}
+
+/* ---------- v9 additions ---------- */
+.period-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.period-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.period-strip b.pos{color:var(--mint)}
+.period-strip b.neg{color:var(--coral-ink)}
+.period-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.toggle-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.chart-svg .wf-income{fill:var(--blue);opacity:.78}
+.chart-svg .wf-cost{fill:var(--coral);opacity:.72}
+.chart-svg .wf-debt{fill:var(--amber);opacity:.8}
+.chart-svg .wf-total{fill:var(--mint);opacity:.88}
+.chart-svg .wf-neg{fill:var(--coral);opacity:.82}
+.chart-svg .cf-int{fill:var(--amber);opacity:.8}
+.chart-svg .cf-prin{fill:var(--blue);opacity:.8}
+.chart-svg .fl-line-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-amber{fill:none;stroke:var(--amber);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-coral-soft{fill:var(--coral);opacity:.75}
+.chart-svg .ar-mint{fill:var(--mint);opacity:.11}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .lab-bg{fill:var(--surface);opacity:.88}
+.d-amber{background:var(--amber)}.d-blue{background:var(--blue)}.d-mint{background:var(--mint)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}
+.year-table{min-width:1160px}
+.scn-table{min-width:1260px}
+.scn-table td.name{min-width:124px}
+.scn-table .scn-tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin-right:5px}
+.screen-table{min-width:0}
+.screen-table td{white-space:normal;line-height:1.35}
+.screen-table td.num,.screen-table th.num{white-space:nowrap}
+.screen-table th:nth-child(3),.screen-table td:nth-child(3){min-width:120px}
+.screen-table td.v{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict-strong{color:var(--mint);font-weight:800}
+.verdict-fair{color:var(--amber-ink);font-weight:800}
+.verdict-weak{color:var(--coral-ink);font-weight:800}
+.verdict-none{color:var(--muted);font-weight:700}
+.score-table tr.grand th,.score-table tr.grand td{font-weight:800;color:var(--ink)}
+.score-table tr.hl th,.score-table tr.hl td{font-weight:800;color:var(--ink)}
+.plan-table td{white-space:normal}
+.b-editor{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2)}
+.b-editor .fs-title{margin-bottom:7px}
+.b-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.b-actions .hint{margin:0}
+.signed-pos{color:var(--mint);font-weight:800}
+.signed-neg{color:var(--coral-ink);font-weight:800}
+.pill.pos b{color:var(--mint)}
+.pill.neg b{color:var(--coral-ink)}
+.stage-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700}
+@media (max-width:1080px){
+  .site-nav{gap:12px}
+  .site-nav a{font-size:12px}
+  .brand-kicker{display:none}
+}
+@media (max-width:980px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+}
+@media (max-width:640px){
+  .period-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .toggle-pair{grid-template-columns:minmax(0,1fr)}
+  .hdr-in{gap:6px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .hdr-cta{font-size:11px;padding:7px 9px}
+  .theme-btn{padding:7px 8px}
+  .autosave{margin-left:0}
+  .chart-legend .hl-item{white-space:normal}
+  .chart-legend .hl-item .hl-dot,.chart-legend .hl-item .hl-line{flex:0 0 auto}
+  .cta-card ul{grid-template-columns:1fr}
+  .b-editor .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:360px){
+  .hdr-cta{font-size:10.5px;padding:6px 8px}
+  .brand-name{font-size:14px}
+}
+@media print{
+  .year-table,.scn-table,.screen-table,.score-table{min-width:0}
+  .period-strip{break-inside:avoid}
+  .b-actions{display:none!important}
+}
+
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group B / navy theme) ===== */
+.hub-topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:var(--muted);text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:30px 0 10px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-size:22px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--mint);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.hub-rel-card strong{font-size:14.5px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--mint)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--ink);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../mortgage-calculator/">Mortgage Calculator</a>
+      <a href="../compound-dividend-calculator/">DRIP Calculator</a>
+      <a href="../fire-calculator/">FIRE Calculator</a>
+    </span>
+  </div>
+</div>
+
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><path d="M8 19L20 9l12 10" fill="none" stroke="#6F84A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="24" width="4.6" height="8" rx="1.2" fill="#5B9DFF"/><rect x="17.7" y="20.5" width="4.6" height="11.5" rx="1.2" fill="#F5B94A"/><rect x="24.4" y="17" width="4.6" height="15" rx="1.2" fill="#3DDC97"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free rental property &amp; cap rate calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#cap-rate">Cap rate</a>
+      <a href="#cash-flow">Cash flow</a>
+      <a href="#financing">Financing</a>
+      <a href="#scenario-compare">A vs B</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="theme-text" id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free rental property &amp; cap rate calculator · No signup</p>
+      <h1>Rental Property &amp; Cap Rate Calculator</h1>
+      <p class="lead">Enter a <strong>purchase price</strong>, <strong>down payment</strong>, closing costs and a <strong>mortgage</strong>, then the <strong>monthly rent</strong>, vacancy and operating costs. Get the year-1 <strong>NOI</strong>, <strong>cap rate</strong>, <strong>cash-on-cash return</strong>, <strong>DSCR</strong>, the <strong>1% rule</strong> and <strong>GRM</strong> in one screen — then project 10 to 40 years of cash flow, loan paydown, <strong>equity</strong> and <strong>total return</strong>, compare <strong>Property A vs Property B</strong>, and read the full year-by-year table. Free, private, and everything runs in your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free &amp; private</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cap rate · CoC · DSCR</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>10–40 yr equity &amp; return</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Property A vs B · CSV · print</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>USD · EUR · GBP · KRW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — TOP LEADERBOARD (commented until AdSense approval)
+  <div class="wrap" style="margin:14px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Rental property cap rate and cash flow calculator</h2>
+      <div class="calc-grid">
+
+        <!-- ---------- input column ---------- -->
+        <div class="input-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your rental deal</h2>
+              <span class="badge" id="panel-badge">Loan 75% · 20 yr</span>
+              <label class="cur-sel" for="currency-select">Currency
+                <select id="currency-select" aria-label="Display currency">
+                  <option value="USD" selected>USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="KRW">KRW ₩</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-sub">Amounts use the selected currency symbol only — no FX conversion is applied. Rent and expenses are annualized; the mortgage is amortized <strong>monthly</strong> (12 payments a year). Estimates are simplified for planning — nothing is sent to a server.</p>
+
+            <div class="fs">
+              <p class="fs-title">1 · Preset</p>
+              <div class="quick-chips">
+                <button type="button" class="chip preset-chip" data-preset="us-sfr">US Single-Family</button>
+                <button type="button" class="chip preset-chip" data-preset="duplex-house-hack">Duplex House Hack</button>
+                <button type="button" class="chip preset-chip" data-preset="uk-buy-to-let">UK Buy-to-Let</button>
+                <button type="button" class="chip preset-chip" data-preset="kr-officetel">KR Officetel 월세·반전세</button>
+              </div>
+              <p class="hint" id="preset-blurb" style="margin-top:8px">US Single-Family — $320,000 home with 25% down, a $8,000 closing budget and a 6.75% 30-year mortgage. $2,750 a month rent with 5% vacancy, $4,200 property tax, $1,800 insurance, 8% maintenance and 8% property management, 3% rent growth and 3.5% appreciation over 20 years. Scenario B is the same rental at $340,000 and a 7.25% rate.</p>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">2 · Property &amp; mortgage</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-price" id="f-price-label">Purchase price ($)</label><input id="f-price" type="number" inputmode="decimal" min="0" step="any" value="320000" autocomplete="off"></div>
+                <div class="field"><label for="f-down">Down payment (%)</label><input id="f-down" type="number" inputmode="decimal" min="0" max="100" step="any" value="25" autocomplete="off" title="Down payment as a % of the purchase price; the rest is financed"></div>
+                <div class="field"><label for="f-closing" id="f-closing-label">Closing &amp; rehab ($)</label><input id="f-closing" type="number" inputmode="decimal" min="0" step="any" value="8000" autocomplete="off" title="Closing costs and immediate renovation budget, paid upfront"></div>
+                <div class="field"><label for="f-rate">Mortgage rate (%)</label><input id="f-rate" type="number" inputmode="decimal" min="0" max="25" step="any" value="6.75" autocomplete="off" title="Fixed annual interest rate on the loan"></div>
+                <div class="field"><label for="f-term">Loan term (yr)</label><input id="f-term" type="number" inputmode="numeric" min="1" max="40" step="1" value="30" autocomplete="off" title="Amortization term in years; 12 monthly payments a year"></div>
+                <span class="mini span-3" id="property-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">3 · Rent &amp; income</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-rent" id="f-rent-label">Monthly rent ($)</label><input id="f-rent" type="number" inputmode="decimal" min="0" step="any" value="2750" autocomplete="off" title="Gross potential rent in year 1, per month"></div>
+                <div class="field"><label for="f-vacancy">Vacancy (%)</label><input id="f-vacancy" type="number" inputmode="decimal" min="0" max="50" step="any" value="5" autocomplete="off" title="Share of gross rent lost to vacancy and credit loss"></div>
+                <div class="field"><label for="f-rent-growth">Rent growth (%/yr)</label><input id="f-rent-growth" type="number" inputmode="decimal" min="0" max="20" step="any" value="3" autocomplete="off" title="Annual rent increase for the projection"></div>
+                <span class="mini span-3" id="rent-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">4 · Operating expenses</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-tax" id="f-tax-label">Property tax / yr ($)</label><input id="f-tax" type="number" inputmode="decimal" min="0" step="any" value="4200" autocomplete="off"></div>
+                <div class="field"><label for="f-insurance" id="f-insurance-label">Insurance / yr ($)</label><input id="f-insurance" type="number" inputmode="decimal" min="0" step="any" value="1800" autocomplete="off"></div>
+                <div class="field"><label for="f-hoa" id="f-hoa-label">HOA / fee / mo ($)</label><input id="f-hoa" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off" title="HOA dues or building management fee paid by the owner, per month"></div>
+                <div class="field"><label for="f-maint">Maintenance (%)</label><input id="f-maint" type="number" inputmode="decimal" min="0" max="50" step="any" value="8" autocomplete="off" title="Maintenance and capex reserve as a % of effective gross income"></div>
+                <div class="field"><label for="f-pm">Management (%)</label><input id="f-pm" type="number" inputmode="decimal" min="0" max="30" step="any" value="8" autocomplete="off" title="Property management fee as a % of effective gross income"></div>
+                <div class="field"><label for="f-exp-growth">Expense growth (%/yr)</label><input id="f-exp-growth" type="number" inputmode="decimal" min="0" max="20" step="any" value="2.5" autocomplete="off" title="Annual growth of property tax, insurance and HOA"></div>
+                <span class="mini span-3" id="opex-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">5 · Exit &amp; growth</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-appreciation">Appreciation (%/yr)</label><input id="f-appreciation" type="number" inputmode="decimal" min="0" max="20" step="any" value="3.5" autocomplete="off" title="Annual change in property value"></div>
+                <div class="field"><label for="f-hold">Hold (years)</label><input id="f-hold" type="number" inputmode="numeric" min="1" max="40" step="1" value="20" autocomplete="off" title="Holding period for the projection and exit figures (1–40 years)"></div>
+                <span class="mini span-3" id="exit-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the US Single-Family sample">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear the deal and start fresh">Reset all</button>
+              <span class="autosave" id="autosave"><i></i>Saved in this browser</span>
+            </div>
+
+            <div class="extra-box">
+              <div class="extra-head">
+                <div>
+                  <span class="lbl">Deal summary</span>
+                  <p class="hint" id="summary-hint">Everything below updates as you type. Year-1 metrics use the purchase price and the cash you put in; the year-by-year table and CSV carry the full projection.</p>
+                </div>
+              </div>
+              <div class="summary-pills">
+                <span class="pill">Cap rate <b id="pill-cap">6.35%</b></span>
+                <span class="pill">Cash flow / mo <b id="pill-cf">+$137.86</b></span>
+                <span class="pill">Cash-on-Cash <b id="pill-coc">1.88%</b></span>
+                <span class="pill">DSCR <b id="pill-dscr">1.09×</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gl-card">
+            <div class="card-head">
+              <h3>New to rental math? Start with these four topics</h3>
+            </div>
+            <ul class="gl-list">
+              <li><a href="#cap-rate">Cap rate and NOI</a><span>What NOI leaves out, why cap rate ignores your mortgage, and how to read it.</span></li>
+              <li><a href="#cash-flow">From rent to cash flow</a><span>Vacancy, operating expenses and debt service — where the rent actually goes.</span></li>
+              <li><a href="#financing">DSCR, cash-on-cash and leverage</a><span>Why the same property can be a good deal or a bad one depending on the loan.</span></li>
+              <li><a href="#long-term">The 10–30 year picture</a><span>Rent growth, appreciation, loan paydown, equity and total return.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ---------- results column ---------- -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" id="result-card" aria-live="polite">
+            <span class="res-badge" id="verdict-badge">US Single-Family · 20 yr</span>
+            <p class="res-kicker" id="res-kicker">Cap rate · year-1 NOI ÷ purchase price</p>
+            <div class="res-big" id="res-big">6.35%</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+
+            <dl class="stat-grid">
+              <div>
+                <dt>NOI (year 1)</dt>
+                <dd id="stat-noi">$20,334.00</dd>
+                <span class="stat-sub" id="stat-noi-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Monthly cash flow</dt>
+                <dd id="stat-cf">+$137.86</dd>
+                <span class="stat-sub" id="stat-cf-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Cash-on-Cash return</dt>
+                <dd id="stat-coc">1.88%</dd>
+                <span class="stat-sub" id="stat-coc-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>DSCR</dt>
+                <dd id="stat-dscr">1.09×</dd>
+                <span class="stat-sub" id="stat-dscr-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>1% Rule</dt>
+                <dd id="stat-onepct">0.86%</dd>
+                <span class="stat-sub" id="stat-onepct-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>GRM</dt>
+                <dd id="stat-grm">9.7×</dd>
+                <span class="stat-sub" id="stat-grm-sub">&nbsp;</span>
+              </div>
+            </dl>
+
+            <div class="period-strip">
+              <div><span class="ms-k">Cash invested</span><b id="pill-cash">$88,000.00</b><span class="ms-n" id="pill-cash-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Equity · year 20</span><b id="pill-equity">$501,165.49</b><span class="ms-n" id="pill-equity-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Total profit · year 20</span><b id="pill-profit" class="pos">+$593,909.48</b><span class="ms-n" id="pill-profit-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Total return</span><b id="pill-return">674.9%</b><span class="ms-n" id="pill-return-sub">&nbsp;</span></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Monthly income &amp; expense breakdown (year 1)</h3>
+              <span class="sub" id="monthly-sub">per month · year 1 · USD</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-monthly"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Gross rent</span>
+              <span class="hl-item"><i class="hl-dot d-coral"></i>Vacancy &amp; operating costs</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Debt service (P&amp;I)</span>
+              <span class="hl-item"><i class="hl-dot d-mint"></i>NOI &amp; cash flow</span>
+            </div>
+            <p class="plan-note" id="monthly-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Annual cash flow vs debt service by year</h3>
+              <span class="sub" id="cashflow-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-cashflow"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Interest</span>
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Principal</span>
+              <span class="hl-item"><i class="hl-line d-mint"></i>Annual cash flow</span>
+            </div>
+            <p class="plan-note" id="cashflow-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Property value, loan balance &amp; equity by year</h3>
+              <span class="sub" id="equity-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-equity"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-blue"></i>Property value</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Loan balance</span>
+              <span class="hl-item"><i class="hl-line d-mint"></i>Equity</span>
+            </div>
+            <p class="plan-note" id="equity-chart-note">&nbsp;</p>
+          </div>
+
+          <!-- Gumroad upgrade CTA (link #2 of 4) -->
+          <div class="cta-card">
+            <div>
+              <p class="cta-kicker">Gumroad · Full version · $17.99</p>
+              <h3>Turn this one deal into a rental acquisition OS</h3>
+              <p>The free calculator runs one property at a time. The <strong style="color:#fff">Rental Property &amp; Cap Rate OS</strong> is a spreadsheet system that screens deals, tracks your real rents and expenses month by month, amortizes the loan and keeps Property A/B/C comparisons, equity and total return in one place.</p>
+              <ul>
+                <li>9-sheet Excel workbook with live formulas</li>
+                <li>Deal analyzer: NOI, cap rate, CoC, DSCR, 1% rule, GRM</li>
+                <li>Monthly loan amortization schedule &amp; paydown tracker</li>
+                <li>Rent roll, lease &amp; monthly income / expense ledger</li>
+                <li>10-year cash flow and equity projection</li>
+                <li>Property A/B/C comparison &amp; screening checklist</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Rental Property OS<small>One-time · Instant download</small></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — MID-CONTENT (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= DETAILED BREAKDOWN ================= -->
+  <section class="analysis" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="analysis-head">
+        <h2 id="plan-title">Your rental property breakdown</h2>
+        <div class="analysis-tools">
+          <button type="button" class="btn" id="csv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn blue" id="print-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+          <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Your deal at a glance</h3>
+              <span class="sub" id="plan-sub">All figures in USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table plan-table" id="plan-table" aria-label="Your rental deal inputs">
+                <tbody id="plan-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Deal screening scorecard</h3>
+              <span class="sub" id="screen-sub">Year-1 rules of thumb · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="term-table screen-table" id="screen-table" aria-label="Deal screening metrics">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th class="num">This deal</th>
+                    <th>Benchmark</th>
+                    <th>Read</th>
+                  </tr>
+                </thead>
+                <tbody id="screen-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="screen-note">Rules of thumb only — a first pass, not a recommendation. All figures are year 1 and use the purchase price; DSCR and GRM are shown only when the deal has a mortgage or rent.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Value, loan balance &amp; equity at milestones</h3>
+              <span class="sub" id="milestone-sub">10–30 yr · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="term-table" id="milestone-table" aria-label="Milestone years: property value, loan balance, equity and total profit">
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th class="num">Property value</th>
+                    <th class="num">Loan balance</th>
+                    <th class="num">Equity</th>
+                    <th class="num">Total profit</th>
+                  </tr>
+                </thead>
+                <tbody id="milestone-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="milestone-note">&nbsp;</p>
+          </div>
+        </div>
+
+        <div class="analysis-main">
+          <div class="card" id="scenario-card">
+            <div class="card-head">
+              <h3>Property B inputs</h3>
+              <span class="sub" id="scenario-b-sub">Same engine, your assumptions</span>
+            </div>
+            <p class="tbl-meta">The comparison table below runs Property B through the same engine with its own inputs — by default it is the same deal with one or two assumptions changed. Edit B here; the comparison updates as you type.</p>
+            <div class="form-grid b-editor">
+              <div class="field"><label for="b-price">Price (B)</label><input id="b-price" type="number" inputmode="decimal" min="0" step="any" value="340000" autocomplete="off"></div>
+              <div class="field"><label for="b-down">Down % (B)</label><input id="b-down" type="number" inputmode="decimal" min="0" max="100" step="any" value="25" autocomplete="off"></div>
+              <div class="field"><label for="b-closing">Closing (B)</label><input id="b-closing" type="number" inputmode="decimal" min="0" step="any" value="8000" autocomplete="off"></div>
+              <div class="field"><label for="b-rate">Rate % (B)</label><input id="b-rate" type="number" inputmode="decimal" min="0" max="25" step="any" value="7.25" autocomplete="off"></div>
+              <div class="field"><label for="b-term">Term yr (B)</label><input id="b-term" type="number" inputmode="numeric" min="1" max="40" step="1" value="30" autocomplete="off"></div>
+              <div class="field"><label for="b-rent">Rent /mo (B)</label><input id="b-rent" type="number" inputmode="decimal" min="0" step="any" value="2750" autocomplete="off"></div>
+              <div class="field"><label for="b-vacancy">Vacancy % (B)</label><input id="b-vacancy" type="number" inputmode="decimal" min="0" max="50" step="any" value="5" autocomplete="off"></div>
+              <div class="field"><label for="b-tax">Tax /yr (B)</label><input id="b-tax" type="number" inputmode="decimal" min="0" step="any" value="4200" autocomplete="off"></div>
+              <div class="field"><label for="b-insurance">Insurance /yr (B)</label><input id="b-insurance" type="number" inputmode="decimal" min="0" step="any" value="1800" autocomplete="off"></div>
+              <div class="field"><label for="b-hoa">HOA /mo (B)</label><input id="b-hoa" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off"></div>
+              <div class="field"><label for="b-maint">Maint. % (B)</label><input id="b-maint" type="number" inputmode="decimal" min="0" max="50" step="any" value="8" autocomplete="off"></div>
+              <div class="field"><label for="b-pm">Mgmt % (B)</label><input id="b-pm" type="number" inputmode="decimal" min="0" max="30" step="any" value="8" autocomplete="off"></div>
+              <div class="field"><label for="b-rent-growth">Rent growth % (B)</label><input id="b-rent-growth" type="number" inputmode="decimal" min="0" max="20" step="any" value="3" autocomplete="off"></div>
+              <div class="field"><label for="b-appreciation">Appreciation % (B)</label><input id="b-appreciation" type="number" inputmode="decimal" min="0" max="20" step="any" value="3.5" autocomplete="off"></div>
+              <div class="field"><label for="b-exp-growth">Exp. growth % (B)</label><input id="b-exp-growth" type="number" inputmode="decimal" min="0" max="20" step="any" value="2.5" autocomplete="off"></div>
+              <div class="field"><label for="b-hold">Hold yr (B)</label><input id="b-hold" type="number" inputmode="numeric" min="1" max="40" step="1" value="20" autocomplete="off"></div>
+            </div>
+            <div class="b-actions">
+              <button type="button" class="btn ghost" id="b-copy-a">Copy Property A → B</button>
+              <span class="hint" id="b-hint">Changes save automatically.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>How year-1 cash flow is built</h3>
+              <span class="sub" id="score-sub">Year 1 · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table score-table" id="score-table" aria-label="Year-1 operating statement and deal metrics">
+                <tbody id="score-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="score-note">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="scenario-table-card" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Property A vs Property B</h3>
+          <span class="sub" id="scenario-sub">Both properties · USD</span>
+        </div>
+        <p class="tbl-meta" id="scenario-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table scn-table" id="scenario-table" aria-label="Property A and B comparison">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th class="num">Price</th>
+                <th class="num">Down %</th>
+                <th class="num">Rate %</th>
+                <th class="num">Term</th>
+                <th class="num">Rent /mo</th>
+                <th class="num">Vacancy %</th>
+                <th class="num">Hold yr</th>
+                <th class="num">NOI yr 1</th>
+                <th class="num">Cap rate</th>
+                <th class="num">Cash flow /mo</th>
+                <th class="num">CoC</th>
+                <th class="num">DSCR</th>
+                <th class="num">Equity</th>
+                <th class="num">Total profit</th>
+                <th class="num">vs A</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Property A is always the deal in the calculator above. Property B runs through the same engine with its own inputs; edit B in the Property B inputs card. Each property uses its own holding period, so "Total profit" and "Equity" are at that property's exit year. Currency is shown in the selected symbol only.</p>
+      </div>
+
+      <div class="card" id="yearly" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Year-by-year cash flow, equity &amp; net profit</h3>
+          <span class="sub" id="year-sub">USD · 20 rows</span>
+        </div>
+        <p class="tbl-meta" id="year-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table year-table" id="year-table" aria-label="Year-by-year rental property projection">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Gross rent</th>
+                <th class="num">EGI</th>
+                <th class="num">Operating exp.</th>
+                <th class="num">NOI</th>
+                <th class="num">Debt service</th>
+                <th class="num">Cash flow</th>
+                <th class="num">Cum. cash flow</th>
+                <th class="num">Property value</th>
+                <th class="num">Loan balance</th>
+                <th class="num">Equity</th>
+                <th class="num">Net profit</th>
+              </tr>
+            </thead>
+            <tbody id="year-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Gross rent grows by your rent growth rate from year 1. Vacancy is a share of gross rent; maintenance and management are a share of effective gross income (EGI). Property tax, insurance and HOA grow by your expense growth rate. Debt service is the mortgage payment split into interest and principal by a monthly amortization over your loan term. Equity = property value − loan balance. Net profit = equity + cumulative cash flow − cash invested (down payment + closing &amp; rehab).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-title" style="margin-top:6px">Rental property math, explained with the numbers the calculator produces</h2>
+      <p>A rental property is a small business that happens to come with a building. The rent is revenue, the tax, insurance, repairs and management fees are operating costs, and the mortgage is how you financed it. Every number a landlord or an agent quotes — cap rate, cash-on-cash return, DSCR, the 1% rule, GRM — is just a different slice of that same income statement. This guide walks through the math the calculator runs in your browser, year by year, using the default <strong>US Single-Family</strong> sample: a $320,000 house, 25% down, a 6.75% 30-year mortgage and $2,750 a month in rent.</p>
+      <p>The short version: <strong>cap rate</strong> tells you what the property earns before your loan, <strong>cash-on-cash return</strong> tells you what your own money earns after the loan, and <strong>DSCR</strong> tells you whether the rent is enough to carry the debt. Over ten to thirty years, the rest comes from rent growth, appreciation and paying down the loan — which is why a deal with a thin 1.88% cash-on-cash return can still build more than half a million dollars of profit over twenty years. The calculator shows every one of those layers, and you can check each figure by hand.</p>
+
+      <h2 id="cap-rate">1. Cap rate and NOI: what the number measures</h2>
+      <p><strong>Net operating income (NOI)</strong> is what the property earns in a year after all the costs of running it, but before any mortgage payment and before income tax. <strong>Cap rate</strong> divides that NOI by the purchase price. It is the property's yield as if you paid all cash, which is exactly why buyers use it to compare properties in different cities, countries and price brackets.</p>
+      <div class="formula">Gross potential rent   = monthly rent x 12
+Vacancy loss           = gross rent x vacancy rate
+Effective gross income = gross rent - vacancy loss              (EGI)
+
+Operating expenses     = property tax + insurance + HOA/fee
+                         + (maintenance % x EGI) + (management % x EGI)
+Net operating income   = EGI - operating expenses               (NOI)
+
+Cap rate               = NOI / purchase price x 100</div>
+      <p>Run the default sample through it. The rent is $2,750 a month, so gross potential rent is $33,000. A 5% vacancy allowance removes $1,650, leaving an effective gross income of $31,350. Property tax ($4,200), landlord insurance ($1,800), no HOA, maintenance at 8% of EGI ($2,508) and property management at 8% of EGI ($2,508) add up to $11,016 of operating expenses. NOI is therefore <strong>$20,334</strong>, and on a $320,000 purchase price the cap rate is <strong>6.35%</strong>.</p>
+      <div class="formula">Year 1, US Single-Family
+  Gross rent:         2,750 x 12           = $33,000.00
+  Vacancy 5%:         33,000 x 0.05        =  $1,650.00
+  Effective gross income                   = $31,350.00
+  Property tax                             =  $4,200.00
+  Insurance                                =  $1,800.00
+  HOA / fee                                =      $0.00
+  Maintenance (8% of EGI)                  =  $2,508.00
+  Property management (8% of EGI)          =  $2,508.00
+  Total operating expenses                 = $11,016.00   (35.1% of EGI)
+  NOI                                      = $20,334.00
+  Cap rate: 20,334 / 320,000               =      6.35%</div>
+      <p>Notice what is missing: the mortgage. A buyer putting 25% down and a buyer paying cash get the same 6.35% cap rate because the cap rate describes the property, not the buyer. That is deliberate. If cap rate included the loan, two buyers looking at the same building with different down payments and rates would get different numbers, and the metric would stop being comparable. Cap rate also ignores the closing and rehab budget, because $8,000 of closing costs do not change what the house earns in a year.</p>
+      <p>How should you read 6.35%? There is no universal "good" cap rate, but the usual bands help. In expensive coastal cities and many European capitals, 3–5% is normal and buyers are accepting a low current yield in exchange for expected appreciation. Most US single-family rentals in mid-priced markets land somewhere between 5% and 8%. Above 8% usually signals a smaller, older or higher-risk market — or a seller who is being optimistic about rent and light on expense estimates. A cap rate is a starting point, not a verdict: a 6.35% property with a 6.75% mortgage is not covering its financing cost with the property's own yield, which is the first sign that leverage is working against the buyer rather than for them.</p>
+
+      <h2 id="cash-flow">2. From rent to cash flow: vacancy, operating costs and debt service</h2>
+      <p>Cash flow is what is left in your bank account after the property pays for itself and the mortgage is paid. The calculator builds it in a fixed order: rent, minus vacancy, minus operating expenses, gives NOI; NOI minus the year's debt service gives cash flow.</p>
+      <div class="formula">EGI       = gross rent - vacancy loss
+NOI       = EGI - operating expenses
+Debt service (year t) = interest(t) + principal(t)   # 12 monthly payments
+Cash flow (year t)    = NOI(t) - debt service(t)
+Monthly cash flow     = cash flow(year 1) / 12
+Cash-on-cash return   = cash flow(year 1) / cash invested x 100
+Cash invested         = down payment + closing &amp; rehab</div>
+      <p>In monthly terms the default deal looks like this: $2,750 of rent comes in, $137.50 is set aside for vacancy, leaving $2,612.50 of effective income. Operating costs take $918.00, leaving $1,694.50 of NOI. The mortgage payment of $1,556.64 takes almost all of it, leaving <strong>+$137.86 a month</strong>. Over the year that is $1,654.37 of cash flow on $88,000 of cash invested — a <strong>1.88% cash-on-cash return</strong>.</p>
+      <p>Each of those lines deserves a second look, because small assumptions move the result by hundreds of dollars a month.</p>
+      <ul>
+        <li><strong>Vacancy</strong> is not just empty months. It is also the tenant who pays late, the unit that sits empty through a repaint and the month lost between leases. 5% is about 18 days a year; for a single unit where one turnover costs a full month, 8% is a more conservative planning number. At 8%, the default deal's monthly cash flow falls from +$137.86 to +$68.56 and its DSCR drops from 1.09× to 1.04×.</li>
+        <li><strong>Property tax and insurance</strong> are entered as actual yearly amounts because they depend on the specific address, the assessed value and the insurer. Both grow by your expense growth rate each year in the projection — 2.5% in the default.</li>
+        <li><strong>HOA or building management fees</strong> are entered per month because that is how they are billed. The KR Officetel preset uses ₩150,000 a month for the owner's share of building management; the US presets use $0. A fee you forget is a cash flow you never had.</li>
+        <li><strong>Maintenance and capex reserve</strong> is a percentage of effective gross income — 8% in the default, which is $2,508 a year. It is not a repair bill you already have; it is the money you should be setting aside for the water heater, the roof and the turnover paint. Older homes can justify 10–15%.</li>
+        <li><strong>Property management</strong> is also a percentage of effective gross income: 8% in the default, 10% in the UK Buy-to-Let preset, and 0% for the self-managed Duplex House Hack. If you plan to manage it yourself, enter 0% — and remember that you are paying yourself with your own time.</li>
+      </ul>
+      <p>One caution about "cash flow before tax": the calculator, like most deal analyzers, measures cash flow before income tax. The mortgage interest and property tax are often deductible, and depreciation usually makes the taxable profit smaller than the cash flow, but that is a tax-return question, not a deal question. Use pre-tax cash flow to compare deals, and ask an accountant what actually reaches your pocket.</p>
+
+      <h2 id="financing">3. Mortgage math, DSCR, cash-on-cash and leverage</h2>
+      <p>The loan is the purchase price minus the down payment. In the default sample, 25% down is $80,000, leaving a $240,000 loan at 6.75% for 30 years. The monthly payment is the standard amortizing formula, with 360 equal payments:</p>
+      <div class="formula">Loan        = purchase price x (1 - down payment %)
+r           = annual rate / 12
+n           = term (years) x 12
+Monthly P&amp;I = loan x r / (1 - (1 + r)^-n)        (r = 0 -> loan / n)
+
+Default: 240,000 x 0.005625 / (1 - 1.005625^-360) = $1,556.64 / month
+Year 1:   interest $16,121.83 + principal $2,557.80 = $18,679.63 debt service
+DSCR    = NOI / annual debt service = 20,334 / 18,679.63 = 1.09x
+CoC     = year-1 cash flow / cash invested = 1,654.37 / 88,000 = 1.88%</div>
+      <p>The monthly amortization matters more than it looks. The payment stays at $1,556.64 for thirty years, but every year more of it goes to principal and less to interest. In year 1, only $2,557.80 of the $18,679.63 goes to paying down the loan; by year 20 the annual principal is $9,189.41 and the balance has fallen from $240,000 to <strong>$135,566.94</strong>. By year 30 the loan is fully repaid. That slow, automatic paydown is a large part of why long-hold real estate builds equity even when prices are flat.</p>
+      <p><strong>DSCR (debt service coverage ratio)</strong> is the property's own income divided by the mortgage payment. At 1.09×, the rent covers the loan once with a small cushion: a 9% fall in NOI — more vacancy, a bigger repair year, a tax reassessment — would push it below 1.00× and the property would need money from your pocket to pay the bank. Investment lenders commonly want 1.20×–1.25×; DSCR loan programs typically set a floor around 1.00×–1.25×. If you put 100% down there is no debt service, so the calculator shows "—" for DSCR rather than a meaningless number.</p>
+      <p><strong>Cash-on-cash return</strong> is year-1 cash flow divided by the cash you actually invested — down payment plus closing and rehab. The default's $88,000 earns $1,654.37 of cash flow, or 1.88%. Deals can have a strong cap rate and a weak cash-on-cash return when the loan is large or the rate is high; that gap is called <strong>negative leverage</strong>. Here the property yields 6.35% on the purchase price while the mortgage costs 6.75%, so every borrowed dollar loses a little — which is why the all-cash buyer earns a 6.20% cash-on-cash return ($1,694.50 a month on $328,000 invested) while the 25%-down buyer earns only 1.88%. Put 20% down instead and the monthly cash flow falls to +$34.09, the cash-on-cash return to 0.57% and DSCR to 1.02×. When the cap rate is above the mortgage rate, the same math runs in reverse and leverage magnifies your return.</p>
+
+      <h2 id="one-percent">4. Screening rules: the 1% rule, GRM and the scorecard</h2>
+      <p>Before a full analysis, investors sort listings with two very old shortcuts. The <strong>1% rule</strong> compares monthly rent to purchase price; the <strong>gross rent multiplier (GRM)</strong> compares purchase price to annual rent. Neither knows anything about expenses or financing — that is the point. They are cheap filters that flag a deal worth the effort of a real pro-forma.</p>
+      <div class="formula">1% rule = monthly rent / purchase price x 100
+Default: 2,750 / 320,000 = 0.86%      (rent for 1.00% would be $3,200 / month)
+GRM     = purchase price / (monthly rent x 12)
+Default: 320,000 / 33,000 = 9.7x</div>
+      <p>The default deal is below the 1% rule (0.86%) and has a 9.7× GRM. That is typical in a market where prices have risen faster than rent and mortgage rates sit near 6.75%: the property looks ordinary on the 1% rule but still produces a positive year-1 cash flow. The calculator's <strong>screening scorecard</strong> puts all five rules in one table so you can see how the deal scores at a glance. Its thresholds are:</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Metric</th><th>Strong</th><th>Fair</th><th>Weak</th><th>Default deal</th></tr></thead>
+          <tbody>
+            <tr><td>Cap rate</td><td class="num">≥ 6.0%</td><td class="num">4.0 – 6.0%</td><td class="num">&lt; 4.0%</td><td class="num">6.35% · Strong</td></tr>
+            <tr><td>Cash-on-Cash</td><td class="num">≥ 6.0%</td><td class="num">0 – 6.0%</td><td class="num">&lt; 0% (negative)</td><td class="num">1.88% · Fair</td></tr>
+            <tr><td>DSCR</td><td class="num">≥ 1.25×</td><td class="num">1.00 – 1.25×</td><td class="num">&lt; 1.00×</td><td class="num">1.09× · Fair</td></tr>
+            <tr><td>1% Rule</td><td class="num">≥ 1.00%</td><td class="num">0.75 – 1.00%</td><td class="num">&lt; 0.75%</td><td class="num">0.86% · Fair</td></tr>
+            <tr><td>GRM</td><td class="num">≤ 10×</td><td class="num">10 – 15×</td><td class="num">&gt; 15×</td><td class="num">9.7× · Strong</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The default deal scores two strong, three fair and none weak: a versatile mid-market rental that pays for itself but does not leave much monthly margin. Compare that with the Duplex House Hack preset, which scores 1.18× DSCR, a 10.06% cash-on-cash return and an 8.06% cap rate, or the KR Officetel, whose 3.83% cap rate and 17.8× GRM look weak on a scorecard but reflect a market where the rent is counted differently and property values have grown slowly. A scorecard is a first pass, not a recommendation — the numbers behind it are far more interesting than the colours.</p>
+
+      <h2 id="long-term">5. The 10–30 year picture: rent growth, appreciation, paydown and total return</h2>
+      <p>A rental is rarely a one-year decision. The calculator projects each year forward from your assumptions: rent grows at your rent growth rate, property tax, insurance and HOA grow at your expense growth rate, maintenance and management follow rent because they are percentages of EGI, the loan amortizes monthly, and the property value grows at your appreciation rate.</p>
+      <div class="formula">Year t = 1..hold
+  gross rent(t) = monthly rent x 12 x (1 + rent_growth)^(t-1)
+  EGI(t)        = gross rent(t) x (1 - vacancy)
+  expenses(t)   = tax x (1+exp_growth)^(t-1) + insurance x (1+exp_growth)^(t-1)
+                  + HOA x 12 x (1+exp_growth)^(t-1) + EGI(t) x (maint% + mgmt%)
+  NOI(t)        = EGI(t) - expenses(t)
+  cash flow(t)  = NOI(t) - debt service(t)
+  cum cash flow += cash flow(t)
+  value(t)      = purchase price x (1 + appreciation)^t
+  equity(t)     = value(t) - loan balance(t)
+  net profit(t) = equity(t) + cum cash flow(t) - cash invested
+  total return  = net profit(t) / cash invested x 100</div>
+      <p>Here is the default deal at five-year milestones. Watch how cash flow rises even though the payment never changes: rent grows 3% a year, operating costs grow more slowly, and the loan's interest share falls.</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Year</th><th class="num">NOI</th><th class="num">Debt service</th><th class="num">Cash flow</th><th class="num">Loan balance</th><th class="num">Equity</th><th class="num">Net profit</th></tr></thead>
+          <tbody>
+            <tr><td>Year 1</td><td class="num">$20,334.00</td><td class="num">$18,679.63</td><td class="num">$1,654.37</td><td class="num">$237,442.20</td><td class="num">$93,757.80</td><td class="num">$7,412.17</td></tr>
+            <tr><td>Year 5</td><td class="num">$23,016.27</td><td class="num">$18,679.63</td><td class="num">$4,336.65</td><td class="num">$225,301.70</td><td class="num">$154,757.91</td><td class="num">$81,632.60</td></tr>
+            <tr><td>Year 10</td><td class="num">$26,866.72</td><td class="num">$18,679.63</td><td class="num">$8,187.09</td><td class="num">$204,722.40</td><td class="num">$246,669.21</td><td class="num">$206,542.46</td></tr>
+            <tr><td>Year 15</td><td class="num">$31,354.69</td><td class="num">$18,679.63</td><td class="num">$12,675.07</td><td class="num">$175,909.01</td><td class="num">$360,202.62</td><td class="num">$374,200.48</td></tr>
+            <tr><td>Year 20</td><td class="num">$36,584.93</td><td class="num">$18,679.63</td><td class="num">$17,905.30</td><td class="num">$135,566.94</td><td class="num">$501,165.49</td><td class="num">$593,909.48</td></tr>
+            <tr><td>Year 30</td><td class="num">$49,779.35</td><td class="num">$18,679.63</td><td class="num">$31,099.73</td><td class="num">$0.00</td><td class="num">$898,173.99</td><td class="num">$1,239,220.01</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>By year 20 the property is worth <strong>$636,732.44</strong>, the loan is down to $135,566.94 and equity is <strong>$501,165.49</strong>. That equity has three pieces: the $80,000 down payment you started with, $316,732.44 of appreciation at 3.5% a year, and $104,433.06 of principal the tenant paid down through the mortgage. Add $180,743.99 of cumulative cash flow and subtract the $88,000 you invested, and the total profit is <strong>$593,909.48</strong> — a <strong>674.9% total return</strong> over twenty years. None of that comes from a spectacular year; it is rent growth and time doing the compounding.</p>
+      <p>Change the holding period and the story changes with it. Exit after 10 years and the total profit is $206,542.46 (234.7% on the $88,000); hold 30 years and it is $1,239,220.01 (1,408.2%), with the loan fully repaid. The first ten years belong mostly to appreciation, the second ten to cash flow and paydown. That is why the calculator draws three charts: the monthly waterfall shows where this year's rent goes, the annual chart shows cash flow overtaking interest as the loan amortizes, and the equity chart shows property value, loan balance and equity pulling apart over time.</p>
+
+      <h2 id="presets">6. The four presets, worked through</h2>
+      <p>The presets are not forecasts. They are four realistic shapes of rental ownership, each in its home currency — US presets in USD, the UK flat in GBP and the Korean officetel in KRW. The currency selector changes the symbol only; it does not convert. Each preset comes with a Property B that changes one or two assumptions.</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Preset</th><th class="num">Price</th><th class="num">Cash in</th><th class="num">NOI yr 1</th><th class="num">Cap rate</th><th class="num">Cash flow /mo</th><th class="num">CoC</th><th class="num">DSCR</th><th class="num">Total profit</th><th class="num">Total return</th></tr></thead>
+          <tbody>
+            <tr><td>US Single-Family</td><td class="num">$320,000</td><td class="num">$88,000.00</td><td class="num">$20,334.00</td><td class="num">6.35%</td><td class="num">+$137.86</td><td class="num">1.88%</td><td class="num">1.09×</td><td class="num">$593,909.48</td><td class="num">674.9%</td></tr>
+            <tr><td>Duplex House Hack</td><td class="num">$450,000</td><td class="num">$55,000.00</td><td class="num">$36,249.60</td><td class="num">8.06%</td><td class="num">+$460.92</td><td class="num">10.06%</td><td class="num">1.18×</td><td class="num">$623,670.55</td><td class="num">1,134.0%</td></tr>
+            <tr><td>UK Buy-to-Let</td><td class="num">£250,000</td><td class="num">£68,500.00</td><td class="num">£14,231.20</td><td class="num">5.69%</td><td class="num">+£34.52</td><td class="num">0.60%</td><td class="num">1.03×</td><td class="num">£428,806.32</td><td class="num">626.0%</td></tr>
+            <tr><td>KR Officetel 월세·반전세</td><td class="num">₩320,000,000</td><td class="num">₩131,000,000</td><td class="num">₩12,270,000</td><td class="num">3.83%</td><td class="num">+₩49,664</td><td class="num">0.45%</td><td class="num">1.05×</td><td class="num">₩330,587,257</td><td class="num">252.4%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>US Single-Family</strong> — the baseline above: $320,000, 25% down, 6.75% for 30 years, $2,750 rent. It produces a 6.35% cap rate, +$137.86 a month, a 1.88% cash-on-cash return, 1.09× DSCR and $593,909.48 of total profit over 20 years. It is the deal that "works on paper" only if nothing goes wrong — which is exactly what the Property B at $340,000 and 7.25% shows.</p>
+      <p><strong>Duplex House Hack</strong> — a $450,000 duplex with 10% down ($45,000), $10,000 closing and a 6.5% 30-year loan. Both units rent for $4,200 a month combined, and because the owner self-manages, property management is 0%. The result is the strongest preset: 8.06% cap rate, +$460.92 a month, 10.06% cash-on-cash, 1.18× DSCR and $623,670.55 of profit over 15 years (1,134.0% on $55,000 invested). The catch is real: a duplex with two units and no manager concentrates vacancy risk in one address. Property B rents it fully managed at $3,600 a month with 6% vacancy and 8% management, and the monthly cash flow turns to −$367.32.</p>
+      <p><strong>UK Buy-to-Let</strong> — a £250,000 flat with 25% down, £6,000 closing and a 5.5% 25-year mortgage. Rent of £1,750 a month gives a 5.69% cap rate and £14,231.20 of NOI, but the £13,816.97 of debt service leaves only +£34.52 a month — a 0.60% cash-on-cash return and a 1.03× DSCR that leaves almost no margin. Raise the rate to 6.25% and cut rent to £1,600 (Property B) and the deal loses £169.03 a month. UK landlords also face different tax treatment of mortgage interest, which this pre-tax model does not attempt to replicate.</p>
+      <p><strong>KR Officetel 월세·반전세</strong> — a ₩320,000,000 unit with 40% down (₩128,000,000), ₩3,000,000 closing and a 4.5% 30-year loan. At ₩1,500,000 a month rent, the 3.83% cap rate produces ₩12,270,000 of NOI against ₩11,674,030 of debt service — +₩49,664 a month, a 0.45% cash-on-cash return and a 1.05× DSCR. The 17.8× GRM and low cap rate are typical of Korean officetels, where the return often comes from the deposit structure (보증금) and long-run value rather than monthly cash flow. The calculator does not model a jeonse or 반전세 deposit as a financing source — the deposit simply lowers the stated monthly rent. If you want to analyze 반전세, enter the rent you actually collect and the deposit as part of your cash invested.</p>
+
+      <h2 id="scenario-compare">7. Property A vs Property B: comparing two deals with the same engine</h2>
+      <p>The comparison table runs a second property — Property B — through exactly the same engine. By default, each preset sets B to the same deal with one or two assumptions changed, so the first thing the table answers is "what happens if the price is higher or the rate is worse?" You can then edit any of the 16 Property B fields: price, down %, closing, rate, term, rent, vacancy, tax, insurance, HOA, maintenance, management, rent growth, appreciation, expense growth and hold period. The <em>Copy Property A → B</em> button resets B to a copy of A so you can change one variable at a time.</p>
+      <div class="formula">vs A profit     = Property B total profit - Property A total profit
+vs A return (pp) = Property B total return % - Property A total return %
+
+Default Property B (price $340,000, rate 7.25%):
+  cap rate 5.98%  cash flow/mo -$45.05  CoC -0.58%  DSCR 0.97x
+  total profit $572,201.27  vs A -$21,708.21 (-59.63 pp)</div>
+      <p>That single change is worth studying. Paying $20,000 more and 0.5 points more on the loan cuts the cap rate from 6.35% to 5.98%, turns +$137.86 a month into −$45.05, drops DSCR below 1.00× to 0.97× and removes $21,708.21 of total profit over 20 years — even though the property is worth more at exit. The return percentage falls 59.63 points because you also put more cash down on the same rent. This is the most common way a rental deal goes wrong: the price is negotiated 6% higher "because the market is hot" and the cash flow disappears.</p>
+      <p>Other single-variable changes on the default deal are just as instructive. Cut the rent to $2,500 and monthly cash flow goes to −$61.64 with a 0.96× DSCR and a 5.61% cap rate. Raise rent to $3,000 and cash flow becomes +$337.36, the cash-on-cash return 4.60% and DSCR 1.22×. Buy the same house for $300,000 and cash flow rises to +$235.15 and the cap rate to 6.78%. Let vacancy run at 8% instead of 5% and cash flow is halved to +$68.56. Raise the rate from 6.75% to 7.75% and the deal is −$24.89 a month. Each of those is one field in Property B, and the comparison table shows the difference against Property A immediately.</p>
+
+      <h2 id="mistakes">8. Nine rental property mistakes that cost people money</h2>
+      <ol>
+        <li><strong>Confusing cap rate with cash-on-cash return.</strong> A 6.35% cap rate does not mean a 6.35% return on your cash. With 25% down at 6.75%, the default deal returns 1.88% on your money in year 1. Judge the property by cap rate and your own money by cash-on-cash return.</li>
+        <li><strong>Forgetting vacancy and turnover.</strong> A 5% vacancy allowance is only 18 days a year. At 8% the default deal's monthly cash flow halves. Budget for the month between tenants, not just the days the unit is empty.</li>
+        <li><strong>Underestimating maintenance and capex.</strong> The 8% reserve ($2,508 a year in the default) is not optional — it is the roof, the HVAC and the water heater showing up on schedule. Older homes deserve 10–15%.</li>
+        <li><strong>Treating the mortgage payment as the only cost of debt.</strong> Interest is only part of the payment. In year 1 of the default loan, $16,121.83 goes to interest and $2,557.80 to principal. High rates mean most of your payment buys nothing for years.</li>
+        <li><strong>Borrowing when the cap rate is below the mortgage rate.</strong> At a 6.35% cap rate and a 6.75% loan, leverage reduces your return. The all-cash buyer earns 6.20% cash-on-cash; the 25%-down buyer earns 1.88%.</li>
+        <li><strong>Ignoring DSCR until the lender does.</strong> At 1.09× the default deal has a 9% NOI cushion. One reassessment or a bad repair year can take it below 1.00×. Lenders usually want 1.20×–1.25×.</li>
+        <li><strong>Assuming rent grows as fast as expenses.</strong> In the default, rent grows 3% and expenses 2.5%, which is why cash flow climbs from $1,654.37 to $17,905.30. Reverse those two numbers and the deal gets tighter every year, not better.</li>
+        <li><strong>Forgetting closing costs and rehab in the cash invested.</strong> The default's $8,000 closing budget is part of the $88,000 invested; leaving it out overstates cash-on-cash return and total return. Renovation money spent after closing belongs there too.</li>
+        <li><strong>Trusting one scenario as a promise.</strong> Every input is an assumption: rent, vacancy, tax, insurance, rate, appreciation. Property A vs B exists so you can see a range. Treat the output as a planning estimate, not a forecast or investment advice.</li>
+      </ol>
+
+      <h2 id="how-to-use">9. How to use this calculator in five minutes</h2>
+      <ol>
+        <li><strong>Pick a preset or type your own numbers.</strong> The four chips load realistic starting points in their home currency; editing any field switches the label to "Custom deal" and keeps your currency.</li>
+        <li><strong>Enter the property and the loan.</strong> Purchase price, down payment %, closing and rehab, mortgage rate and term. The note under the fields shows the down payment, loan amount and monthly P&amp;I immediately.</li>
+        <li><strong>Enter rent and operating costs.</strong> Monthly rent, vacancy, rent growth, then property tax, insurance, HOA, maintenance and property management. Watch cap rate, cash flow and DSCR move as you type.</li>
+        <li><strong>Set the exit assumptions.</strong> Appreciation and holding period (1–40 years). The strip under the headline shows cash invested, equity at exit, total profit and total return.</li>
+        <li><strong>Compare and export.</strong> Edit Property B to test one change at a time, read the scorecard, the year-by-year table and the three charts, then download the CSV or print the page. Everything saves in your browser automatically.</li>
+      </ol>
+      <p>If the result looks too good to be true, check three things in order: the rent (is it the market rent or the seller's number?), the vacancy and maintenance assumptions (5% and 8% are planning figures, not guarantees), and the mortgage rate and term (the deal's cash flow lives or dies on the payment). Then flip to Property B and make the assumptions worse one at a time. A deal that still works at 8% vacancy and a 0.5-point higher rate is a deal worth pursuing.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is a good cap rate, and how do I read the one this calculator gives me?</h3>
+          <p>Cap rate is the year-1 net operating income divided by the purchase price, ignoring how you finance the deal. In the default US Single-Family sample, NOI of $20,334.00 on a $320,000 price is a 6.35% cap rate. As a rough screen, 4–6% is common in expensive, low-yield markets, 6–8% is typical for many US single-family rentals, and above 8% usually means higher risk, higher expenses or a market where prices are falling. Cap rate is a property-level number: it says nothing about your mortgage, your down payment or your own cash return, so always read it next to cash-on-cash return and DSCR.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is cap rate calculated, and what counts as NOI?</h3>
+          <p>Cap rate = NOI ÷ purchase price × 100. NOI (net operating income) is the effective gross income minus operating expenses. In this calculator effective gross income = gross annual rent × (1 − vacancy rate). Operating expenses are property tax, insurance, HOA or building management fees, maintenance and capex reserve (a % of effective gross income) and property management (a % of effective gross income). In the default sample: gross rent $33,000.00 − vacancy $1,650.00 = $31,350.00 effective gross income; minus $11,016.00 of operating expenses = $20,334.00 NOI; $20,334.00 ÷ $320,000 = 6.35%. Mortgage payments are deliberately excluded from NOI — that is what makes cap rates comparable between buyers with different loans.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between cap rate, cash-on-cash return and total return?</h3>
+          <p>Cap rate describes the property before financing. Cash-on-cash return (CoC) describes your money after financing: year-1 cash flow divided by the cash you put in (down payment + closing and rehab). In the default sample, annual cash flow is $1,654.37 on $88,000.00 invested, so CoC is 1.88%. Total return describes the whole holding period and includes equity growth: at year 20 the property is worth $636,732.44, the loan is down to $135,566.94, cumulative cash flow is $180,743.99, and total profit is $593,909.48 — a 674.9% total return on the $88,000.00 invested. A deal can have a decent cap rate and a poor cash-on-cash return if the loan is large and the rate is high.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is DSCR, and what DSCR do lenders look for?</h3>
+          <p>DSCR (debt service coverage ratio) = net operating income ÷ annual debt service. It tells you how many times the property's own income covers the mortgage payment. In the default sample, NOI of $20,334.00 ÷ $18,679.63 of debt service = 1.09×. A DSCR of 1.00× means the rent exactly covers the mortgage before any vacancy surprises; below 1.00× the property loses money every month even before maintenance surprises. Many lenders want 1.20×–1.25× for investment loans, and DSCR loan programs typically set a minimum around 1.00×–1.25×. The calculator shows "—" when there is no mortgage (down payment 100%), because there is no debt service to cover.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the 1% rule and the gross rent multiplier (GRM)?</h3>
+          <p>The 1% rule says a rental should bring in at least 1% of the purchase price as monthly rent to stand a reasonable chance of positive cash flow. In the default sample, $2,750 ÷ $320,000 = 0.86% — below the rule, which is typical in higher-price, higher-rate markets; rent would need to reach $3,200 a month to hit 1.00%. GRM (gross rent multiplier) is purchase price ÷ gross annual rent: $320,000 ÷ $33,000 = 9.7×. Lower GRM means cheaper relative to rent. Both are quick screening rules that ignore expenses and financing, so use them to sort a shortlist and the full cap rate, cash-on-cash and DSCR analysis to decide.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does the calculator handle the mortgage and amortization?</h3>
+          <p>The loan is purchase price × (1 − down payment %). In the default sample, 25% down on $320,000 leaves a $240,000 loan at 6.75% for 30 years, with a monthly principal-and-interest payment of $1,556.64 ($18,679.63 a year). The calculator amortizes the loan monthly (12 payments a year): year 1 is $16,121.83 of interest and $2,557.80 of principal. The payment stays the same, but each year more goes to principal and less to interest, so the loan balance after 20 years is $135,566.94 (from $240,000). At a 0% rate the loan simply pays down evenly; at a 100% down payment there is no loan and no debt service.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What vacancy, maintenance and management rates should I use?</h3>
+          <p>Vacancy is a % of gross rent and covers the months empty plus credit loss: 5% (about 18 days a year) is a common planning number, and 8% is safer for a single unit where one turnover is a full month. Maintenance and capex is a % of effective gross income — the default 8% ($2,508.00 a year) is a common reserve for repairs, appliance replacement and future roof or HVAC work; older homes can justify 10–15%. Property management is a smaller share: 8% in the default ($2,508.00 a year), 10% in the UK preset, and 0% for the self-managed Duplex House Hack. Property tax, insurance and HOA are entered as your actual annual or monthly amounts, and they grow by your expense growth rate.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the calculator include income tax, depreciation, transaction costs or currency conversion?</h3>
+          <p>No. It is a simplified pre-tax projection: cash flow is before income tax, there is no depreciation deduction or recapture, no capital gains tax, no selling costs at exit, and closing and rehab are assumed paid at purchase. Rent and expenses are annualized and the property value grows at your appreciation rate; real-world rents change once a year and expenses jump unexpectedly. The USD / EUR / GBP / KRW selector only changes the currency symbol — no exchange-rate conversion is applied, and each preset is in its home currency. Treat the output as a planning estimate and not as investment, tax or legal advice.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, investment, tax, accounting or legal advice. All results are simplified annual projections based on the figures you enter; they ignore income tax, depreciation, capital gains tax, selling costs, renovation overruns, vacancy beyond your rate and daily market movement, and they say nothing about how any actual property will perform. Presets are illustrative examples, not forecasts or recommendations. This site stores your entries only in your own browser (localStorage) and sends nothing to a server. © 2026 FinCraft Tools. All rights reserved.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ================= BOTTOM CTA BAND (link #3 of 4) ================= -->
+<section class="band" aria-label="Get the Rental Property &amp; Cap Rate OS">
+  <div class="wrap band-in">
+    <div>
+      <h2>Ready to screen real deals, not just one?</h2>
+      <p>The <strong style="color:#fff">Rental Property &amp; Cap Rate OS</strong> turns this analysis into a 9-sheet spreadsheet: a deal analyzer with cap rate, cash-on-cash, DSCR, 1% rule and GRM, a monthly loan amortization schedule, a rent roll and income / expense ledger, a 10-year cash flow and equity projection, and a Property A/B/C comparison.</p>
+    </div>
+    <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Rental Property OS — $17.99<small>One-time · Instant download · Single-user licence</small></a>
+  </div>
+</section>
+
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../mortgage-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Mortgage &amp; Closing Cost Calculator</strong>
+        <span class="hub-rel-q">P&amp;I, property tax, PMI, HOA, closing costs and extra-payment savings.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../compound-dividend-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound &amp; DRIP Calculator</strong>
+        <span class="hub-rel-q">DRIP on vs off, dividend tax, nominal vs real and Scenario A/B comparison.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../fire-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound Interest &amp; FIRE Calculator</strong>
+        <span class="hub-rel-q">FIRE number, Coast/Lean/Full FIRE dates and principal vs compound growth.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 9 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free rental property cap rate, cash flow and DSCR calculators. Private by design — everything runs in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#cap-rate">Cap rate</a>
+        <a href="#cash-flow">Cash flow</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Rental Property OS ($17.99)</a>
+      </nav>
+    </div>
+    <p class="fine">FinCraft Tools — free rental property and cap rate calculator. Results are simplified projections based on the inputs you provide and are not financial, investment or tax advice. Your numbers stay in your own browser (localStorage) and are never sent to a server. © 2026 FinCraft Tools.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This rental property and cap rate calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'rental-cap-calc-v1';
+var THEME_KEY = 'rental-cap-theme';
+var SYMBOL = { USD: '$', EUR: '€', GBP: '£', KRW: '₩' };
+var CURRENCIES = ['USD', 'EUR', 'GBP', 'KRW'];
+var DECIMALS = { USD: 2, EUR: 2, GBP: 2, KRW: 0 };
+var NUM_KEYS = ['price', 'down_pct', 'closing', 'rate', 'term', 'rent', 'vacancy', 'tax', 'insurance', 'hoa', 'maint_pct', 'pm_pct', 'rent_growth', 'appreciation', 'exp_growth', 'hold'];
+var MONEY_KEYS = ['price', 'closing', 'rent', 'tax', 'insurance', 'hoa'];
+var INT_KEYS = ['term', 'hold'];
+var LIMITS = {
+  price: [0, 1e12], down_pct: [0, 100], closing: [0, 1e9], rate: [0, 25], term: [1, 40],
+  rent: [0, 1e9], vacancy: [0, 50], tax: [0, 1e9], insurance: [0, 1e9], hoa: [0, 1e9],
+  maint_pct: [0, 50], pm_pct: [0, 30], rent_growth: [0, 20], appreciation: [0, 20], exp_growth: [0, 20], hold: [1, 40]
+};
+
+var PRESETS = {
+  'us-sfr': {
+    key: 'us-sfr', label: 'US Single-Family', currency: 'USD',
+    blurb: 'US Single-Family — $320,000 home with 25% down, a $8,000 closing budget and a 6.75% 30-year mortgage. $2,750 a month rent with 5% vacancy, $4,200 property tax, $1,800 insurance, 8% maintenance and 8% property management, 3% rent growth and 3.5% appreciation over 20 years. Scenario B is the same rental at $340,000 and a 7.25% rate.',
+    values: { price: 320000, down_pct: 25, closing: 8000, rate: 6.75, term: 30, rent: 2750, vacancy: 5, tax: 4200, insurance: 1800, hoa: 0, maint_pct: 8, pm_pct: 8, rent_growth: 3, appreciation: 3.5, exp_growth: 2.5, hold: 20 },
+    b: { price: 340000, rate: 7.25 }
+  },
+  'duplex-house-hack': {
+    key: 'duplex-house-hack', label: 'Duplex House Hack', currency: 'USD',
+    blurb: 'Duplex House Hack — a $450,000 duplex with 10% down, $10,000 closing and a 6.5% 30-year loan. Both units rent for $4,200 a month combined; 5% vacancy, $5,400 tax, $2,400 insurance, 8% maintenance and self-management (0% PM), 3% rent growth and 3.5% appreciation over 15 years. Scenario B is the same duplex rented out fully managed at $3,600 a month with 6% vacancy and 8% PM.',
+    values: { price: 450000, down_pct: 10, closing: 10000, rate: 6.5, term: 30, rent: 4200, vacancy: 5, tax: 5400, insurance: 2400, hoa: 0, maint_pct: 8, pm_pct: 0, rent_growth: 3, appreciation: 3.5, exp_growth: 2.5, hold: 15 },
+    b: { rent: 3600, vacancy: 6, pm_pct: 8 }
+  },
+  'uk-buy-to-let': {
+    key: 'uk-buy-to-let', label: 'UK Buy-to-Let', currency: 'GBP',
+    blurb: 'UK Buy-to-Let — a £250,000 flat with 25% down, £6,000 closing and a 5.5% 25-year mortgage. £1,750 a month rent with 4% vacancy, £1,800 property tax equivalent, £500 insurance, 8% maintenance and 10% letting agent management, 3% rent growth and 3% appreciation over 20 years. Scenario B is the same flat at a 6.25% rate and £1,600 rent.',
+    values: { price: 250000, down_pct: 25, closing: 6000, rate: 5.5, term: 25, rent: 1750, vacancy: 4, tax: 1800, insurance: 500, hoa: 0, maint_pct: 8, pm_pct: 10, rent_growth: 3, appreciation: 3, exp_growth: 3, hold: 20 },
+    b: { rate: 6.25, rent: 1600 }
+  },
+  'kr-officetel': {
+    key: 'kr-officetel', label: 'KR Officetel 월세·반전세', currency: 'KRW',
+    blurb: 'KR Officetel 월세·반전세 — a ₩320,000,000 officetel with 40% down, ₩3,000,000 closing and a 4.5% 30-year loan. ₩1,500,000 a month rent with 5% vacancy, ₩960,000 property tax, ₩360,000 insurance, ₩150,000 a month building management fee, 5% maintenance, 5% management, 2.5% rent growth and 2% appreciation over 20 years. Scenario B is the same unit at ₩1,300,000 rent, 8% vacancy and a 5% rate.',
+    values: { price: 320000000, down_pct: 40, closing: 3000000, rate: 4.5, term: 30, rent: 1500000, vacancy: 5, tax: 960000, insurance: 360000, hoa: 150000, maint_pct: 5, pm_pct: 5, rent_growth: 2.5, appreciation: 2, exp_growth: 2.5, hold: 20 },
+    b: { rent: 1300000, vacancy: 8, rate: 5.0 }
+  }
+};
+var PRESET_KEYS = ['us-sfr', 'duplex-house-hack', 'uk-buy-to-let', 'kr-officetel'];
+
+var EMPTY_STATE = {
+  price: 0, down_pct: 0, closing: 0, rate: 6.75, term: 30, rent: 0, vacancy: 0, tax: 0, insurance: 0, hoa: 0,
+  maint_pct: 8, pm_pct: 8, rent_growth: 3, appreciation: 3, exp_growth: 2.5, hold: 20,
+  currency: 'USD',
+  b: { price: 0, down_pct: 0, closing: 0, rate: 6.75, term: 30, rent: 0, vacancy: 0, tax: 0, insurance: 0, hoa: 0, maint_pct: 8, pm_pct: 8, rent_growth: 3, appreciation: 3, exp_growth: 2.5, hold: 20 }
+};
+
+var state = presetState('us-sfr');
+var last = null;
+var theme = 'dark';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function cloneB(b){
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = (b && b[NUM_KEYS[i]] !== undefined && b[NUM_KEYS[i]] !== null) ? numOr(b[NUM_KEYS[i]], 0) : 0;
+  return out;
+}
+function cloneState(s){
+  var out = { currency: CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD', b: cloneB(s.b || {}) };
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = numOr(s[NUM_KEYS[i]], 0);
+  return out;
+}
+function presetState(key){
+  var p = PRESETS[key];
+  var s = { currency: p.currency, b: {} };
+  for (var i = 0; i < NUM_KEYS.length; i++){ s[NUM_KEYS[i]] = p.values[NUM_KEYS[i]]; s.b[NUM_KEYS[i]] = p.values[NUM_KEYS[i]]; }
+  for (var bk in p.b){ if (p.b.hasOwnProperty(bk)) s.b[bk] = p.b[bk]; }
+  return s;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function inpVal(x){ return String(Math.round(x * 100) / 100); }
+function trimNum(x){ return String(Math.round(x * 10000) / 10000); }
+function fmt1(x){ return rnd(x, 1).toFixed(1); }
+function fmt2(x){ return rnd(x, 2).toFixed(2); }
+function fmtDec(x){ return String(rnd(x, 2)); }
+function groupInt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function money(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + groupInt(Math.round(a));
+  var s = rnd(a, 2).toFixed(2).split('.');
+  return (neg ? '−' : '') + SYMBOL[cur] + groupInt(s[0]) + '.' + s[1];
+}
+function shortMoney(x, cur){
+  cur = cur || state.currency;
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + groupInt(Math.round(a));
+  if (a >= 100) return (neg ? '−' : '') + SYMBOL[cur] + groupInt(Math.round(a));
+  return (neg ? '−' : '') + SYMBOL[cur] + rnd(a, 2).toFixed(2);
+}
+function compact(v, cur){
+  cur = cur || state.currency;
+  var neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + SYMBOL[cur];
+  if (a >= 1e9) return s + trimNum(Math.round(a / 1e9 * 10) / 10) + 'B';
+  if (a >= 1e6) return s + trimNum(Math.round(a / 1e6 * 10) / 10) + 'M';
+  if (a >= 1e3) return s + trimNum(Math.round(a / 1e3 * 10) / 10) + 'k';
+  return s + groupInt(Math.round(a));
+}
+function signedMoney(x, cur){ return (x > 0 ? '+' : '') + money(x, cur); }
+function signedPP(x){ return (x > 0 ? '+' : '') + fmt1(x) + ' pp'; }
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function niceStep(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function normKey(key, v){
+  var lim = LIMITS[key], raw = numOr(v, 0);
+  if (INT_KEYS.indexOf(key) >= 0) return Math.floor(clamp(Math.floor(raw + 0.5), lim[0], lim[1]));
+  var out = clamp(raw, lim[0], lim[1]);
+  if (MONEY_KEYS.indexOf(key) >= 0) out = r2(out);
+  return out;
+}
+function norm(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var cur = CURRENCIES.indexOf(raw.currency) >= 0 ? raw.currency : 'USD';
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = normKey(NUM_KEYS[i], raw[NUM_KEYS[i]] === undefined ? 0 : raw[NUM_KEYS[i]]);
+  out.currency = cur;
+  return out;
+}
+function normB(rb){
+  rb = (rb && typeof rb === 'object') ? rb : {};
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = normKey(NUM_KEYS[i], rb[NUM_KEYS[i]] === undefined ? 0 : rb[NUM_KEYS[i]]);
+  return out;
+}
+function zeroSummary(){
+  return {
+    cap_rate: 0, noi_y1: 0, gross_rent_y1: 0, vacancy_loss_y1: 0, egi_y1: 0, opex_y1: 0, tax_y1: 0,
+    insurance_y1: 0, hoa_y1: 0, maint_y1: 0, pm_y1: 0, debt_service_y1: 0, interest_y1: 0, principal_y1: 0,
+    cash_flow_y1: 0, monthly_cash_flow: 0, coc: 0, dscr: null, one_pct: 0, grm: null,
+    down_payment: 0, loan_amount: 0, closing: 0, cash_invested: 0, monthly_pi: 0,
+    value_end: 0, balance_end: 0, equity_end: 0, cum_cf: 0, net_profit: 0, total_return_pct: 0,
+    appreciation_end: 0, principal_paid_end: 0, display_value: 0
+  };
+}
+function simulate(inp){
+  var price = inp.price;
+  var downPayment = price * inp.down_pct / 100;
+  var loan = price - downPayment;
+  var cashInvested = downPayment + inp.closing;
+  var rM = inp.rate / 100 / 12;
+  var n = inp.term * 12;
+  var pay;
+  if (loan <= 0 || n <= 0) pay = 0;
+  else if (rM === 0) pay = loan / n;
+  else pay = loan * rM / (1 - Math.pow(1 + rM, -n));
+
+  var balance = loan, cumCf = 0;
+  var rg = inp.rent_growth / 100, vc = inp.vacancy / 100, eg = inp.exp_growth / 100;
+  var ap = inp.appreciation / 100, mp = inp.maint_pct / 100, pp = inp.pm_pct / 100;
+  var rows = [];
+  var lastYr = null;
+  var first = null;
+
+  for (var t = 1; t <= inp.hold; t++){
+    var yrInt = 0, yrPrin = 0;
+    for (var m = 0; m < 12; m++){
+      if (balance > 0){
+        var iM = balance * rM;
+        var pM = pay - iM;
+        if (pM > balance) pM = balance;
+        if (pM < 0) pM = 0;
+        balance -= pM;
+        yrInt += iM;
+        yrPrin += pM;
+      }
+    }
+    var gross = inp.rent * 12 * Math.pow(1 + rg, t - 1);
+    var vac = gross * vc;
+    var egi = gross - vac;
+    var expF = Math.pow(1 + eg, t - 1);
+    var taxT = inp.tax * expF;
+    var insT = inp.insurance * expF;
+    var hoaT = inp.hoa * 12 * expF;
+    var maintT = egi * mp;
+    var pmT = egi * pp;
+    var opex = taxT + insT + hoaT + maintT + pmT;
+    var noi = egi - opex;
+    var ds = yrInt + yrPrin;
+    var cf = noi - ds;
+    cumCf += cf;
+    var value = price * Math.pow(1 + ap, t);
+    var equity = value - balance;
+    var netProfit = equity + cumCf - cashInvested;
+    var yr = {
+      year: t,
+      gross_rent: r2(gross), vacancy_loss: r2(vac), egi: r2(egi), opex: r2(opex), noi: r2(noi),
+      interest: r2(yrInt), principal: r2(yrPrin), debt_service: r2(ds), cash_flow: r2(cf),
+      cum_cf: r2(cumCf), value: r2(value), balance: r2(balance), equity: r2(equity), net_profit: r2(netProfit)
+    };
+    rows.push(yr);
+    lastYr = { noi: noi, ds: ds, cf: cf, value: value, balance: balance, equity: equity, netProfit: netProfit, cumCf: cumCf };
+    if (t === 1) first = { gross: gross, vac: vac, egi: egi, opex: opex, tax: taxT, ins: insT, hoa: hoaT, maint: maintT, pm: pmT,
+                          noi: noi, int: yrInt, prin: yrPrin, ds: ds, cf: cf };
+  }
+
+  var noiY1 = first ? first.noi : 0;
+  var cfY1 = first ? first.cf : 0;
+  var dsY1 = first ? first.ds : 0;
+  var capRate = price > 0 ? noiY1 / price * 100 : 0;
+  var coc = cashInvested > 0 ? cfY1 / cashInvested * 100 : 0;
+  var dscr = dsY1 > 0 ? noiY1 / dsY1 : null;
+  var onePct = price > 0 ? inp.rent / price * 100 : 0;
+  var grm = inp.rent > 0 ? price / (inp.rent * 12) : null;
+  var valueEnd = lastYr ? lastYr.value : 0;
+  var balanceEnd = lastYr ? lastYr.balance : 0;
+  var equityEnd = lastYr ? lastYr.equity : 0;
+  var cumCfEnd = lastYr ? lastYr.cumCf : 0;
+  var netProfit = lastYr ? lastYr.netProfit : 0;
+  var totalReturn = cashInvested > 0 ? netProfit / cashInvested * 100 : 0;
+
+  var summary = {
+    cap_rate: r2(capRate), noi_y1: r2(noiY1),
+    gross_rent_y1: r2(first ? first.gross : 0), vacancy_loss_y1: r2(first ? first.vac : 0),
+    egi_y1: r2(first ? first.egi : 0), opex_y1: r2(first ? first.opex : 0),
+    tax_y1: r2(first ? first.tax : 0), insurance_y1: r2(first ? first.ins : 0), hoa_y1: r2(first ? first.hoa : 0),
+    maint_y1: r2(first ? first.maint : 0), pm_y1: r2(first ? first.pm : 0),
+    debt_service_y1: r2(dsY1), interest_y1: r2(first ? first.int : 0), principal_y1: r2(first ? first.prin : 0),
+    cash_flow_y1: r2(cfY1), monthly_cash_flow: r2(cfY1 / 12),
+    coc: r2(coc), dscr: dscr === null ? null : r2(dscr), one_pct: r2(onePct), grm: grm === null ? null : r2(grm),
+    down_payment: r2(downPayment), loan_amount: r2(loan), closing: r2(inp.closing), cash_invested: r2(cashInvested),
+    monthly_pi: r2(pay),
+    value_end: r2(valueEnd), balance_end: r2(balanceEnd), equity_end: r2(equityEnd), cum_cf: r2(cumCfEnd),
+    net_profit: r2(netProfit), total_return_pct: r2(totalReturn),
+    appreciation_end: r2(valueEnd - price), principal_paid_end: r2(loan - balanceEnd),
+    display_value: r2(capRate)
+  };
+  return { summary: summary, rows: rows };
+}
+function compactSummary(s){
+  return {
+    cap_rate: s.cap_rate, coc: s.coc, dscr: s.dscr, monthly_cash_flow: s.monthly_cash_flow,
+    noi_y1: s.noi_y1, cash_invested: s.cash_invested, equity_end: s.equity_end,
+    net_profit: s.net_profit, total_return_pct: s.total_return_pct
+  };
+}
+function analyze(raw){
+  var inp = norm(raw);
+  var empty = inp.price <= 0 || inp.hold <= 0;
+  var summary, rows, compare;
+  if (empty){
+    summary = zeroSummary(); rows = []; compare = null;
+  } else {
+    var sim = simulate(inp);
+    summary = sim.summary; rows = sim.rows;
+    var bIn = normB(raw && typeof raw === 'object' ? raw.b : null);
+    var bEmpty = bIn.price <= 0 || bIn.hold <= 0;
+    var bSum = null;
+    if (!bEmpty) bSum = compactSummary(simulate(bIn).summary);
+    compare = {
+      a: compactSummary(summary),
+      b_inputs: bIn,
+      b: bSum,
+      vs_a_profit: bSum === null ? null : r2(bSum.net_profit - summary.net_profit),
+      vs_a_return_pp: bSum === null ? null : r2(bSum.total_return_pct - summary.total_return_pct)
+    };
+  }
+  return { empty: !!empty, currency: inp.currency, inputs: inp, summary: summary, rows: rows, compare: compare };
+}
+
+/* ============================================================
+   TEXT HELPERS (all displayed wording lives here)
+   ============================================================ */
+function mny(a, x){ return money(x, a.currency); }
+function resKicker(a){ return a.empty ? 'Cap rate' : 'Cap rate · year-1 NOI ÷ purchase price'; }
+function resBig(a){ return a.empty ? '—' : fmt2(a.summary.cap_rate) + '%'; }
+function resSubText(a){
+  if (a.empty) return 'Enter a purchase price to see the cap rate, cash flow, cash-on-cash return and DSCR for the deal.';
+  var s = a.summary, inp = a.inputs;
+  var t = 'Year-1 NOI ' + mny(a, s.noi_y1) + ' on a ' + mny(a, inp.price) + ' purchase price. Monthly cash flow ' + signedMoney(s.monthly_cash_flow, a.currency) + (s.debt_service_y1 > 0 ? ' after ' + mny(a, s.debt_service_y1) + ' of debt service' : ' with no mortgage') + '; cash-on-cash ' + fmt2(s.coc) + '% on ' + mny(a, s.cash_invested) + ' invested.';
+  return t;
+}
+function noiSub(a){ return a.empty ? '—' : 'EGI ' + mny(a, a.summary.egi_y1) + ' − opex ' + mny(a, a.summary.opex_y1); }
+function cfSub(a){ return a.empty ? '—' : 'annual ' + signedMoney(a.summary.cash_flow_y1, a.currency) + ' after debt service'; }
+function cocSub(a){ return a.empty ? '—' : 'year-1 cash flow ÷ ' + mny(a, a.summary.cash_invested) + ' invested'; }
+function dscrSub(a){ return a.empty ? '—' : (a.summary.dscr === null ? 'no mortgage — debt-free deal' : 'NOI ÷ ' + mny(a, a.summary.debt_service_y1) + ' debt service'); }
+function onepctSub(a){ return a.empty ? '—' : 'monthly rent ÷ price · 1.0% = ' + mny(a, a.inputs.price * 0.01) + '/mo'; }
+function grmSub(a){ return a.empty ? '—' : (a.summary.grm === null ? 'enter rent to see the GRM' : 'price ÷ ' + mny(a, a.summary.gross_rent_y1) + ' gross annual rent'); }
+function cashSub(a){ return a.empty ? '—' : 'down ' + mny(a, a.summary.down_payment) + ' + closing ' + mny(a, a.summary.closing); }
+function equitySub(a){ return a.empty ? '—' : 'value ' + mny(a, a.summary.value_end) + ' − loan ' + mny(a, a.summary.balance_end); }
+function profitSub(a){ return a.empty ? '—' : 'equity + ' + signedMoney(a.summary.cum_cf, a.currency) + ' cash flow − ' + mny(a, a.summary.cash_invested); }
+function returnSub(a){ return a.empty ? '—' : 'profit ÷ cash invested'; }
+function propertyNote(a){
+  if (a.empty) return 'Enter a purchase price to start.';
+  var s = a.summary;
+  return 'Down payment ' + mny(a, s.down_payment) + ' · loan ' + mny(a, s.loan_amount) + ' · P&I ' + mny(a, s.monthly_pi) + '/mo';
+}
+function rentNote(a){
+  if (a.empty) return 'Enter monthly rent (year 1).';
+  var s = a.summary;
+  return 'Gross rent ' + mny(a, s.gross_rent_y1) + '/yr · after ' + fmtDec(a.inputs.vacancy) + '% vacancy ' + mny(a, s.egi_y1);
+}
+function opexNote(a){
+  if (a.empty) return 'Enter a purchase price and rent to see operating expenses.';
+  var s = a.summary;
+  return 'Year-1 operating expenses ' + mny(a, s.opex_y1) + '/yr · NOI ' + mny(a, s.noi_y1);
+}
+function exitNote(a){
+  if (a.empty) return 'Value, loan balance and equity after the holding period appear here.';
+  var s = a.summary;
+  return 'Value after ' + a.inputs.hold + ' yr ' + mny(a, s.value_end) + ' · loan balance ' + mny(a, s.balance_end) + ' · equity ' + mny(a, s.equity_end);
+}
+function monthlySub(a){ return 'per month · year 1 · ' + a.currency; }
+function cashflowSub(a){ return 'annual · ' + a.currency + ' · ' + (a.empty ? 0 : a.inputs.hold) + ' yr'; }
+function equityChartSub(a){ return a.currency + ' · ' + (a.empty ? 0 : a.inputs.hold) + ' yr'; }
+function monthlyChartNote(a){
+  if (a.empty) return 'Enter a purchase price and rent to see where each rent dollar goes.';
+  var s = a.summary;
+  return 'Year-1 monthly: gross rent ' + mny(a, a.inputs.rent) + ' → after vacancy ' + mny(a, s.egi_y1 / 12) + ' → NOI ' + mny(a, s.noi_y1 / 12) + ' → after ' + mny(a, s.debt_service_y1 / 12) + ' of mortgage P&I, cash flow ' + signedMoney(s.monthly_cash_flow, a.currency) + '.';
+}
+function cashflowChartNote(a){
+  if (a.empty) return 'Enter a purchase price and rent to see annual cash flow against debt service.';
+  var s = a.summary, rl = a.rows[a.rows.length - 1];
+  return 'Year 1: NOI ' + mny(a, s.noi_y1) + ' − debt service ' + mny(a, s.debt_service_y1) + ' = ' + signedMoney(s.cash_flow_y1, a.currency) + '. Final year: NOI ' + mny(a, rl.noi) + ' − debt service ' + mny(a, rl.debt_service) + ' = ' + signedMoney(rl.cash_flow, a.currency) + '.';
+}
+function equityChartNote(a){
+  if (a.empty) return 'Enter a purchase price to see property value, loan balance and equity grow.';
+  var s = a.summary;
+  return 'Equity grows from ' + mny(a, s.down_payment) + ' at closing to ' + mny(a, s.equity_end) + ' by year ' + a.inputs.hold + ': ' + mny(a, s.appreciation_end) + ' of appreciation plus ' + mny(a, s.principal_paid_end) + ' of principal paid down.';
+}
+function scoreNote(a){
+  if (a.empty) return 'Enter a purchase price to see how year-1 cash flow is built.';
+  var s = a.summary;
+  return 'Check: NOI ' + mny(a, s.noi_y1) + ' − debt service ' + mny(a, s.debt_service_y1) + ' = ' + signedMoney(s.cash_flow_y1, a.currency) + ' in year 1. Cap rate uses the purchase price, not the cash invested.';
+}
+function scenarioMeta(a){
+  if (a.empty) return 'Enter a property in Scenario A to compare two deals.';
+  var c = a.compare;
+  if (!c || c.b === null) return 'Property B has no property yet — fill in the Property B inputs above.';
+  return 'Property B ends ' + signedMoney(c.vs_a_profit, a.currency) + ' (' + signedPP(c.vs_a_return_pp) + ') of total profit versus Property A.';
+}
+function yearMeta(a){
+  if (a.empty) return 'Enter a purchase price to see the year-by-year projection.';
+  return 'Rent grows ' + fmtDec(a.inputs.rent_growth) + '%/yr, expenses ' + fmtDec(a.inputs.exp_growth) + '%/yr, value ' + fmtDec(a.inputs.appreciation) + '%/yr · ' + a.inputs.hold + ' rows · cash invested ' + mny(a, a.summary.cash_invested) + '.';
+}
+function screenSub(a){ return 'Year-1 rules of thumb · ' + a.currency; }
+function milestoneSub(a){ return 'Milestones · ' + a.currency; }
+function milestoneNote(a){
+  if (a.empty) return 'Enter a purchase price to see value, loan balance and equity at milestone years.';
+  return 'Total profit = equity + cumulative cash flow − cash invested. The last row is your exit year (' + a.inputs.hold + ').';
+}
+function milestoneYears(hold){
+  var cand = [5, 10, 15, 20, 30, 40], out = [];
+  for (var i = 0; i < cand.length; i++){ if (cand[i] < hold) out.push(cand[i]); }
+  out.push(hold);
+  return out;
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function tickYears(N){
+  var out = [], k, y;
+  if (N <= 5){ for (y = 0; y <= N; y++) out.push(y); return out; }
+  for (k = 0; k <= 4; k++){
+    y = Math.round(N * k / 4);
+    if (out.length === 0 || out[out.length - 1] !== y) out.push(y);
+  }
+  return out;
+}
+function endLabel(x, y, text, cls, anchor){
+  var w = String(text).length * 6.3 + 9;
+  var rx = anchor === 'end' ? x - w : x;
+  return '<rect class="lab-bg" x="' + rx.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" width="' + w.toFixed(1) + '" height="15" rx="3.5"/><text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" class="' + cls + '">' + esc(text) + '</text>';
+}
+
+function svgMonthly(a){
+  var s = a.summary, cur = a.currency;
+  var G = s.gross_rent_y1 / 12;
+  var vac = s.vacancy_loss_y1 / 12, tax = s.tax_y1 / 12, ins = s.insurance_y1 / 12, hoa = s.hoa_y1 / 12;
+  var maint = s.maint_y1 / 12, pm = s.pm_y1 / 12, noi = s.noi_y1 / 12, ds = s.debt_service_y1 / 12, cf = s.monthly_cash_flow;
+  var W = 720, H = 316, L = 56, R = 12, T = 32, B = 54;
+  var PW = W - L - R, PH = H - T - B;
+  var steps = [];
+  var run = 0;
+  function add(key, label, delta, kind){
+    var from = run, to = run + delta;
+    if (key === 'noi'){ from = 0; to = noi; }
+    if (key === 'cf'){ from = 0; to = cf; }
+    steps.push({ key: key, label: label, from: from, to: to, val: to - from, kind: kind });
+    if (key === 'noi') run = noi; else if (key === 'cf') run = cf; else run = to;
+  }
+  add('gross', 'Rent', G, 'income');
+  add('vacancy', 'Vacancy', -vac, 'cost');
+  add('tax', 'Tax', -tax, 'cost');
+  add('insurance', 'Ins.', -ins, 'cost');
+  add('hoa', 'HOA', -hoa, 'cost');
+  add('maint', 'Maint.', -maint, 'cost');
+  add('pm', 'Mgmt', -pm, 'cost');
+  add('noi', 'NOI', noi, 'total');
+  add('ds', 'Debt', -ds, 'debt');
+  add('cf', 'Cash flow', cf, cf >= 0 ? 'total' : 'neg');
+
+  var hi = 0, lo = 0;
+  for (var i = 0; i < steps.length; i++){
+    hi = Math.max(hi, steps[i].from, steps[i].to);
+    lo = Math.min(lo, steps[i].from, steps[i].to);
+  }
+  if (!(hi > 0)) hi = 1;
+  var span = hi - lo;
+  var stp = niceStep(span * 1.12 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  var ymin = lo < 0 ? -Math.ceil(-lo * 1.06 / stp - 1e-9) * stp : 0;
+  function Y(v){ return T + PH * (1 - (v - ymin) / (ymax - ymin)); }
+  var band = PW / steps.length;
+  var barW = Math.min(40, band * 0.62);
+  var g = '';
+  for (var gv = ymin; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    if (Math.abs(gv) < 1e-9) g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-zero"/>';
+    else g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  for (var j = 0; j < steps.length; j++){
+    var st = steps[j];
+    var cx = L + band * (j + 0.5);
+    var top = Math.max(st.from, st.to), bot = Math.min(st.from, st.to);
+    var yTop = Y(top), yBot = Y(bot);
+    var h = Math.max(1.5, yBot - yTop);
+    var cls = st.kind === 'income' ? 'wf-income' : (st.kind === 'cost' ? 'wf-cost' : (st.kind === 'debt' ? 'wf-debt' : (st.kind === 'neg' ? 'wf-neg' : 'wf-total')));
+    g += '<rect class="' + cls + ' wf-bar" data-cat="' + st.key + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + (yBot - h).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2.5"/>';
+    if (j > 0 && Math.abs(steps[j - 1].to - st.from) < 1e-6){
+      g += '<line class="conn" x1="' + (L + band * (j - 0.5)).toFixed(1) + '" y1="' + Y(st.from).toFixed(1) + '" x2="' + (cx - barW / 2 - 2).toFixed(1) + '" y2="' + Y(st.from).toFixed(1) + '"/>';
+    }
+    var labY = st.to >= st.from ? (yTop - 5) : (yBot + 12);
+    g += '<text x="' + cx.toFixed(1) + '" y="' + labY.toFixed(1) + '" text-anchor="middle" class="lab' + (st.kind === 'cost' || st.kind === 'debt' || st.kind === 'neg' ? '' : '-mint') + '">' + esc(compact(st.val, cur)) + '</text>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" class="ax">' + esc(st.label) + '</text>';
+  }
+  var tt = 'Monthly year-1 income and expense breakdown: gross rent ' + money(G, cur) + ', vacancy and operating costs ' + money(s.opex_y1 / 12 + s.vacancy_loss_y1 / 12, cur) + ', debt service ' + money(ds, cur) + ', NOI ' + money(noi, cur) + ', cash flow ' + signedMoney(cf, cur) + '.';
+  return '<svg viewBox="0 0 720 316" role="img" aria-labelledby="monthly-chart-title"><title id="monthly-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgCashflow(a){
+  var rows = a.rows, N = rows.length, cur = a.currency;
+  var W = 720, H = 300, L = 62, R = 16, T = 30, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var hi = 0, lo = 0;
+  for (var i = 0; i < N; i++){
+    hi = Math.max(hi, rows[i].debt_service, rows[i].cash_flow);
+    lo = Math.min(lo, rows[i].cash_flow);
+  }
+  if (!(hi > 0)) hi = 1;
+  var stp = niceStep((hi - lo) * 1.1 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  var ymin = lo < 0 ? -Math.ceil(-lo * 1.06 / stp - 1e-9) * stp : 0;
+  function X(y){ return L + PW * (N > 0 ? (y - 0) / N : 0); }
+  function Y(v){ return T + PH * (1 - (v - ymin) / (ymax - ymin)); }
+  var g = '';
+  for (var gv = ymin; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    if (Math.abs(gv) < 1e-9) g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-zero"/>';
+    else g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="sh-grid"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var band = PW / N, barW = Math.min(30, band * 0.6);
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = L + PW * (ticks[q] / N);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  var cashPath = '';
+  for (var j = 0; j < N; j++){
+    var r = rows[j], cx = L + band * (j + 0.5);
+    var hPrin = Math.max(0.8, Y(0) - Y(r.principal));
+    g += '<rect class="cf-prin" data-k="principal" data-year="' + r.year + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + Y(r.principal).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hPrin.toFixed(1) + '" rx="2"/>';
+    var hInt = Y(r.principal) - Y(r.debt_service);
+    if (hInt > 0.2) g += '<rect class="cf-int" data-k="interest" data-year="' + r.year + '" x="' + (cx - barW / 2).toFixed(1) + '" y="' + Y(r.debt_service).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hInt.toFixed(1) + '" rx="2"/>';
+    var yy = Y(r.cash_flow);
+    cashPath += (j === 0 ? 'M' : 'L') + cx.toFixed(1) + ' ' + yy.toFixed(1) + ' ';
+    if (r.cash_flow < 0) g += '<circle cx="' + cx.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="2.4" class="dot-coral"/>';
+  }
+  g += '<path class="fl-line-mint" data-line="cash" d="' + cashPath + '"/>';
+  var lastR = rows[N - 1], lx = L + band * (N - 0.5);
+  g += '<circle cx="' + lx.toFixed(1) + '" cy="' + Y(lastR.cash_flow).toFixed(1) + '" r="4.2" class="dot-mint dot-ring"/>';
+  var labY = Y(lastR.cash_flow) - 9;
+  if (labY < T + 14) labY = Y(lastR.cash_flow) + 18;
+  g += endLabel(L + PW, labY, shortMoney(lastR.cash_flow, cur), 'lab-mint', 'end');
+  g += '<text x="' + L + '" y="' + (T - 12) + '" class="ax">Bars: debt service (interest + principal) · line: annual cash flow</text>';
+  var tt = 'Annual cash flow versus debt service over ' + N + ' years: year 1 cash flow ' + money(rows[0].cash_flow, cur) + ', final year cash flow ' + money(lastR.cash_flow, cur) + ', final year debt service ' + money(lastR.debt_service, cur) + '.';
+  return '<svg viewBox="0 0 720 300" role="img" aria-labelledby="cashflow-chart-title"><title id="cashflow-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgEquity(a){
+  var rows = a.rows, N = rows.length, cur = a.currency;
+  var W = 720, H = 300, L = 62, R = 16, T = 34, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var pts = [{ y: 0, value: a.inputs.price, balance: a.summary.loan_amount, equity: a.summary.down_payment }];
+  for (var i = 0; i < N; i++){
+    pts.push({ y: rows[i].year, value: rows[i].value, balance: rows[i].balance, equity: rows[i].equity });
+  }
+  var hi = 0;
+  for (var k = 0; k < pts.length; k++){ if (pts[k].value > hi) hi = pts[k].value; }
+  if (!(hi > 0)) hi = 1;
+  var stp = niceStep(hi * 1.08 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  function pathOf(get){ var s = ''; for (var j = 0; j < pts.length; j++){ s += (j === 0 ? 'M' : 'L') + X(pts[j].y).toFixed(1) + ' ' + Y(get(pts[j])).toFixed(1) + ' '; } return s; }
+  var eqArea = pathOf(function(p){ return p.equity; });
+  for (var b = pts.length - 1; b >= 0; b--){ eqArea += 'L' + X(pts[b].y).toFixed(1) + ' ' + Y(0).toFixed(1) + ' '; }
+  eqArea += 'Z';
+  g += '<path class="ar-mint" data-area="equity" d="' + eqArea + '"/>';
+  g += '<path class="fl-line-blue" data-line="value" d="' + pathOf(function(p){ return p.value; }) + '"/>';
+  g += '<path class="fl-line-amber" data-line="balance" d="' + pathOf(function(p){ return p.balance; }) + '"/>';
+  g += '<path class="fl-line-mint" data-line="equity" d="' + pathOf(function(p){ return p.equity; }) + '"/>';
+  var lp = pts[pts.length - 1];
+  g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.value).toFixed(1) + '" r="3.6" class="dot-blue dot-ring"/>';
+  g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.balance).toFixed(1) + '" r="3.6" class="dot-amber dot-ring"/>';
+  g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.equity).toFixed(1) + '" r="4.2" class="dot-mint dot-ring"/>';
+  g += endLabel(X(lp.y) - 8, Y(lp.value) - 7, 'Value ' + shortMoney(lp.value, cur), 'lab-blue', 'end');
+  g += endLabel(X(lp.y) - 8, Y(lp.equity) + 20, 'Equity ' + shortMoney(lp.equity, cur), 'lab-mint', 'end');
+  g += endLabel(X(lp.y) - 8, Y(lp.balance) - 7, 'Loan ' + shortMoney(lp.balance, cur), 'lab-amber', 'end');
+  var tt = 'Property value, loan balance and equity over ' + N + ' years: final value ' + money(lp.value, cur) + ', loan balance ' + money(lp.balance, cur) + ', equity ' + money(lp.equity, cur) + '.';
+  return '<svg viewBox="0 0 720 300" role="img" aria-labelledby="equity-chart-title"><title id="equity-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   TABLE ROWS
+   ============================================================ */
+function planRows(a){
+  var inp = a.inputs, s = a.summary;
+  return [
+    ['Purchase price', mny(a, inp.price), 'purchase price at closing', ''],
+    ['Down payment', mny(a, s.down_payment), fmtDec(inp.down_pct) + '% of price', ''],
+    ['Closing & rehab', mny(a, inp.closing), 'paid upfront · included in cash invested', ''],
+    ['Mortgage rate', fmtDec(inp.rate) + '% / yr', 'fixed rate, 12 payments a year', ''],
+    ['Loan term', inp.term + ' yr', 'monthly P&I ' + mny(a, s.monthly_pi), ''],
+    ['Loan amount', mny(a, s.loan_amount), 'LTV ' + fmtDec(100 - inp.down_pct) + '%', ''],
+    ['Monthly rent (year 1)', mny(a, inp.rent), 'gross potential rent · ' + mny(a, inp.rent * 12) + ' / yr', ''],
+    ['Vacancy', fmtDec(inp.vacancy) + '%', 'of gross rent · ' + mny(a, s.vacancy_loss_y1) + ' in year 1', ''],
+    ['Property tax', mny(a, inp.tax), 'per year, year 1', ''],
+    ['Insurance', mny(a, inp.insurance), 'per year, year 1', ''],
+    ['HOA / building fee', mny(a, inp.hoa), 'per month · ' + mny(a, inp.hoa * 12) + ' / yr', ''],
+    ['Maintenance', fmtDec(inp.maint_pct) + '% of EGI', 'repairs & capex reserve', ''],
+    ['Property management', fmtDec(inp.pm_pct) + '% of EGI', 'letting / management fee', ''],
+    ['Rent growth', fmtDec(inp.rent_growth) + '% / yr', 'annual rent increase', ''],
+    ['Appreciation', fmtDec(inp.appreciation) + '% / yr', 'annual change in property value', ''],
+    ['Expense growth', fmtDec(inp.exp_growth) + '% / yr', 'tax, insurance and HOA growth', ''],
+    ['Hold period', inp.hold + ' yr', 'exit at year ' + inp.hold, 'grand'],
+    ['Cash invested', mny(a, s.cash_invested), 'down payment + closing & rehab', 'grand']
+  ];
+}
+function scoreRows(a){
+  var s = a.summary, inp = a.inputs;
+  return [
+    ['Gross potential rent', mny(a, s.gross_rent_y1), 'monthly rent × 12', ''],
+    ['Vacancy loss', mny(a, -s.vacancy_loss_y1), 'at ' + fmtDec(inp.vacancy) + '% of gross rent', ''],
+    ['Effective gross income', mny(a, s.egi_y1), 'gross rent − vacancy', ''],
+    ['Property tax', mny(a, -s.tax_y1), 'year 1', ''],
+    ['Insurance', mny(a, -s.insurance_y1), 'landlord policy, year 1', ''],
+    ['HOA / building fee', mny(a, -s.hoa_y1), 'monthly fee × 12', ''],
+    ['Maintenance & capex', mny(a, -s.maint_y1), fmtDec(inp.maint_pct) + '% of effective gross income', ''],
+    ['Property management', mny(a, -s.pm_y1), fmtDec(inp.pm_pct) + '% of effective gross income', ''],
+    ['Total operating expenses', mny(a, -s.opex_y1), 'sum of the five lines above', 'grand'],
+    ['Net operating income (NOI)', mny(a, s.noi_y1), 'EGI − operating expenses', 'hl'],
+    ['Cap rate', fmt2(s.cap_rate) + '%', 'NOI ÷ purchase price', ''],
+    ['Mortgage P&I (year 1)', mny(a, -s.debt_service_y1), 'interest ' + mny(a, s.interest_y1) + ' + principal ' + mny(a, s.principal_y1), ''],
+    ['Cash flow (year 1)', signedMoney(s.cash_flow_y1, a.currency), 'NOI − debt service', 'hl'],
+    ['Monthly cash flow', signedMoney(s.monthly_cash_flow, a.currency), 'annual cash flow ÷ 12', ''],
+    ['Cash-on-Cash return', fmt2(s.coc) + '%', 'cash flow ÷ ' + mny(a, s.cash_invested) + ' cash invested', ''],
+    ['DSCR', s.dscr === null ? '—' : fmt2(s.dscr) + '×', s.dscr === null ? 'no mortgage — no debt service to cover' : 'NOI ÷ annual debt service', ''],
+    ['1% Rule', fmt2(s.one_pct) + '%', 'monthly rent ÷ purchase price', ''],
+    ['GRM', s.grm === null ? '—' : fmt1(s.grm) + '×', s.grm === null ? 'no rent entered' : 'price ÷ gross annual rent', ''],
+    ['Total profit · year ' + inp.hold, signedMoney(s.net_profit, a.currency), 'equity ' + mny(a, s.equity_end) + ' + cash flow ' + signedMoney(s.cum_cf, a.currency) + ' − ' + mny(a, s.cash_invested) + ' invested', 'grand'],
+    ['Total return', fmt1(s.total_return_pct) + '%', 'total profit ÷ cash invested', '']
+  ];
+}
+function screenRows(a){
+  var s = a.summary;
+  function cls(k){ return k === 'strong' ? 'verdict-strong' : (k === 'fair' ? 'verdict-fair' : (k === 'weak' ? 'verdict-weak' : 'verdict-none')); }
+  var rows = [];
+  var ck = s.cap_rate >= 6 ? 'strong' : (s.cap_rate >= 4 ? 'fair' : 'weak');
+  rows.push(['cap', 'Cap rate', fmt2(s.cap_rate) + '%', '≥ 6.0% strong · 4–6% fair · < 4% weak', ck === 'strong' ? 'Strong' : (ck === 'fair' ? 'Fair' : 'Weak'), cls(ck)]);
+  var ok = s.coc >= 6 ? 'strong' : (s.coc >= 0 ? 'fair' : 'weak');
+  rows.push(['coc', 'Cash-on-Cash', fmt2(s.coc) + '%', '≥ 6.0% strong · 0–6% fair · < 0% weak', ok === 'strong' ? 'Strong' : (ok === 'fair' ? 'Fair' : 'Weak'), cls(ok)]);
+  if (s.dscr === null){
+    rows.push(['dscr', 'DSCR', '—', '≥ 1.25× strong · 1.00–1.25× fair · < 1.00× weak', 'No debt', cls('none')]);
+  } else {
+    var dk = s.dscr >= 1.25 ? 'strong' : (s.dscr >= 1 ? 'fair' : 'weak');
+    rows.push(['dscr', 'DSCR', fmt2(s.dscr) + '×', '≥ 1.25× strong · 1.00–1.25× fair · < 1.00× weak', dk === 'strong' ? 'Strong' : (dk === 'fair' ? 'Fair' : 'Weak'), cls(dk)]);
+  }
+  var rk = s.one_pct >= 1 ? 'strong' : (s.one_pct >= 0.75 ? 'fair' : 'weak');
+  rows.push(['onepct', '1% Rule', fmt2(s.one_pct) + '%', '≥ 1.00% meets · 0.75–1.00% close · < 0.75% below', rk === 'strong' ? 'Meets 1%' : (rk === 'fair' ? 'Close' : 'Below'), cls(rk)]);
+  if (s.grm === null){
+    rows.push(['grm', 'GRM', '—', '≤ 10× strong · 10–15× fair · > 15× weak', 'No rent', cls('none')]);
+  } else {
+    var gk = s.grm <= 10 ? 'strong' : (s.grm <= 15 ? 'fair' : 'weak');
+    rows.push(['grm', 'GRM', fmt1(s.grm) + '×', '≤ 10× strong · 10–15× fair · > 15× weak', gk === 'strong' ? 'Strong' : (gk === 'fair' ? 'Fair' : 'Weak'), cls(gk)]);
+  }
+  return rows;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){ $('calc-result-json').textContent = JSON.stringify(res); }
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+function setHtml(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+
+function matchesPreset(key){
+  var p = PRESETS[key];
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    if (Math.abs(numOr(state[k], 0) - p.values[k]) > 0.005) return false;
+  }
+  return true;
+}
+function activePresetKey(){
+  for (var i = 0; i < PRESET_KEYS.length; i++){ if (matchesPreset(PRESET_KEYS[i])) return PRESET_KEYS[i]; }
+  return null;
+}
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPreset(key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom deal — your own numbers. Pick a preset to load a realistic example.';
+}
+function updateLabels(){
+  var s = SYMBOL[state.currency];
+  setText('f-price-label', 'Purchase price (' + s + ')');
+  setText('f-closing-label', 'Closing & rehab (' + s + ')');
+  setText('f-rent-label', 'Monthly rent (' + s + ')');
+  setText('f-tax-label', 'Property tax / yr (' + s + ')');
+  setText('f-insurance-label', 'Insurance / yr (' + s + ')');
+  setText('f-hoa-label', 'HOA / fee / mo (' + s + ')');
+}
+function syncFields(){
+  $('f-price').value = inpVal(state.price);
+  $('f-down').value = inpVal(state.down_pct);
+  $('f-closing').value = inpVal(state.closing);
+  $('f-rate').value = inpVal(state.rate);
+  $('f-term').value = String(state.term);
+  $('f-rent').value = inpVal(state.rent);
+  $('f-vacancy').value = inpVal(state.vacancy);
+  $('f-tax').value = inpVal(state.tax);
+  $('f-insurance').value = inpVal(state.insurance);
+  $('f-hoa').value = inpVal(state.hoa);
+  $('f-maint').value = inpVal(state.maint_pct);
+  $('f-pm').value = inpVal(state.pm_pct);
+  $('f-rent-growth').value = inpVal(state.rent_growth);
+  $('f-appreciation').value = inpVal(state.appreciation);
+  $('f-exp-growth').value = inpVal(state.exp_growth);
+  $('f-hold').value = String(state.hold);
+  $('b-price').value = inpVal(state.b.price);
+  $('b-down').value = inpVal(state.b.down_pct);
+  $('b-closing').value = inpVal(state.b.closing);
+  $('b-rate').value = inpVal(state.b.rate);
+  $('b-term').value = String(state.b.term);
+  $('b-rent').value = inpVal(state.b.rent);
+  $('b-vacancy').value = inpVal(state.b.vacancy);
+  $('b-tax').value = inpVal(state.b.tax);
+  $('b-insurance').value = inpVal(state.b.insurance);
+  $('b-hoa').value = inpVal(state.b.hoa);
+  $('b-maint').value = inpVal(state.b.maint_pct);
+  $('b-pm').value = inpVal(state.b.pm_pct);
+  $('b-rent-growth').value = inpVal(state.b.rent_growth);
+  $('b-appreciation').value = inpVal(state.b.appreciation);
+  $('b-exp-growth').value = inpVal(state.b.exp_growth);
+  $('b-hold').value = String(state.b.hold);
+  $('currency-select').value = state.currency;
+  updateLabels();
+  updatePresetChips();
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('price' in s)) return false;
+    state = cloneState(EMPTY_STATE);
+    state.currency = CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD';
+    for (var n = 0; n < NUM_KEYS.length; n++){
+      var k = NUM_KEYS[n];
+      state[k] = (s[k] === undefined || s[k] === null) ? EMPTY_STATE[k] : numOr(s[k], EMPTY_STATE[k]);
+    }
+    var sb = s.b;
+    if (sb && typeof sb === 'object'){
+      for (var m = 0; m < NUM_KEYS.length; m++){
+        var bk = NUM_KEYS[m];
+        state.b[bk] = (sb[bk] === undefined || sb[bk] === null) ? EMPTY_STATE.b[bk] : numOr(sb[bk], EMPTY_STATE.b[bk]);
+      }
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+function render(res){
+  var a = res, empty = a.empty, cur = a.currency;
+  var s = a.summary, inp = a.inputs, d = a.compare;
+  var card = $('result-card');
+  card.className = 'result-card' + (empty ? ' none' : '');
+  var activeKey = activePresetKey();
+  var label = activeKey ? PRESETS[activeKey].label : 'Custom deal';
+  var badge = $('verdict-badge');
+  badge.textContent = empty ? 'Awaiting deal' : (label + ' · ' + inp.hold + ' yr');
+  badge.className = 'res-badge' + (empty ? ' none' : '');
+  setText('res-kicker', resKicker(a));
+  var big = $('res-big');
+  big.textContent = resBig(a);
+  big.className = 'res-big' + (empty ? '' : (s.cap_rate > 0 ? ' pos' : ''));
+  setText('res-sub', resSubText(a));
+  var pb = $('panel-badge');
+  pb.textContent = empty ? 'Awaiting deal' : ('Loan ' + fmtDec(100 - inp.down_pct) + '% · ' + inp.hold + ' yr');
+  pb.className = 'badge' + (empty ? '' : ' good');
+
+  setText('stat-noi', empty ? '—' : money(s.noi_y1, cur)); setText('stat-noi-sub', noiSub(a));
+  setText('stat-cf', empty ? '—' : signedMoney(s.monthly_cash_flow, cur)); setText('stat-cf-sub', cfSub(a));
+  setText('stat-coc', empty ? '—' : fmt2(s.coc) + '%'); setText('stat-coc-sub', cocSub(a));
+  setText('stat-dscr', empty ? '—' : (s.dscr === null ? '—' : fmt2(s.dscr) + '×')); setText('stat-dscr-sub', dscrSub(a));
+  setText('stat-onepct', empty ? '—' : fmt2(s.one_pct) + '%'); setText('stat-onepct-sub', onepctSub(a));
+  setText('stat-grm', empty ? '—' : (s.grm === null ? '—' : fmt1(s.grm) + '×')); setText('stat-grm-sub', grmSub(a));
+
+  setText('pill-cash', empty ? '—' : money(s.cash_invested, cur)); setText('pill-cash-sub', cashSub(a));
+  setText('pill-equity', empty ? '—' : money(s.equity_end, cur)); setText('pill-equity-sub', equitySub(a));
+  setText('pill-profit', empty ? '—' : signedMoney(s.net_profit, cur)); setText('pill-profit-sub', profitSub(a));
+  setText('pill-return', empty ? '—' : fmt1(s.total_return_pct) + '%'); setText('pill-return-sub', returnSub(a));
+  var pp = $('pill-profit');
+  pp.className = empty ? '' : (s.net_profit > 0 ? 'pos' : (s.net_profit < 0 ? 'neg' : ''));
+
+  setText('pill-cap', empty ? '—' : fmt2(s.cap_rate) + '%');
+  setText('pill-cf', empty ? '—' : signedMoney(s.monthly_cash_flow, cur));
+  setText('pill-coc', empty ? '—' : fmt2(s.coc) + '%');
+  setText('pill-dscr', empty ? '—' : (s.dscr === null ? 'No debt' : fmt2(s.dscr) + '×'));
+  var pcf = $('pill-cf').parentNode;
+  pcf.classList.toggle('pos', !empty && s.monthly_cash_flow > 0);
+  pcf.classList.toggle('neg', !empty && s.monthly_cash_flow < 0);
+
+  setText('property-note', propertyNote(a));
+  setText('rent-note', rentNote(a));
+  setText('opex-note', opexNote(a));
+  setText('exit-note', exitNote(a));
+
+  /* charts */
+  setText('monthly-sub', monthlySub(a));
+  setText('cashflow-sub', cashflowSub(a));
+  setText('equity-sub', equityChartSub(a));
+  if (empty){
+    setHtml('chart-monthly', '<div class="chart-empty">Enter a purchase price and rent to see where each rent dollar goes.</div>');
+    setHtml('chart-cashflow', '<div class="chart-empty">Enter a purchase price and rent to see annual cash flow against debt service.</div>');
+    setHtml('chart-equity', '<div class="chart-empty">Enter a purchase price to see property value, loan balance and equity grow.</div>');
+  } else {
+    setHtml('chart-monthly', svgMonthly(a));
+    setHtml('chart-cashflow', svgCashflow(a));
+    setHtml('chart-equity', svgEquity(a));
+  }
+  setText('monthly-chart-note', monthlyChartNote(a));
+  setText('cashflow-chart-note', cashflowChartNote(a));
+  setText('equity-chart-note', equityChartNote(a));
+
+  /* plan table */
+  setText('plan-sub', 'All figures in ' + cur);
+  setText('score-sub', 'Year 1 · ' + cur);
+  setText('score-note', scoreNote(a));
+  if (empty){
+    setHtml('plan-body', '<tr><td class="tbl-empty" colspan="2">Enter a purchase price to see your deal.</td></tr>');
+    setHtml('score-body', '<tr><td class="tbl-empty" colspan="2">Enter a purchase price to see how year-1 cash flow is built.</td></tr>');
+  } else {
+    var prs = planRows(a), ph = '';
+    for (var i = 0; i < prs.length; i++){
+      ph += '<tr' + (prs[i][3] ? ' class="' + prs[i][3] + '"' : '') + ' data-row="' + esc(prs[i][0]) + '"><th scope="row">' + esc(prs[i][0]) + '<span class="note">' + esc(prs[i][2]) + '</span></th><td>' + esc(prs[i][1]) + '</td></tr>';
+    }
+    setHtml('plan-body', ph);
+    var srs = scoreRows(a), sh = '';
+    for (var j = 0; j < srs.length; j++){
+      sh += '<tr' + (srs[j][3] ? ' class="' + srs[j][3] + '"' : '') + ' data-row="' + esc(srs[j][0]) + '"><th scope="row">' + esc(srs[j][0]) + '<span class="note">' + esc(srs[j][2]) + '</span></th><td>' + esc(srs[j][1]) + '</td></tr>';
+    }
+    setHtml('score-body', sh);
+  }
+
+  /* screening scorecard */
+  setText('screen-sub', screenSub(a));
+  setText('milestone-sub', milestoneSub(a));
+  setText('milestone-note', milestoneNote(a));
+  if (empty){
+    setHtml('screen-body', '<tr><td class="tbl-empty" colspan="4">Enter a purchase price to screen the deal.</td></tr>');
+    setHtml('milestone-body', '<tr><td class="tbl-empty" colspan="5">Enter a purchase price to see milestone values.</td></tr>');
+  } else {
+    var sc = screenRows(a), sch = '';
+    for (var z = 0; z < sc.length; z++){
+      sch += '<tr data-metric="' + sc[z][0] + '"><td class="name">' + esc(sc[z][1]) + '</td><td class="num v">' + esc(sc[z][2]) + '</td><td>' + esc(sc[z][3]) + '</td><td class="' + sc[z][5] + '">' + esc(sc[z][4]) + '</td></tr>';
+    }
+    setHtml('screen-body', sch);
+    var mys = milestoneYears(inp.hold), mh = '';
+    for (var mi = 0; mi < mys.length; mi++){
+      var mr = a.rows[mys[mi] - 1];
+      mh += '<tr data-ms="' + mys[mi] + '"' + (mi === mys.length - 1 ? ' class="hl"' : '') + '><td class="name">Year ' + mys[mi] + '</td>' +
+        '<td class="num">' + esc(money(mr.value, cur)) + '</td>' +
+        '<td class="num">' + esc(money(mr.balance, cur)) + '</td>' +
+        '<td class="num">' + esc(money(mr.equity, cur)) + '</td>' +
+        '<td class="num">' + esc(signedMoney(mr.net_profit, cur)) + '</td></tr>';
+    }
+    setHtml('milestone-body', mh);
+  }
+
+  /* scenarios */
+  setText('scenario-sub', 'Both properties · ' + cur);
+  setText('scenario-meta', scenarioMeta(a));
+  if (empty){
+    setHtml('scenario-body', '<tr><td class="tbl-empty" colspan="16">Enter a property in Scenario A to compare two deals.</td></tr>');
+  } else {
+    var c = a.compare, rowsHtml = '';
+    function scnCells(tag, name, inp2, sum2, vsText){
+      var dsTxt = sum2.dscr === null ? '—' : fmt2(sum2.dscr) + '×';
+      return '<tr data-scn="' + tag + '">' +
+        '<td class="name"><span class="scn-tag">' + tag.toUpperCase() + '</span> ' + esc(name) + '</td>' +
+        '<td class="num">' + esc(money(inp2.price, cur)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp2.down_pct)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp2.rate)) + '</td>' +
+        '<td class="num">' + esc(String(inp2.term)) + '</td>' +
+        '<td class="num">' + esc(money(inp2.rent, cur)) + '</td>' +
+        '<td class="num">' + esc(fmtDec(inp2.vacancy)) + '</td>' +
+        '<td class="num">' + esc(String(inp2.hold)) + '</td>' +
+        '<td class="num">' + esc(money(sum2.noi_y1, cur)) + '</td>' +
+        '<td class="num">' + esc(fmt2(sum2.cap_rate) + '%') + '</td>' +
+        '<td class="num">' + esc(signedMoney(sum2.monthly_cash_flow, cur)) + '</td>' +
+        '<td class="num">' + esc(fmt2(sum2.coc) + '%') + '</td>' +
+        '<td class="num">' + esc(dsTxt) + '</td>' +
+        '<td class="num">' + esc(money(sum2.equity_end, cur)) + '</td>' +
+        '<td class="num">' + esc(signedMoney(sum2.net_profit, cur)) + '</td>' +
+        '<td class="num scn-vs">' + esc(vsText) + '</td></tr>';
+    }
+    rowsHtml += scnCells('a', 'Current deal', a.inputs, s, '—');
+    if (c.b !== null){
+      var vs = c.vs_a_profit, vp = c.vs_a_return_pp;
+      rowsHtml += scnCells('b', 'Property B', c.b_inputs, c.b, signedMoney(vs, cur) + ' (' + signedPP(vp) + ')');
+    } else {
+      var bi = c.b_inputs;
+      rowsHtml += '<tr data-scn="b"><td class="name"><span class="scn-tag">B</span> Property B</td>' +
+        '<td class="num">' + esc(money(bi.price, cur)) + '</td><td class="num">' + esc(fmtDec(bi.down_pct)) + '</td><td class="num">' + esc(fmtDec(bi.rate)) + '</td>' +
+        '<td class="num">' + esc(String(bi.term)) + '</td><td class="num">' + esc(money(bi.rent, cur)) + '</td><td class="num">' + esc(fmtDec(bi.vacancy)) + '</td><td class="num">' + esc(String(bi.hold)) + '</td>' +
+        '<td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num scn-vs">—</td></tr>';
+    }
+    setHtml('scenario-body', rowsHtml);
+  }
+
+  /* year table */
+  setText('year-sub', cur + ' · ' + (empty ? 0 : inp.hold) + ' rows');
+  setText('year-meta', yearMeta(a));
+  if (empty){
+    setHtml('year-body', '<tr><td class="tbl-empty" colspan="12">Enter a purchase price to see the year-by-year projection.</td></tr>');
+  } else {
+    var yh = '';
+    for (var y = 0; y < a.rows.length; y++){
+      var r = a.rows[y];
+      yh += '<tr data-year="' + r.year + '"' + (y === a.rows.length - 1 ? ' class="hl"' : '') + '>' +
+        '<td class="name">Year ' + r.year + '</td>' +
+        '<td class="num">' + esc(money(r.gross_rent, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.egi, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.opex, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.noi, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.debt_service, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.cash_flow, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.cum_cf, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.value, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.balance, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.equity, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.net_profit, cur)) + '</td></tr>';
+    }
+    setHtml('year-body', yh);
+  }
+}
+
+function recalc(){
+  var res = analyze(state);
+  last = res;
+  updateJson(res);
+  render(res);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+var MAIN_BINDINGS = [
+  ['f-price', 'price'], ['f-down', 'down_pct'], ['f-closing', 'closing'], ['f-rate', 'rate'], ['f-term', 'term'],
+  ['f-rent', 'rent'], ['f-vacancy', 'vacancy'], ['f-rent-growth', 'rent_growth'],
+  ['f-tax', 'tax'], ['f-insurance', 'insurance'], ['f-hoa', 'hoa'], ['f-maint', 'maint_pct'], ['f-pm', 'pm_pct'], ['f-exp-growth', 'exp_growth'],
+  ['f-appreciation', 'appreciation'], ['f-hold', 'hold']
+];
+function readField(el, key){
+  var raw = numOr(el.value, 0);
+  return normKey(key, raw);
+}
+for (var bi = 0; bi < MAIN_BINDINGS.length; bi++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(MAIN_BINDINGS[bi]);
+}
+var B_BINDINGS = [
+  ['b-price', 'price'], ['b-down', 'down_pct'], ['b-closing', 'closing'], ['b-rate', 'rate'], ['b-term', 'term'],
+  ['b-rent', 'rent'], ['b-vacancy', 'vacancy'], ['b-tax', 'tax'], ['b-insurance', 'insurance'], ['b-hoa', 'hoa'],
+  ['b-maint', 'maint_pct'], ['b-pm', 'pm_pct'], ['b-rent-growth', 'rent_growth'], ['b-appreciation', 'appreciation'],
+  ['b-exp-growth', 'exp_growth'], ['b-hold', 'hold']
+];
+for (var ci = 0; ci < B_BINDINGS.length; ci++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state.b[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(B_BINDINGS[ci]);
+}
+
+function applyPreset(key){
+  if (!PRESETS.hasOwnProperty(key)) return;
+  state = cloneState(presetState(key));
+  syncFields();
+  recalc();
+}
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var qi = 0; qi < presetEls.length; qi++){
+  presetEls[qi].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+}
+$('load-demo').addEventListener('click', function(){
+  var currency = state.currency;
+  state = cloneState(presetState('us-sfr'));
+  state.currency = currency;
+  syncFields();
+  recalc();
+});
+$('reset-all').addEventListener('click', function(){
+  var currency = state.currency;
+  state = cloneState(EMPTY_STATE);
+  state.currency = currency;
+  syncFields();
+  recalc();
+});
+$('b-copy-a').addEventListener('click', function(){
+  for (var i = 0; i < NUM_KEYS.length; i++){ state.b[NUM_KEYS[i]] = state[NUM_KEYS[i]]; }
+  syncFields();
+  recalc();
+});
+$('currency-select').addEventListener('change', function(){
+  var nc = $('currency-select').value;
+  if (CURRENCIES.indexOf(nc) < 0) return;
+  state.currency = nc;
+  updateLabels();
+  recalc();
+});
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined) return '';
+  if (cur === 'KRW') return String(Math.round(x));
+  return Number(x).toFixed(DECIMALS[cur]);
+}
+function csvSigned(x, cur){ return (x === 0) ? csvNum(0, cur) : csvNum(x, cur); }
+function pctCsv(x){ return x === null || x === undefined ? '' : rnd(x, 2).toFixed(2); }
+function csvOrDash(x, cur){ return x === null || x === undefined ? '' : csvNum(x, cur); }
+function buildCsv(){
+  var a = last, inp = a.inputs, cur = inp.currency, s = a.summary, c = a.compare;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['RENTAL PROPERTY & CAP RATE CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Currency', cur]);
+  row([]);
+  row(['INPUTS']);
+  row(['Purchase price', csvNum(inp.price, cur)]);
+  row(['Down payment (%)', pctCsv(inp.down_pct)]);
+  row(['Down payment amount', csvNum(s.down_payment, cur)]);
+  row(['Closing & rehab', csvNum(inp.closing, cur)]);
+  row(['Mortgage rate (%)', pctCsv(inp.rate)]);
+  row(['Loan term (years)', String(inp.term)]);
+  row(['Loan amount', csvNum(s.loan_amount, cur)]);
+  row(['Monthly P&I', csvNum(s.monthly_pi, cur)]);
+  row(['Monthly rent', csvNum(inp.rent, cur)]);
+  row(['Vacancy (%)', pctCsv(inp.vacancy)]);
+  row(['Property tax (yr)', csvNum(inp.tax, cur)]);
+  row(['Insurance (yr)', csvNum(inp.insurance, cur)]);
+  row(['HOA / management fee (mo)', csvNum(inp.hoa, cur)]);
+  row(['Maintenance (% of EGI)', pctCsv(inp.maint_pct)]);
+  row(['Property management (% of EGI)', pctCsv(inp.pm_pct)]);
+  row(['Rent growth (%)', pctCsv(inp.rent_growth)]);
+  row(['Appreciation (%)', pctCsv(inp.appreciation)]);
+  row(['Expense growth (%)', pctCsv(inp.exp_growth)]);
+  row(['Hold period (years)', String(inp.hold)]);
+  row(['Cash invested', csvNum(s.cash_invested, cur)]);
+  row([]);
+  row(['YEAR-1 OPERATING STATEMENT']);
+  row(['Gross potential rent', csvNum(s.gross_rent_y1, cur)]);
+  row(['Vacancy loss', csvSigned(-s.vacancy_loss_y1, cur)]);
+  row(['Effective gross income', csvNum(s.egi_y1, cur)]);
+  row(['Property tax', csvSigned(-s.tax_y1, cur)]);
+  row(['Insurance', csvSigned(-s.insurance_y1, cur)]);
+  row(['HOA / building fee', csvSigned(-s.hoa_y1, cur)]);
+  row(['Maintenance', csvSigned(-s.maint_y1, cur)]);
+  row(['Property management', csvSigned(-s.pm_y1, cur)]);
+  row(['Total operating expenses', csvSigned(-s.opex_y1, cur)]);
+  row(['Net operating income (NOI)', csvNum(s.noi_y1, cur)]);
+  row([]);
+  row(['DEAL METRICS']);
+  row(['Cap rate (%)', pctCsv(s.cap_rate)]);
+  row(['Cash-on-Cash return (%)', pctCsv(s.coc)]);
+  row(['DSCR', s.dscr === null ? '' : pctCsv(s.dscr)]);
+  row(['1% Rule (%)', pctCsv(s.one_pct)]);
+  row(['GRM', s.grm === null ? '' : pctCsv(s.grm)]);
+  row(['Monthly cash flow', csvNum(s.monthly_cash_flow, cur)]);
+  row(['Annual cash flow', csvNum(s.cash_flow_y1, cur)]);
+  row(['Annual debt service', csvNum(s.debt_service_y1, cur)]);
+  row([]);
+  row(['EXIT PROJECTION']);
+  row(['Hold period (years)', String(inp.hold)]);
+  row(['Property value', csvNum(s.value_end, cur)]);
+  row(['Loan balance', csvNum(s.balance_end, cur)]);
+  row(['Equity', csvNum(s.equity_end, cur)]);
+  row(['Cumulative cash flow', csvNum(s.cum_cf, cur)]);
+  row(['Total profit', csvNum(s.net_profit, cur)]);
+  row(['Total return (%)', pctCsv(s.total_return_pct)]);
+  row([]);
+  row(['SCENARIOS', 'Price', 'Down %', 'Rate %', 'Term', 'Rent /mo', 'Vacancy %', 'Hold yr', 'NOI yr 1', 'Cap rate %', 'Cash flow /mo', 'CoC %', 'DSCR', 'Equity', 'Total profit', 'vs A profit']);
+  row(['Scenario A', csvNum(inp.price, cur), pctCsv(inp.down_pct), pctCsv(inp.rate), String(inp.term), csvNum(inp.rent, cur), pctCsv(inp.vacancy), String(inp.hold),
+    csvNum(s.noi_y1, cur), pctCsv(s.cap_rate), csvNum(s.monthly_cash_flow, cur), pctCsv(s.coc), csvOrDash(s.dscr, cur), csvNum(s.equity_end, cur), csvNum(s.net_profit, cur), csvNum(0, cur)]);
+  if (c && c.b !== null){
+    var bi = c.b_inputs, bs = c.b;
+    row(['Scenario B', csvNum(bi.price, cur), pctCsv(bi.down_pct), pctCsv(bi.rate), String(bi.term), csvNum(bi.rent, cur), pctCsv(bi.vacancy), String(bi.hold),
+      csvNum(bs.noi_y1, cur), pctCsv(bs.cap_rate), csvNum(bs.monthly_cash_flow, cur), pctCsv(bs.coc), csvOrDash(bs.dscr, cur), csvNum(bs.equity_end, cur), csvNum(bs.net_profit, cur), csvNum(c.vs_a_profit, cur)]);
+  } else {
+    row(['Scenario B', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
+  }
+  row([]);
+  row(['YEARLY PROJECTION', 'Gross rent', 'Effective gross income', 'Operating expenses', 'NOI', 'Interest', 'Principal', 'Debt service', 'Cash flow', 'Cumulative cash flow', 'Property value', 'Loan balance', 'Equity', 'Net profit']);
+  for (var i = 0; i < a.rows.length; i++){
+    var r = a.rows[i];
+    row([String(r.year), csvNum(r.gross_rent, cur), csvNum(r.egi, cur), csvNum(r.opex, cur), csvNum(r.noi, cur), csvNum(r.interest, cur), csvNum(r.principal, cur), csvNum(r.debt_service, cur), csvNum(r.cash_flow, cur), csvNum(r.cum_cf, cur), csvNum(r.value, cur), csvNum(r.balance, cur), csvNum(r.equity, cur), csvNum(r.net_profit, cur)]);
+  }
+  row([]);
+  row(['NOTE: Simplified annual projection for planning only — not financial, investment or tax advice.']);
+  return lines.join('\r\n') + '\r\n';
+}
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'rental-cap-rate-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   THEME (dark / light)
+   ============================================================ */
+function applyTheme(t){
+  theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn){
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){
+  try {
+    var t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') theme = t;
+  } catch (e) { /* storage unavailable */ }
+}
+function saveTheme(){
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+}
+$('theme-toggle').addEventListener('click', function(){
+  applyTheme(theme === 'light' ? 'dark' : 'light');
+  saveTheme();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  loadTheme();
+  applyTheme(theme);
+  if (!loadSaved()){
+    state = cloneState(presetState('us-sfr'));
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>
+
+
+<!-- FinCraft Tools: remember this tool as recently used on the hub (localStorage only) -->
+<script>
+(function(){try{var k='fincraft-recent-v1',slug='rental-property-calculator',a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))a=[];a=a.filter(function(x){return x&&x.slug!==slug});a.unshift({slug:slug,at:Date.now()});localStorage.setItem(k,JSON.stringify(a.slice(0,6)));}catch(e){}})();
+</script>
+
+</body>
+</html>
