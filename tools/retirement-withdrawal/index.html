@@ -1,0 +1,2719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Withdrawal &amp; 4% Rule Calculator — Will Your Money Last? (Free)</title>
+<meta name="description" content="Free retirement withdrawal and 4% rule calculator: enter your retirement assets, withdrawal rate or annual withdrawal, expected return, inflation, tax and fees, length of retirement and pension income to see whether the portfolio lasts, the ending balance in today's dollars and your safe withdrawal rate. Includes a sequence-of-returns risk stress test (early 3-year crash −20% / −10% / 0%), a Scenario A vs B comparison, year-by-year table, three charts and CSV export.">
+<meta name="keywords" content="retirement withdrawal calculator, 4% rule calculator, safe withdrawal rate calculator, sequence of returns risk calculator, retirement income calculator, retirement savings withdrawal calculator, how long will my retirement savings last, retirement portfolio depletion calculator, inflation adjusted withdrawal calculator, trinity study 4 percent rule, fire calculator withdrawal, korea pension retirement calculator, 은퇴 인출 계산기, 4% 룰 계산기">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/">
+<meta property="og:title" content="Retirement Withdrawal &amp; 4% Rule Calculator — Will Your Money Last? (Free)">
+<meta property="og:description" content="Your retirement assets, withdrawal rate, return, inflation and pension in one screen: does the portfolio last, what is left in today's dollars, and what happens if the first three years are a crash?">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Retirement Withdrawal &amp; 4% Rule Calculator — ending balance in today's dollars and a portfolio balance chart">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Retirement Withdrawal &amp; 4% Rule Calculator — Will Your Money Last? (Free)">
+<meta name="twitter:description" content="Withdrawal rate, expected return, inflation, tax &amp; fees, pension income and a sequence-of-returns stress test — with a year-by-year table, three charts, Scenario A vs B and CSV export.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Retirement Withdrawal &amp; 4% Rule Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Cpath d='M12 31L32 15l20 16' fill='none' stroke='%236F84A0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='17' y='39' width='8' height='13' rx='2' fill='%235B9DFF'/%3E%3Crect x='28' y='33' width='8' height='19' rx='2' fill='%23F5B94A'/%3E%3Crect x='39' y='27' width='8' height='25' rx='2' fill='%233DDC97'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Retirement Withdrawal & 4% Rule Calculator",
+  "url": "https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/",
+  "description": "Free retirement withdrawal and 4% rule calculator. Enter retirement assets, a withdrawal rate or annual withdrawal, expected return (nominal or real), inflation, retirement length from 15 to 50 years, tax and fee drag, and pension or extra income with a start age. See the year-1 withdrawal, withdrawal rate, whether the portfolio lasts, the ending balance in nominal and today's dollars, the safe starting withdrawal rate, the total shortfall, a sequence-of-returns risk stress test comparing an early 3-year crash of -20% / -10% / 0% with a late or reversed crash, a Scenario A vs B comparison, three inline SVG charts, a year-by-year table and CSV export.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Retirement withdrawal, 4% rule and sequence of returns risk calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Retirement assets, withdrawal rate % or annual withdrawal amount (linked), retirement age and a 15 to 50 year retirement length",
+    "Expected annual return entered as nominal or real (after inflation), plus inflation and an annual tax and fee drag",
+    "Pension or extra income in today's money with a start age (for example Korea's national pension at 65)",
+    "Year-1 withdrawal, monthly withdrawal, withdrawal rate and whether the portfolio lasts",
+    "Ending balance in nominal and inflation-adjusted (today's) dollars, total withdrawals, net growth and total tax and fees",
+    "Safe starting withdrawal rate and amount for this plan (bisection solve)",
+    "Sequence-of-returns risk stress test: early 3-year crash (-20% / -10% / 0%), late crash, reversed crash and steady return compared side by side",
+    "Four starting presets: Classic 4% Rule (Trinity study), Early Retirement FIRE, Conservative Balanced and Korea Pension Hybrid in KRW",
+    "USD, EUR, GBP and KRW display currency (symbol only, no FX conversion)",
+    "Scenario A vs Scenario B comparison with an editable Scenario B",
+    "Year-by-year table of balance, spending need, pension income, portfolio withdrawal, shortfall, growth and real balance",
+    "Three inline SVG charts: asset depletion trajectory, sequence-of-returns stress test, and nominal vs real purchasing power",
+    "CSV export (UTF-8 with BOM), print-friendly view, dark and light theme and automatic saving in browser localStorage"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the 4% rule, and is it still a safe withdrawal rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 4% rule says that in the first year of retirement you withdraw 4% of your portfolio, then raise that dollar amount with inflation every year. It comes from William Bengen's 1994 study and the 1998 Trinity study, which found that a 50% to 75% stock portfolio lasting 30 years survived almost every historical US period at a 4% starting rate. It is a planning heuristic, not a guarantee: it assumes a 30-year retirement, US market history, low costs and some flexibility. For a 45-year early retirement, a higher fee layer or a bad first decade, most researchers suggest 3.0% to 3.5%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does this calculator decide whether my retirement money lasts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It runs your plan year by year. Each year the spending need (your year-1 withdrawal, raised by inflation) is reduced by any pension income, the remaining portfolio withdrawal leaves the portfolio at the start of the year, and the balance left behind earns the net return (expected return minus the tax and fee drag). The inflation-adjusted balance is the end balance divided by (1 + inflation)^year. If the balance reaches zero the plan runs out: the calculator reports the year, your age, and the total shortfall — spending that the portfolio could no longer cover."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the safe withdrawal rate here read higher than 4%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The safe withdrawal rate shown is the largest year-1 withdrawal rate that still ends with a balance of zero or more under the steady return you entered. The Classic 4% Rule preset uses 7.0% gross return, a 0.8% drag and 3.0% inflation for 30 years, which is a net real return of about 3.11%; at that steady return the math supports 5.02% ($50,200). The Trinity study's 4% is lower because real markets do not deliver a smooth 7% every year — bad decades and sequence-of-returns risk are exactly what the stress test shows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is sequence-of-returns risk, and how does the stress test work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sequence-of-returns risk is the danger that the same average return hurts far more when bad years come first, because withdrawals from a fallen portfolio lock in losses. The stress test runs your plan four ways: steady (the base return every year), early crash (the three shock returns, default -20% / -10% / 0%, in years 1 to 3), late crash (the same three returns in the final three years) and reversed crash (the same three in reverse order in years 1 to 3). On the Classic preset the steady path ends at $1,231,761.40, the late crash at $665,175.96, and both early crash orders run out in year 21."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the tax and fee drag applied?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The tax and fee drag is an annual percentage rate subtracted from the gross return before the balance grows: net return = expected return - drag. Enter the 0.8% Classic preset and a 7.0% gross return becomes 6.2% net. It is meant to stand in for fund expense ratios, advisory fees and an estimated tax bill on gains in one number. It is applied to the balance left after that year's withdrawal, in shock years too (a -20% crash year becomes -20.8% net), and it never applies to money already withdrawn."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does a pension like Korea's national pension change the result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once the start age is reached, the pension income is subtracted from the spending need measured in today's money and indexed at your inflation rate, so only the gap comes out of the portfolio. In the Korea Pension Hybrid preset, ₩600,000,000 at 60 withdrawing ₩24,000,000 a year plus a ₩9,600,000 national pension from 65 ends with ₩757,363,201.31 nominal (₩361,067,366.25 in today's money) and a 5.51% safe rate. Remove the pension in Scenario B and the ending balance falls to ₩121,110,562.12. Any pension surplus above the need is ignored, which is conservative."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I enter my expected return as nominal or real?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Either works, as long as you say which one it is. On the Nominal basis the calculator treats your number as the actual yearly return and raises withdrawals by inflation. On the Real (after inflation) basis it converts your number to a nominal return first: gross nominal = (1 + real) x (1 + inflation) - 1. A 4% real return with 3% inflation becomes 7.12% gross nominal. Real returns are easier to think about, because a 4% real return means your money grows 4% faster than prices before withdrawals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my plan run out in the stress test but not with a steady return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the crash years come while the portfolio is still large and every one of them is followed by a withdrawal from a smaller balance. On the Classic preset, year 1 after a -20% return leaves (1,000,000 - 40,000) x 0.792 = $760,320 instead of $1,019,520, year 2 leaves $641,455.04 and year 3 leaves $594,226.89. The 6.2% recovery that follows then works on about $594k instead of $1.06M, so the portfolio never catches up and runs out in year 21 at age 85 with $811,687.25 of later spending uncovered."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-ink:#A9C8FF; --blue-b:rgba(91,157,255,.28);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32); --amber-ink:#F5B94A;
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32); --coral-ink:#FF9B9B;
+  --violet:#A78BFA;
+  --btn-ink:#052218; --btn-mint-hi:#63E7AE; --btn-blue-ink:#06152E; --btn-blue-hi:#79B0FF;
+  --thead-bg:#1B2C46; --thead-ink:#DCE8F5;
+  --grid:#1E304B; --zero:#5E738F;
+  --chart-text:#8FA3BF; --chart-ax:#7E93AF; --chart-lab:#EAF1FB; --chart-mint:#3DDC97; --chart-coral:#FF8A8A; --chart-blue:#7FB2FF; --chart-amber:#F5B94A; --chart-violet:#B9A4FF;
+  --row-hl:rgba(245,185,74,.12); --row-final:rgba(61,220,151,.07); --row-grand:rgba(91,157,255,.09);
+  --glass:rgba(10,17,30,.9);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+  --input-bg:var(--bg2);
+  --focus-ring:rgba(61,220,151,.2);
+  --code-bg:#0C1627;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-ink:#1D4ED8; --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34); --amber-ink:#9A5B00;
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3); --coral-ink:#C22626;
+  --violet:#6D4AE0;
+  --btn-ink:#FFFFFF; --btn-mint-hi:#0A7D56; --btn-blue-ink:#FFFFFF; --btn-blue-hi:#1D4ED8;
+  --thead-bg:#E6EDF6; --thead-ink:#1B2C46;
+  --grid:#DDE5EF; --zero:#94A3B8;
+  --chart-text:#566A82; --chart-ax:#6B7C90; --chart-lab:#0F1F35; --chart-mint:#0B8F62; --chart-coral:#D93838; --chart-blue:#2563EB; --chart-amber:#B06A00; --chart-violet:#6D4AE0;
+  --row-hl:rgba(196,122,10,.11); --row-final:rgba(11,143,98,.08); --row-grand:rgba(37,99,235,.07);
+  --glass:rgba(243,246,250,.9);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+  --input-bg:#FFFFFF;
+  --focus-ring:rgba(11,143,98,.22);
+  --code-bg:#F1F5FA;
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 16px 34px -24px rgba(15,31,53,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-weight:700;font-size:12px;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+.theme-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.theme-btn svg{display:block;flex:0 0 auto}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--btn-ink);text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:var(--btn-mint-hi)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:980px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:860px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:var(--blue-ink);border:1px solid var(--blue-b);white-space:nowrap}
+.badge.warn{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.badge.bad{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.badge.good{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.cur-sel option{background:var(--surface);color:var(--ink)}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--input-bg);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:var(--dim);font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:var(--btn-ink)}
+.seg-btn.active.alt{background:var(--amber);color:var(--btn-ink)}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:var(--btn-ink);transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--btn-mint-hi)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:var(--btn-blue-ink)}
+.btn.blue:hover{background:var(--btn-blue-hi)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:var(--coral-ink)}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.neg b{color:var(--coral-ink)}
+.pill.pos b{color:var(--mint)}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.below{border-top-color:var(--amber)}
+.result-card.loss{border-top-color:var(--coral)}
+.result-card.none{border-top-color:var(--line2)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.below .res-kicker{color:var(--amber-ink)}
+.result-card.loss .res-kicker{color:var(--coral-ink)}
+.result-card.none .res-kicker{color:var(--muted)}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.pos{color:var(--mint)}
+.res-big.neg{color:var(--coral-ink)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.below{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.res-badge.loss{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.res-badge.none{background:var(--surface2);color:var(--muted);border-color:var(--line2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:var(--coral-ink)}
+.stat-grid .pos{color:var(--mint)}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px;white-space:normal}
+.monthly-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.monthly-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-strip b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.monthly-strip b.neg{color:var(--coral-ink)}
+.monthly-strip b.pos{color:var(--mint)}
+.monthly-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:var(--chart-text)}
+.chart-svg .ax{font-size:10px;fill:var(--chart-ax);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.chart-svg .lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-lab)}
+.chart-svg .lab-mint{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-mint)}
+.chart-svg .lab-coral{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-coral)}
+.chart-svg .lab-blue{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-blue)}
+.chart-svg .lab-amber{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-amber)}
+.chart-svg .lab-violet{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-violet)}
+.chart-svg .sh-grid{stroke:var(--grid);stroke-width:1}
+.chart-svg .sh-zero{stroke:var(--zero);stroke-width:1.3;stroke-dasharray:5 4}
+.chart-svg .sh-dash{stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-blue-d{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .fl-mint{fill:var(--mint)}
+.chart-svg .fl-coral{fill:var(--coral)}
+.chart-svg .fl-blue{fill:var(--blue)}
+.chart-svg .fl-amber{fill:var(--amber)}
+.chart-svg .fl-violet{fill:var(--violet)}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-coral{fill:var(--coral)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-mint{background:var(--mint)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-zero{background:var(--zero)}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#3DDC97;color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:var(--thead-bg);color:var(--thead-ink);font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:var(--row-final)}
+tr.hl td{background:var(--row-hl);font-weight:700;color:var(--ink)}
+tr.neg td{color:var(--coral-ink)}
+tr.neg td.name{color:var(--coral-ink)}
+td.neg{color:var(--coral-ink)}
+td.pos{color:var(--mint)}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--row-hl)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--row-grand)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.roas-table{min-width:520px}
+.sku-table{min-width:860px}
+.sku-table td,.sku-table th{padding:5px 6px}
+.sku-table thead th{position:relative}
+.sku-table .sort-btn{border:0;background:transparent;color:inherit;font:inherit;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.sku-table .sort-btn:hover{color:var(--mint)}
+.sku-table .sort-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.sku-table .sort-btn .arr{opacity:.35;font-size:8px}
+.sku-table th.sorted .sort-btn{color:var(--mint)}
+.sku-table th.sorted .sort-btn .arr{opacity:1}
+.sku-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 5px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sku-in:hover{border-color:var(--line2)}
+.sku-in:focus{outline:none;border-color:var(--mint);background:var(--input-bg);box-shadow:0 0 0 2px var(--focus-ring)}
+.sku-name{min-width:132px;text-align:left}
+.sku-num{width:74px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.sku-num::-webkit-outer-spin-button,.sku-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sku-del{border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;cursor:pointer;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sku-del:hover{color:var(--coral-ink);border-color:var(--coral-b);background:var(--coral-l)}
+.sku-del:focus-visible{outline:2px solid var(--coral-ink);outline-offset:1px}
+.sku-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sku-count{font-size:11px;color:var(--muted)}
+.sku-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:9px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .monthly-strip{grid-template-columns:1fr;gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .theme-btn{padding:7px 8px}
+  .theme-btn .theme-text{display:none}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+  .theme-btn{padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.theme-btn,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub,.sku-actions,.sku-del{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select,.sku-in{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table,.roas-table,.sku-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber,.chart-svg .lab-violet{fill:#111!important}
+}
+
+/* ---------- v10 additions ---------- */
+.period-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.period-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b{display:block;font-size:16.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.period-strip b.pos{color:var(--mint)}
+.period-strip b.neg{color:var(--coral-ink)}
+.period-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.form-grid .span-all{grid-column:1 / -1}
+.basis-field .seg{margin-top:2px}
+.basis-field .seg-btn{font-size:11.5px;padding:7px 4px}
+.chart-svg .fl-line-blue{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-amber{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-coral{fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .ar-mint{fill:var(--mint);opacity:.10}
+.chart-svg .ar-blue{fill:var(--blue);opacity:.10}
+.chart-svg .dep-line{stroke:var(--coral);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-svg .lab-bg{fill:var(--surface);opacity:.88}
+.d-amber{background:var(--amber)}.d-blue{background:var(--blue)}.d-mint{background:var(--mint)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}
+.year-table{min-width:1100px;font-size:11.5px}
+.year-table td,.year-table th{padding:7px 5px}
+.scn-table{min-width:1160px;font-size:11.5px}
+.scn-table td,.scn-table th{padding:7px 5px}
+.scn-table td.name{min-width:122px}
+.stress-table{min-width:0}
+.stress-table td:nth-child(4){white-space:nowrap}
+.stress-table td.name{min-width:150px}
+.stress-table .st-desc{display:block;font-size:10px;color:var(--dim);font-weight:600;line-height:1.3;margin-top:1px;white-space:normal}
+.stress-table td.v{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stress-table tr.dep td.v{color:var(--coral-ink)}
+.stress-table tr.base td.name{color:var(--ink)}
+.stress-table .tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-right:5px}
+.stress-table tr.base .tag{color:var(--mint)}
+.verdict-ok{color:var(--mint);font-weight:800}
+.verdict-bad{color:var(--coral-ink);font-weight:800}
+.signed-pos{color:var(--mint);font-weight:800}
+.signed-neg{color:var(--coral-ink);font-weight:800}
+.pill.pos b{color:var(--mint)}
+.pill.neg b{color:var(--coral-ink)}
+.plan-table td{white-space:normal}
+.b-editor{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2)}
+.b-editor .fs-title{margin-bottom:7px}
+.b-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:10px}
+.b-actions .hint{margin:0}
+.score-table td{white-space:normal}
+.note-flag{display:block;font-size:10.5px;color:var(--dim);font-weight:600;margin-top:1px}
+@media (max-width:1080px){
+  .site-nav{gap:12px}
+  .site-nav a{font-size:12px}
+  .brand-kicker{display:none}
+}
+@media (max-width:980px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+}
+@media (max-width:640px){
+  .period-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .hdr-in{gap:6px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .hdr-cta{font-size:11px;padding:7px 9px}
+  .theme-btn{padding:7px 8px}
+  .autosave{margin-left:0}
+  .chart-legend .hl-item{white-space:normal}
+  .chart-legend .hl-item .hl-dot,.chart-legend .hl-item .hl-line{flex:0 0 auto}
+  .cta-card ul{grid-template-columns:1fr}
+  .b-editor .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-editor .form-grid .span-all{grid-column:1 / -1}
+}
+@media (max-width:360px){
+  .hdr-cta{font-size:10.5px;padding:6px 8px}
+  .brand-name{font-size:14px}
+}
+@media print{
+  .year-table,.scn-table,.stress-table{min-width:0}
+  .period-strip{break-inside:avoid}
+  .b-actions{display:none!important}
+}
+
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group B / navy theme) ===== */
+.hub-topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:var(--muted);text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:30px 0 10px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-size:22px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--mint);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.hub-rel-card strong{font-size:14.5px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--mint)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--ink);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../fire-calculator/">FIRE Calculator</a>
+      <a href="../compound-dividend-calculator/">DRIP Calculator</a>
+      <a href="../rental-property-calculator/">Rental Property Calculator</a>
+    </span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><path d="M8 19L20 9l12 10" fill="none" stroke="#6F84A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="24" width="4.6" height="8" rx="1.2" fill="#5B9DFF"/><rect x="17.7" y="20.5" width="4.6" height="11.5" rx="1.2" fill="#F5B94A"/><rect x="24.4" y="17" width="4.6" height="15" rx="1.2" fill="#3DDC97"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free retirement withdrawal &amp; 4% rule calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#withdrawal-rule">4% rule</a>
+      <a href="#sequence-risk">Sequence risk</a>
+      <a href="#presets">Presets</a>
+      <a href="#scenario-compare">A vs B</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="theme-text" id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Full OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free retirement withdrawal &amp; 4% rule calculator · No signup</p>
+      <h1>Retirement Withdrawal &amp; 4% Rule Calculator</h1>
+      <p class="lead">Enter your <strong>retirement assets</strong>, a <strong>withdrawal rate</strong> (start with 4%) or an annual withdrawal, and the <strong>return</strong>, <strong>inflation</strong>, <strong>tax and fees</strong> and <strong>length of retirement</strong>. See in one screen whether the portfolio <strong>lasts</strong>, the <strong>ending balance in today's dollars</strong>, your <strong>safe withdrawal rate</strong> and the <strong>shortfall</strong> if it runs out — then stress-test the plan with a <strong>sequence-of-returns risk</strong> crash in the first three years (−20% / −10% / 0%), add a <strong>pension</strong>, compare <strong>Scenario A vs B</strong> and read the year-by-year table. Free, private, and everything runs in your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free &amp; private</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>4% rule · safe withdrawal rate</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sequence-of-returns stress test</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Nominal vs real · pension · CSV</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>USD · EUR · GBP · KRW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — TOP LEADERBOARD (commented until AdSense approval)
+  <div class="wrap" style="margin:14px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Retirement withdrawal, 4% rule and sequence-of-returns risk calculator</h2>
+      <div class="calc-grid">
+
+        <!-- ---------- input column ---------- -->
+        <div class="input-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your retirement plan</h2>
+              <span class="badge" id="panel-badge">4.00% · 30 yr</span>
+              <label class="cur-sel" for="currency-select">Currency
+                <select id="currency-select" aria-label="Display currency">
+                  <option value="USD" selected>USD $</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="KRW">KRW ₩</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-sub">Each year the spending withdrawal leaves the portfolio at the start of the year, then the remainder earns the annual return. Withdrawals and pension income rise with inflation. Amounts use the currency symbol only — no FX conversion is applied. Estimates are simplified for planning — nothing is sent to a server.</p>
+
+            <div class="fs">
+              <p class="fs-title">1 · Preset</p>
+              <div class="quick-chips">
+                <button type="button" class="chip preset-chip" data-preset="classic-4pct">Classic 4% Rule</button>
+                <button type="button" class="chip preset-chip" data-preset="fire-early">Early Retirement FIRE</button>
+                <button type="button" class="chip preset-chip" data-preset="conservative-balanced">Conservative Balanced</button>
+                <button type="button" class="chip preset-chip" data-preset="korea-pension-hybrid">Korea Pension Hybrid</button>
+              </div>
+              <p class="hint" id="preset-blurb" style="margin-top:8px">Classic 4% Rule — the Trinity study baseline: $1,000,000 at 65, withdrawing $40,000 a year (4.0%) inflation-indexed for 30 years to age 94. 7.0% nominal return, 3.0% inflation and a 0.8% tax &amp; fee drag, no pension, early crash test −20% / −10% / 0%. Scenario B withdraws 4.5% ($45,000) from the same $1M.</p>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">2 · Portfolio &amp; withdrawal</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-assets" id="f-assets-label">Retirement assets ($)</label><input id="f-assets" type="number" inputmode="decimal" min="0" step="any" value="1000000" autocomplete="off" title="Portfolio value on the day you retire (year 0)"></div>
+                <div class="field"><label for="f-rate">Withdrawal rate (%)</label><input id="f-rate" type="number" inputmode="decimal" min="0" max="30" step="any" value="4" autocomplete="off" title="Year-1 withdrawal as a % of retirement assets"></div>
+                <div class="field"><label for="f-amount" id="f-amount-label">Annual withdrawal ($)</label><input id="f-amount" type="number" inputmode="decimal" min="0" step="any" value="40000" autocomplete="off" title="Year-1 withdrawal in money. Editing this updates the withdrawal rate, and vice versa."></div>
+                <div class="field"><label for="f-retire-age">Retirement age</label><input id="f-retire-age" type="number" inputmode="numeric" min="30" max="90" step="1" value="65" autocomplete="off" title="Age at the start of year 1; year 1 begins on the first day of retirement"></div>
+                <div class="field"><label for="f-years">Retirement length (yr)</label><input id="f-years" type="number" inputmode="numeric" min="15" max="50" step="1" value="30" autocomplete="off" title="How many years the portfolio must last (15–50)"></div>
+                <span class="mini span-all" id="portfolio-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">3 · Returns, inflation &amp; costs</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-ret">Expected return (%/yr)</label><input id="f-ret" type="number" inputmode="decimal" min="-20" max="30" step="any" value="7" autocomplete="off" title="Expected annual return before the tax and fee drag"></div>
+                <div class="field"><label for="f-infl">Inflation (%/yr)</label><input id="f-infl" type="number" inputmode="decimal" min="0" max="15" step="any" value="3" autocomplete="off" title="Annual inflation; withdrawals and pension income are indexed to it"></div>
+                <div class="field"><label for="f-fee">Tax &amp; fee drag (%/yr)</label><input id="f-fee" type="number" inputmode="decimal" min="0" max="10" step="any" value="0.8" autocomplete="off" title="Annual drag subtracted from the gross return: fund fees, advisory fees and an estimated tax bill on gains"></div>
+                <div class="field span-3 basis-field">
+                  <span class="flabel" id="basis-label">Return basis</span>
+                  <div class="seg" role="group" aria-labelledby="basis-label">
+                    <button type="button" class="seg-btn active" id="basis-nominal" data-basis="nominal">Nominal</button>
+                    <button type="button" class="seg-btn" id="basis-real" data-basis="real">Real (after inflation)</button>
+                  </div>
+                </div>
+                <span class="mini span-all" id="return-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">4 · Pension &amp; extra income</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-income" id="f-income-label">Annual income ($)</label><input id="f-income" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off" title="Pension or other extra income in today's money, per year"></div>
+                <div class="field"><label for="f-income-age">Income starts at age</label><input id="f-income-age" type="number" inputmode="numeric" min="30" max="100" step="1" value="65" autocomplete="off" title="Age at which the pension or extra income begins"></div>
+                <span class="mini span-all" id="income-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">5 · Sequence-of-returns stress test</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-s1">Yr 1 shock (%)</label><input id="f-s1" type="number" inputmode="decimal" min="-60" max="60" step="any" value="-20" autocomplete="off" title="Gross nominal return for the first stress year"></div>
+                <div class="field"><label for="f-s2">Yr 2 shock (%)</label><input id="f-s2" type="number" inputmode="decimal" min="-60" max="60" step="any" value="-10" autocomplete="off" title="Gross nominal return for the second stress year"></div>
+                <div class="field"><label for="f-s3">Yr 3 shock (%)</label><input id="f-s3" type="number" inputmode="decimal" min="-60" max="60" step="any" value="0" autocomplete="off" title="Gross nominal return for the third stress year"></div>
+                <span class="mini span-all" id="stress-note">&nbsp;</span>
+              </div>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the Classic 4% Rule sample">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear the plan and start fresh">Reset all</button>
+              <span class="autosave" id="autosave"><i></i>Saved in this browser</span>
+            </div>
+
+            <div class="extra-box">
+              <div class="extra-head">
+                <div>
+                  <span class="lbl">Plan summary</span>
+                  <p class="hint" id="summary-hint">Everything below updates as you type. Withdrawals are taken at the beginning of each year; the year-by-year table and CSV carry the full projection.</p>
+                </div>
+              </div>
+              <div class="summary-pills">
+                <span class="pill">Withdrawal rate <b id="pill-rate">4.00%</b></span>
+                <span class="pill">Lasts <b id="pill-lasts">30 yr</b></span>
+                <span class="pill">Safe rate <b id="pill-safe">5.02%</b></span>
+                <span class="pill">Monthly <b id="pill-mo">$3,333.33</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gl-card">
+            <div class="card-head">
+              <h3>New to retirement withdrawal math? Start with these four topics</h3>
+            </div>
+            <ul class="gl-list">
+              <li><a href="#withdrawal-rule">The 4% rule and the Trinity study</a><span>Where 4% came from, what it assumes, and why the safe rate here can read higher.</span></li>
+              <li><a href="#math">The withdrawal math</a><span>Withdrawal rate, inflation indexing, fees and the beginning-of-year withdrawal convention.</span></li>
+              <li><a href="#inflation">Inflation and purchasing power</a><span>Why a $1.23M nominal balance in year 30 is only about $507k of today's money.</span></li>
+              <li><a href="#sequence-risk">Sequence-of-returns risk</a><span>Why the same three bad years hurt far more at the start of retirement than at the end.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ---------- results column ---------- -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" id="result-card" aria-live="polite">
+            <span class="res-badge" id="verdict-badge">Classic 4% Rule · 30 yr</span>
+            <p class="res-kicker" id="res-kicker">Ending balance in today's dollars · lasts all 30 years</p>
+            <div class="res-big" id="res-big">$507,469.39</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+
+            <dl class="stat-grid">
+              <div>
+                <dt>Year-1 withdrawal</dt>
+                <dd id="stat-wd">$40,000.00</dd>
+                <span class="stat-sub" id="stat-wd-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Withdrawal rate</dt>
+                <dd id="stat-rate">4.00%</dd>
+                <span class="stat-sub" id="stat-rate-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Portfolio lasts</dt>
+                <dd id="stat-lasts">30 of 30 yr</dd>
+                <span class="stat-sub" id="stat-lasts-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Safe starting withdrawal</dt>
+                <dd id="stat-safe">$50,200.00</dd>
+                <span class="stat-sub" id="stat-safe-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Total withdrawn</dt>
+                <dd id="stat-total">$1,903,016.63</dd>
+                <span class="stat-sub" id="stat-total-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Shortfall</dt>
+                <dd id="stat-short">$0.00</dd>
+                <span class="stat-sub" id="stat-short-sub">&nbsp;</span>
+              </div>
+            </dl>
+
+            <div class="period-strip">
+              <div><span class="ms-k">Investment growth</span><b id="pill-growth">$2,134,778.03</b><span class="ms-n" id="pill-growth-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Tax &amp; fees</span><b id="pill-fees">$275,455.23</b><span class="ms-n" id="pill-fees-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Pension income used</span><b id="pill-income">$0.00</b><span class="ms-n" id="pill-income-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Purchasing power kept</span><b id="pill-power">50.7%</b><span class="ms-n" id="pill-power-sub">&nbsp;</span></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Portfolio balance by year</h3>
+              <span class="sub" id="depletion-sub">nominal · year 0–30 · USD</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-depletion"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-blue"></i>Balance after each year (nominal)</span>
+              <span class="hl-item"><i class="hl-dot d-coral"></i>Depleted</span>
+            </div>
+            <p class="plan-note" id="depletion-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Sequence-of-returns stress test</h3>
+              <span class="sub" id="stress-chart-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-stress"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-mint"></i>Steady return</span>
+              <span class="hl-item"><i class="hl-line d-coral"></i>Early crash (yr 1–3)</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Late crash (last 3 yr)</span>
+              <span class="hl-item"><i class="hl-line d-blue"></i>Reversed crash (yr 1–3)</span>
+            </div>
+            <p class="plan-note" id="stress-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Nominal balance vs real purchasing power</h3>
+              <span class="sub" id="power-sub">&nbsp;</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-power"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-blue"></i>Nominal balance</span>
+              <span class="hl-item"><i class="hl-line d-mint"></i>In today's dollars (inflation-adjusted)</span>
+            </div>
+            <p class="plan-note" id="power-chart-note">&nbsp;</p>
+          </div>
+
+          <!-- Gumroad upgrade CTA (link #2 of 4) -->
+          <div class="cta-card">
+            <div>
+              <p class="cta-kicker">Gumroad · Full version · $17.99</p>
+              <h3>Turn this one plan into a retirement withdrawal system</h3>
+              <p>The free calculator runs one plan at a time. The <strong style="color:#fff">Retirement Withdrawal &amp; 4% Rule OS</strong> is a spreadsheet system that keeps your spending plan, the year-by-year withdrawal schedule, the stress-test scenarios and A/B/C comparisons in one workbook you can update every year.</p>
+              <ul>
+                <li>9-sheet Excel workbook with live formulas</li>
+                <li>4% rule and safe-withdrawal-rate solver</li>
+                <li>Year-by-year withdrawal and balance schedule to 50 years</li>
+                <li>Sequence-of-returns stress-test dashboard</li>
+                <li>Pension and income-bridge planner</li>
+                <li>Scenario A/B/C comparison and a yearly review checklist</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Retirement Withdrawal OS<small>One-time · Instant download</small></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — MID-CONTENT (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= DETAILED BREAKDOWN ================= -->
+  <section class="analysis" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="analysis-head">
+        <h2 id="plan-title">Your retirement income plan</h2>
+        <div class="analysis-tools">
+          <button type="button" class="btn" id="csv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn blue" id="print-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+          <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Your plan at a glance</h3>
+              <span class="sub" id="plan-sub">All figures in USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table plan-table" id="plan-table" aria-label="Your retirement plan inputs">
+                <tbody id="plan-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Balance at milestones</h3>
+              <span class="sub" id="milestone-sub">Milestone years · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="term-table" id="milestone-table" aria-label="Milestone years: nominal balance, today's dollars and cumulative withdrawals">
+                <thead>
+                  <tr>
+                    <th>Year (age)</th>
+                    <th class="num">Nominal balance</th>
+                    <th class="num">Today's $</th>
+                    <th class="num">Cumulative withdrawn</th>
+                  </tr>
+                </thead>
+                <tbody id="milestone-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="milestone-note">&nbsp;</p>
+          </div>
+        </div>
+
+        <div class="analysis-main">
+          <div class="card" id="scenario-card">
+            <div class="card-head">
+              <h3>Scenario B inputs</h3>
+              <span class="sub" id="scenario-b-sub">Same engine, your assumptions</span>
+            </div>
+            <p class="tbl-meta">The comparison below runs Scenario B through the same engine with its own inputs — by default it is the same plan with one or two assumptions changed. Edit B here; the comparison updates as you type. B uses the same currency and the same return basis (nominal / real) as A.</p>
+            <div class="form-grid b-editor">
+              <div class="field"><label for="b-assets">Assets (B)</label><input id="b-assets" type="number" inputmode="decimal" min="0" step="any" value="1000000" autocomplete="off"></div>
+              <div class="field"><label for="b-rate">Withdrawal rate % (B)</label><input id="b-rate" type="number" inputmode="decimal" min="0" max="30" step="any" value="4.5" autocomplete="off"></div>
+              <div class="field"><label for="b-ret">Return % (B)</label><input id="b-ret" type="number" inputmode="decimal" min="-20" max="30" step="any" value="7" autocomplete="off"></div>
+              <div class="field"><label for="b-infl">Inflation % (B)</label><input id="b-infl" type="number" inputmode="decimal" min="0" max="15" step="any" value="3" autocomplete="off"></div>
+              <div class="field"><label for="b-years">Length yr (B)</label><input id="b-years" type="number" inputmode="numeric" min="15" max="50" step="1" value="30" autocomplete="off"></div>
+              <div class="field"><label for="b-retire-age">Retire age (B)</label><input id="b-retire-age" type="number" inputmode="numeric" min="30" max="90" step="1" value="65" autocomplete="off"></div>
+              <div class="field"><label for="b-fee">Tax &amp; fee % (B)</label><input id="b-fee" type="number" inputmode="decimal" min="0" max="10" step="any" value="0.8" autocomplete="off"></div>
+              <div class="field"><label for="b-income">Income /yr (B)</label><input id="b-income" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off"></div>
+              <div class="field"><label for="b-income-age">Income age (B)</label><input id="b-income-age" type="number" inputmode="numeric" min="30" max="100" step="1" value="65" autocomplete="off"></div>
+              <div class="field"><label for="b-s1">Yr1 shock % (B)</label><input id="b-s1" type="number" inputmode="decimal" min="-60" max="60" step="any" value="-20" autocomplete="off"></div>
+              <div class="field"><label for="b-s2">Yr2 shock % (B)</label><input id="b-s2" type="number" inputmode="decimal" min="-60" max="60" step="any" value="-10" autocomplete="off"></div>
+              <div class="field"><label for="b-s3">Yr3 shock % (B)</label><input id="b-s3" type="number" inputmode="decimal" min="-60" max="60" step="any" value="0" autocomplete="off"></div>
+            </div>
+            <div class="b-actions">
+              <button type="button" class="btn ghost" id="b-copy-a">Copy Scenario A → B</button>
+              <span class="hint" id="b-hint">Changes save automatically.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>How the first-year withdrawal is funded</h3>
+              <span class="sub" id="score-sub">Year 1 · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table score-table" id="score-table" aria-label="Year-1 withdrawal, pension, growth and balance">
+                <tbody id="score-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="score-note">&nbsp;</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stress-table-card" style="margin-top:15px">
+            <div class="card-head">
+              <h3>Sequence-of-returns stress test</h3>
+              <span class="sub" id="stress-sub">Same plan, four return orders · USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="term-table stress-table" id="stress-table" aria-label="Sequence-of-returns stress test results">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th class="num">Ending · today's $</th>
+                    <th class="num">Ending · nominal</th>
+                    <th>Lasts</th>
+                    <th class="num">Shortfall</th>
+                    <th class="num">vs steady</th>
+                  </tr>
+                </thead>
+                <tbody id="stress-body"></tbody>
+              </table>
+            </div>
+            <p class="plan-note" id="stress-table-note">&nbsp;</p>
+          </div>
+
+      <div class="card" id="scenario-table-card" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Scenario A vs Scenario B</h3>
+          <span class="sub" id="scenario-sub">Both plans · USD</span>
+        </div>
+        <p class="tbl-meta" id="scenario-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table scn-table" id="scenario-table" aria-label="Scenario A and B comparison">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th class="num">Assets</th>
+                <th class="num">Rate %</th>
+                <th class="num">Yr-1 withdrawal</th>
+                <th class="num">Return %</th>
+                <th class="num">Inflation %</th>
+                <th class="num">Length</th>
+                <th class="num">Tax &amp; fee %</th>
+                <th class="num">Income /yr</th>
+                <th class="num">From age</th>
+                <th class="num">Ending · nominal</th>
+                <th class="num">Ending · today's $</th>
+                <th>Lasts</th>
+                <th class="num">Shortfall</th>
+                <th class="num">vs A ending</th>
+              </tr>
+            </thead>
+            <tbody id="scenario-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Scenario A is always the plan in the calculator above. Scenario B runs through the same engine with its own inputs; edit B in the Scenario B inputs card. Each plan uses its own retirement length and retirement age. Currency is shown in the selected symbol only; the return basis (nominal or real) is shared.</p>
+      </div>
+
+      <div class="card" id="yearly" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Year-by-year withdrawal, balance &amp; purchasing power</h3>
+          <span class="sub" id="year-sub">USD · 30 rows</span>
+        </div>
+        <p class="tbl-meta" id="year-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="term-table year-table" id="year-table" aria-label="Year-by-year retirement withdrawal projection">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th class="num">Age</th>
+                <th class="num">Start balance</th>
+                <th class="num">Spending need</th>
+                <th class="num">Pension income</th>
+                <th class="num">Portfolio withdrawal</th>
+                <th class="num">Shortfall</th>
+                <th class="num">Growth (net)</th>
+                <th class="num">End balance</th>
+                <th class="num">End balance · today's $</th>
+                <th class="num">Cumulative withdrawn</th>
+              </tr>
+            </thead>
+            <tbody id="year-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note">Spending need grows with inflation from the year-1 withdrawal. Pension income starts at the age you set and is shown in today's money indexed at the same inflation rate; it reduces what the portfolio must supply, and any surplus above the need is ignored. The portfolio withdrawal leaves at the start of the year and the remainder earns the net return (gross return minus the tax &amp; fee drag). Shortfall is spending the portfolio could not cover. Today's $ divides the end balance by (1 + inflation)^year.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-title" style="margin-top:6px">Retirement withdrawal math, explained with the numbers the calculator produces</h2>
+      <p>A retirement withdrawal plan answers one question: once the paycheck stops and you start taking money out of your savings, how long does the money last? Everything else — the 4% rule, the safe withdrawal rate, sequence-of-returns risk, nominal versus real dollars — is a way of making that question precise enough to calculate. This guide walks through the exact math the calculator runs in your browser, using the default <strong>Classic 4% Rule</strong> plan: $1,000,000 at age 65, withdrawing $40,000 in year 1 and raising it with inflation every year, at a 7.0% nominal return, 3.0% inflation and a 0.8% tax and fee drag over 30 years.</p>
+      <p>The short version: at a steady 6.2% net return the plan lasts all 30 years and ends at <strong>$1,231,761.40</strong> — about <strong>$507,469.39</strong> in today's money. But the same plan with a three-year crash at the start (−20%, −10%, 0%) runs out in year 21 at age 85, with $811,687.25 of later spending uncovered, even though the return you entered never changed. Every number in this guide comes from the calculator above, and you can reproduce each one by hand.</p>
+
+      <h2 id="withdrawal-rule">1. The 4% rule and the Trinity study: what the number really says</h2>
+      <p>The <strong>4% rule</strong> is a simple recipe. In your first year of retirement, withdraw 4% of your portfolio. In every later year, take the same dollar amount plus inflation. So a $1,000,000 portfolio gives $40,000 in year 1, $41,200 in year 2 at 3% inflation, and so on. The claim attached to the recipe is that a portfolio built this way survives 30 years. That claim comes from two studies. In 1994 the financial adviser William Bengen tested historical US stock and bond returns and found that a 4% inflation-adjusted withdrawal never ran out over any 30-year period he examined. In 1998 three professors — Philip Cooley, Carl Hubbard and Daniel Walz, at Trinity University — published a broader version covering many stock and bond mixes and called it the <strong>Trinity study</strong>. A 50/50 to 75/25 stock and bond portfolio lasted 30 years in more than 95% of the historical periods they tested at a 4% starting rate.</p>
+      <div class="formula">Year-1 withdrawal   = retirement assets x withdrawal rate
+4.0% of $1,000,000  = $40,000.00 a year  =  $3,333.33 a month
+
+Later years:  withdrawal(t) = year-1 withdrawal x (1 + inflation)^(t-1)
+  Year 2:   40,000 x 1.03^1  =  $41,200.00
+  Year 10:  40,000 x 1.03^9  =  $52,190.93
+  Year 30:  40,000 x 1.03^29 =  $94,262.62</div>
+      <p>Notice what the 4% rule is and is not. It is a <strong>withdrawal rate</strong> — a share of the starting portfolio — not a rate of return. It says nothing about what the market will do; it is a rule for how much to spend so that a wide range of market histories still leaves you with money after 30 years. The calculator's <strong>withdrawal rate</strong> field is where you enter it, and the <strong>annual withdrawal</strong> field is the dollar amount it produces. The two are linked: type 4.5% and the annual withdrawal becomes $45,000; type $45,000 and the rate becomes 4.5%. You never have to edit both.</p>
+      <p>The Trinity study's 4% rests on three quiet assumptions. First, the horizon is <strong>30 years</strong> — a retirement from 65 to 95. Second, the studies used <strong>real US market history</strong>, which was unusually favourable over the 20th century. Third, they assumed <strong>no costs</strong> — no fund expense ratios, no adviser fee and no tax drag. Take away any one of the three and 4% gets thinner. That is why the Early Retirement FIRE preset here retires at 40 over <strong>45 years</strong> and uses 3.25%, why the Conservative Balanced preset uses 3.5% over 35 years with a 0.9% fee drag, and why the stress test exists at all.</p>
+      <p>One result surprises people: with the Classic preset's steady 7.0% return (6.2% net of the 0.8% drag) and 3.0% inflation, the calculator reports a <strong>safe starting withdrawal</strong> of 5.02%, or $50,200 a year, well above 4%. That is not a bug and not a promise. The safe rate here answers a narrower question: under a constant return for 30 years, what is the largest first-year rate that still ends at zero or more? A steady 3.11% real return mathematically supports about 5%. The Trinity study's 4% is lower precisely because real markets do not hand you 7% every year — a 1929 or a 1966 at the wrong moment is what the stress test below reproduces.</p>
+
+      <h2 id="math">2. How the calculator runs your plan, year by year</h2>
+      <p>The engine is a loop over the length of your retirement. Each year it does five things in a fixed order: work out the spending need, subtract any pension income, take the remaining withdrawal out of the portfolio at the <strong>start of the year</strong>, grow what is left at the net return, and record the end-of-year balance in nominal and in today's dollars. The start-of-year convention is the conservative one used by the Trinity study: the money you spend in a year is not exposed to that year's market.</p>
+      <div class="formula">For each year t = 1..N  (age_t = retirement age + t - 1)
+  spending need    need(t)   = year-1 withdrawal x (1 + inflation)^(t-1)
+  pension income   income(t) = age_t >= start age ? pension x (1 + inflation)^(t-1) : 0
+  portfolio draw   draw(t)   = max(0, need(t) - income(t))
+
+  after(t)  = balance(t-1) - min(balance(t-1), draw(t))   # withdrawal first
+  net rate  = gross return - tax &amp; fee drag                # percentage points
+  growth(t) = after(t) x net rate
+  end(t)    = after(t) + growth(t)
+  real(t)   = end(t) / (1 + inflation)^t                   # today's dollars</div>
+      <p>Run the Classic 4% Rule preset through it. In year 1 you start with $1,000,000 and need $40,000. The withdrawal leaves first, so $960,000 stays invested. The gross return is 7.0% and the tax and fee drag is 0.8%, so the net return is 6.2%: $960,000 × 6.2% = $59,520 of growth, and the year ends at <strong>$1,019,520.00</strong>. In today's money that is $1,019,520 ÷ 1.03 = $989,825.24.</p>
+      <div class="formula">Year 1 · age 65 · Classic 4% Rule
+  Start balance                        $1,000,000.00
+  Spending need (4.00%)               -   $40,000.00
+  Balance left to grow                   $960,000.00
+  Net return 7.0% - 0.8% = 6.2%        +   $59,520.00
+  End of year 1                        $1,019,520.00    today's $989,825.24
+
+Year 2 · age 66
+  Start balance                        $1,019,520.00
+  Spending need 40,000 x 1.03         -   $41,200.00
+  Balance left to grow                   $978,320.00
+  Growth at 6.2%                       +   $60,655.84
+  End of year 2                        $1,038,975.84    today's $979,334.38</div>
+      <p>Because 6.2% of the balance is more than the 4% being withdrawn, the nominal balance rises a little every year in this steady run — $1,019,520.00, $1,038,975.84, and so on. Notice that the plan does not look stressed in year 2 at all. The pressure builds quietly: the withdrawal grows 3% a year while the balance grows more slowly. By year 30 the spending need is $94,262.62 (2.36 times the year-1 figure) against a starting balance of $1,254,113.28. Growth of $71,910.74 is almost entirely eaten by the $94,262.62 withdrawal, and the year ends at <strong>$1,231,761.40</strong> nominal — which is only <strong>$507,469.39</strong> in today's dollars.</p>
+      <div class="formula">Year 30 · age 94 · Classic 4% Rule
+  Start balance                        $1,254,113.28
+  Spending need 40,000 x 1.03^29      -   $94,262.62
+  Balance left to grow                 $1,159,850.66
+  Growth at 6.2%                       +   $71,910.74
+  End of year 30                       $1,231,761.40    today's $507,469.39
+
+Whole plan, 30 years
+  Total withdrawn from the portfolio   $1,903,016.63
+  Total investment growth (net)        $2,134,778.03
+  Total tax &amp; fees paid                $  275,455.23
+  Check: 1,000,000 + 2,134,778.03 - 1,903,016.63 = $1,231,761.40</div>
+      <p>That last line is an identity worth remembering: <strong>ending balance = starting assets + investment growth − total withdrawals</strong>. It holds to the cent because the engine has no other moving parts. If you want to sanity-check any row of the year-by-year table, add the starting balance to that year's growth and subtract that year's portfolio withdrawal — you should land exactly on the end balance.</p>
+      <p>Two more outputs come from the same loop. <strong>Total shortfall</strong> is spending the portfolio could not cover after it reached zero: the calculator keeps counting the spending need in later years, subtracts nothing, and adds the gap to the shortfall. When the plan survives, the shortfall is $0.00. And the <strong>safe starting withdrawal</strong> is found by bisection: the engine repeatedly halves the distance between 0% and 30% and re-runs the whole 30-year loop until it finds the largest rate whose ending balance is still zero or more. On the Classic preset that is <strong>5.02%</strong>, or $50,200.00 a year, and the ending balance at that rate is a few dollars either side of zero.</p>
+      <p>The <strong>tax and fee drag</strong> deserves a plain explanation because it is the input most people guess at. It is an annual percentage subtracted from the gross return before the balance grows: net return = expected return − drag. At 7.0% gross and 0.8% drag the net return is 6.2%. It is meant to cover fund expense ratios, any advisory fee and an estimate of the tax bill on gains, rolled into one number for planning. It is applied only to the money still invested after that year's withdrawal — $960,000 in year 1, not $1,000,000 — and it is applied in shock years too, so a −20% crash year becomes −20.8% net. Over the Classic plan it totals $275,455.23, which is real money: the difference between a 0.8% drag and a 0.2% index-fund drag is roughly the price of a new car by year 30, so if your costs are low, enter the lower number.</p>
+
+      <h2 id="inflation">3. Inflation and purchasing power: nominal versus real dollars</h2>
+      <p>A balance is only meaningful next to a price level. <strong>Nominal</strong> dollars are the number printed on the statement. <strong>Real</strong> dollars — today's dollars — are what that number could buy at today's prices. The calculator shows both, because they tell opposite stories in retirement. Divide a nominal balance by (1 + inflation) raised to the number of years and you get today's-money value:</p>
+      <div class="formula">real balance(t)  = nominal balance(t) / (1 + inflation)^t
+  Year 30:  $1,231,761.40 / 1.03^30  =  $1,231,761.40 / 2.4273  =  $507,469.39
+
+real return  = (1 + net return) / (1 + inflation) - 1
+  Classic:   1.062 / 1.03 - 1  =  0.0311  =  3.11%
+
+Purchasing power kept = real ending balance / starting assets
+  Classic:  $507,469.39 / $1,000,000  =  50.7%</div>
+      <p>At 3% inflation, prices rise 2.43 times over 30 years — $1 today is worth about 41 cents in year-30 money. So the Classic plan's nominal balance of $1,231,761.40 sounds like more than you started with, while in today's money it is $507,469.39, or 50.7% of the $1,000,000 you retired with. That is what the third chart, <em>Nominal balance vs real purchasing power</em>, draws: one line climbing gently and a second line sliding down beneath it. A line that trends down in real terms is normal for a 4% withdrawal plan — you are spending down your money over 30 years, and the goal is for the line to reach year 30 above zero.</p>
+      <p>The spending need has the same split personality. $40,000 in year 1 is a comfortable annual budget; $94,262.62 in year 30 is the same budget, indexed. If you forget to index the withdrawal — a common shortcut in spreadsheets — the plan looks far safer than it is, because you would be planning to cut your lifestyle by roughly 60% over 30 years without noticing.</p>
+      <p>The <strong>return basis</strong> switch lets you enter your expected return either way. On <strong>Nominal</strong>, the number you type is the actual yearly return, and withdrawals are raised by inflation on top. On <strong>Real (after inflation)</strong>, the calculator treats your number as already net of inflation and converts it to a nominal return first: gross nominal = (1 + real) × (1 + inflation) − 1. A 4% real return with 3% inflation becomes 7.12% gross nominal. Both routes give the same plan if the numbers agree — 7.0% nominal at 3% inflation is roughly 3.88% real. Choose whichever you find easier to estimate; just do not enter a real return and then expect the calculator to subtract inflation a second time, because it does not.</p>
+
+      <h2 id="sequence-risk">4. Sequence-of-returns risk: why the order of returns matters</h2>
+      <p>Most retirement calculators assume you earn the same return every year. Real portfolios do not, and the <strong>order</strong> in which good and bad years arrive changes the outcome even when the average is identical. That is <strong>sequence-of-returns risk</strong>. When you are withdrawing, a bad year early is far more damaging than the same bad year late, because the hit lands on a large balance and every following withdrawal is taken from a smaller base. The recovery has to work on money you already spent.</p>
+      <p>The stress-test box takes three shock returns — −20%, −10%, 0% by default — and runs the same plan four ways: <strong>Steady</strong> (your expected return every year), <strong>Early crash</strong> (the three shocks in years 1 to 3), <strong>Late crash</strong> (the same three in the final three years) and <strong>Reversed crash</strong> (the same three in reverse order, 0%, −10%, −20%, in years 1 to 3). The shocks are gross nominal returns for those years, and the tax and fee drag is still subtracted, so the first crash year is −20.8% net on the Classic preset. Here is the early crash, computed by hand:</p>
+      <div class="formula">Early crash · Classic 4% Rule (net returns -20.8% / -10.8% / -0.8%)
+  Year 1  (1,000,000 - 40,000)   x 0.792  =  960,000.00 x 0.792  =  $760,320.00
+  Year 2  (  760,320 - 41,200)   x 0.892  =  719,120.00 x 0.892  =  $641,455.04
+  Year 3  (  641,455.04 - 42,436) x 0.992 =  599,019.04 x 0.992  =  $594,226.89
+  Year 4  6.2% again: (594,226.89 - 43,709.08) x 1.062          =  $584,649.91
+  Year 5  (  584,649.91 - 45,020.35) x 1.062                    =  $573,086.59</div>
+      <p>After three bad years the portfolio is at $594,226.89 instead of $1,058,325.31. From year 4 the 6.2% return resumes for good, but it is now earning on roughly half the money while the withdrawal keeps rising at 3% a year. The plan never recovers: it runs out in <strong>year 21 (age 85)</strong> and leaves <strong>$811,687.25</strong> of later spending uncovered. Compare the four rows of the stress table:</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Scenario</th><th class="num">Ending · today's $</th><th class="num">Ending · nominal</th><th>Lasts</th><th class="num">Shortfall</th><th class="num">vs steady</th></tr></thead>
+          <tbody>
+            <tr><td>Steady return (7.0% every year)</td><td class="num">$507,469.39</td><td class="num">$1,231,761.40</td><td>All 30 yr</td><td class="num">$0.00</td><td class="num">—</td></tr>
+            <tr><td>Early crash: yr 1–3 −20% / −10% / 0%</td><td class="num">$0.00</td><td class="num">$0.00</td><td>Runs out · yr 21</td><td class="num">$811,687.25</td><td class="num">−$1,231,761.40</td></tr>
+            <tr><td>Late crash: last 3 yr −20% / −10% / 0%</td><td class="num">$274,043.69</td><td class="num">$665,175.96</td><td>All 30 yr</td><td class="num">$0.00</td><td class="num">−$566,585.44</td></tr>
+            <tr><td>Reversed crash: yr 1–3 0% / −10% / −20%</td><td class="num">$0.00</td><td class="num">$0.00</td><td>Runs out · yr 21</td><td class="num">$767,652.32</td><td class="num">−$1,231,761.40</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The late crash is the mirror image: the same three bad years hit a portfolio that has already funded 27 years of retirement, it drops to $665,175.96 — still enough to finish — and the plan ends with $274,043.69 in today's money. The early crash ends at zero. The reversed crash, which is the very same three returns in the opposite order, also runs out in year 21 but with a smaller shortfall of $767,652.32, because the −20% arrives one year later on a slightly smaller balance and a slightly different withdrawal. That is the whole lesson in two numbers: same returns, same average, different order, $0 versus $274,043.69 in today's money.</p>
+      <p>Real markets do not promise a −20% year followed by +6.2% forever, so treat the stress test as a warning light, not a forecast. What it tells you is which levers actually help. A lower starting rate is the blunt one: at 3.25% over 45 years the Early Retirement FIRE plan survives its early crash in the steady case but still runs out in year 29 under the −20%/−10%/0% order, with $1,776,463.92 of shortfall. Flexibility is the sharper one: if you could skip the inflation raise for a few years after a crash, or cut spending 10% for three years, the drawdown depth shrinks dramatically. Cash and bond reserves — a year or two of spending outside the stock portfolio — let you avoid selling shares in the down years. And pension income, as the next section shows, is a natural hedge: it starts no matter what the market did.</p>
+
+      <h2 id="pension">5. Pensions and extra income: the Korea Pension Hybrid example</h2>
+      <p>The pension input is optional and starts at the age you set. From that year on, the pension amount — entered in today's money — is indexed at your inflation rate and subtracted from the spending need. Only the gap comes out of the portfolio. If the pension is larger than the need, the portfolio withdrawal is zero and the surplus is ignored, which is deliberately conservative: the calculator never assumes you reinvest money you did not need.</p>
+      <p>The <strong>Korea Pension Hybrid</strong> preset shows how much a national pension does for a Korean retiree. It sets ₩600,000,000 at age 60, withdrawing ₩24,000,000 a year (4.0%) for 30 years to age 89, with a 5.0% nominal return, 2.5% inflation and a 0.7% tax and fee drag. National pension (국민연금) income of ₩9,600,000 a year — ₩800,000 a month in today's money — starts at 65. For the first five years the portfolio carries the whole withdrawal: ₩24,000,000 in year 1, ₩26,491,509.37 in year 5. The balance drifts down to ₩597,489,994.15 by the end of year 5 — the lowest point in the whole plan — because the net return of 4.3% barely outruns the 4% withdrawal.</p>
+      <div class="formula">Korea Pension Hybrid · ₩600,000,000 at 60 · pension from 65
+  Year 1  (age 60)  need ₩24,000,000  income ₩0            draw ₩24,000,000  end ₩600,768,000
+  Year 5  (age 64)  need ₩26,491,509  income ₩0            draw ₩26,491,509  end ₩597,489,994
+  Year 6  (age 65)  need ₩27,153,797  income ₩10,861,519   draw ₩16,292,278  end ₩606,189,218
+  Year 30 (age 89)  need ₩49,113,777  income ₩19,645,511   draw ₩29,468,266  end ₩757,363,201
+
+  30-year total: spending need ₩1,053,664,876 = pension used ₩371,005,197 + portfolio ₩682,659,679
+  Ending balance: ₩757,363,201.31 nominal = ₩361,067,366.25 in today's money
+  Safe starting withdrawal: ₩33,060,000 a year (5.51%)</div>
+      <p>From year 6 the pension arrives and the portfolio withdrawal drops to ₩16,292,278.27 — the pension covers ₩10,861,518.84 of the ₩27,153,797.11 need. Over the whole retirement the pension pays ₩371,005,196.62 of the ₩1,053,664,875.92 spending need, nearly 35%, and the portfolio ends at ₩757,363,201.31 nominal, ₩361,067,366.25 in today's dollars. The safe starting withdrawal rises to ₩33,060,000 a year (5.51%). Now switch Scenario B — which in this preset removes the pension entirely — and the ending balance falls to ₩121,110,562.12 (₩57,738,574.59 today) and the safe rate to 4.24%, ₩25,440,000. The ₩9,600,000 national pension is worth roughly ₩636 million of ending balance in this model.</p>
+      <p>The stress test makes the case even more clearly. With no pension, every US preset in this calculator runs out of money under the early crash. The Korea Pension Hybrid does not: it ends the −20% / −10% / 0% early crash with ₩2,223,964.65 left, and even the reversed crash leaves ₩31,633,626.64, because when the portfolio is at its weakest the pension is still paying the bills and the portfolio withdrawal is only the gap. If you are entitled to a national pension, enter the amount you actually expect in today's money and the age you will start it. Korea's statutory pension age is 65 for people born in 1969 or later, and the pension can be taken up to five years early at a reduction or deferred for a larger monthly amount — put in the figure that matches your plan, not the headline.</p>
+
+      <h2 id="presets">6. The four presets, worked through</h2>
+      <p>The presets are four realistic shapes of retirement, each in its home currency. The currency selector changes the symbol only; it does not convert. Each preset also comes with a Scenario B that changes one assumption, so the A vs B table has something to say the moment you open it.</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Preset</th><th class="num">Assets</th><th class="num">Rate</th><th class="num">Yr-1 withdrawal</th><th>Length</th><th class="num">Ending · nominal</th><th class="num">Ending · today's $</th><th class="num">Safe rate</th><th>Early crash</th></tr></thead>
+          <tbody>
+            <tr><td>Classic 4% Rule</td><td class="num">$1,000,000</td><td class="num">4.00%</td><td class="num">$40,000.00</td><td>30 yr (65→94)</td><td class="num">$1,231,761.40</td><td class="num">$507,469.39</td><td class="num">5.02%</td><td>Runs out yr 21</td></tr>
+            <tr><td>Early Retirement FIRE</td><td class="num">$1,250,000</td><td class="num">3.25%</td><td class="num">$40,625.00</td><td>45 yr (40→84)</td><td class="num">$4,436,784.76</td><td class="num">$1,308,838.27</td><td class="num">4.23%</td><td>Runs out yr 29</td></tr>
+            <tr><td>Conservative Balanced</td><td class="num">$1,500,000</td><td class="num">3.50%</td><td class="num">$52,500.00</td><td>35 yr (60→94)</td><td class="num">$824,673.42</td><td class="num">$347,493.52</td><td class="num">3.95%</td><td>Runs out yr 23</td></tr>
+            <tr><td>Korea Pension Hybrid</td><td class="num">₩600,000,000</td><td class="num">4.00%</td><td class="num">₩24,000,000</td><td>30 yr (60→89)</td><td class="num">₩757,363,201.31</td><td class="num">₩361,067,366.25</td><td class="num">5.51%</td><td>Survives · ₩2.2M left</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Classic 4% Rule</strong> — the baseline above: $1,000,000 at 65, $40,000 a year (4.0%) indexed for 30 years, 7.0% nominal return, 3.0% inflation, 0.8% drag. It lasts all 30 years and ends at $1,231,761.40 nominal, $507,469.39 in today's money, with $1,903,016.63 withdrawn and $275,455.23 paid in tax and fees. The safe rate is 5.02% ($50,200), but the early crash ends the plan in year 21 with an $811,687.25 shortfall. Scenario B raises the withdrawal to 4.5% ($45,000): still lasts 30 years, but ends at $626,025.65, $257,914.28 in today's money — $605,735.75 less than A.</p>
+      <p><strong>Early Retirement FIRE</strong> — retire at 40 with $1,250,000 and a 3.25% withdrawal rate ($40,625.00 a year, $3,385.42 a month) over 45 years to age 84, at 6.8% nominal return, 2.75% inflation and a 0.55% tax and fee drag (net 6.25%, 3.41% real). The plan not only lasts: it ends at $4,436,784.76, $1,308,838.27 in today's dollars, because the 3.41% real return outruns a 3.25% real withdrawal. That is what 45 years of compounding does when you start at 40, and it is also why 3.25% works where 4% would not: at 4.0% (Scenario B, $50,000 a year) the plan still lasts but ends at $1,046,070.38, $308,587.64 in today's money — $3,390,714.38 less. A long horizon magnifies the rate you choose, in both directions.</p>
+      <p><strong>Conservative Balanced</strong> — a 50/50 portfolio at 60: $1,500,000, 3.5% ($52,500.00, $4,375.00 a month) for 35 years to age 94, at 5.5% nominal, 2.5% inflation and a 0.9% drag (net 4.6%, 2.05% real). Deliberately unexciting, it lasts all 35 years and ends at $824,673.42 nominal, $347,493.52 in today's money, with a safe rate of 3.95% ($59,250). Its Scenario B — the ordinary 4.0% rule, $60,000 a year — is the cautionary tale: it runs out in year 35, the last year of the plan, with $87,677.33 of spending uncovered. Half a percentage point is the whole difference between leaving $347,493.52 on the table and running short in your nineties.</p>
+      <p><strong>Korea Pension Hybrid</strong> — ₩600,000,000 at 60, ₩24,000,000 a year (4.0%) to age 89, ₩9,600,000 national pension from 65, 5.0% nominal, 2.5% inflation, 0.7% drag. It ends at ₩757,363,201.31 nominal, ₩361,067,366.25 in today's money, with a ₩33,060,000 (5.51%) safe rate — and it is the only preset that survives the early crash, thanks to the pension. Its Scenario B removes the pension and the ending balance drops to ₩121,110,562.12, a ₩636,252,639.19 difference.</p>
+
+      <h2 id="scenario-compare">7. Scenario A vs Scenario B: comparing two plans with the same engine</h2>
+      <p>The comparison table runs a second plan — Scenario B — through exactly the same engine with its own inputs. By default each preset sets B to the same plan with one assumption changed, so the first question the table answers is "what happens if I withdraw a bit more, or lose the pension?" You can edit B in the Scenario B inputs card: assets, withdrawal rate, return, inflation, length, retirement age, tax and fee drag, pension income and start age, and the three stress shocks. "Copy Scenario A → B" resets B to match A so you can change a single field and see its effect in isolation. B shares the currency and the return basis (nominal or real) with A.</p>
+      <div class="formula">vs A ending = B ending nominal balance - A ending nominal balance
+
+Classic 4% Rule
+  A  4.00% ($40,000/yr)  ending $1,231,761.40   today's $507,469.39   safe rate 5.02%
+  B  4.50% ($45,000/yr)  ending $  626,025.65   today's $257,914.28   vs A -$605,735.75
+
+Conservative Balanced
+  A  3.50% ($52,500/yr)  ending $  824,673.42   today's $347,493.52   lasts 35 of 35 yr
+  B  4.00% ($60,000/yr)  ending $        0.00   runs out yr 35        shortfall $87,677.33</div>
+      <p>The comparisons are worth reading as sensitivity tests. On the Classic plan, half a percentage point more withdrawal — $5,000 a year — costs $605,735.75 of ending balance, almost half of it, while the plan still survives. On the Conservative plan the same half point pushes the plan over the edge in its final year. On the FIRE plan, moving from 3.25% to 4.0% costs $3,390,714.38 of ending balance over 45 years even though the plan survives. And on the Korea plan, removing the ₩9,600,000 pension costs ₩636,252,639.19. In every case the question "is this assumption worth it?" has a number attached.</p>
+      <p>Good things to test in B: a market return 1.5 points lower than A for the whole retirement; a pension that starts two years later; a longer retirement because one parent lived into the nineties; a higher fee drag if the money sits in an adviser-managed account; or a spending cut you are willing to make if the portfolio falls. The table updates as you type in B, and the CSV export carries both scenarios.</p>
+
+      <h2 id="mistakes">8. Nine retirement withdrawal mistakes that cost people money</h2>
+      <ol>
+        <li><strong>Treating 4% as a guarantee.</strong> It is a planning heuristic from 30-year US history with no fees. The Classic preset's own stress test runs out in year 21 under an early crash. Use 4% as a starting point, then check the stress table and your own horizon.</li>
+        <li><strong>Ignoring costs.</strong> The 0.8% drag in the Classic preset totals $275,455.23 over 30 years. If your funds cost 0.1% and you pay no adviser, say so in the drag field — it changes the answer by six figures.</li>
+        <li><strong>Reading the nominal balance as wealth.</strong> $1,231,761.40 in year 30 is $507,469.39 in today's money at 3% inflation. Plan in today's dollars; the nominal figure is mostly an inflation illusion.</li>
+        <li><strong>Planning on the average return.</strong> A steady 6.2% says the Classic plan ends with $1.23 million. The same average with the bad years first says it runs out in year 21. The order of returns is the risk you cannot diversify away after retirement starts.</li>
+        <li><strong>Using a 30-year horizon for a 40-year retirement.</strong> Retiring at 40 means a 45- or 50-year plan. The Early Retirement FIRE preset at 3.25% and the Conservative preset at 4.0% show how quickly a 35- or 45-year horizon turns a comfortable rate into a failing one.</li>
+        <li><strong>Forgetting that the withdrawal grows.</strong> Year-30 spending need in the Classic plan is $94,262.62, not $40,000. A spreadsheet that holds the withdrawal flat quietly assumes you get 60% poorer.</li>
+        <li><strong>Mixing up nominal and real returns.</strong> If you choose the Real basis, the calculator converts your return using your inflation rate and still indexes your withdrawals. Do not subtract inflation yourself as well — that double-counts it and makes every plan look doomed.</li>
+        <li><strong>Putting the pension in nominal money, or at the wrong age.</strong> The pension field is in today's money and starts at the age you enter; Korea's national pension age is 65 for people born in 1969 or later, and early or deferred claims change the amount. A pension that starts at 65 does nothing for the five years before it — that gap is what the portfolio has to bridge.</li>
+        <li><strong>Never revisiting the plan.</strong> A withdrawal plan is a decision you re-make every year: update the balance, check the withdrawal rate against the safe rate, and adjust spending when the portfolio has moved a long way from the path.</li>
+      </ol>
+
+      <h2 id="how-to-use">9. How to use this calculator in five minutes</h2>
+      <ol>
+        <li><strong>Pick a preset or type your own numbers.</strong> The four chips load realistic starting points in their home currency; editing any field switches the badge to "Custom plan" and keeps your currency.</li>
+        <li><strong>Enter the portfolio and the withdrawal.</strong> Retirement assets, then either a withdrawal rate (%) or an annual withdrawal amount — editing one updates the other. Set your retirement age and how many years the money must last (15 to 50).</li>
+        <li><strong>Set the assumptions.</strong> Expected return and whether it is nominal or real, inflation, and the tax and fee drag. Watch the note under the fields: it shows the net return and the real return immediately. Add a pension and its start age if you have one.</li>
+        <li><strong>Stress-test it.</strong> Leave the three shocks at −20% / −10% / 0% or try your own, then read the stress table and the stress chart. If the early crash fails, try a lower rate or a later retirement age in Scenario B until it survives — that trial is the real work.</li>
+        <li><strong>Compare and export.</strong> Edit Scenario B to test one change at a time, read the milestone table and the year-by-year table, then download the CSV or print the page. Everything saves in your browser automatically.</li>
+      </ol>
+      <p>If the result looks too good to be true, check three things in order: the expected return (is 7% nominal reasonable for your asset mix after 0.8% of costs?), the length of retirement (30 years is a planning figure, not a promise), and the stress test (does the plan survive a bad first three years?). A retirement plan that only works when returns arrive in the right order is not a plan — it is a hope.</p>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What is the 4% rule, and is it still a safe withdrawal rate?</h3>
+          <p>The 4% rule says that in the first year of retirement you withdraw 4% of your portfolio, then raise that dollar amount with inflation every year. It comes from William Bengen's 1994 study and the 1998 Trinity study, which found that a 50% to 75% stock portfolio lasting 30 years survived almost every historical US period at a 4% starting rate. It is a planning heuristic, not a guarantee: it assumes a 30-year retirement, US market history, low costs and some flexibility. For a 45-year early retirement, a higher fee layer or a bad first decade, most researchers suggest 3.0% to 3.5%.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does this calculator decide whether my retirement money lasts?</h3>
+          <p>It runs your plan year by year. Each year the spending need (your year-1 withdrawal, raised by inflation) is reduced by any pension income, the remaining portfolio withdrawal leaves the portfolio at the start of the year, and the balance left behind earns the net return (expected return minus the tax and fee drag). The inflation-adjusted balance is the end balance divided by (1 + inflation)^year. If the balance reaches zero the plan runs out: the calculator reports the year, your age, and the total shortfall — spending that the portfolio could no longer cover.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the safe withdrawal rate here read higher than 4%?</h3>
+          <p>The safe withdrawal rate shown is the largest year-1 withdrawal rate that still ends with a balance of zero or more under the steady return you entered. The Classic 4% Rule preset uses 7.0% gross return, a 0.8% drag and 3.0% inflation for 30 years, which is a net real return of about 3.11%; at that steady return the math supports 5.02% ($50,200). The Trinity study's 4% is lower because real markets do not deliver a smooth 7% every year — bad decades and sequence-of-returns risk are exactly what the stress test shows.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is sequence-of-returns risk, and how does the stress test work?</h3>
+          <p>Sequence-of-returns risk is the danger that the same average return hurts far more when bad years come first, because withdrawals from a fallen portfolio lock in losses. The stress test runs your plan four ways: steady (the base return every year), early crash (the three shock returns, default -20% / -10% / 0%, in years 1 to 3), late crash (the same three returns in the final three years) and reversed crash (the same three in reverse order in years 1 to 3). On the Classic preset the steady path ends at $1,231,761.40, the late crash at $665,175.96, and both early crash orders run out in year 21.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is the tax and fee drag applied?</h3>
+          <p>The tax and fee drag is an annual percentage rate subtracted from the gross return before the balance grows: net return = expected return - drag. Enter the 0.8% Classic preset and a 7.0% gross return becomes 6.2% net. It is meant to stand in for fund expense ratios, advisory fees and an estimated tax bill on gains in one number. It is applied to the balance left after that year's withdrawal, in shock years too (a -20% crash year becomes -20.8% net), and it never applies to money already withdrawn.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does a pension like Korea's national pension change the result?</h3>
+          <p>Once the start age is reached, the pension income is subtracted from the spending need measured in today's money and indexed at your inflation rate, so only the gap comes out of the portfolio. In the Korea Pension Hybrid preset, ₩600,000,000 at 60 withdrawing ₩24,000,000 a year plus a ₩9,600,000 national pension from 65 ends with ₩757,363,201.31 nominal (₩361,067,366.25 in today's money) and a 5.51% safe rate. Remove the pension in Scenario B and the ending balance falls to ₩121,110,562.12. Any pension surplus above the need is ignored, which is conservative.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Should I enter my expected return as nominal or real?</h3>
+          <p>Either works, as long as you say which one it is. On the Nominal basis the calculator treats your number as the actual yearly return and raises withdrawals by inflation. On the Real (after inflation) basis it converts your number to a nominal return first: gross nominal = (1 + real) x (1 + inflation) - 1. A 4% real return with 3% inflation becomes 7.12% gross nominal. Real returns are easier to think about, because a 4% real return means your money grows 4% faster than prices before withdrawals.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does my plan run out in the stress test but not with a steady return?</h3>
+          <p>Because the crash years come while the portfolio is still large and every one of them is followed by a withdrawal from a smaller balance. On the Classic preset, year 1 after a -20% return leaves (1,000,000 - 40,000) x 0.792 = $760,320 instead of $1,019,520, year 2 leaves $641,455.04 and year 3 leaves $594,226.89. The 6.2% recovery that follows then works on about $594k instead of $1.06M, so the portfolio never catches up and runs out in year 21 at age 85 with $811,687.25 of later spending uncovered.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational tool only — not financial, investment, tax, accounting or legal advice. All results are simplified annual projections based on the figures you enter; they use a constant expected return (except in the stress scenarios), assume withdrawals are taken at the start of each year and indexed to your inflation input, ignore the specific tax treatment of your accounts, sequence risk beyond the three shock years, and any fees other than the drag you enter. Confirm your own assumptions before acting on any number.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ================= BOTTOM CTA BAND (link #3 of 4) ================= -->
+<section class="band" aria-label="Get the Retirement Withdrawal &amp; 4% Rule OS">
+  <div class="wrap band-in">
+    <div>
+      <h2>Ready to keep your withdrawal plan up to date every year?</h2>
+      <p>The <strong style="color:#fff">Retirement Withdrawal &amp; 4% Rule OS</strong> turns this analysis into a 9-sheet spreadsheet: a withdrawal and safe-rate solver, a year-by-year schedule to 50 years, a sequence-of-returns stress dashboard, a pension and income-bridge planner, a Scenario A/B/C comparison and an annual review checklist — all with live formulas you own.</p>
+    </div>
+    <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Retirement Withdrawal OS — $17.99<small>One-time · Instant download · Single-user licence</small></a>
+  </div>
+</section>
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../fire-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound Interest &amp; FIRE Calculator</strong>
+        <span class="hub-rel-q">FIRE number, Coast/Lean/Full FIRE dates and principal vs compound growth.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../compound-dividend-calculator/">
+        <span class="hub-rel-cat">Investing &amp; Retirement</span>
+        <strong>Compound &amp; DRIP Calculator</strong>
+        <span class="hub-rel-q">DRIP on vs off, dividend tax, nominal vs real and Scenario A/B comparison.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../rental-property-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Rental Property &amp; Cap Rate Calculator</strong>
+        <span class="hub-rel-q">Cap rate, monthly cash flow, DSCR and a 10–40 year equity projection.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 10 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free retirement withdrawal, 4% rule and sequence-of-returns calculators. Private by design — everything runs in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#withdrawal-rule">4% rule</a>
+        <a href="#sequence-risk">Sequence risk</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Retirement Withdrawal OS ($17.99)</a>
+      </nav>
+    </div>
+    <p class="fine">FinCraft Tools — free retirement withdrawal and 4% rule calculator. Results are simplified projections based on the inputs you provide and are not financial, investment or tax advice. Your numbers stay in your own browser (localStorage) and are never sent to a server. © 2026 FinCraft Tools.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This retirement withdrawal and 4% rule calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'retire-wd-calc-v1';
+var THEME_KEY = 'retire-wd-theme';
+var SYMBOL = { USD: '$', EUR: '€', GBP: '£', KRW: '₩' };
+var CURRENCIES = ['USD', 'EUR', 'GBP', 'KRW'];
+var DECIMALS = { USD: 2, EUR: 2, GBP: 2, KRW: 0 };
+var BASES = ['nominal', 'real'];
+var NUM_KEYS = ['assets', 'wd_rate', 'ret', 'infl', 'years', 'retire_age', 'fee_tax', 'income', 'income_age', 's1', 's2', 's3'];
+var MONEY_KEYS = ['assets', 'income'];
+var INT_KEYS = ['years', 'retire_age', 'income_age'];
+var LIMITS = {
+  assets: [0, 1e12], wd_rate: [0, 30], ret: [-20, 30], infl: [0, 15], years: [15, 50], retire_age: [30, 90],
+  fee_tax: [0, 10], income: [0, 1e12], income_age: [30, 100], s1: [-60, 60], s2: [-60, 60], s3: [-60, 60]
+};
+
+var PRESETS = {
+  'classic-4pct': {
+    key: 'classic-4pct', label: 'Classic 4% Rule', currency: 'USD',
+    blurb: 'Classic 4% Rule — the Trinity study baseline: $1,000,000 at 65, withdrawing $40,000 a year (4.0%) inflation-indexed for 30 years to age 94. 7.0% nominal return, 3.0% inflation and a 0.8% tax & fee drag, no pension, early crash test −20% / −10% / 0%. Scenario B withdraws 4.5% ($45,000) from the same $1M.',
+    values: { assets: 1000000, wd_rate: 4.0, ret: 7.0, infl: 3.0, years: 30, retire_age: 65, fee_tax: 0.8, income: 0, income_age: 65, s1: -20, s2: -10, s3: 0 },
+    b: { wd_rate: 4.5 }
+  },
+  'fire-early': {
+    key: 'fire-early', label: 'Early Retirement FIRE', currency: 'USD',
+    blurb: 'Early Retirement FIRE — retire at 40 with $1,250,000 and a 3.25% withdrawal rate ($40,625 a year) for 45 years to age 84. 6.8% nominal return, 2.75% inflation and a 0.55% tax & fee drag, no pension, early crash test −20% / −10% / 0%. Scenario B takes the 4.0% rule instead ($50,000 a year) over the same 45 years.',
+    values: { assets: 1250000, wd_rate: 3.25, ret: 6.8, infl: 2.75, years: 45, retire_age: 40, fee_tax: 0.55, income: 0, income_age: 40, s1: -20, s2: -10, s3: 0 },
+    b: { wd_rate: 4.0 }
+  },
+  'conservative-balanced': {
+    key: 'conservative-balanced', label: 'Conservative Balanced', currency: 'USD',
+    blurb: 'Conservative Balanced — a 50/50 portfolio at 60: $1,500,000, a 3.5% withdrawal rate ($52,500 a year) for 35 years to age 94. 5.5% nominal return, 2.5% inflation and a 0.9% tax & fee drag, no pension, early crash test −20% / −10% / 0%. Scenario B tests a 4.0% withdrawal rate from the same $1.5M.',
+    values: { assets: 1500000, wd_rate: 3.5, ret: 5.5, infl: 2.5, years: 35, retire_age: 60, fee_tax: 0.9, income: 0, income_age: 60, s1: -20, s2: -10, s3: 0 },
+    b: { wd_rate: 4.0 }
+  },
+  'korea-pension-hybrid': {
+    key: 'korea-pension-hybrid', label: 'Korea Pension Hybrid', currency: 'KRW',
+    blurb: 'Korea Pension Hybrid — ₩600,000,000 at 60, withdrawing ₩24,000,000 a year (4.0%) for 30 years to age 89. National pension (국민연금) of ₩9,600,000 a year (₩800,000 a month, today\'s money) starts at 65 and is inflation-indexed; 5.0% nominal return, 2.5% inflation, 0.7% tax & fee drag, early crash test −20% / −10% / 0%. Scenario B removes the national pension (0 income) to show what the pension is worth.',
+    values: { assets: 600000000, wd_rate: 4.0, ret: 5.0, infl: 2.5, years: 30, retire_age: 60, fee_tax: 0.7, income: 9600000, income_age: 65, s1: -20, s2: -10, s3: 0 },
+    b: { income: 0 }
+  }
+};
+var PRESET_KEYS = ['classic-4pct', 'fire-early', 'conservative-balanced', 'korea-pension-hybrid'];
+
+var EMPTY_STATE = {
+  assets: 0, wd_rate: 4.0, ret: 6.0, infl: 2.5, years: 30, retire_age: 65,
+  fee_tax: 0.5, income: 0, income_age: 65, s1: -20, s2: -10, s3: 0,
+  currency: 'USD', ret_basis: 'nominal'
+};
+
+var state = presetState('classic-4pct');
+var last = null;
+var theme = 'dark';
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function cloneB(b){
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = (b && b[NUM_KEYS[i]] !== undefined && b[NUM_KEYS[i]] !== null) ? numOr(b[NUM_KEYS[i]], 0) : 0;
+  return out;
+}
+function cloneState(s){
+  var out = {
+    currency: CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD',
+    ret_basis: BASES.indexOf(s.ret_basis) >= 0 ? s.ret_basis : 'nominal',
+    b: cloneB(s.b || s)
+  };
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = numOr(s[NUM_KEYS[i]], 0);
+  return out;
+}
+function presetState(key){
+  var p = PRESETS[key];
+  var s = { currency: p.currency, ret_basis: 'nominal', b: {} };
+  for (var i = 0; i < NUM_KEYS.length; i++){ s[NUM_KEYS[i]] = p.values[NUM_KEYS[i]]; s.b[NUM_KEYS[i]] = p.values[NUM_KEYS[i]]; }
+  for (var bk in p.b){ if (p.b.hasOwnProperty(bk)) s.b[bk] = p.b[bk]; }
+  return s;
+}
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function inpVal(x){ return String(Math.round(x * 100) / 100); }
+function trimNum(x){ return String(Math.round(x * 10000) / 10000); }
+function fmt1(x){ return rnd(x, 1).toFixed(1); }
+function fmt2(x){ return rnd(x, 2).toFixed(2); }
+function fmtDec(x){ return String(rnd(x, 2)); }
+function groupInt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function money(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + groupInt(Math.round(a));
+  var s = rnd(a, 2).toFixed(2).split('.');
+  return (neg ? '−' : '') + SYMBOL[cur] + groupInt(s[0]) + '.' + s[1];
+}
+function shortMoney(x, cur){
+  cur = cur || state.currency;
+  var neg = x < 0, a = Math.abs(x);
+  if (cur === 'KRW') return (neg ? '−' : '') + '₩' + groupInt(Math.round(a));
+  if (a >= 100) return (neg ? '−' : '') + SYMBOL[cur] + groupInt(Math.round(a));
+  return (neg ? '−' : '') + SYMBOL[cur] + rnd(a, 2).toFixed(2);
+}
+function compact(v, cur){
+  cur = cur || state.currency;
+  var neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + SYMBOL[cur];
+  if (a >= 1e9) return s + trimNum(Math.round(a / 1e9 * 10) / 10) + 'B';
+  if (a >= 1e6) return s + trimNum(Math.round(a / 1e6 * 10) / 10) + 'M';
+  if (a >= 1e3) return s + trimNum(Math.round(a / 1e3 * 10) / 10) + 'k';
+  return s + groupInt(Math.round(a));
+}
+function signedMoney(x, cur){ return (x > 0 ? '+' : '') + money(x, cur); }
+function signedPct(x){
+  var v = fmt1(x);
+  if (v.charAt(0) === '-') v = '−' + v.slice(1);
+  return (x > 0 ? '+' : '') + v + '%';
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function niceStep(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 2, 2.5, 5, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function normKey(key, v){
+  var lim = LIMITS[key], raw = numOr(v, 0);
+  if (INT_KEYS.indexOf(key) >= 0) return Math.floor(clamp(Math.floor(raw + 0.5), lim[0], lim[1]));
+  var out = clamp(raw, lim[0], lim[1]);
+  if (MONEY_KEYS.indexOf(key) >= 0) out = r2(out);
+  return out;
+}
+function norm(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = normKey(NUM_KEYS[i], raw[NUM_KEYS[i]] === undefined ? 0 : raw[NUM_KEYS[i]]);
+  out.currency = CURRENCIES.indexOf(raw.currency) >= 0 ? raw.currency : 'USD';
+  out.ret_basis = BASES.indexOf(raw.ret_basis) >= 0 ? raw.ret_basis : 'nominal';
+  return out;
+}
+function normB(rb){
+  rb = (rb && typeof rb === 'object') ? rb : {};
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = normKey(NUM_KEYS[i], rb[NUM_KEYS[i]] === undefined ? 0 : rb[NUM_KEYS[i]]);
+  return out;
+}
+function zeroSummary(){
+  return {
+    y1_withdrawal: 0, y1_monthly: 0, y1_rate: 0, ending_nominal: 0, ending_real: 0,
+    total_need: 0, total_income: 0, total_withdrawn: 0, total_shortfall: 0, total_growth: 0, total_fees: 0,
+    depletion_year: null, depletion_age: null, years_lasted: 0, success: false,
+    safe_rate: 0, safe_withdrawal: 0, gross_return: 0, net_return: 0, real_return: 0
+  };
+}
+function baseGrossPct(inp){
+  if (inp.ret_basis === 'real') return ((1 + inp.ret / 100) * (1 + inp.infl / 100) - 1) * 100;
+  return inp.ret;
+}
+function simulate(inp, shocks, wdRateOverride){
+  shocks = shocks || {};
+  var assets = inp.assets;
+  var rate = (wdRateOverride === undefined || wdRateOverride === null) ? inp.wd_rate : wdRateOverride;
+  var wd0 = r2(assets * rate / 100);
+  var grossBase = baseGrossPct(inp);
+  var fee = inp.fee_tax / 100;
+  var infl = inp.infl / 100;
+  var income = inp.income;
+  var N = Math.floor(inp.years);
+  var bal = assets;
+  var rows = [];
+  var cumDraw = 0, cumNeed = 0, cumIncome = 0, cumShort = 0, cumGrowth = 0, cumFees = 0;
+  var depletionYear = null;
+  var idxPrev = 1;
+  for (var t = 1; t <= N; t++){
+    var age = Math.floor(inp.retire_age) + t - 1;
+    var idx = idxPrev;
+    var need = wd0 * idx;
+    var inc = age >= inp.income_age ? income * idx : 0;
+    var drawReq = Math.max(0, need - inc);
+    var incUsed = Math.min(inc, need);
+    var start = bal;
+    var drawn, short, after, growth, feePaid, end;
+    if (start > 0){
+      drawn = Math.min(start, drawReq);
+      short = drawReq - drawn;
+      after = start - drawn;
+      var grossT = shocks.hasOwnProperty(t) ? shocks[t] : grossBase;
+      var netRate = (grossT - inp.fee_tax) / 100;
+      growth = after * netRate;
+      feePaid = after * fee;
+      end = after + growth;
+      if (end < 0) end = 0;
+    } else {
+      drawn = 0; short = drawReq; after = 0; growth = 0; feePaid = 0; end = 0;
+    }
+    if (end <= 1e-9){
+      end = 0;
+      if (depletionYear === null) depletionYear = t;
+    }
+    var idxNext = idx * (1 + infl);
+    var endReal = end / idxNext;
+    cumDraw += drawn; cumNeed += need; cumIncome += incUsed; cumShort += short; cumGrowth += growth; cumFees += feePaid;
+    idxPrev = idxNext;
+    rows.push({
+      year: t, age: age, start_balance: r2(start), need: r2(need), income: r2(incUsed),
+      draw: r2(drawn), shortfall: r2(short), growth: r2(growth), end_balance: r2(end),
+      end_real: r2(endReal), cum_draw: r2(cumDraw)
+    });
+    bal = end;
+  }
+  var lastRow = rows[rows.length - 1];
+  var netPct = grossBase - inp.fee_tax;
+  var realPct = infl >= 0 ? ((1 + netPct / 100) / (1 + infl) - 1) * 100 : 0;
+  var summary = {
+    y1_withdrawal: r2(wd0),
+    y1_monthly: r2(wd0 / 12),
+    y1_rate: r2(assets > 0 ? wd0 / assets * 100 : 0),
+    ending_nominal: r2(bal),
+    ending_real: r2(lastRow.end_real),
+    total_need: r2(cumNeed),
+    total_income: r2(cumIncome),
+    total_withdrawn: r2(cumDraw),
+    total_shortfall: r2(cumShort),
+    total_growth: r2(cumGrowth),
+    total_fees: r2(cumFees),
+    depletion_year: depletionYear,
+    depletion_age: depletionYear ? (Math.floor(inp.retire_age) + depletionYear - 1) : null,
+    years_lasted: depletionYear ? depletionYear : N,
+    success: depletionYear === null,
+    safe_rate: 0,
+    safe_withdrawal: 0,
+    gross_return: r2(grossBase),
+    net_return: r2(netPct),
+    real_return: r2(realPct)
+  };
+  return { summary: summary, rows: rows };
+}
+function safeRate(inp){
+  if (inp.assets <= 0) return 0;
+  var lo = 0, hi = 30;
+  function endsNonneg(rate){ return simulate(inp, null, rate).summary.depletion_year === null; }
+  if (endsNonneg(hi)) return 30;
+  for (var i = 0; i < 60; i++){
+    var mid = (lo + hi) / 2;
+    if (endsNonneg(mid)) lo = mid; else hi = mid;
+  }
+  return r2((lo + hi) / 2);
+}
+function compactSummary(s){
+  return {
+    y1_withdrawal: s.y1_withdrawal, y1_rate: s.y1_rate,
+    ending_nominal: s.ending_nominal, ending_real: s.ending_real,
+    depletion_year: s.depletion_year, total_withdrawn: s.total_withdrawn,
+    total_shortfall: s.total_shortfall, success: s.success,
+    safe_rate: s.safe_rate, safe_withdrawal: s.safe_withdrawal, years_lasted: s.years_lasted
+  };
+}
+function analyze(raw){
+  var inp = norm(raw);
+  var empty = inp.assets <= 0;
+  if (empty){
+    return { empty: true, currency: inp.currency, inputs: inp, summary: zeroSummary(), rows: [], stress: [], compare: null };
+  }
+  var sim = simulate(inp);
+  var summary = sim.summary, rows = sim.rows;
+  var sr = safeRate(inp);
+  summary.safe_rate = sr;
+  summary.safe_withdrawal = r2(inp.assets * sr / 100);
+
+  var N = Math.floor(inp.years);
+  var shockSets = {
+    steady: null,
+    early: (function(){ var o = {}; o[1] = inp.s1; o[2] = inp.s2; o[3] = inp.s3; return o; })(),
+    late: (function(){ var o = {}; o[N - 2] = inp.s1; o[N - 1] = inp.s2; o[N] = inp.s3; return o; })(),
+    reversed: (function(){ var o = {}; o[1] = inp.s3; o[2] = inp.s2; o[3] = inp.s1; return o; })()
+  };
+  var steadyEnd = summary.ending_nominal;
+  var stress = [];
+  var keys = ['steady', 'early', 'late', 'reversed'];
+  for (var ki = 0; ki < keys.length; ki++){
+    var sk = keys[ki];
+    var sim2 = simulate(inp, shockSets[sk]);
+    var s2 = sim2.summary;
+    var path = [];
+    for (var pi = 0; pi < sim2.rows.length; pi++) path.push(sim2.rows[pi].end_balance);
+    stress.push({
+      key: sk,
+      end_balance: s2.ending_nominal,
+      end_real: s2.ending_real,
+      depletion_year: s2.depletion_year,
+      total_shortfall: s2.total_shortfall,
+      vs_steady: r2(s2.ending_nominal - steadyEnd),
+      path: path
+    });
+  }
+
+  var bIn = normB(raw && typeof raw === 'object' ? raw.b : null);
+  var bInp = {};
+  for (var bi2 = 0; bi2 < NUM_KEYS.length; bi2++) bInp[NUM_KEYS[bi2]] = bIn[NUM_KEYS[bi2]];
+  bInp.currency = inp.currency;
+  bInp.ret_basis = inp.ret_basis;
+  var bSum = null, vsEnd = null, vsShort = null;
+  if (bIn.assets > 0){
+    var bs = simulate(bInp).summary;
+    var bsr = safeRate(bInp);
+    bs.safe_rate = bsr;
+    bs.safe_withdrawal = r2(bInp.assets * bsr / 100);
+    bSum = compactSummary(bs);
+    vsEnd = r2(bs.ending_nominal - summary.ending_nominal);
+    vsShort = r2(bs.total_shortfall - summary.total_shortfall);
+  }
+  var compare = { a: compactSummary(summary), b_inputs: bIn, b: bSum, vs_a_end: vsEnd, vs_a_shortfall: vsShort };
+  return { empty: false, currency: inp.currency, inputs: inp, summary: summary, rows: rows, stress: stress, compare: compare };
+}
+
+/* ============================================================
+   TEXT HELPERS (all displayed wording lives here)
+   ============================================================ */
+function mny(a, x){ return money(x, a.currency); }
+function endAge(inp){ return Math.floor(inp.retire_age) + Math.floor(inp.years) - 1; }
+function resKicker(a){
+  if (a.empty) return 'Ending balance in today\'s dollars';
+  if (a.summary.success) return 'Ending balance in today\'s dollars · lasts all ' + a.inputs.years + ' years';
+  return 'Ending balance in today\'s dollars · runs out in year ' + a.summary.depletion_year + ' (age ' + a.summary.depletion_age + ')';
+}
+function resBig(a){ return a.empty ? '—' : money(a.summary.ending_real, a.currency); }
+function resSubText(a){
+  if (a.empty) return 'Enter your retirement assets to see how long the portfolio lasts.';
+  var s = a.summary, inp = a.inputs;
+  var tail = 'safe starting withdrawal ' + money(s.safe_withdrawal, a.currency) + ' a year (' + fmt2(s.safe_rate) + '%)';
+  if (s.success) return 'Nominal ' + money(s.ending_nominal, a.currency) + ' at age ' + endAge(inp) + ' · ' + tail;
+  return 'Runs out at age ' + s.depletion_age + ' — ' + money(s.total_shortfall, a.currency) + ' of spending is not covered · ' + tail;
+}
+function wdSub(a){ return a.empty ? '—' : money(a.summary.y1_monthly, a.currency) + ' a month · year 1'; }
+function rateSub(a){ return a.empty ? '—' : 'of ' + money(a.inputs.assets, a.currency) + ' at retirement'; }
+function lastsSub(a){ return a.empty ? '—' : (a.summary.success ? ('lasts to age ' + endAge(a.inputs)) : ('runs out at age ' + a.summary.depletion_age)); }
+function safeSub(a){ return a.empty ? '—' : fmt2(a.summary.safe_rate) + '% rate · lasts exactly ' + a.inputs.years + ' yr'; }
+function totalSub(a){ return a.empty ? '—' : 'nominal, over ' + a.summary.years_lasted + ' yr'; }
+function shortSub(a){ return a.empty ? '—' : (a.summary.total_shortfall > 0 ? 'unmet spending after depletion' : 'none — every year is covered'); }
+function growthSub(a){ return a.empty ? '—' : 'net of tax & fees'; }
+function feesSub(a){ return a.empty ? '—' : fmt2(a.inputs.fee_tax) + '% a year on the invested balance'; }
+function incomePillSub(a){ return a.empty ? '—' : (a.inputs.income > 0 ? ('from age ' + a.inputs.income_age + ' · ' + money(a.inputs.income, a.currency) + '/yr in today\'s money') : 'no pension or extra income'); }
+function powerSub(a){ return a.empty ? '—' : 'of your starting ' + money(a.inputs.assets, a.currency) + ' in today\'s money'; }
+function portfolioNote(a){
+  if (a.empty) return 'Enter your retirement assets and a withdrawal rate (or amount) to start.';
+  var s = a.summary;
+  return 'Year-1 withdrawal ' + money(s.y1_withdrawal, a.currency) + ' = ' + fmt2(s.y1_rate) + '% of ' + money(a.inputs.assets, a.currency) + ' · ' + money(s.y1_monthly, a.currency) + ' a month. Editing the rate or the amount updates the other.';
+}
+function returnNote(a){
+  if (a.empty) return 'Gross return minus the tax & fee drag gives the net return; inflation turns it into a real return.';
+  var s = a.summary, inp = a.inputs;
+  if (inp.ret_basis === 'real'){
+    return 'Real basis — ' + fmt2(inp.ret) + '% real plus ' + fmt2(inp.infl) + '% inflation = ' + fmt2(s.gross_return) + '% gross nominal; net ' + fmt2(s.net_return) + '% (' + fmt2(s.real_return) + '% real).';
+  }
+  return 'Nominal basis — ' + fmt2(inp.ret) + '% gross − ' + fmt2(inp.fee_tax) + '% drag = ' + fmt2(s.net_return) + '% net; after ' + fmt2(inp.infl) + '% inflation that is ' + fmt2(s.real_return) + '% real.';
+}
+function incomeNote(a){
+  if (a.empty) return 'A pension or other income in today\'s money lowers what the portfolio has to supply once it starts.';
+  var inp = a.inputs;
+  if (inp.income <= 0) return 'No pension or extra income — the portfolio funds the whole withdrawal in every year.';
+  if (inp.income_age <= inp.retire_age) return 'Pension of ' + money(inp.income, a.currency) + ' a year is already active in year 1 and rises with inflation; it is subtracted from the spending need.';
+  return 'Starts at age ' + inp.income_age + ' (year ' + (inp.income_age - inp.retire_age + 1) + ' of retirement) · ' + money(inp.income, a.currency) + ' a year in today\'s money, indexed at ' + fmt2(inp.infl) + '%. Surplus income above the spending need is ignored.';
+}
+function stressNote(a){
+  if (a.empty) return 'Three shock returns for a bear market at the start, end or reverse order of retirement.';
+  var inp = a.inputs;
+  return 'Shock returns ' + signedPct(inp.s1) + ' / ' + signedPct(inp.s2) + ' / ' + signedPct(inp.s3) + ': applied to the first three years (early), the last three years (late), reversed in the first three years, and ignored (steady). The tax & fee drag is still subtracted in shock years.';
+}
+function depletionSub(a){ return a.empty ? ('nominal · ' + a.currency) : ('nominal · year 0–' + a.inputs.years + ' · ' + a.currency); }
+function stressChartSub(a){ return a.empty ? ('year 0–' + 0 + ' · ' + a.currency) : ('year 0–' + a.inputs.years + ' · ' + a.currency); }
+function powerChartSubTxt(a){ return 'today\'s dollars · ' + a.currency; }
+function minEndRow(a){
+  var m = null;
+  for (var i = 0; i < a.rows.length; i++){ if (m === null || a.rows[i].end_balance < m.end_balance) m = a.rows[i]; }
+  return m;
+}
+function depletionChartNote(a){
+  if (a.empty) return 'Enter your retirement assets to see the balance path.';
+  var s = a.summary, m = minEndRow(a);
+  if (s.success) return 'Balance falls from ' + money(a.inputs.assets, a.currency) + ' to ' + money(s.ending_nominal, a.currency) + ' over ' + a.inputs.years + ' years (' + money(s.ending_real, a.currency) + ' in today\'s dollars). Lowest end-of-year balance ' + money(m.end_balance, a.currency) + ' in year ' + m.year + '.';
+  return 'Balance runs out in year ' + s.depletion_year + ' at age ' + s.depletion_age + ' — ' + money(s.total_shortfall, a.currency) + ' of later spending is not covered.';
+}
+function stressEndText(st, cur){
+  return st.depletion_year ? ('runs out in year ' + st.depletion_year) : money(st.end_balance, cur);
+}
+function stressChartNote(a){
+  if (a.empty) return 'Same plan, four return orders — the gap between the lines is sequence-of-returns risk.';
+  var st = a.stress, cur = a.currency;
+  return 'Same plan, same three shock returns in a different order: steady ends at ' + money(st[0].end_balance, cur) + '; late crash ' + stressEndText(st[2], cur) + '; early crash ' + stressEndText(st[1], cur) + '; reversed crash ' + stressEndText(st[3], cur) + '.';
+}
+function powerChartNote(a){
+  if (a.empty) return 'Inflation cuts purchasing power every year; this chart shows the balance in nominal money and in today\'s dollars.';
+  var s = a.summary, inp = a.inputs;
+  var factor = Math.pow(1 + inp.infl / 100, inp.years);
+  var txt = 'Inflation of ' + fmt2(inp.infl) + '% a year makes $1 worth ' + fmt2(factor) + '× by year ' + inp.years + ': nominal ' + money(s.ending_nominal, a.currency) + ' is ' + money(s.ending_real, a.currency) + ' in today\'s dollars';
+  if (!s.success) txt += ' — and the portfolio runs out in year ' + s.depletion_year + '.';
+  else txt += ' (' + fmt1(s.ending_real / inp.assets * 100) + '% of the starting portfolio).';
+  return txt;
+}
+function scenarioMeta(a){
+  if (a.empty) return 'Enter Scenario A and Scenario B to compare two plans.';
+  var c = a.compare;
+  if (!c || c.b === null) return 'Enter assets for Scenario B to compare two plans.';
+  return 'Ending balance: A ' + money(a.summary.ending_nominal, a.currency) + ' vs B ' + money(c.b.ending_nominal, a.currency) + ' (B − A = ' + signedMoney(c.vs_a_end, a.currency) + '). "vs A ending" is B minus A on the nominal ending balance.';
+}
+function yearMeta(a){
+  if (a.empty) return 'Enter your retirement assets to see the year-by-year projection.';
+  var s = a.summary, inp = a.inputs;
+  if (s.success) return 'Spending need is indexed at ' + fmt2(inp.infl) + '% a year; the portfolio withdrawal is what the pension does not cover. The plan lasts all ' + inp.years + ' years and ends with ' + money(s.ending_nominal, a.currency) + ' (' + money(s.ending_real, a.currency) + ' in today\'s dollars).';
+  return 'The portfolio runs out in year ' + s.depletion_year + ' (age ' + s.depletion_age + '); shortfall from then on totals ' + money(s.total_shortfall, a.currency) + '.';
+}
+function scoreNote(a){
+  if (a.empty) return '';
+  var inp = a.inputs, rows = a.rows, s = a.summary;
+  if (inp.income <= 0) return 'No pension or extra income is entered, so the portfolio funds the whole spending need every year.';
+  var py = inp.income_age - inp.retire_age + 1;
+  if (py <= 1) return 'The pension of ' + money(inp.income, a.currency) + ' a year is active from year 1: the portfolio supplies ' + money(rows[0].draw, a.currency) + ' of the ' + money(rows[0].need, a.currency) + ' need.';
+  if (py > inp.years) return 'The pension starts at age ' + inp.income_age + ', after the ' + inp.years + '-year plan ends, so it never reduces the portfolio withdrawal in this projection.';
+  var row = rows[py - 1];
+  return 'Pension starts in year ' + py + ' (age ' + inp.income_age + '): the portfolio withdrawal that year is ' + money(row.draw, a.currency) + ' instead of ' + money(row.need, a.currency) + ' — the pension covers the rest.';
+}
+function stressNoteTable(a){
+  return 'The early crash applies the three shock returns to years 1–3; the late crash applies the same three to the final three years; the reversed crash swaps their order in years 1–3. Same average return, different order — the gap between the rows is sequence-of-returns risk. The tax & fee drag is subtracted in shock years too.';
+}
+function milestoneNote(a){
+  return 'Balance at the end of each milestone year in nominal money and in today\'s dollars, with the cumulative portfolio withdrawals to that point.';
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function tickYears(N){
+  var out = [], k, y;
+  if (N <= 5){ for (y = 0; y <= N; y++) out.push(y); return out; }
+  for (k = 0; k <= 4; k++){
+    y = Math.round(N * k / 4);
+    if (out.length === 0 || out[out.length - 1] !== y) out.push(y);
+  }
+  return out;
+}
+function endLabel(x, y, text, cls, anchor){
+  var w = String(text).length * 6.3 + 9;
+  var rx = anchor === 'end' ? x - w : (anchor === 'middle' ? x - w / 2 : x);
+  return '<rect class="lab-bg" x="' + rx.toFixed(1) + '" y="' + (y - 11).toFixed(1) + '" width="' + w.toFixed(1) + '" height="15" rx="3.5"/><text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" class="' + cls + '">' + esc(text) + '</text>';
+}
+
+function svgDepletion(a){
+  var rows = a.rows, N = rows.length, cur = a.currency;
+  var W = 720, H = 300, L = 62, R = 16, T = 34, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var pts = [{ y: 0, bal: a.inputs.assets }];
+  for (var i = 0; i < N; i++) pts.push({ y: rows[i].year, bal: rows[i].end_balance });
+  var hi = 0;
+  for (var k = 0; k < pts.length; k++){ if (pts[k].bal > hi) hi = pts[k].bal; }
+  if (!(hi > 0)) hi = 1;
+  var stp = niceStep(hi * 1.08 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  var line = '', area = '';
+  for (var j = 0; j < pts.length; j++){
+    line += (j === 0 ? 'M' : 'L') + X(pts[j].y).toFixed(1) + ' ' + Y(pts[j].bal).toFixed(1) + ' ';
+  }
+  area = line;
+  for (var b2 = pts.length - 1; b2 >= 0; b2--){ area += 'L' + X(pts[b2].y).toFixed(1) + ' ' + Y(0).toFixed(1) + ' '; }
+  area += 'Z';
+  g += '<path class="ar-blue" data-area="balance" d="' + area + '"/>';
+  g += '<path class="fl-line-blue" data-line="balance" d="' + line + '"/>';
+  var dep = a.summary.depletion_year;
+  if (dep){
+    g += '<line class="dep-line" x1="' + X(dep).toFixed(1) + '" y1="' + T + '" x2="' + X(dep).toFixed(1) + '" y2="' + (T + PH).toFixed(1) + '"/>';
+    g += '<circle cx="' + X(dep).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="4.4" class="dot-coral dot-ring"/>';
+    g += endLabel(X(dep) - 4, T + 12, 'Runs out · yr ' + dep, 'lab-coral', 'end');
+  } else {
+    var lp = pts[pts.length - 1];
+    g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.bal).toFixed(1) + '" r="4.2" class="dot-blue dot-ring"/>';
+    var ly = Y(lp.bal) - 9;
+    if (ly < T + 12) ly = Y(lp.bal) + 18;
+    g += endLabel(L + PW, ly, shortMoney(lp.bal, cur), 'lab-blue', 'end');
+  }
+  g += endLabel(X(0) + 4, Y(pts[0].bal) - 8 < T + 12 ? Y(pts[0].bal) + 16 : Y(pts[0].bal) - 8, 'Start ' + shortMoney(pts[0].bal, cur), 'lab-blue', 'start');
+  g += '<text x="' + L + '" y="' + (T - 12) + '" class="ax">Nominal portfolio balance at the end of each year</text>';
+  var tt = 'Portfolio balance over ' + N + ' years: starts at ' + money(a.inputs.assets, cur) + ', ends at ' + money(a.summary.ending_nominal, cur) + (dep ? ', runs out in year ' + dep : '') + '.';
+  return '<svg viewBox="0 0 720 300" role="img" aria-labelledby="depletion-chart-title"><title id="depletion-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgStress(a){
+  var N = a.rows.length, cur = a.currency;
+  var W = 720, H = 300, L = 62, R = 16, T = 34, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var series = [
+    { key: 'reversed', cls: 'fl-line-blue', dot: 'dot-blue' },
+    { key: 'late', cls: 'fl-line-amber', dot: 'dot-amber' },
+    { key: 'early', cls: 'fl-line-coral', dot: 'dot-coral' },
+    { key: 'steady', cls: 'fl-line-mint', dot: 'dot-mint' }
+  ];
+  var byKey = {};
+  for (var i = 0; i < a.stress.length; i++) byKey[a.stress[i].key] = a.stress[i];
+  var hi = a.inputs.assets;
+  for (var si = 0; si < series.length; si++){
+    var st = byKey[series[si].key], p = st.path;
+    for (var j = 0; j < p.length; j++){ if (p[j] > hi) hi = p[j]; }
+  }
+  if (!(hi > 0)) hi = 1;
+  var stp = niceStep(hi * 1.08 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  for (var s2 = 0; s2 < series.length; s2++){
+    var sr = series[s2], st2 = byKey[sr.key];
+    var d = 'M' + X(0).toFixed(1) + ' ' + Y(a.inputs.assets).toFixed(1) + ' ';
+    for (var k = 0; k < st2.path.length; k++){
+      d += 'L' + X(k + 1).toFixed(1) + ' ' + Y(st2.path[k]).toFixed(1) + ' ';
+    }
+    g += '<path class="' + sr.cls + '" data-stress="' + sr.key + '" d="' + d + '"/>';
+    if (st2.depletion_year){
+      g += '<circle cx="' + X(st2.depletion_year).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="3.8" class="' + sr.dot + ' dot-ring"/>';
+    }
+  }
+  var steady = byKey.steady, early = byKey.early;
+  g += '<circle cx="' + X(N).toFixed(1) + '" cy="' + Y(steady.end_balance).toFixed(1) + '" r="4.0" class="dot-mint dot-ring"/>';
+  g += endLabel(L + PW, Y(steady.end_balance) - 8 < T + 12 ? Y(steady.end_balance) + 17 : Y(steady.end_balance) - 8, 'Steady ' + shortMoney(steady.end_balance, cur), 'lab-mint', 'end');
+  if (!early.depletion_year){
+    var ey = Y(early.end_balance) + 17;
+    if (ey > T + PH - 6) ey = Y(early.end_balance) - 8;
+    g += endLabel(L + PW - 120, ey, 'Early ' + shortMoney(early.end_balance, cur), 'lab-coral', 'end');
+  }
+  g += '<text x="' + L + '" y="' + (T - 12) + '" class="ax">Portfolio balance by year — steady vs three crash orders</text>';
+  var tt = 'Sequence-of-returns stress test over ' + N + ' years: steady ends at ' + money(steady.end_balance, cur) + ', early crash ' + (early.depletion_year ? 'runs out in year ' + early.depletion_year : 'ends at ' + money(early.end_balance, cur)) + '.';
+  return '<svg viewBox="0 0 720 300" role="img" aria-labelledby="stress-chart-title"><title id="stress-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+function svgPower(a){
+  var rows = a.rows, N = rows.length, cur = a.currency;
+  var W = 720, H = 300, L = 62, R = 16, T = 34, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var pts = [{ y: 0, nom: a.inputs.assets, real: a.inputs.assets }];
+  for (var i = 0; i < N; i++) pts.push({ y: rows[i].year, nom: rows[i].end_balance, real: rows[i].end_real });
+  var hi = 0;
+  for (var k = 0; k < pts.length; k++){ if (pts[k].nom > hi) hi = pts[k].nom; if (pts[k].real > hi) hi = pts[k].real; }
+  if (!(hi > 0)) hi = 1;
+  var stp = niceStep(hi * 1.08 / 4);
+  var ymax = Math.ceil(hi * 1.06 / stp - 1e-9) * stp;
+  function X(y){ return L + PW * (N > 0 ? y / N : 0); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickYears(N);
+  for (var q = 0; q < ticks.length; q++){
+    var tx = X(ticks[q]);
+    var ta = (ticks[q] === 0) ? 'start' : ((ticks[q] === N) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">' + (ticks[q] === 0 ? '0' : 'Yr ' + ticks[q]) + '</text>';
+  }
+  function pathOf(get){
+    var s = '';
+    for (var j = 0; j < pts.length; j++){ s += (j === 0 ? 'M' : 'L') + X(pts[j].y).toFixed(1) + ' ' + Y(get(pts[j])).toFixed(1) + ' '; }
+    return s;
+  }
+  var realArea = pathOf(function(p){ return p.real; });
+  for (var b2 = pts.length - 1; b2 >= 0; b2--){ realArea += 'L' + X(pts[b2].y).toFixed(1) + ' ' + Y(0).toFixed(1) + ' '; }
+  realArea += 'Z';
+  g += '<path class="ar-mint" data-area="real" d="' + realArea + '"/>';
+  g += '<path class="fl-line-blue" data-line="nominal" d="' + pathOf(function(p){ return p.nom; }) + '"/>';
+  g += '<path class="fl-line-mint" data-line="real" d="' + pathOf(function(p){ return p.real; }) + '"/>';
+  var lp = pts[pts.length - 1];
+  g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.nom).toFixed(1) + '" r="3.8" class="dot-blue dot-ring"/>';
+  g += '<circle cx="' + X(lp.y).toFixed(1) + '" cy="' + Y(lp.real).toFixed(1) + '" r="4.2" class="dot-mint dot-ring"/>';
+  var ny = Y(lp.nom) - 8; if (ny < T + 12) ny = Y(lp.nom) + 17;
+  g += endLabel(L + PW, ny, 'Nominal ' + shortMoney(lp.nom, cur), 'lab-blue', 'end');
+  var ry = Y(lp.real) + 18; if (ry > T + PH - 2) ry = Y(lp.real) - 8;
+  if (Math.abs(ny - ry) < 16) ry = ny + 18;
+  g += endLabel(L + PW, ry, 'Real ' + shortMoney(lp.real, cur), 'lab-mint', 'end');
+  g += '<text x="' + L + '" y="' + (T - 12) + '" class="ax">Nominal balance vs the same balance in today\'s dollars</text>';
+  var tt = 'Nominal vs real balance over ' + N + ' years: nominal ends at ' + money(lp.nom, cur) + ', today\'s dollars ' + money(lp.real, cur) + '.';
+  return '<svg viewBox="0 0 720 300" role="img" aria-labelledby="power-chart-title"><title id="power-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   TABLE ROWS
+   ============================================================ */
+function planRows(a){
+  var inp = a.inputs, s = a.summary;
+  function rv(x){ return (Math.abs(x) < 1e-9) ? '0' : String(x); }
+  return [
+    ['Retirement assets', mny(a, inp.assets), 'year 0, the day you retire', ''],
+    ['Withdrawal rate', fmt2(s.y1_rate) + '%', 'year 1, before any pension', ''],
+    ['Year-1 withdrawal', mny(a, s.y1_withdrawal), mny(a, s.y1_monthly) + ' a month, indexed at ' + fmt2(inp.infl) + '%', ''],
+    ['Retirement age', String(inp.retire_age), 'first withdrawal at the start of year 1', ''],
+    ['Retirement length', inp.years + ' years', 'to age ' + endAge(inp), ''],
+    ['Expected return', fmt2(inp.ret) + '%', inp.ret_basis === 'real' ? 'real (after inflation) → ' + fmt2(s.gross_return) + '% gross nominal' : 'nominal gross', ''],
+    ['Inflation', fmt2(inp.infl) + '%', 'withdrawals and pension rise with it', ''],
+    ['Tax & fee drag', fmt2(inp.fee_tax) + '%', 'subtracted from the gross return each year', ''],
+    ['Net return', fmt2(s.net_return) + '%', 'gross − drag · ' + fmt2(s.real_return) + '% real', ''],
+    ['Pension / extra income', mny(a, inp.income), inp.income > 0 ? ('in today\'s money · ' + mny(a, r2(inp.income / 12)) + ' a month') : 'none entered', ''],
+    ['Income starts at', 'age ' + inp.income_age, inp.income_age >= inp.retire_age ? ('year ' + (inp.income_age - inp.retire_age + 1) + ' of retirement') : 'already active in year 1', ''],
+    ['Stress years', signedPct(inp.s1) + ', ' + signedPct(inp.s2) + ', ' + signedPct(inp.s3), 'gross returns for the 3-year crash test', '']
+  ];
+}
+function scoreRows(a){
+  var inp = a.inputs, s = a.summary, r = a.rows[0];
+  var afterDraw = r2(r.start_balance - r.draw);
+  var feeY1 = r2(afterDraw * inp.fee_tax / 100);
+  var incNote = inp.income <= 0 ? 'no pension or extra income entered' : (inp.income_age <= inp.retire_age ? 'already active in year 1' : ('starts at age ' + inp.income_age + ' (year ' + (inp.income_age - inp.retire_age + 1) + ')'));
+  return [
+    ['Spending need · year 1', mny(a, r.need), 'the withdrawal you plan to spend, before any pension', ''],
+    ['Pension / extra income · year 1', mny(a, r.income), incNote, ''],
+    ['Portfolio withdrawal · year 1', mny(a, r.draw), 'spending need minus pension income', ''],
+    ['Withdrawal rate', fmt2(s.y1_rate) + '%', 'portfolio withdrawal ÷ retirement assets', ''],
+    ['Monthly withdrawal', mny(a, s.y1_monthly), 'year 1 · rises with inflation each year', ''],
+    ['Starting balance', mny(a, inp.assets), 'year 0, the day you retire', ''],
+    ['Net return', fmt2(s.net_return) + '%', 'gross ' + fmt2(s.gross_return) + '% − tax & fee drag ' + fmt2(inp.fee_tax) + '% · ' + fmt2(s.real_return) + '% real', ''],
+    ['Growth after the withdrawal', mny(a, r.growth), 'net return on ' + mny(a, afterDraw) + ' left in the portfolio', ''],
+    ['Tax & fees · year 1', mny(a, feeY1), fmt2(inp.fee_tax) + '% of the invested balance', ''],
+    ['End of year 1 balance', mny(a, r.end_balance), 'today\'s $ ' + mny(a, r.end_real), 'hl']
+  ];
+}
+function stressRows(a){
+  var inp = a.inputs, cur = a.currency, st = a.stress;
+  var names = {
+    steady: ['Steady return', 'base return every year'],
+    early: ['Early crash', 'yr 1–3: ' + signedPct(inp.s1) + ' / ' + signedPct(inp.s2) + ' / ' + signedPct(inp.s3)],
+    late: ['Late crash', 'last 3 yr: ' + signedPct(inp.s1) + ' / ' + signedPct(inp.s2) + ' / ' + signedPct(inp.s3)],
+    reversed: ['Reversed crash', 'yr 1–3: ' + signedPct(inp.s3) + ' / ' + signedPct(inp.s2) + ' / ' + signedPct(inp.s1)]
+  };
+  var out = [];
+  for (var i = 0; i < st.length; i++){
+    var s2 = st[i];
+    var nm = names[s2.key];
+    out.push({
+      key: s2.key, name: nm[0], desc: nm[1],
+      end_real: money(s2.end_real, cur),
+      end_nom: money(s2.end_balance, cur),
+      lasts: s2.depletion_year ? ('Runs out · yr ' + s2.depletion_year) : ('All ' + inp.years + ' yr'),
+      shortfall: money(s2.total_shortfall, cur),
+      vs: s2.key === 'steady' ? '—' : signedMoney(s2.vs_steady, cur),
+      dep: !!s2.depletion_year
+    });
+  }
+  return out;
+}
+function milestoneYears(years){
+  var cand = [5, 10, 15, 20, 25, 30, 35, 40, 45], out = [];
+  for (var i = 0; i < cand.length; i++){ if (cand[i] < years) out.push(cand[i]); }
+  out.push(years);
+  return out;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){ $('calc-result-json').textContent = JSON.stringify(res); }
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+function setHtml(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+
+function matchesPreset(key){
+  var p = PRESETS[key];
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    if (Math.abs(numOr(state[k], 0) - p.values[k]) > 0.005) return false;
+  }
+  return true;
+}
+function activePresetKey(){
+  for (var i = 0; i < PRESET_KEYS.length; i++){ if (matchesPreset(PRESET_KEYS[i])) return PRESET_KEYS[i]; }
+  return null;
+}
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPreset(key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom plan — your own numbers. Pick a preset to load a realistic example.';
+}
+function updateBasisButtons(){
+  var nb = $('basis-nominal'), rb = $('basis-real');
+  if (nb) nb.classList.toggle('active', state.ret_basis !== 'real');
+  if (rb) rb.classList.toggle('active', state.ret_basis === 'real');
+}
+function updateLabels(){
+  var s = SYMBOL[state.currency];
+  setText('f-assets-label', 'Retirement assets (' + s + ')');
+  setText('f-amount-label', 'Annual withdrawal (' + s + ')');
+  setText('f-income-label', 'Annual income (' + s + ')');
+}
+function syncLinkedFields(){
+  var act = document.activeElement;
+  if (act !== $('f-rate')) $('f-rate').value = inpVal(state.wd_rate);
+  if (act !== $('f-amount')) $('f-amount').value = inpVal(r2(state.assets * state.wd_rate / 100));
+}
+function syncFields(){
+  $('f-assets').value = inpVal(state.assets);
+  $('f-rate').value = inpVal(state.wd_rate);
+  $('f-amount').value = inpVal(r2(state.assets * state.wd_rate / 100));
+  $('f-retire-age').value = String(state.retire_age);
+  $('f-years').value = String(state.years);
+  $('f-ret').value = inpVal(state.ret);
+  $('f-infl').value = inpVal(state.infl);
+  $('f-fee').value = inpVal(state.fee_tax);
+  $('f-income').value = inpVal(state.income);
+  $('f-income-age').value = String(state.income_age);
+  $('f-s1').value = inpVal(state.s1);
+  $('f-s2').value = inpVal(state.s2);
+  $('f-s3').value = inpVal(state.s3);
+  $('b-assets').value = inpVal(state.b.assets);
+  $('b-rate').value = inpVal(state.b.wd_rate);
+  $('b-ret').value = inpVal(state.b.ret);
+  $('b-infl').value = inpVal(state.b.infl);
+  $('b-years').value = String(state.b.years);
+  $('b-retire-age').value = String(state.b.retire_age);
+  $('b-fee').value = inpVal(state.b.fee_tax);
+  $('b-income').value = inpVal(state.b.income);
+  $('b-income-age').value = String(state.b.income_age);
+  $('b-s1').value = inpVal(state.b.s1);
+  $('b-s2').value = inpVal(state.b.s2);
+  $('b-s3').value = inpVal(state.b.s3);
+  $('currency-select').value = state.currency;
+  updateLabels();
+  updateBasisButtons();
+  updatePresetChips();
+}
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('assets' in s)) return false;
+    state = cloneState(EMPTY_STATE);
+    state.currency = CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD';
+    state.ret_basis = BASES.indexOf(s.ret_basis) >= 0 ? s.ret_basis : 'nominal';
+    for (var n = 0; n < NUM_KEYS.length; n++){
+      var k = NUM_KEYS[n];
+      state[k] = (s[k] === undefined || s[k] === null) ? EMPTY_STATE[k] : numOr(s[k], EMPTY_STATE[k]);
+    }
+    var sb = s.b;
+    if (sb && typeof sb === 'object'){
+      for (var m = 0; m < NUM_KEYS.length; m++){
+        var bk = NUM_KEYS[m];
+        state.b[bk] = (sb[bk] === undefined || sb[bk] === null) ? EMPTY_STATE[bk] : numOr(sb[bk], EMPTY_STATE[bk]);
+      }
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+function render(res){
+  var a = res, empty = a.empty, cur = a.currency;
+  var s = a.summary, inp = a.inputs, d = a.compare;
+  var card = $('result-card');
+  var activeKey = activePresetKey();
+  var label = activeKey ? PRESETS[activeKey].label : 'Custom plan';
+  card.className = 'result-card' + (empty ? ' none' : (s.success ? '' : ' loss'));
+  var badge = $('verdict-badge');
+  badge.textContent = empty ? 'Awaiting plan' : (label + ' · ' + inp.years + ' yr');
+  badge.className = 'res-badge' + (empty ? ' none' : (s.success ? '' : ' loss'));
+  setText('res-kicker', resKicker(a));
+  var big = $('res-big');
+  big.textContent = resBig(a);
+  big.className = 'res-big' + (empty ? '' : (s.success && s.ending_real > 0 ? ' pos' : ' neg'));
+  setText('res-sub', resSubText(a));
+  var pb = $('panel-badge');
+  pb.textContent = empty ? 'Awaiting plan' : (fmt2(inp.wd_rate) + '% · ' + inp.years + ' yr');
+  pb.className = 'badge' + (empty ? '' : (s.success ? ' good' : ' bad'));
+
+  setText('stat-wd', empty ? '—' : money(s.y1_withdrawal, cur)); setText('stat-wd-sub', wdSub(a));
+  setText('stat-rate', empty ? '—' : fmt2(s.y1_rate) + '%'); setText('stat-rate-sub', rateSub(a));
+  setText('stat-lasts', empty ? '—' : (s.years_lasted + ' of ' + inp.years + ' yr')); setText('stat-lasts-sub', lastsSub(a));
+  setText('stat-safe', empty ? '—' : money(s.safe_withdrawal, cur)); setText('stat-safe-sub', safeSub(a));
+  setText('stat-total', empty ? '—' : money(s.total_withdrawn, cur)); setText('stat-total-sub', totalSub(a));
+  setText('stat-short', empty ? '—' : money(s.total_shortfall, cur)); setText('stat-short-sub', shortSub(a));
+  $('stat-short').className = empty ? '' : (s.total_shortfall > 0 ? 'neg' : 'pos');
+  $('stat-lasts').className = empty ? '' : (s.success ? 'pos' : 'neg');
+
+  setText('pill-growth', empty ? '—' : money(s.total_growth, cur)); setText('pill-growth-sub', growthSub(a));
+  setText('pill-fees', empty ? '—' : money(s.total_fees, cur)); setText('pill-fees-sub', feesSub(a));
+  setText('pill-income', empty ? '—' : money(s.total_income, cur)); setText('pill-income-sub', incomePillSub(a));
+  setText('pill-power', empty ? '—' : fmt1(inp.assets > 0 ? s.ending_real / inp.assets * 100 : 0) + '%'); setText('pill-power-sub', powerSub(a));
+  var ppw = $('pill-power');
+  ppw.className = empty ? '' : (s.ending_real >= inp.assets ? 'pos' : 'neg');
+
+  setText('pill-rate', empty ? '—' : fmt2(s.y1_rate) + '%');
+  setText('pill-lasts', empty ? '—' : (s.success ? (inp.years + ' yr') : ('Yr ' + s.depletion_year)));
+  setText('pill-safe', empty ? '—' : fmt2(s.safe_rate) + '%');
+  setText('pill-mo', empty ? '—' : money(s.y1_monthly, cur));
+  var pl = $('pill-lasts').parentNode;
+  pl.classList.toggle('neg', !empty && !s.success);
+  pl.classList.toggle('pos', !empty && s.success);
+  var ps = $('pill-safe').parentNode;
+  ps.classList.toggle('pos', false);
+  ps.classList.toggle('neg', false);
+
+  setText('portfolio-note', portfolioNote(a));
+  setText('return-note', returnNote(a));
+  setText('income-note', incomeNote(a));
+  setText('stress-note', stressNote(a));
+
+  /* charts */
+  setText('depletion-sub', depletionSub(a));
+  setText('stress-chart-sub', stressChartSub(a));
+  setText('power-sub', powerChartSubTxt(a));
+  if (empty){
+    setHtml('chart-depletion', '<div class="chart-empty">Enter your retirement assets to see the portfolio balance path.</div>');
+    setHtml('chart-stress', '<div class="chart-empty">Enter your retirement assets to see the sequence-of-returns stress test.</div>');
+    setHtml('chart-power', '<div class="chart-empty">Enter your retirement assets to compare nominal and real balances.</div>');
+  } else {
+    setHtml('chart-depletion', svgDepletion(a));
+    setHtml('chart-stress', svgStress(a));
+    setHtml('chart-power', svgPower(a));
+  }
+  setText('depletion-chart-note', depletionChartNote(a));
+  setText('stress-chart-note', stressChartNote(a));
+  setText('power-chart-note', powerChartNote(a));
+
+  /* plan table */
+  setText('plan-sub', 'All figures in ' + cur);
+  setText('score-sub', 'Year 1 · ' + cur);
+  setText('score-note', scoreNote(a));
+  setText('stress-sub', 'Same plan, four return orders · ' + cur);
+  setText('milestone-sub', 'Milestones · ' + cur);
+  setText('milestone-note', milestoneNote(a));
+  setText('stress-table-note', stressNoteTable(a));
+  if (empty){
+    setHtml('plan-body', '<tr><td class="tbl-empty" colspan="2">Enter your retirement assets to see your plan.</td></tr>');
+    setHtml('score-body', '<tr><td class="tbl-empty" colspan="2">Enter your retirement assets to see how the first-year withdrawal is funded.</td></tr>');
+    setHtml('stress-body', '<tr><td class="tbl-empty" colspan="6">Enter your retirement assets to run the stress test.</td></tr>');
+    setHtml('milestone-body', '<tr><td class="tbl-empty" colspan="4">Enter your retirement assets to see milestone balances.</td></tr>');
+  } else {
+    var prs = planRows(a), ph = '';
+    for (var i = 0; i < prs.length; i++){
+      ph += '<tr' + (prs[i][3] ? ' class="' + prs[i][3] + '"' : '') + ' data-row="' + esc(prs[i][0]) + '"><th scope="row">' + esc(prs[i][0]) + '<span class="note">' + esc(prs[i][2]) + '</span></th><td>' + esc(prs[i][1]) + '</td></tr>';
+    }
+    setHtml('plan-body', ph);
+    var srs = scoreRows(a), sh = '';
+    for (var j = 0; j < srs.length; j++){
+      sh += '<tr' + (srs[j][3] ? ' class="' + srs[j][3] + '"' : '') + ' data-row="' + esc(srs[j][0]) + '"><th scope="row">' + esc(srs[j][0]) + '<span class="note">' + esc(srs[j][2]) + '</span></th><td>' + esc(srs[j][1]) + '</td></tr>';
+    }
+    setHtml('score-body', sh);
+
+    var stt = stressRows(a), sth = '';
+    for (var z = 0; z < stt.length; z++){
+      var sr = stt[z];
+      sth += '<tr data-stress="' + sr.key + '" class="' + (sr.key === 'steady' ? 'base' : '') + (sr.dep ? ' dep' : '') + '">' +
+        '<td class="name"><span class="tag">' + (sr.key === 'steady' ? 'BASE' : sr.key.slice(0, 4).toUpperCase()) + '</span>' + esc(sr.name) + '<span class="st-desc">' + esc(sr.desc) + '</span></td>' +
+        '<td class="num v">' + esc(sr.end_real) + '</td>' +
+        '<td class="num">' + esc(sr.end_nom) + '</td>' +
+        '<td>' + esc(sr.lasts) + '</td>' +
+        '<td class="num">' + esc(sr.shortfall) + '</td>' +
+        '<td class="num">' + esc(sr.vs) + '</td></tr>';
+    }
+    setHtml('stress-body', sth);
+
+    var mys = milestoneYears(inp.years), mh = '';
+    for (var mi = 0; mi < mys.length; mi++){
+      var mr = a.rows[mys[mi] - 1];
+      mh += '<tr data-ms="' + mys[mi] + '"' + (mi === mys.length - 1 ? ' class="hl"' : '') + '><td class="name">Year ' + mys[mi] + ' <span class="note" style="display:inline">(age ' + mr.age + ')</span></td>' +
+        '<td class="num">' + esc(money(mr.end_balance, cur)) + '</td>' +
+        '<td class="num">' + esc(money(mr.end_real, cur)) + '</td>' +
+        '<td class="num">' + esc(money(mr.cum_draw, cur)) + '</td></tr>';
+    }
+    setHtml('milestone-body', mh);
+  }
+
+  /* scenarios */
+  setText('scenario-sub', 'Both plans · ' + cur);
+  setText('scenario-meta', scenarioMeta(a));
+  if (empty){
+    setHtml('scenario-body', '<tr><td class="tbl-empty" colspan="15">Enter a plan in Scenario A to compare two plans.</td></tr>');
+  } else {
+    var c = a.compare, rowsHtml = '';
+    function scnCells(tag, name, inp2, sum2, vsText){
+      return '<tr data-scn="' + tag + '">' +
+        '<td class="name"><span class="scn-tag">' + tag.toUpperCase() + '</span> ' + esc(name) + '</td>' +
+        '<td class="num">' + esc(money(inp2.assets, cur)) + '</td>' +
+        '<td class="num">' + esc(fmt2(inp2.wd_rate)) + '</td>' +
+        '<td class="num">' + esc(money(sum2.y1_withdrawal, cur)) + '</td>' +
+        '<td class="num">' + esc(fmt2(inp2.ret)) + '</td>' +
+        '<td class="num">' + esc(fmt2(inp2.infl)) + '</td>' +
+        '<td class="num">' + esc(String(inp2.years)) + '</td>' +
+        '<td class="num">' + esc(fmt2(inp2.fee_tax)) + '</td>' +
+        '<td class="num">' + esc(money(inp2.income, cur)) + '</td>' +
+        '<td class="num">' + esc(String(inp2.income_age)) + '</td>' +
+        '<td class="num">' + esc(money(sum2.ending_nominal, cur)) + '</td>' +
+        '<td class="num">' + esc(money(sum2.ending_real, cur)) + '</td>' +
+        '<td>' + esc(sum2.success ? ('All ' + inp2.years + ' yr') : ('Yr ' + sum2.depletion_year)) + '</td>' +
+        '<td class="num">' + esc(money(sum2.total_shortfall, cur)) + '</td>' +
+        '<td class="num scn-vs">' + esc(vsText) + '</td></tr>';
+    }
+    rowsHtml += scnCells('a', 'Current plan', a.inputs, s, '—');
+    if (c && c.b !== null){
+      rowsHtml += scnCells('b', 'Scenario B', c.b_inputs, c.b, signedMoney(c.vs_a_end, cur));
+    } else if (c){
+      var bi = c.b_inputs;
+      rowsHtml += '<tr data-scn="b"><td class="name"><span class="scn-tag">B</span> Scenario B</td>' +
+        '<td class="num">' + esc(money(bi.assets, cur)) + '</td><td class="num">' + esc(fmt2(bi.wd_rate)) + '</td><td class="num">—</td>' +
+        '<td class="num">' + esc(fmt2(bi.ret)) + '</td><td class="num">' + esc(fmt2(bi.infl)) + '</td><td class="num">' + esc(String(bi.years)) + '</td>' +
+        '<td class="num">' + esc(fmt2(bi.fee_tax)) + '</td><td class="num">' + esc(money(bi.income, cur)) + '</td><td class="num">' + esc(String(bi.income_age)) + '</td>' +
+        '<td class="num">—</td><td class="num">—</td><td>—</td><td class="num">—</td><td class="num scn-vs">—</td></tr>';
+    }
+    setHtml('scenario-body', rowsHtml);
+  }
+
+  /* year table */
+  setText('year-sub', cur + ' · ' + (empty ? 0 : inp.years) + ' rows');
+  setText('year-meta', yearMeta(a));
+  if (empty){
+    setHtml('year-body', '<tr><td class="tbl-empty" colspan="11">Enter your retirement assets to see the year-by-year projection.</td></tr>');
+  } else {
+    var yh = '';
+    for (var y = 0; y < a.rows.length; y++){
+      var r = a.rows[y];
+      yh += '<tr data-year="' + r.year + '"' + (y === a.rows.length - 1 ? ' class="hl"' : '') + '>' +
+        '<td class="name">Year ' + r.year + '</td>' +
+        '<td class="num">' + esc(String(r.age)) + '</td>' +
+        '<td class="num">' + esc(money(r.start_balance, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.need, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.income, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.draw, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.shortfall, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.growth, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.end_balance, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.end_real, cur)) + '</td>' +
+        '<td class="num">' + esc(money(r.cum_draw, cur)) + '</td></tr>';
+    }
+    setHtml('year-body', yh);
+  }
+
+  syncLinkedFields();
+  updateBasisButtons();
+}
+
+function recalc(){
+  var res = analyze(state);
+  last = res;
+  updateJson(res);
+  render(res);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+var MAIN_BINDINGS = [
+  ['f-assets', 'assets'], ['f-rate', 'wd_rate'], ['f-retire-age', 'retire_age'], ['f-years', 'years'],
+  ['f-ret', 'ret'], ['f-infl', 'infl'], ['f-fee', 'fee_tax'], ['f-income', 'income'], ['f-income-age', 'income_age'],
+  ['f-s1', 's1'], ['f-s2', 's2'], ['f-s3', 's3']
+];
+function readField(el, key){
+  var raw = numOr(el.value, 0);
+  return normKey(key, raw);
+}
+for (var bi = 0; bi < MAIN_BINDINGS.length; bi++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(MAIN_BINDINGS[bi]);
+}
+$('f-amount').addEventListener('input', function(){
+  var v = numOr(this.value, 0);
+  if (state.assets > 0){
+    state.wd_rate = rnd(clamp(v / state.assets * 100, 0, 30), 4);
+    recalc();
+  } else {
+    recalc();
+  }
+});
+$('f-amount').addEventListener('change', function(){
+  syncFields();
+});
+var B_BINDINGS = [
+  ['b-assets', 'assets'], ['b-rate', 'wd_rate'], ['b-ret', 'ret'], ['b-infl', 'infl'], ['b-years', 'years'],
+  ['b-retire-age', 'retire_age'], ['b-fee', 'fee_tax'], ['b-income', 'income'], ['b-income-age', 'income_age'],
+  ['b-s1', 's1'], ['b-s2', 's2'], ['b-s3', 's3']
+];
+for (var ci = 0; ci < B_BINDINGS.length; ci++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state.b[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      syncFields();
+    });
+  })(B_BINDINGS[ci]);
+}
+
+var basisEls = document.querySelectorAll('.seg-btn[data-basis]');
+for (var qi2 = 0; qi2 < basisEls.length; qi2++){
+  basisEls[qi2].addEventListener('click', function(){
+    var nb = this.getAttribute('data-basis');
+    if (BASES.indexOf(nb) < 0) return;
+    state.ret_basis = nb;
+    updateBasisButtons();
+    recalc();
+  });
+}
+function applyPreset(key){
+  if (!PRESETS.hasOwnProperty(key)) return;
+  state = cloneState(presetState(key));
+  syncFields();
+  recalc();
+}
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var qi = 0; qi < presetEls.length; qi++){
+  presetEls[qi].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+}
+$('load-demo').addEventListener('click', function(){
+  var currency = state.currency;
+  state = cloneState(presetState('classic-4pct'));
+  state.currency = currency;
+  syncFields();
+  recalc();
+});
+$('reset-all').addEventListener('click', function(){
+  var currency = state.currency;
+  state = cloneState(EMPTY_STATE);
+  state.currency = currency;
+  state.ret_basis = 'nominal';
+  syncFields();
+  recalc();
+});
+$('b-copy-a').addEventListener('click', function(){
+  for (var i = 0; i < NUM_KEYS.length; i++){ state.b[NUM_KEYS[i]] = state[NUM_KEYS[i]]; }
+  syncFields();
+  recalc();
+});
+$('currency-select').addEventListener('change', function(){
+  var nc = $('currency-select').value;
+  if (CURRENCIES.indexOf(nc) < 0) return;
+  state.currency = nc;
+  updateLabels();
+  recalc();
+});
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined) return '';
+  if (cur === 'KRW') return String(Math.round(x));
+  return Number(x).toFixed(DECIMALS[cur]);
+}
+function pctCsv(x){ return x === null || x === undefined ? '' : rnd(x, 2).toFixed(2); }
+function csvOrDash(x, cur){ return x === null || x === undefined ? '' : csvNum(x, cur); }
+function buildCsv(){
+  var a = last, inp = a.inputs, cur = inp.currency, s = a.summary, c = a.compare;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['RETIREMENT WITHDRAWAL & 4% RULE CALCULATOR — EXPORT']);
+  row(['Generated', todayISO()]);
+  row(['Currency', cur]);
+  row([]);
+  row(['INPUTS']);
+  row(['Retirement assets', csvNum(inp.assets, cur)]);
+  row(['Withdrawal rate (%)', pctCsv(inp.wd_rate)]);
+  row(['Year-1 withdrawal', csvNum(s.y1_withdrawal, cur)]);
+  row(['Monthly withdrawal (year 1)', csvNum(s.y1_monthly, cur)]);
+  row(['Retirement age', String(inp.retire_age)]);
+  row(['Retirement length (years)', String(inp.years)]);
+  row(['Expected return (%)', pctCsv(inp.ret)]);
+  row(['Return basis', inp.ret_basis]);
+  row(['Inflation (%)', pctCsv(inp.infl)]);
+  row(['Tax & fee drag (%)', pctCsv(inp.fee_tax)]);
+  row(['Pension / extra income (per year, today\'s money)', csvNum(inp.income, cur)]);
+  row(['Income starts at age', String(inp.income_age)]);
+  row(['Stress year 1 return (%)', pctCsv(inp.s1)]);
+  row(['Stress year 2 return (%)', pctCsv(inp.s2)]);
+  row(['Stress year 3 return (%)', pctCsv(inp.s3)]);
+  row([]);
+  row(['SUMMARY']);
+  row(['Year-1 withdrawal rate (%)', pctCsv(s.y1_rate)]);
+  row(['Gross return (%)', pctCsv(s.gross_return)]);
+  row(['Net return (%)', pctCsv(s.net_return)]);
+  row(['Real net return (%)', pctCsv(s.real_return)]);
+  row(['Ending balance (nominal)', csvNum(s.ending_nominal, cur)]);
+  row(['Ending balance (today\'s dollars)', csvNum(s.ending_real, cur)]);
+  row(['Portfolio lasts (years)', String(s.years_lasted)]);
+  row(['Success', s.success ? 'YES' : 'NO']);
+  row(['Depletion year', s.depletion_year ? String(s.depletion_year) : '']);
+  row(['Depletion age', s.depletion_age ? String(s.depletion_age) : '']);
+  row(['Total spending need', csvNum(s.total_need, cur)]);
+  row(['Total pension income used', csvNum(s.total_income, cur)]);
+  row(['Total withdrawn from portfolio', csvNum(s.total_withdrawn, cur)]);
+  row(['Total shortfall', csvNum(s.total_shortfall, cur)]);
+  row(['Total investment growth (net)', csvNum(s.total_growth, cur)]);
+  row(['Total tax & fees', csvNum(s.total_fees, cur)]);
+  row(['Safe starting withdrawal rate (%)', pctCsv(s.safe_rate)]);
+  row(['Safe starting withdrawal amount', csvNum(s.safe_withdrawal, cur)]);
+  row([]);
+  row(['STRESS TEST', 'Ending nominal', 'Ending today\'s dollars', 'Depletion year', 'Shortfall', 'vs steady']);
+  for (var i = 0; i < a.stress.length; i++){
+    var st = a.stress[i];
+    row([st.key, csvNum(st.end_balance, cur), csvNum(st.end_real, cur), st.depletion_year ? String(st.depletion_year) : '', csvNum(st.total_shortfall, cur), csvNum(st.vs_steady, cur)]);
+  }
+  row([]);
+  row(['SCENARIOS', 'Assets', 'Withdrawal rate %', 'Yr-1 withdrawal', 'Return %', 'Inflation %', 'Length yr', 'Retire age', 'Tax & fee %', 'Income /yr', 'Income age', 'Ending nominal', 'Ending today\'s dollars', 'Success', 'Depletion year', 'Shortfall']);
+  row(['Scenario A', csvNum(inp.assets, cur), pctCsv(inp.wd_rate), csvNum(s.y1_withdrawal, cur), pctCsv(inp.ret), pctCsv(inp.infl), String(inp.years), String(inp.retire_age), pctCsv(inp.fee_tax), csvNum(inp.income, cur), String(inp.income_age), csvNum(s.ending_nominal, cur), csvNum(s.ending_real, cur), s.success ? 'YES' : 'NO', s.depletion_year ? String(s.depletion_year) : '', csvNum(s.total_shortfall, cur)]);
+  if (c && c.b !== null){
+    var bi2 = c.b_inputs, bs = c.b;
+    row(['Scenario B', csvNum(bi2.assets, cur), pctCsv(bi2.wd_rate), csvNum(bs.y1_withdrawal, cur), pctCsv(bi2.ret), pctCsv(bi2.infl), String(bi2.years), String(bi2.retire_age), pctCsv(bi2.fee_tax), csvNum(bi2.income, cur), String(bi2.income_age), csvNum(bs.ending_nominal, cur), csvNum(bs.ending_real, cur), bs.success ? 'YES' : 'NO', bs.depletion_year ? String(bs.depletion_year) : '', csvNum(bs.total_shortfall, cur)]);
+  } else {
+    row(['Scenario B', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '']);
+  }
+  row([]);
+  row(['YEARLY PROJECTION', 'Age', 'Start balance', 'Spending need', 'Pension income', 'Portfolio withdrawal', 'Shortfall', 'Growth (net)', 'End balance', 'End balance today\'s dollars', 'Cumulative withdrawn']);
+  for (var y = 0; y < a.rows.length; y++){
+    var r = a.rows[y];
+    row([String(r.year), String(r.age), csvNum(r.start_balance, cur), csvNum(r.need, cur), csvNum(r.income, cur), csvNum(r.draw, cur), csvNum(r.shortfall, cur), csvNum(r.growth, cur), csvNum(r.end_balance, cur), csvNum(r.end_real, cur), csvNum(r.cum_draw, cur)]);
+  }
+  row([]);
+  row(['NOTE: Simplified annual projection for planning only — not financial, investment, tax or legal advice.']);
+  return lines.join('\r\n') + '\r\n';
+}
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'retirement-withdrawal-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   THEME (dark / light)
+   ============================================================ */
+function applyTheme(t){
+  theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn){
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){
+  try {
+    var t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') theme = t;
+  } catch (e) { /* storage unavailable */ }
+}
+function saveTheme(){
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+}
+$('theme-toggle').addEventListener('click', function(){
+  applyTheme(theme === 'light' ? 'dark' : 'light');
+  saveTheme();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  loadTheme();
+  applyTheme(theme);
+  if (!loadSaved()){
+    state = cloneState(presetState('classic-4pct'));
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>
+</body>
+</html>
+
