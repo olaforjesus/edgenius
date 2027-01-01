@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance Transfer Calculator: 0% APR vs Stay Put vs Loan</title>
+<meta name="description" content="Free balance transfer calculator: compare staying put on a high-APR credit card, a 0% APR balance transfer with a 3–5% fee and a 12–21 month promo window, and a fixed-rate consolidation loan. See each option's total interest and fees, the break-even month, the monthly payment that clears the 0% card before the promo ends, a month-by-month payoff schedule, Scenario A vs B, CSV export and three charts. US, UK and Korea presets, USD/GBP/EUR/KRW, 100% private and offline.">
+<meta name="keywords" content="balance transfer calculator, credit card payoff calculator, 0% APR calculator, balance transfer vs loan, debt consolidation calculator, credit card interest calculator, minimum payment calculator, how much to pay to clear 0% before promo ends, break-even month balance transfer, credit card payoff schedule, UK balance transfer, 리볼빙 계산기, 카드 대환 계산기, 신용대출 비교">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0A111E">
+<meta name="author" content="FinCraft Tools">
+<link rel="canonical" href="https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinCraft Tools">
+<meta property="og:url" content="https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/">
+<meta property="og:title" content="Balance Transfer Calculator: 0% APR vs Stay Put vs Loan">
+<meta property="og:description" content="Should you take the 0% balance transfer? Enter your card balance, APR and monthly payment, plus the transfer fee, promo length and loan quote. See total interest and fees for all three options, the break-even month, and the payment that clears the 0% card in time.">
+<meta property="og:image" content="https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/og-image-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Balance Transfer Calculator — 0% transfer vs stay put vs consolidation loan for an $8,000 card balance">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balance Transfer Calculator: 0% APR vs Stay Put vs Loan">
+<meta name="twitter:description" content="0% balance transfer vs staying put vs consolidation loan — total cost, break-even month, the payment that clears the 0% card before the promo ends, payoff schedule and CSV export.">
+<meta name="twitter:image" content="https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/og-image-1200x630.png">
+<meta name="twitter:image:alt" content="Balance Transfer Calculator">
+
+<!-- Inline SVG favicon (data URI — no network request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111D31'/%3E%3Crect x='12' y='19' width='40' height='27' rx='5' fill='none' stroke='%235B9DFF' stroke-width='3.2'/%3E%3Cpath d='M12 28h40' stroke='%236F84A0' stroke-width='2.6'/%3E%3Cpath d='M22 40l6-6 4 4 9-9' fill='none' stroke='%233DDC97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 29h5v5' fill='none' stroke='%233DDC97' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!--
+  ADSENSE NOTE (do not load anything until your account is approved):
+  Once approved, add the AdSense site meta tag and loader script right before </head>:
+
+    <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+  Then un-comment the ad slots further down this page (search for "ADSENSE SLOT").
+  AdSense also requires a public privacy policy page (see DEPLOY_GUIDE.md — privacy.html).
+-->
+
+<!-- Structured data: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Balance Transfer & Credit Card Payoff Calculator",
+  "url": "https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/",
+  "description": "Free balance transfer and credit card payoff calculator. Compare three ways to clear the same card balance: stay put on the current APR, move it to a 0% APR balance transfer card (fee percent, promo months, post-promo APR, planned monthly payment), or take a fixed-rate consolidation loan (APR, term, origination fee). See total interest and fees for each option, monthly payments, months to payoff, savings versus staying put, the break-even month, the monthly payment required to clear the transferred balance before the 0% promo ends, a month-by-month amortization schedule for every option, three inline SVG charts (balance payoff curves with a promo-expiry marker, stacked total-cost bars, and the payment needed by promo length), Scenario A vs B snapshots, CSV export and browser localStorage autosave. Presets for a US single card, US multi-card consolidation, a UK 0% transfer and a Korean revolving balance with card refinancing and a credit loan; USD, GBP, EUR and KRW.",
+  "applicationCategory": "FinanceApplication",
+  "applicationSubCategory": "Credit card payoff, balance transfer and debt consolidation calculator",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript. Works in modern desktop and mobile browsers.",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Four presets: US Single Card $8,000, US Multi-Card $15,000, UK 0% Transfer £6,000 and KR Revolving ₩12,000,000",
+    "Currency switch with snapshot conversion between USD, GBP, EUR and KRW",
+    "Three-way comparison: stay put vs 0% balance transfer vs fixed-rate consolidation loan",
+    "Balance transfer inputs: fee percent, 0% promo length in months, post-promo APR, minimum and planned monthly payment",
+    "Consolidation loan inputs: fixed APR, term in months, origination fee percent",
+    "Total interest, total fees, total cost, months to payoff and month-1 payment for each option",
+    "Break-even month versus staying put for the transfer and for the loan",
+    "Monthly payment required to clear the transferred balance before the 0% promo ends, and the shortfall against the planned payment",
+    "Balance payoff curve chart with a promo-expiry marker for all three options",
+    "Stacked total-cost bar chart splitting interest and fees, and a promo-length chart of the payment each 0% window needs",
+    "Month-by-month amortization schedule with tabs for stay put, balance transfer and loan, plus CSV export",
+    "Scenario A vs B snapshot comparison, print-friendly view, dark and light theme, browser localStorage autosave"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "FinCraft Tools"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is a 0% balance transfer really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A 0% balance transfer normally charges a one-off fee of 3–5% of the amount transferred, added to your balance on day one, and the 0% rate only lasts for the promo window (commonly 12–21 months). After that window the remaining balance is charged the post-promo APR, which is often higher than the card you moved the debt from. The calculator shows the fee, the interest after the promo, and the total cost of the transfer next to staying put and to a consolidation loan, so you can see whether the fee buys more than it costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the break-even month on a balance transfer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The break-even month is the first month in which the interest you would have paid staying put is at least the transfer fee plus the interest the transfer has charged so far. Before that month the transfer has cost you more than it saved; after it, every month is a net gain. In the default US Single Card example the 3% fee is $240.00 and staying put costs $166.60 of interest in month 1 and $329.38 cumulatively by month 2, so the break-even is month 2. If you clear the balance before the break-even month, the transfer loses money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do I need to pay each month to clear the 0% card before the promo ends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the transferred balance (your balance plus the transfer fee) by the number of promo months and round up to the cent. On the default US Single Card preset, $8,000 plus a 3% fee is $8,240.00, and $8,240.00 ÷ 15 months = $549.34 a month. The calculator shows this required payment in the results panel, compares it with the payment you said you can make, and shows the shortfall. If you pay less, it also shows how much will be left when 0% ends and what that remainder costs at the post-promo APR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my balance go up when I pay the minimum?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the minimum payment can be smaller than the monthly interest. Credit card interest is charged monthly at APR ÷ 12. A 24.99% card charges 2.08% a month, while a 2% minimum payment is only 2.00% of the balance — so paying the minimum leaves the balance slightly higher each month. The calculator applies whichever is larger, your planned monthly payment or the minimum due, and if a payment never covers the monthly interest it flags that option as “never clears at this payment” instead of showing a payoff date."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is a consolidation loan better than a balance transfer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When the transfer does not actually clear the debt cheaply: a high transfer fee with a short promo window, a balance too large for the card's transfer limit, or a payment too small for either card option to ever pay off. A loan fixes the rate and the term, so the debt is gone on a known date, and when it is the only option that clears, the calculator ranks it first. Watch the origination fee (0–5%, added to the loan) and the term: a lower rate over a longer term often costs more in total interest than a higher rate over a shorter one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the consolidation loan payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With the standard amortization formula: payment = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount (your balance plus any origination fee), r is the loan APR divided by 1200, and n is the term in months. A 0% loan simply divides the amount by the term. Each month interest is charged on the remaining balance at the loan rate and the rest of the payment cuts the principal; the final payment clears whatever is left. On the default preset, $8,000 at 10.99% over 48 months is $206.73 a month and $1,922.82 of interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator work for UK cards and Korean revolving balances?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The UK 0% Transfer preset uses a 1% minimum with a £25 floor and a 19.9% APR, and the KR Revolving preset models a ₩12,000,000 Korean 리볼빙 balance at 17.9% with a 10% minimum, a card 대환 offer and a bank 신용대출 quote. The maths is the same everywhere: interest is charged monthly at the yearly rate divided by 12, the minimum is a percentage of the balance with a floor, and fees are added to the balance. Switch the currency selector to convert the money fields between USD, GBP, EUR and KRW at fixed snapshot rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my financial data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculator is a single HTML page with no external scripts, fonts, images or analytics. Every calculation runs in your browser, and your inputs are saved only in this browser's localStorage so the page remembers them when you come back. Nothing is uploaded, and the page works offline. The CSV download is generated in your browser from the same numbers you see on screen."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#0A111E; --bg2:#0C1627; --surface:#111D31; --surface2:#15243C; --surface3:#1A2C48;
+  --line:#22344F; --line2:#2C4262; --ink:#EAF1FB; --ink2:#C3D1E6; --muted:#8FA3BF; --dim:#6F84A0;
+  --mint:#3DDC97; --mint-l:rgba(61,220,151,.12); --mint-b:rgba(61,220,151,.32);
+  --blue:#5B9DFF; --blue-l:rgba(91,157,255,.13); --blue-ink:#A9C8FF; --blue-b:rgba(91,157,255,.28);
+  --amber:#F5B94A; --amber-l:rgba(245,185,74,.12); --amber-b:rgba(245,185,74,.32); --amber-ink:#F5B94A;
+  --coral:#FF6B6B; --coral-l:rgba(255,107,107,.12); --coral-b:rgba(255,107,107,.32); --coral-ink:#FF9B9B;
+  --violet:#A78BFA;
+  --btn-ink:#052218; --btn-mint-hi:#63E7AE; --btn-blue-ink:#06152E; --btn-blue-hi:#79B0FF;
+  --thead-bg:#1B2C46; --thead-ink:#DCE8F5;
+  --grid:#1E304B; --zero:#5E738F;
+  --chart-text:#8FA3BF; --chart-ax:#7E93AF; --chart-lab:#EAF1FB; --chart-mint:#3DDC97; --chart-coral:#FF8A8A; --chart-blue:#7FB2FF; --chart-amber:#F5B94A; --chart-violet:#B9A4FF;
+  --row-hl:rgba(245,185,74,.12); --row-final:rgba(61,220,151,.07); --row-grand:rgba(91,157,255,.09);
+  --glass:rgba(10,17,30,.9);
+  --glow1:rgba(61,220,151,.09); --glow2:rgba(91,157,255,.10);
+  --input-bg:var(--bg2);
+  --focus-ring:rgba(61,220,151,.2);
+  --code-bg:#0C1627;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 20px 44px -26px rgba(0,0,0,.85);
+  --radius:16px;
+  --font:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="light"]{
+  --bg:#F3F6FA; --bg2:#F7F9FC; --surface:#FFFFFF; --surface2:#EEF3F9; --surface3:#E2EAF3;
+  --line:#DCE4EE; --line2:#C3D0E0; --ink:#0F1F35; --ink2:#31455E; --muted:#566A82; --dim:#72849A;
+  --mint:#0B8F62; --mint-l:rgba(11,143,98,.10); --mint-b:rgba(11,143,98,.35);
+  --blue:#2563EB; --blue-l:rgba(37,99,235,.09); --blue-ink:#1D4ED8; --blue-b:rgba(37,99,235,.28);
+  --amber:#C47A0A; --amber-l:rgba(196,122,10,.11); --amber-b:rgba(196,122,10,.34); --amber-ink:#9A5B00;
+  --coral:#D93838; --coral-l:rgba(217,56,56,.09); --coral-b:rgba(217,56,56,.3); --coral-ink:#C22626;
+  --violet:#6D4AE0;
+  --btn-ink:#FFFFFF; --btn-mint-hi:#0A7D56; --btn-blue-ink:#FFFFFF; --btn-blue-hi:#1D4ED8;
+  --thead-bg:#E6EDF6; --thead-ink:#1B2C46;
+  --grid:#DDE5EF; --zero:#94A3B8;
+  --chart-text:#566A82; --chart-ax:#6B7C90; --chart-lab:#0F1F35; --chart-mint:#0B8F62; --chart-coral:#D93838; --chart-blue:#2563EB; --chart-amber:#B06A00; --chart-violet:#6D4AE0;
+  --row-hl:rgba(196,122,10,.11); --row-final:rgba(11,143,98,.08); --row-grand:rgba(37,99,235,.07);
+  --glass:rgba(243,246,250,.9);
+  --glow1:rgba(11,143,98,.07); --glow2:rgba(37,99,235,.07);
+  --input-bg:#FFFFFF;
+  --focus-ring:rgba(11,143,98,.22);
+  --code-bg:#F1F5FA;
+  --shadow:0 1px 2px rgba(15,31,53,.06),0 16px 34px -24px rgba(15,31,53,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(1100px 520px at 88% -8%,var(--glow1),transparent 60%),radial-gradient(900px 480px at -6% 22%,var(--glow2),transparent 60%);background-repeat:no-repeat;color:var(--ink2);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+button,input,select{font-family:inherit;font-size:inherit}
+a{color:var(--mint)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section[id],h2[id],h3[id],article[id]{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+.site-header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:0 0 auto}
+.brand svg{display:block;flex:0 0 auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.brand-kicker{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:2px}
+.site-nav{display:flex;align-items:center;gap:17px;margin-left:auto}
+.site-nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.site-nav a:hover{color:var(--mint)}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink2);font-weight:700;font-size:12px;padding:7px 11px;border-radius:10px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.theme-btn:hover{border-color:var(--mint);color:var(--mint)}
+.theme-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.theme-btn svg{display:block;flex:0 0 auto}
+.theme-btn .ic-sun{display:none}
+html[data-theme="light"] .theme-btn .ic-sun{display:block}
+html[data-theme="light"] .theme-btn .ic-moon{display:none}
+.hdr-cta{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--btn-ink);text-decoration:none;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.hdr-cta:hover{background:var(--btn-mint-hi)}
+
+/* ---------- hero ---------- */
+.hero{padding:30px 0 18px}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 9px}
+.hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;color:var(--ink);margin:0 0 11px;letter-spacing:-.025em;font-weight:800;max-width:980px}
+.hero .lead{font-size:clamp(14px,1.3vw,16px);color:var(--ink2);max-width:860px;margin:0 0 14px;line-height:1.58}
+.hero .lead strong{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip-static{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.chip-static svg{flex:0 0 auto}
+
+/* ---------- calculator layout ---------- */
+#calculator{padding:4px 0 6px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.panel-head h2{font-size:20px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;background:var(--blue-l);color:var(--blue-ink);border:1px solid var(--blue-b);white-space:nowrap}
+.badge.warn{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.badge.bad{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.badge.good{background:var(--mint-l);color:var(--mint);border-color:var(--mint-b)}
+.cur-sel{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.cur-sel select{border:1px solid var(--line2);border-radius:8px;padding:4px 24px 4px 8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--ink);background-color:var(--surface2);appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#8FA3BF 50%),linear-gradient(135deg,#8FA3BF 50%,transparent 50%);background-position:calc(100% - 13px) 52%,calc(100% - 8px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+.cur-sel select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.cur-sel option{background:var(--surface);color:var(--ink)}
+.panel-sub{font-size:12px;color:var(--muted);margin:2px 0 8px}
+
+.fs{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line2)}
+.fs:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fs-title{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 7px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 9px}
+.form-grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.span-2{grid-column:span 2}
+.field.span-3{grid-column:span 3}
+.field label,.field .flabel{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field input,.field select{width:100%;min-width:0;border:1px solid var(--line2);background:var(--input-bg);border-radius:9px;padding:8px 9px;font-size:13.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.field input::placeholder{color:var(--dim);font-weight:400}
+.field input:focus,.field select:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px var(--focus-ring)}
+.field input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.field input[type=number]::-webkit-outer-spin-button,.field input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mini{font-size:10.8px;color:var(--muted);line-height:1.4;margin-top:1px;min-height:1em;font-variant-numeric:tabular-nums}
+.mini b{color:var(--ink);font-weight:700}
+
+/* segmented toggle */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:3px}
+.seg-btn{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:7px 6px;border-radius:7px;cursor:pointer;line-height:1.25;text-align:center}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.seg-btn.active{background:var(--mint);color:var(--btn-ink)}
+.seg-btn.active.alt{background:var(--amber);color:var(--btn-ink)}
+.seg-btn small{display:block;font-weight:600;font-size:9.5px;opacity:.8;letter-spacing:.01em}
+
+.row-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px;align-items:center}
+.btn{border:0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:12.5px;cursor:pointer;background:var(--mint);color:var(--btn-ink);transition:background .15s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--btn-mint-hi)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.blue{background:var(--blue);color:var(--btn-blue-ink)}
+.btn.blue:hover{background:var(--btn-blue-hi)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line2);color:var(--ink2)}
+.btn.ghost:hover{background:var(--surface3)}
+.btn.danger{color:var(--coral-ink)}
+.btn.danger:hover{background:var(--coral-l);border-color:var(--coral-b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:0 0 auto}
+.autosave{font-size:10.5px;color:var(--dim);margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.autosave i{width:6px;height:6px;border-radius:50%;background:var(--mint);display:inline-block}
+
+/* presets box */
+.extra-box{margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.extra-head .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;display:block;margin-bottom:3px}
+.hint{font-size:11.5px;color:var(--muted);margin:0;line-height:1.45}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chip{border:1px solid var(--line2);background:var(--surface2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.chip:hover{border-color:var(--mint);color:var(--mint)}
+.chip.active{background:var(--mint-l);border-color:var(--mint);color:var(--mint)}
+.chip:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+.summary-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pill{font-size:11.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--bg2);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.pill.neg b{color:var(--coral-ink)}
+.pill.pos b{color:var(--mint)}
+
+/* ---------- results column ---------- */
+.input-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.gl-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl-list li{display:flex;flex-direction:column;gap:0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.gl-list a{font-weight:700;font-size:12.5px;color:var(--mint);text-decoration:none}
+.gl-list a:hover{text-decoration:underline}
+.gl-list span{font-size:11px;color:var(--muted);line-height:1.4}
+.results-col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.result-card{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface) 70%);border:1px solid var(--line2);border-top:4px solid var(--mint);border-radius:var(--radius);padding:15px 16px 14px;box-shadow:var(--shadow);min-width:0}
+.result-card.below{border-top-color:var(--amber)}
+.result-card.loss{border-top-color:var(--coral)}
+.result-card.none{border-top-color:var(--line2)}
+.res-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 2px}
+.result-card.below .res-kicker{color:var(--amber-ink)}
+.result-card.loss .res-kicker{color:var(--coral-ink)}
+.result-card.none .res-kicker{color:var(--muted)}
+.res-big{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--ink);line-height:1.02;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.res-big.pos{color:var(--mint)}
+.res-big.neg{color:var(--coral-ink)}
+.res-sub{margin:6px 0 0;font-size:12px;color:var(--ink2);line-height:1.55}
+.res-badge{position:absolute;top:13px;right:14px;background:var(--mint-l);color:var(--mint);border:1px solid var(--mint-b);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.res-badge.below{background:var(--amber-l);color:var(--amber-ink);border-color:var(--amber-b)}
+.res-badge.loss{background:var(--coral-l);color:var(--coral-ink);border-color:var(--coral-b)}
+.res-badge.none{background:var(--surface2);color:var(--muted);border-color:var(--line2)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.stat-grid dt{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-grid dd{margin:1px 0 0;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
+.stat-grid .neg{color:var(--coral-ink)}
+.stat-grid .pos{color:var(--mint)}
+.stat-sub{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px;white-space:normal}
+.monthly-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.monthly-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.monthly-strip b{display:block;font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.monthly-strip b.neg{color:var(--coral-ink)}
+.monthly-strip b.pos{color:var(--mint)}
+.monthly-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 12px;box-shadow:var(--shadow);min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.card-head h3{font-size:16.5px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.card-head .sub{font-size:11px;color:var(--muted)}
+.chart-wrap{width:100%;min-width:0}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.chart-empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12.5px;border:1px dashed var(--line2);border-radius:12px}
+.chart-svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:10.5px;fill:var(--chart-text)}
+.chart-svg .ax{font-size:10px;fill:var(--chart-ax);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.chart-svg .lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-lab)}
+.chart-svg .lab-mint{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-mint)}
+.chart-svg .lab-coral{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-coral)}
+.chart-svg .lab-blue{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-blue)}
+.chart-svg .lab-amber{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-amber)}
+.chart-svg .lab-violet{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;fill:var(--chart-violet)}
+.chart-svg .sh-grid{stroke:var(--grid);stroke-width:1}
+.chart-svg .sh-zero{stroke:var(--zero);stroke-width:1.3;stroke-dasharray:5 4}
+.chart-svg .sh-dash{stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-amber-d{stroke:var(--amber);stroke-width:1.3;stroke-dasharray:4 3}
+.chart-svg .sh-blue-d{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-mint-d{stroke:var(--mint);stroke-width:1.4;stroke-dasharray:4 3}
+.chart-svg .sh-conn{stroke:var(--line2);stroke-width:1;stroke-dasharray:2 3}
+.chart-svg .fl-mint{fill:var(--mint)}
+.chart-svg .fl-coral{fill:var(--coral)}
+.chart-svg .fl-blue{fill:var(--blue)}
+.chart-svg .fl-amber{fill:var(--amber)}
+.chart-svg .fl-violet{fill:var(--violet)}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .dot-mint{fill:var(--mint)}
+.chart-svg .dot-blue{fill:var(--blue)}
+.chart-svg .dot-amber{fill:var(--amber)}
+.chart-svg .dot-coral{fill:var(--coral)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:11.5px;color:var(--ink2)}
+.hl-item{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hl-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.hl-line{width:16px;height:3px;border-radius:2px;display:inline-block}
+.hl-item b{color:var(--ink);font-variant-numeric:tabular-nums}
+.d-mint{background:var(--mint)}.d-blue{background:var(--blue)}.d-amber{background:var(--amber)}.d-coral{background:var(--coral)}.d-violet{background:var(--violet)}.d-zero{background:var(--zero)}
+.plan-note{font-size:11px;color:var(--dim);margin:9px 0 0;line-height:1.5}
+
+/* upgrade CTA card */
+.cta-card{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;border-radius:var(--radius);padding:15px 16px;border:1px solid #21405C;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.cta-kicker{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#9BE8C4;text-transform:uppercase;margin:0 0 4px;font-weight:700}
+.cta-card h3{font-size:18px;margin:0 0 4px;color:#fff;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.cta-card p{margin:0;font-size:11.5px;color:#B7CADD;line-height:1.55}
+.cta-card ul{list-style:none;padding:0;margin:7px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11px;color:#D3E1EE}
+.cta-card li::before{content:"✓";color:#3DDC97;font-weight:700;margin-right:5px}
+.cta-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:#3DDC97;color:#052218;font-weight:800;font-size:13px;border-radius:11px;padding:10px 16px;text-decoration:none;white-space:nowrap;text-align:center;line-height:1.25}
+.cta-btn:hover{background:#63E7AE}
+.cta-btn small{font-weight:600;font-size:9.5px;opacity:.78;margin-top:2px;letter-spacing:.02em}
+.cta-wide{margin-top:16px;padding:17px 18px;gap:22px}
+.cta-wide h3{font-size:20px}
+.cta-wide p{max-width:800px;font-size:12px}
+.cta-wide ul{grid-template-columns:repeat(3,minmax(0,1fr));font-size:11.5px;gap:3px 16px;margin-top:8px}
+.cta-wide .cta-btn{font-size:14px;padding:12px 20px}
+
+/* ---------- detailed plan ---------- */
+.analysis{margin-top:22px}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.analysis-head h2{font-size:23px;margin:0;color:var(--ink);font-weight:800;letter-spacing:-.015em}
+.analysis-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.csv-status{font-size:11px;color:var(--mint);font-weight:600;min-height:1em}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:15px;align-items:start}
+.analysis-side{display:flex;flex-direction:column;gap:15px;min-width:0}
+.analysis-main{display:flex;flex-direction:column;gap:15px;min-width:0}
+.tbl-meta{font-size:11.5px;color:var(--muted);margin:0 0 8px;line-height:1.45}
+.tbl-wrap{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:11px;background:var(--bg2)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--bg2)}
+thead th{position:sticky;top:0;background:var(--thead-bg);color:var(--thead-ink);font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;padding:8px 8px;text-align:left;white-space:nowrap;z-index:1;font-weight:700}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink2)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.name{font-weight:700;color:var(--ink);min-width:76px;white-space:nowrap}
+tr.final td{background:var(--row-final)}
+tr.hl td{background:var(--row-hl);font-weight:700;color:var(--ink)}
+tr.neg td{color:var(--coral-ink)}
+tr.neg td.name{color:var(--coral-ink)}
+td.neg{color:var(--coral-ink)}
+td.pos{color:var(--mint)}
+.tbl-empty{padding:18px 10px!important;text-align:center;color:var(--muted);font-size:12.5px}
+.detail-table{font-size:12.5px}
+.detail-table th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.detail-table td{text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+.detail-table tr.hl th,.detail-table tr.hl td{background:var(--row-hl)}
+.detail-table tr.grand th,.detail-table tr.grand td{background:var(--row-grand)}
+.detail-table .note{display:block;font-weight:500;font-size:10.5px;color:var(--muted);white-space:normal;line-height:1.35;margin-top:1px}
+.term-table td,.term-table th{padding:7px 6px}
+.term-table td.name{min-width:70px}
+.roas-table{min-width:520px}
+.sku-table{min-width:860px}
+.sku-table td,.sku-table th{padding:5px 6px}
+.sku-table thead th{position:relative}
+.sku-table .sort-btn{border:0;background:transparent;color:inherit;font:inherit;font-size:9.3px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.sku-table .sort-btn:hover{color:var(--mint)}
+.sku-table .sort-btn:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.sku-table .sort-btn .arr{opacity:.35;font-size:8px}
+.sku-table th.sorted .sort-btn{color:var(--mint)}
+.sku-table th.sorted .sort-btn .arr{opacity:1}
+.sku-in{width:100%;min-width:0;border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 5px;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.sku-in:hover{border-color:var(--line2)}
+.sku-in:focus{outline:none;border-color:var(--mint);background:var(--input-bg);box-shadow:0 0 0 2px var(--focus-ring)}
+.sku-name{min-width:132px;text-align:left}
+.sku-num{width:74px;text-align:right;appearance:textfield;-moz-appearance:textfield}
+.sku-num::-webkit-outer-spin-button,.sku-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sku-del{border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:7px;width:24px;height:24px;line-height:1;cursor:pointer;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.sku-del:hover{color:var(--coral-ink);border-color:var(--coral-b);background:var(--coral-l)}
+.sku-del:focus-visible{outline:2px solid var(--coral-ink);outline-offset:1px}
+.sku-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.sku-count{font-size:11px;color:var(--muted)}
+.sku-note{font-size:11px;color:var(--dim);margin:8px 0 0;line-height:1.5}
+
+/* ---------- guide ---------- */
+.guide{max-width:880px;margin:0 auto;padding:22px 0 6px}
+.guide h2{font-size:clamp(23px,2.6vw,29px);color:var(--ink);margin:36px 0 10px;letter-spacing:-.015em;line-height:1.2;font-weight:800}
+.guide h3{font-size:18.5px;color:var(--ink);margin:20px 0 5px;line-height:1.28;font-weight:700}
+.guide p{font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide ul,.guide ol{padding-left:22px;font-size:14.5px;line-height:1.72;color:var(--ink2);margin:8px 0}
+.guide li{margin:5px 0}
+.guide strong{color:var(--ink)}
+.guide .cmp-wrap{margin:12px 0 4px}
+.cmp-table{font-size:13px;min-width:560px}
+.cmp-table th:first-child{width:26%}
+.cmp-table td:first-child{font-weight:700;color:var(--ink);background:var(--surface2)}
+.cmp-table td{padding:8px 10px;vertical-align:top;line-height:1.5}
+.cmp-table td.num,.cmp-table th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:12.5px;background:var(--code-bg);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;margin:10px 0;color:var(--ink);line-height:1.65;overflow-x:auto;white-space:pre-wrap}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-item{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:12px 14px}
+.faq-item h3{font-size:16.5px;margin:0 0 4px;color:var(--ink)}
+.faq-item p{margin:0;font-size:13.5px;line-height:1.68;color:var(--ink2)}
+.disclaimer{font-size:11.5px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:28px;line-height:1.65}
+
+/* ---------- bottom CTA band ---------- */
+.band{background:linear-gradient(135deg,#0E2A22,#12233C 55%,#1B2F4E);color:#DCE8F5;margin-top:34px;padding:26px 0;border-top:1px solid #21405C;border-bottom:1px solid #21405C}
+.band-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.band h2{font-size:clamp(21px,2.4vw,27px);color:#fff;margin:0 0 5px;font-weight:800;letter-spacing:-.01em}
+.band p{margin:0;font-size:13px;color:#B7CADD;max-width:660px;line-height:1.58}
+.band .cta-btn{font-size:14px;padding:13px 19px}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:22px 0 28px;background:var(--bg)}
+.foot-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:12px}
+.foot-brand{font-size:16px;font-weight:800;color:var(--ink);margin:0 0 3px}
+.foot-tag{font-size:12px;color:var(--muted);margin:0;max-width:430px}
+.foot-nav{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;font-weight:600}
+.foot-nav a{color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--mint)}
+.fine{font-size:11px;color:var(--dim);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:12px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .calc-grid{grid-template-columns:minmax(0,1fr)}
+  .analysis-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .hdr-in{gap:9px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:20px 0 14px}
+  .panel{padding:13px 12px 12px}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .monthly-strip{grid-template-columns:1fr;gap:9px}
+  .res-badge{position:static;display:inline-block;margin-bottom:6px}
+  .cta-card{grid-template-columns:minmax(0,1fr);gap:11px}
+  .cta-card .cta-btn{width:100%}
+  .cta-card ul,.cta-wide ul{grid-template-columns:1fr}
+  .cta-wide{padding:14px 14px;gap:11px}
+  .cta-wide h3{font-size:18px}
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field.span-2{grid-column:span 2}
+  .field.span-3{grid-column:span 2}
+  .field.mob2{grid-column:span 2}
+  .term-table td,.term-table th{padding:6px 5px}
+  .brand-kicker{display:none}
+  .brand-name{font-size:16px}
+  .hdr-cta{font-size:11.5px;padding:7px 10px}
+  .theme-btn{padding:7px 8px}
+  .theme-btn .theme-text{display:none}
+  .analysis-head h2{font-size:20px}
+  .cta-btn{white-space:normal}
+  .band .cta-btn{width:100%}
+  .detail-table th{white-space:normal}
+  .detail-table th,.detail-table td{padding:6px 8px}
+  .cur-sel{margin-left:0}
+  .seg-btn{font-size:11.5px}
+  .chart-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart-wrap svg{min-width:560px}
+  .guide .wrap{padding:0!important}
+}
+@media (max-width:380px){
+  .hdr-cta .cta-long{display:none}
+  .theme-btn{padding:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+
+/* ---------- print-friendly view ---------- */
+@media print{
+  html{scroll-behavior:auto}
+  body{background:#fff!important;background-image:none!important;color:#111!important;font-size:11px}
+  .site-header,.site-nav,.hdr-cta,.theme-btn,.cta-card,.band,.footer,.row-actions,.analysis-tools,.gl-card,.panel-sub,.sku-actions,.sku-del{display:none!important}
+  .hero{padding:0 0 8px}
+  .wrap{max-width:none;padding:0 6px}
+  .calc-grid,.analysis-grid{display:block}
+  *{color:#111!important}
+  .panel,.card,.result-card,.faq-item,.tbl-wrap,table,td,th,.chip-static,.pill,.gl-list li,.formula,.seg{background:#fff!important;background-image:none!important;border-color:#aaa!important;box-shadow:none!important}
+  .hero h1,.guide h2,.guide h3,.card-head h3,.panel-head h2,.analysis-head h2,.res-big,.res-kicker{color:#111!important}
+  .res-badge,.badge,.chip,.chip-static{background:#fff!important;color:#111!important;border-color:#aaa!important;font-weight:700}
+  .seg-btn{background:#fff!important;color:#111!important}
+  .seg-btn.active{background:#e8e8e8!important;color:#000!important}
+  .field input,.field select,.cur-sel select,.sku-in{color:#111!important;background:#fff!important;background-image:none!important;border:1px solid #aaa!important}
+  .result-card{border-top-color:#111!important;margin-bottom:10px}
+  .card,.result-card,.faq-item,tr{break-inside:avoid}
+  .tbl-wrap{overflow:visible}
+  .proj-table,.roas-table,.sku-table{min-width:0}
+  thead th{background:#eee!important;color:#111!important}
+  tr.hl td,.detail-table tr.hl th,.detail-table tr.hl td,.detail-table tr.grand th,.detail-table tr.grand td{background:#f1f1f1!important}
+  tr.neg td,.detail-table td,.stat-grid dd{color:#111!important}
+  .guide{max-width:none}
+  a{color:#111!important;text-decoration:none}
+  .chart-svg text{fill:#222!important}
+  .chart-svg .lab,.chart-svg .lab-mint,.chart-svg .lab-coral,.chart-svg .lab-blue,.chart-svg .lab-amber,.chart-svg .lab-violet{fill:#111!important}
+}
+
+/* ---------- v13 additions ---------- */
+:root{--cyan:#38BDF8;--rose:#F472B6;}
+html[data-theme="light"]{--cyan:#0369A1;--rose:#BE185D;}
+.result-card .res-kicker{padding-right:218px;min-height:12px;line-height:1.5}
+.period-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line2)}
+.period-strip .ms-k{display:block;font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.period-strip b.pos{color:var(--mint)}
+.period-strip b.neg{color:var(--coral-ink)}
+.period-strip .ms-n{display:block;font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.form-grid .span-all{grid-column:1 / -1}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.seg.seg4{grid-template-columns:repeat(4,1fr)}
+.seg-btn{font-size:11.5px;padding:7px 4px}
+.chart-svg .fl-line-blue{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-amber{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-mint{fill:none;stroke:var(--mint);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-coral{fill:none;stroke:var(--coral);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart-svg .fl-line-mint-dash{fill:none;stroke:var(--mint);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 4}
+.chart-svg .ar-mint{fill:var(--mint);opacity:.10}
+.chart-svg .ar-blue{fill:var(--blue);opacity:.10}
+.chart-svg .ar-coral{fill:var(--coral);opacity:.22}
+.chart-svg .fl-rose{fill:var(--rose)}
+.chart-svg .fl-slate{fill:var(--muted)}
+.chart-svg .fl-cyan{fill:var(--cyan)}
+.chart-svg .fl-dim{fill:var(--dim)}
+.chart-svg .dot-ring{stroke:var(--surface);stroke-width:1.6}
+.chart-svg .lab-bg{fill:var(--surface);opacity:.88}
+.chart-svg .bar-track{fill:var(--bg2);stroke:var(--line2);stroke-width:1}
+.chart-svg .bar-lab{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:700;font-size:11px;fill:var(--chart-lab)}
+.chart-svg .bar-val{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:800;font-size:11.5px;fill:var(--chart-lab)}
+.chart-svg .bar-sub{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-weight:600;font-size:10px;fill:var(--chart-text)}
+.chart-svg .bar-cur{fill:none;stroke:var(--amber);stroke-width:1.7;stroke-dasharray:5 3}
+.d-slate{background:var(--muted)}.d-rose{background:var(--rose)}.d-cyan{background:var(--cyan)}.d-dim{background:var(--dim)}
+.plan-table{table-layout:fixed;width:100%}
+.plan-table th{white-space:normal;width:46%;vertical-align:top}
+.plan-table td{white-space:normal;width:54%;vertical-align:top;word-break:break-word;font-variant-numeric:tabular-nums}
+.ab3{min-width:620px;font-size:12.5px}
+.ab3 td,.ab3 th{padding:7px 8px}
+.ab3 td.num{white-space:nowrap}
+.ab3 td.lbl{font-weight:600;color:var(--ink2);white-space:nowrap}
+.ab3 td.lbl .note{display:block;font-weight:500;font-size:10px;color:var(--muted);white-space:normal;line-height:1.3;margin-top:1px}
+.ab3 tr.total td{background:var(--row-hl);font-weight:800;color:var(--ink);border-top:2px solid var(--line2);font-size:13.5px}
+.ab3 td.up{color:var(--coral-ink);font-weight:800}
+.ab3 td.down{color:var(--mint);font-weight:800}
+.ab3 tr.sep td{background:var(--bg2);font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700;padding:5px 8px}
+.opt-table{font-size:12.5px;min-width:760px}
+.opt-table td,.opt-table th{padding:7px 8px}
+.opt-table td.num,.opt-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt-table td.lbl{font-weight:700;color:var(--ink2);white-space:nowrap}
+.opt-table tr.cur td{background:var(--row-hl)}
+.opt-table tr.cur td.lbl{color:var(--ink)}
+.sched-table{font-size:12px;min-width:640px}
+.sched-table td,.sched-table th{padding:5px 8px}
+.sched-table td.num,.sched-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sched-table td.name{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.sched-table tr.hl td{background:var(--row-hl);font-weight:700}
+.sched-table tr.sep td{background:var(--bg2);font-size:10.5px;color:var(--muted);font-weight:600;text-align:center;letter-spacing:.01em}
+.sched-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.sched-bar .seg{flex:0 1 380px;min-width:240px}
+.scen-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:0 0 10px}
+.scen-bar .btn{font-size:11.5px;padding:6px 10px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:22px 0 10px}
+.sec-head h2{font-size:clamp(19px,2vw,24px);margin:0;color:var(--ink);letter-spacing:-.02em}
+.sec-head p{margin:2px 0 0;font-size:12.5px;color:var(--muted);max-width:720px}
+.debt-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.debt-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow)}
+.debt-step .ds-k{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.debt-step h3{font-size:14.5px;margin:3px 0 4px;color:var(--ink)}
+.debt-step p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.5}
+@media (max-width:1080px){
+  .site-nav{gap:12px}
+  .site-nav a{font-size:12px}
+  .brand-kicker{display:none}
+}
+@media (max-width:980px){
+  .site-nav{display:none}
+  .hdr-cta{margin-left:auto}
+  .debt-strip{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .result-card .res-kicker{padding-right:0}
+  .period-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .hdr-in{gap:6px}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-size:15px}
+  .hdr-cta{font-size:11px;padding:7px 9px}
+  .theme-btn{padding:7px 8px}
+  .autosave{margin-left:0}
+  .chart-legend .hl-item{white-space:normal}
+  .chart-legend .hl-item .hl-dot,.chart-legend .hl-item .hl-line{flex:0 0 auto}
+  .cta-card ul{grid-template-columns:1fr}
+  .seg-btn{font-size:11px;padding:7px 3px}
+  .sched-bar .seg{flex:1 1 100%}
+}
+@media (max-width:360px){
+  .hdr-cta{font-size:10.5px;padding:6px 8px}
+  .brand-name{font-size:14px}
+}
+@media print{
+  .ab3,.opt-table,.sched-table{min-width:0}
+  .period-strip{break-inside:avoid}
+}
+
+</style>
+<style id="hub-nav-css">
+/* ===== FinCraft Tools hub navigation (injected - group B / navy theme) ===== */
+.hub-topbar{background:var(--bg2);border-bottom:1px solid var(--line);font-family:var(--font)}
+.hub-topbar-in{max-width:1240px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;font-size:12px;line-height:1.35}
+.hub-topbar a{color:var(--muted);text-decoration:none;font-weight:600}
+.hub-topbar a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-topbar a.hub-home{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-topbar .hub-home svg{display:block;flex:0 0 auto}
+.hub-topbar-k{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.hub-topbar-ref{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.hub-related{padding:30px 0 10px;font-family:var(--font);color:var(--ink2)}
+.hub-related-in{max-width:1240px;margin:0 auto;padding:0 24px}
+.hub-eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mint);font-weight:700;margin:0 0 6px}
+.hub-related h2{font-size:22px;line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:800;margin:0 0 14px}
+.hub-rel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hub-rel-card{display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 12px;text-decoration:none;color:var(--ink2);transition:border-color .14s,transform .14s}
+.hub-rel-card:hover{border-color:var(--mint);transform:translateY(-1px)}
+.hub-rel-cat{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);font-weight:700}
+.hub-rel-card strong{font-size:14.5px;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.hub-rel-card .hub-rel-q{font-size:11.5px;line-height:1.45;color:var(--muted)}
+.hub-rel-card .hub-rel-go{margin-top:5px;font-size:11.5px;font-weight:800;color:var(--mint)}
+.hub-rel-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;font-weight:600}
+.hub-rel-links a{color:var(--muted);text-decoration:none}
+.hub-rel-links a:hover{color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.hub-rel-links a.hub-rel-all{color:var(--ink);font-weight:800}
+@media (max-width:820px){.hub-rel-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.hub-topbar-in{padding:7px 16px;font-size:11.5px;gap:4px 10px}.hub-related-in{padding:0 16px}.hub-related{padding-top:22px}}
+</style>
+</head>
+<body>
+
+<!-- FinCraft Tools hub top bar (injected) -->
+<div class="hub-topbar" role="navigation" aria-label="FinCraft Tools hub navigation">
+  <div class="hub-topbar-in">
+    <a class="hub-home" href="../../index.html"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5V20h11v-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>FinCraft Tools · All calculators</a>
+    <span class="hub-topbar-k">Related</span>
+    <span class="hub-topbar-ref">
+      <a href="../debt-payoff/">Debt Payoff Calculator</a>
+      <a href="../mortgage-calculator/">Mortgage Calculator</a>
+      <a href="../take-home-pay-calculator/">Take-Home Pay Calculator</a>
+    </span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../../index.html" aria-label="FinCraft Tools — all calculators">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#111D31"/><rect x="8" y="12" width="24" height="17" rx="3.6" fill="none" stroke="#5B9DFF" stroke-width="2.3"/><path d="M8 18h24" stroke="#6F84A0" stroke-width="1.8"/><path d="M14 25l4-4 2.6 2.6 5.4-5.4" fill="none" stroke="#3DDC97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 18.4h3.8v3.8" fill="none" stroke="#3DDC97" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand-text">
+        <span class="brand-name">FinCraft Tools</span>
+        <span class="brand-kicker">Free balance transfer, credit card payoff &amp; loan calculators</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#how-math">How it works</a>
+      <a href="#breakeven">Break-even</a>
+      <a href="#promo">0% window</a>
+      <a href="#presets">Presets</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false">
+      <svg class="ic-moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="theme-text" id="theme-label">Light</span>
+    </button>
+    <a class="hdr-cta" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Debt-Free OS · $17.99</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Free balance transfer &amp; credit card payoff calculator · No signup</p>
+      <h1>Balance Transfer &amp; Credit Card Payoff Calculator</h1>
+      <p class="lead">A 0% balance transfer is not free: the <strong>3–5% fee</strong> is charged on day one, the <strong>0% window</strong> closes on a fixed month, and whatever is left rolls to a <strong>higher APR</strong>. Enter the balance, your card's APR and the payment you can make, then add the <strong>transfer offer</strong> (fee, promo months, post-promo APR) and a <strong>consolidation loan quote</strong> (APR, term, origination fee). Compare all three on <strong>total cost</strong>, find the <strong>break-even month</strong>, see the <strong>monthly payment that clears the 0% card in time</strong>, and read a month-by-month <strong>payoff schedule</strong> for each option. Free, private, and everything runs in your browser.</p>
+      <div class="chips">
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>100% free &amp; private</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Stay put · 0% transfer · consolidation loan</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Break-even month · clear the 0% window</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly payoff schedule · CSV</span>
+        <span class="chip-static"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" fill="none" stroke="#3DDC97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>USD · GBP · EUR · KRW</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — TOP LEADERBOARD (commented until AdSense approval)
+  <div class="wrap" style="margin:14px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= CALCULATOR ================= -->
+  <section id="calculator" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 id="calc-title" class="sr-only">Balance transfer, credit card payoff and consolidation loan calculator</h2>
+      <div class="calc-grid">
+
+        <!-- ---------- input column ---------- -->
+        <div class="input-col">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Your card debt</h2>
+              <span class="badge" id="panel-badge">Save $2,366.65</span>
+              <label class="cur-sel" for="currency-select">Currency
+                <select id="currency-select" aria-label="Currency">
+                  <option value="USD" selected>USD $</option>
+                  <option value="GBP">GBP £</option>
+                  <option value="EUR">EUR €</option>
+                  <option value="KRW">KRW ₩</option>
+                </select>
+              </label>
+            </div>
+            <p class="panel-sub">Enter what you owe and the payment you can make, then price the two offers you have been given. Switching the currency converts every amount at the snapshot rates (1 USD = 0.79 GBP = 0.92 EUR = 1,370 KRW). Nothing leaves your browser — no account, no network request.</p>
+
+            <div class="fs">
+              <p class="fs-title">1 · Start from a preset</p>
+              <div class="quick-chips">
+                <button type="button" class="chip preset-chip active" data-preset="us_single">US Single Card · $8,000</button>
+                <button type="button" class="chip preset-chip" data-preset="us_multi">US Multi-Card · $15,000</button>
+                <button type="button" class="chip preset-chip" data-preset="uk_transfer">UK 0% Transfer · £6,000</button>
+                <button type="button" class="chip preset-chip" data-preset="kr_revolving">KR Revolving · ₩12,000,000</button>
+              </div>
+              <p class="hint" id="preset-blurb" style="margin-top:8px">&nbsp;</p>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">2 · Your current card</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-balance">Card balance (<span class="cs">$</span>)</label><input id="f-balance" type="number" inputmode="decimal" min="0" step="any" value="8000" autocomplete="off" title="The balance you owe today. Enter 0 to clear the calculator."></div>
+                <div class="field"><label for="f-apr">Current APR (%)</label><input id="f-apr" type="number" inputmode="decimal" min="0" max="80" step="any" value="24.99" autocomplete="off" title="The yearly interest rate on the card, charged monthly at APR ÷ 12."></div>
+                <div class="field"><label for="f-min-pct">Minimum payment (% of balance)</label><input id="f-min-pct" type="number" inputmode="decimal" min="0" max="20" step="any" value="2" autocomplete="off" title="The card's minimum payment as a percentage of the outstanding balance (US cards often 1–3%, UK 1%, Korean revolving 5–10%)."></div>
+                <div class="field"><label for="f-min-floor">Minimum payment floor (<span class="cs">$</span>)</label><input id="f-min-floor" type="number" inputmode="decimal" min="0" step="any" value="35" autocomplete="off" title="The smallest payment the card will accept, however low the balance gets ($25–$40 is typical)."></div>
+                <div class="field span-2"><label for="f-monthly">Monthly payment you plan to make (<span class="cs">$</span>)</label><input id="f-monthly" type="number" inputmode="decimal" min="0" step="any" value="350" autocomplete="off" title="What you will actually pay each month. If the minimum due is higher, the minimum is used instead."></div>
+                <div class="mini span-all" id="current-note">&nbsp;</div>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">3 · 0% balance transfer offer</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-bt-fee">Transfer fee (%)</label><input id="f-bt-fee" type="number" inputmode="decimal" min="0" max="10" step="any" value="3" autocomplete="off" title="The one-off fee charged on the amount transferred (3–5% is typical). It is added to the balance on the 0% card."></div>
+                <div class="field"><label for="f-bt-promo">0% promo length (months)</label><input id="f-bt-promo" type="number" inputmode="numeric" min="1" max="36" step="1" value="15" autocomplete="off" title="How many months the transferred balance pays 0% interest (12–21 months is typical)."></div>
+                <div class="field"><label for="f-bt-post-apr">Post-promo APR (%)</label><input id="f-bt-post-apr" type="number" inputmode="decimal" min="0" max="80" step="any" value="26.99" autocomplete="off" title="The APR applied to whatever balance is left when the 0% window closes. It is usually higher than your current card's APR."></div>
+                <div class="mini span-all" id="bt-note">&nbsp;</div>
+              </div>
+            </div>
+
+            <div class="fs">
+              <p class="fs-title">4 · Consolidation loan quote</p>
+              <div class="form-grid">
+                <div class="field"><label for="f-loan-apr">Loan APR (%)</label><input id="f-loan-apr" type="number" inputmode="decimal" min="0" max="80" step="any" value="10.99" autocomplete="off" title="The fixed yearly interest rate on the consolidation loan."></div>
+                <div class="field"><label for="f-loan-term">Loan term (months)</label><input id="f-loan-term" type="number" inputmode="numeric" min="1" max="120" step="1" value="48" autocomplete="off" title="The loan term in months. The payment is spread evenly across it."></div>
+                <div class="field"><label for="f-loan-fee">Origination fee (%)</label><input id="f-loan-fee" type="number" inputmode="decimal" min="0" max="10" step="any" value="0" autocomplete="off" title="The loan's one-off fee as a percentage of the amount borrowed (0–5%). It is added to the loan balance."></div>
+                <div class="mini span-all" id="loan-note">&nbsp;</div>
+              </div>
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="btn ghost" id="load-demo" title="Restore the US Single Card sample with its default scenarios">Load demo data</button>
+              <button type="button" class="btn ghost danger" id="reset-all" title="Clear the balance and start fresh">Reset all</button>
+              <span class="autosave" id="autosave"><i></i>Saved in this browser</span>
+            </div>
+
+            <div class="extra-box">
+              <div class="extra-head">
+                <div>
+                  <span class="lbl">Plan summary</span>
+                  <p class="hint" id="summary-hint">Everything below updates as you type. The schedule and the CSV carry the full month-by-month detail for all three options.</p>
+                </div>
+              </div>
+              <div class="summary-pills">
+                <span class="pill">Cheapest <b id="pill-best">0% transfer</b></span>
+                <span class="pill">You save <b id="pill-save">$2,366.65</b></span>
+                <span class="pill">Break-even <b id="pill-be">Month 2</b></span>
+                <span class="pill">Clear 0% window <b id="pill-req">$549.34</b></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card gl-card">
+            <div class="card-head">
+              <h3>New to balance transfers? Start with these four topics</h3>
+            </div>
+            <ul class="gl-list">
+              <li><a href="#how-math">How each option is calculated</a><span>Monthly interest at APR ÷ 12, the minimum payment rule, the transfer fee added to the balance, and the loan's level payment formula.</span></li>
+              <li><a href="#breakeven">The break-even month</a><span>A transfer costs cash on day one and saves interest every month after. How to read the month it gets ahead — and when it never does.</span></li>
+              <li><a href="#promo">Clearing the 0% card before the window closes</a><span>Why the minimum payment is designed to leave a balance behind, and how to size the payment that finishes on time.</span></li>
+              <li><a href="#loans">When a consolidation loan beats a transfer</a><span>Fixed rate, fixed term, one payment — and the origination fee and longer term that can make it cost more.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ---------- results column ---------- -->
+        <div class="results-col" id="results">
+
+          <div class="result-card" id="result-card" aria-live="polite">
+            <span class="res-badge" id="verdict-badge">US Single Card · 0% transfer wins</span>
+            <p class="res-kicker" id="res-kicker">3-way payoff · $8,000.00 at 24.99% APR · $350.00 a month</p>
+            <div class="res-big" id="res-big">$2,366.65</div>
+            <p class="res-sub" id="res-sub">&nbsp;</p>
+
+            <dl class="stat-grid">
+              <div>
+                <dt>Stay put — total cost</dt>
+                <dd id="stat-stay">$2,975.11</dd>
+                <span class="stat-sub" id="stat-stay-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>0% transfer — total cost</dt>
+                <dd id="stat-bt">$608.46</dd>
+                <span class="stat-sub" id="stat-bt-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Consolidation loan — total cost</dt>
+                <dd id="stat-loan">$1,922.82</dd>
+                <span class="stat-sub" id="stat-loan-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Break-even (transfer)</dt>
+                <dd id="stat-be">Month 2</dd>
+                <span class="stat-sub" id="stat-be-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Clear the 0% card in time</dt>
+                <dd id="stat-req">$549.34</dd>
+                <span class="stat-sub" id="stat-req-sub">&nbsp;</span>
+              </div>
+              <div>
+                <dt>Best option in USD</dt>
+                <dd id="stat-usd">$608.46</dd>
+                <span class="stat-sub" id="stat-usd-sub">&nbsp;</span>
+              </div>
+            </dl>
+
+            <div class="period-strip">
+              <div><span class="ms-k">Transfer fee</span><b id="pill-fee">$240.00</b><span class="ms-n" id="pill-fee-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Balance on 0% card</span><b id="pill-principal">$8,240.00</b><span class="ms-n" id="pill-principal-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Left when 0% ends</span><b id="pill-promoend">$2,990.00</b><span class="ms-n" id="pill-promoend-sub">&nbsp;</span></div>
+              <div><span class="ms-k">Loan payment</span><b id="pill-loanpay">$206.73</b><span class="ms-n" id="pill-loanpay-sub">&nbsp;</span></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Balance payoff: stay put vs 0% transfer vs loan</h3>
+              <span class="sub" id="balance-sub">month 0 to 48 · USD</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-balance"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-line d-blue"></i>Stay put</span>
+              <span class="hl-item"><i class="hl-line d-mint"></i>0% balance transfer</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Consolidation loan</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Dashed amber = the 0% window ends</span>
+            </div>
+            <p class="plan-note" id="balance-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>What each option costs: interest + fees</h3>
+              <span class="sub" id="cost-sub">interest + fees over the life of each option · USD</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-cost"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-coral"></i>Interest</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Fees (transfer or origination)</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Outlined = cheapest option</span>
+            </div>
+            <p class="plan-note" id="cost-chart-note">&nbsp;</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Clear the 0% card before the promo ends</h3>
+              <span class="sub" id="promo-sub">payment that clears the 0% card before 0% ends · USD</span>
+            </div>
+            <div class="chart-wrap chart-svg" id="chart-promo"></div>
+            <div class="chart-legend">
+              <span class="hl-item"><i class="hl-dot d-blue"></i>Payment needed for that promo length</span>
+              <span class="hl-item"><i class="hl-dot d-amber"></i>Outlined = your promo window</span>
+              <span class="hl-item"><i class="hl-line d-amber"></i>Dashed amber = your monthly payment</span>
+            </div>
+            <p class="plan-note" id="promo-chart-note">&nbsp;</p>
+          </div>
+
+          <!-- Gumroad upgrade CTA (link #2 of 4) -->
+          <div class="cta-card">
+            <div>
+              <p class="cta-kicker">Gumroad · Full version · $17.99</p>
+              <h3>Turn this one payoff into a debt-free system</h3>
+              <p>The free calculator prices one card and one offer at a time. The <strong style="color:#fff">Debt-Free OS</strong> bundle is a spreadsheet system that keeps a multi-card balance sheet, a balance transfer tracker with fee and promo-date reminders, a payoff snowball/avalanche planner, a loan comparison sheet and a monthly budget in one workbook you own.</p>
+              <ul>
+                <li>12-sheet Excel workbook with live formulas</li>
+                <li>Multi-card balance &amp; APR tracker</li>
+                <li>Balance transfer log with promo end dates</li>
+                <li>Snowball, avalanche and consolidation planners</li>
+                <li>Loan and refinance comparison sheet</li>
+                <li>Monthly payment calendar and checklist</li>
+              </ul>
+            </div>
+            <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Debt-Free OS<small>One-time · Instant download</small></a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADSENSE SLOT — MID-CONTENT (commented until AdSense approval)
+  <div class="wrap" style="margin:18px auto 0">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+  -->
+
+  <!-- ================= DETAILED BREAKDOWN ================= -->
+  <section class="analysis" id="plan" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="analysis-head">
+        <h2 id="plan-title">Your payoff plan, month by month</h2>
+        <div class="analysis-tools">
+          <button type="button" class="btn" id="csv-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CSV
+          </button>
+          <button type="button" class="btn blue" id="print-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Print / Save PDF
+          </button>
+          <span class="csv-status" id="csv-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <div class="analysis-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>Your plan at a glance</h3>
+              <span class="sub" id="plan-sub">All figures in USD</span>
+            </div>
+            <div class="tbl-wrap">
+              <table class="detail-table plan-table" id="plan-table" aria-label="Your card, transfer offer and loan inputs with the derived amounts">
+                <tbody id="plan-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-main">
+          <div class="card">
+            <div class="card-head">
+              <h3>Three options side by side</h3>
+              <span class="sub" id="compare-sub">total cost = interest + fees · USD</span>
+            </div>
+            <p class="tbl-meta" id="compare-meta">&nbsp;</p>
+            <div class="tbl-wrap">
+              <table class="opt-table" id="opt-table" aria-label="Stay put, 0% balance transfer and consolidation loan compared">
+                <thead>
+                  <tr>
+                    <th>Option</th>
+                    <th class="num">Payment, month 1</th>
+                    <th class="num">Months to zero</th>
+                    <th class="num">Interest</th>
+                    <th class="num">Fees</th>
+                    <th class="num">Total cost</th>
+                    <th class="num">vs stay put</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="ab-card" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Scenario A vs B</h3>
+          <span class="sub" id="ab-sub">Scenario A vs B · difference in the snapshot currency</span>
+        </div>
+        <div class="scen-bar" role="group" aria-label="Scenario snapshot controls">
+          <button type="button" class="btn" id="scen-save-a">Save current as A</button>
+          <button type="button" class="btn" id="scen-save-b">Save current as B</button>
+          <button type="button" class="btn ghost" id="scen-load-a">Load A</button>
+          <button type="button" class="btn ghost" id="scen-load-b">Load B</button>
+        </div>
+        <p class="tbl-meta" id="ab-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="ab3" id="ab-table" aria-label="Scenario A and B compared side by side">
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th class="num" id="ab-head-a">Scenario A</th>
+                <th class="num" id="ab-head-b">Scenario B</th>
+                <th class="num" id="ab-head-d">B − A</th>
+              </tr>
+            </thead>
+            <tbody id="ab-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note" id="ab-note">&nbsp;</p>
+      </div>
+
+      <div class="card" id="sched-card" style="margin-top:15px">
+        <div class="card-head">
+          <h3>Monthly payoff schedule</h3>
+          <span class="sub" id="sched-sub">0% balance transfer · 25 payments · USD</span>
+        </div>
+        <div class="sched-bar">
+          <div class="seg seg3" role="group" aria-label="Choose which option's schedule to show">
+            <button type="button" class="seg-btn" id="sched-stay" data-sched="stay">Stay put</button>
+            <button type="button" class="seg-btn active" id="sched-bt" data-sched="bt">0% transfer</button>
+            <button type="button" class="seg-btn" id="sched-loan" data-sched="loan">Loan</button>
+          </div>
+        </div>
+        <p class="tbl-meta" id="sched-meta">&nbsp;</p>
+        <div class="tbl-wrap">
+          <table class="sched-table" id="sched-table" aria-label="Month-by-month payoff schedule for the selected option">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="num">Payment</th>
+                <th class="num">Interest</th>
+                <th class="num">Fee</th>
+                <th class="num">Principal</th>
+                <th class="num">Balance left</th>
+              </tr>
+            </thead>
+            <tbody id="sched-body"></tbody>
+          </table>
+        </div>
+        <p class="sku-note" id="sched-note">&nbsp;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEO GUIDE ================= -->
+  <article class="guide" id="guide">
+    <div class="wrap">
+      <p class="kicker">The guide</p>
+      <h2 id="guide-title" style="margin-top:6px">Balance transfers, card payoff math and consolidation loans, explained with the numbers the calculator produces</h2>
+      <p>A balance transfer is the most advertised and least understood move in personal finance. The headline is “0% APR for 15 months”. The fine print is a <strong>3–5% fee charged on day one</strong>, a <strong>window that closes on a fixed month</strong>, and a <strong>post-promo APR that is usually higher than the card you already have</strong>. Whether the offer saves you money depends on three things the advert never shows: how much you actually pay each month, when the fee is recovered, and whether the balance is gone before 0% ends.</p>
+      <p>This guide walks through the model behind the calculator using its default <strong>US Single Card</strong> example — $8,000 at 24.99% APR, a 2% minimum with a $35 floor, paying $350 a month, a 3% transfer fee with 0% for 15 months and 26.99% afterwards, and a 10.99% consolidation loan over 48 months. The short answer for that example: staying put costs <strong>$2,975.11</strong> in interest over 32 months, the 0% transfer costs <strong>$608.46</strong> over 25 months, the loan costs <strong>$1,922.82</strong> over 48 months, and the transfer saves <strong>$2,366.65</strong> — provided you understand that the payment that keeps it that cheap is <strong>$549.34</strong> a month, not $350. Every figure below comes from the calculator on this page and can be reproduced by hand.</p>
+
+      <h2 id="how-math">1. How each of the three options is calculated</h2>
+      <p>Credit card interest is quoted as a yearly <strong>APR</strong> but charged <strong>monthly</strong>. The monthly rate is simply the APR divided by 12, and it is applied to the balance you carried from last month. That is why a 24.99% card charges 2.0825% a month, and why a 2% minimum payment on that card does not even cover the interest in month one: 2% of $8,000 is $160.00, the month's interest is $166.60, and the balance grows by $6.60 if you pay only the minimum.</p>
+      <div class="formula">monthly interest      = balance × APR ÷ 100 ÷ 12
+minimum due           = max(floor, balance × minimum % ÷ 100)
+payment this month    = min(balance + interest, max(planned monthly payment, minimum due))
+next balance          = balance + interest − payment
+
+US Single Card, month 1, staying put:
+  interest       8,000 × 24.99 ÷ 100 ÷ 12        =  166.60
+  minimum due    max(35, 8,000 × 2 ÷ 100)        =  160.00
+  payment        max(350, 160)                   =  350.00
+  principal      350.00 − 166.60                 =  183.40
+  balance after month 1                          = 7,816.60</div>
+      <p>The calculator runs that loop month by month until the balance reaches zero, adding up interest and payments as it goes. If a payment is ever smaller than or equal to the month's interest, the balance can never fall; the plan is flagged <strong>“never clears at this payment”</strong> instead of showing a fake payoff date. The same minimum-payment rule is used on the 0% card after the promo ends, so a payment you set too low shows up as a balance that keeps growing at 26.99% rather than quietly disappearing.</p>
+      <p>The <strong>0% balance transfer</strong> is the same loop with three changes. A fee of 3–5% of the amount transferred is charged once and <strong>added to the balance</strong>, so $8,000 at a 3% fee becomes $8,240 on the new card. For the first <em>promo months</em> the monthly rate is zero. From the month after the promo ends, interest is charged at the <em>post-promo APR</em> on whatever is still owed. Because the fee is financed rather than paid in cash, a transfer fee of 3% on a $8,000 balance costs $240 now and, if you carry the balance past the promo, interest on the fee as well.</p>
+      <p>The <strong>consolidation loan</strong> is not a revolving balance at all. It is a fixed sum at a fixed rate repaid over a fixed number of months with a level payment:</p>
+      <div class="formula">loan payment = P × r ÷ (1 − (1 + r)^−n)        r = loan APR ÷ 100 ÷ 12,  n = term in months
+loan balance = P × (1 + origination fee % ÷ 100)
+
+US Single Card loan: P = 8,000, r = 10.99 ÷ 1200 = 0.0091583, n = 48
+  payment = 8,000 × 0.0091583 ÷ (1 − 1.0091583^−48) = 206.73 a month
+  total paid = 206.73 × 48                        = 9,922.82
+  total cost = 9,922.82 − 8,000                    = 1,922.82</div>
+      <p>Each month of a loan charges interest on the remaining balance at the loan rate and puts the rest of the payment toward principal; the last payment clears whatever is left to the cent. An origination fee, if the lender charges one, works exactly like the transfer fee: it is added to the amount you owe and repaid with interest. The loan's payment is <em>not</em> your planned monthly payment — it is whatever the formula produces for the term you chose, so a longer term means a smaller payment and more total interest.</p>
+      <p>Here is how the three compare structurally, independent of any numbers:</p>
+      <div class="tbl-wrap cmp-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>Feature</th><th>Stay put</th><th>0% balance transfer</th><th>Consolidation loan</th></tr></thead>
+          <tbody>
+            <tr><td>Interest during the cheap period</td><td class="num">Full APR</td><td class="num">0% for the promo window</td><td class="num">Fixed loan APR</td></tr>
+            <tr><td>Upfront cost</td><td class="num">None</td><td class="num">3–5% transfer fee</td><td class="num">0–5% origination fee</td></tr>
+            <tr><td>After the cheap period</td><td class="num">Same APR</td><td class="num">Higher post-promo APR</td><td class="num">Same APR for the whole term</td></tr>
+            <tr><td>Monthly payment</td><td class="num">You choose, at least the minimum</td><td class="num">You choose, at least the minimum</td><td class="num">Fixed by rate and term</td></tr>
+            <tr><td>How long it lasts</td><td class="num">As long as you take</td><td class="num">As long as you take</td><td class="num">Exactly the term</td></tr>
+            <tr><td>Main risk</td><td class="num">Interest keeps compounding</td><td class="num">Balance left at promo end</td><td class="num">Total interest on a long term</td></tr>
+            <tr><td>Extra room later</td><td class="num">Card still available</td><td class="num">Old card usually freed up</td><td class="num">None — it is a fixed loan</td></tr>
+            <tr><td>Typical fee on day one</td><td class="num">None</td><td class="num">3–5% of the amount transferred</td><td class="num">0–5% of the amount borrowed</td></tr>
+            <tr><td>Who approves it</td><td class="num">Nobody — it is your card</td><td class="num">The new card issuer (credit check)</td><td class="num">A bank or lender (credit check)</td></tr>
+            <tr><td>What happens to the old card</td><td class="num">Still carries the balance</td><td class="num">Balance paid off, limit freed</td><td class="num">Balance paid off in full</td></tr>
+            <tr><td>Best when</td><td class="num">The balance clears in a few months</td><td class="num">You can clear it inside the promo window</td><td class="num">The balance is too big for a transfer or you need a fixed end date</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="total-cost">2. The only fair comparison: total cost = interest + fees</h2>
+      <p>Comparing APRs is comparing prices per year, not prices. A 10.99% loan over four years can cost far more than a 24.99% card paid off in under three, because the loan charges its lower rate for much longer. The calculator therefore reduces every option to one number: <strong>total cost</strong> — all the interest and all the fees you would pay above the balance you already owe.</p>
+      <div class="formula">total cost = total interest + total fees = (every payment you make) − (the balance you already owe)
+
+US Single Card:
+  stay put      interest 2,975.11                          = 2,975.11
+  0% transfer   fee 240.00 + interest 368.46               =   608.46
+  loan          fee 0.00 + interest 1,922.82               = 1,922.82</div>
+      <p>This is why the calculator shows the transfer's fee and the loan's origination fee in a column of their own. A 0% transfer with a 5% fee on a $15,000 balance is $750 of real money — more than the interest many people would pay in the first year on a lower-rate card. And it is why a 0% offer is only as good as the payment plan attached to it: the fee is certain, while the interest saved depends on how long you would otherwise have carried the balance.</p>
+      <p>The total cost figure also lets you answer the question the adverts dodge: <strong>“compared with what?”</strong> If you would in fact keep paying $350 a month on the 24.99% card for 32 months, the transfer saves you $2,366.65 and the loan saves you $1,052.29. If instead you would have cleared the card in four months anyway, the $240 fee buys almost nothing — and the calculator says so, because staying put becomes the cheapest row.</p>
+
+      <h2 id="breakeven">3. The break-even month</h2>
+      <p>A transfer costs cash on day one (the fee) and saves interest every month after. The <strong>break-even month</strong> is the first month in which the interest you would have paid staying put is at least the fee plus the interest the new option has charged so far. Before that month, the transfer has cost you more than it saved; after it, every month is a net gain.</p>
+      <div class="formula">break-even month = the first month m where
+    interest paid staying put, months 1..m  ≥  fee of the option + interest it charged, months 1..m
+
+US Single Card, 0% transfer at 3% ($240 fee):
+  month 1   stay put interest 166.60  vs  transfer cost 240.00   → not yet
+  month 2   stay put interest 329.38  vs  transfer cost 240.00   → month 2 is the break-even
+US Single Card, loan (no fee, 10.99%):
+  month 1   stay put interest 166.60  vs  loan interest  73.27   → month 1 is the break-even</div>
+      <p>Two things follow. First, a smaller fee breaks even sooner: the US Multi-Card preset pays a 5% fee of $750, so the transfer does not get ahead until <strong>month 3</strong>. Second, a break-even that arrives before the balance does is the whole point: if you are going to clear the balance in month 2 by selling something or taking a bonus, the transfer never catches up. If you would otherwise be paying for years, a break-even in month 2 or 3 is an excellent trade.</p>
+      <p>There is a subtlety worth knowing when you read the table. Break-even is about <em>when</em> an option gets ahead, while total cost is about the <em>final</em> bill. An option can get ahead early and then fall behind again — a low-rate loan looks cheaper in month 2 because its monthly interest is small, but if its term runs three years and you would have cleared the card in nine months, its final cost can still be higher. That is exactly what happens in the Korean preset below: the loan breaks even in month 2, yet ends up costing more than staying put. Read the break-even as “will I still be paying when this pays off?”, and the total cost as the verdict.</p>
+      <p>If the interest saved never catches the fee before the balance is gone, the calculator shows a dash instead of a month: the transfer never gets cheaper than staying put at that payment.</p>
+
+      <h2 id="promo">4. Clearing the 0% card before the window closes</h2>
+      <p>The single most expensive mistake with a 0% transfer is treating the promo window as an interest-free loan and paying the minimum. Minimum payments are calculated as a small percentage of a slowly falling balance, so they are designed to keep the account open for years. On a $8,240 balance at a 2% minimum the first requested payment is $164.80; by month 15 it has shrunk to $59.80 — and after fifteen payments the balance is still over $2,900.</p>
+      <p>The payment that clears the transferred balance exactly when the promo ends is simple division, rounded <em>up</em> to the cent so the last month never leaves a stray penny:</p>
+      <div class="formula">required monthly payment = round up ( (balance + transfer fee) ÷ promo months )
+
+US Single Card: (8,000.00 + 240.00) ÷ 15 = 549.3333 … → 549.34 a month
+   you pay 350.00  →  short by 199.34 a month
+   paid over the 15 months: 350 × 15 = 5,250.00
+   balance when 0% ends:    8,240.00 − 5,250.00 = 2,990.00
+   month 16 interest:       2,990.00 × 26.99 ÷ 100 ÷ 12 = 67.25</div>
+      <p>At $350 a month the US Single Card transfer still clears the balance in 25 months, but the last ten of them pay for 26.99% interest on the $2,990.00 that was left when the window closed — $368.46 in total. Raise the payment to $549.34 and the interest falls to zero and the total cost becomes just the $240.00 fee. That single adjustment is worth more than the difference between most loan quotes offered in this example.</p>
+      <p>The third chart in the calculator turns this into a decision: it shows the payment needed for a 12, 15, 18 and 21-month window against a dashed line at the payment you said you can make. If the bar for your window sits above your line, you already know the answer — either raise the payment to the bar, choose a longer window if the lender offers one, or accept that part of the balance will roll over and include it in the comparison before you sign.</p>
+      <p>Some practical rules that follow from the arithmetic:</p>
+      <ul>
+        <li><strong>Set the direct debit at the required amount, not the minimum.</strong> The bank's minimum is sized for the bank's interest, not for your promo date.</li>
+        <li><strong>Put the promo end date in your calendar twice</strong> — a month before, and on the day. Plans to remortgage or transfer again often fail on timing, not on money.</li>
+        <li><strong>Round up.</strong> Paying $550 instead of $549.34 clears the balance a month early and costs you $0.66.</li>
+        <li><strong>Do not spend on the new card.</strong> New purchases usually carry interest from day one and are paid off after the transferred balance — the opposite of what you want.</li>
+        <li><strong>Check the fee is charged on the transfer, not on the credit limit</strong>, and that the fee is included in the 0% balance. This calculator assumes it is.</li>
+      </ul>
+
+      <h2 id="loans">5. Consolidation loans: fixed rate, fixed term, origination fee</h2>
+      <p>A consolidation loan pays the card off in one go and replaces it with a fixed monthly payment for a fixed number of months. Its appeal is predictability: the rate cannot change, the payment cannot rise, and after the last month the account is closed. Its danger is the same thing seen from the other side — the payment is sized for the term, not for your budget, so a long term makes the payment comfortable while the total interest quietly grows.</p>
+      <p>In the US Single Card example the loan quote is 10.99% — less than half the card's 24.99% — yet it costs <strong>$1,922.82</strong> in interest, about three times the transfer's $608.46. Nothing is wrong with the loan; it is simply spread over 48 months instead of the 25 months the transfer takes at $350 a month. Its monthly payment, $206.73, is $143.27 lower than the $350 you said you could pay — and that difference is exactly what the extra interest buys.</p>
+      <p>When does the loan <em>win</em>? The presets show the pattern. When the transfer fee is high and the promo is short, or when the card balance is too large for a transfer limit, or when the planned payment is so low that the card options never clear at all, the loan is the cheapest — sometimes the only — way out. Set the planned payment to $50 on the US Single Card and the calculator shows both card options as “never clears”; the loan at $206.73 a month is then the cheapest option by default, because it is the only one that finishes.</p>
+      <p>Three loan details change the comparison, and all three are inputs:</p>
+      <ul>
+        <li><strong>Origination fee.</strong> A 1–5% fee is added to the amount borrowed, so a 2% fee on $15,000 adds $300 to the loan and to the interest on it. The US Multi-Card preset carries this fee and the loan costs $4,516.73 against $1,000.79 for the transfer.</li>
+        <li><strong>Term.</strong> Doubling the term roughly doubles the interest even at the same rate. Change the term from 48 to 24 months in the US Single Card preset and the loan payment rises, but the total cost falls sharply.</li>
+        <li><strong>Fixed versus variable.</strong> This calculator assumes a fixed rate. A variable-rate loan can reprice; if yours can, stress-test it by raising the loan APR a few points and seeing whether the loan still beats the transfer.</li>
+      </ul>
+
+      <h2 id="minimum">6. Why minimum payments keep a balance alive</h2>
+      <p>Card minimums are usually quoted as a percentage of the balance with a small floor: 1–3% in the US, around 1% in the UK, 10% or so on a Korean revolving balance. Compare that with the monthly interest rate. A 2% minimum on a 24.99% card pays 2.00% while the card charges 2.0825% — the minimum does not even cover the interest, so paying only the minimum never clears the card at all. The UK preset tells the same story at 19.9% APR with a 1% minimum: 1.658% of interest against a 1% payment.</p>
+      <div class="formula">does the minimum cover the interest?
+  monthly rate = APR ÷ 12        US Single Card  24.99 ÷ 12 = 2.0825%
+  minimum %    = 2.00%           → 2.00% &lt; 2.0825%  → balance grows every month
+  UK preset    = 19.9 ÷ 12 = 1.658% vs 1.00% minimum → balance grows every month
+  Korean preset= 17.9 ÷ 12 = 1.492% vs 10.0% minimum → clears, but slowly</div>
+      <p>This is why the calculator applies <code>payment = max(planned monthly payment, minimum due)</code>. If you type a planned payment below the minimum, the payment shown is the minimum — and if that minimum is below the month's interest, the option is flagged “never clears at this payment” rather than showing a payoff date that will never arrive. The Korean preset is the counter-example: a 10% minimum is far above the 1.49% monthly interest, so even minimum-only payments clear the balance (in 65 months, and at a cost of about ₩2,095,392 in interest — compare that with the ₩876,372 of interest when ₩1,500,000 a month is paid).</p>
+      <p>The practical lesson for any option: a payment needs to be well above the monthly interest before progress feels real. At 24.99%, every $100 of balance costs about $2.08 a month; a $350 payment on $8,000 puts only $183 toward principal in month one. That is why the first year of a high-APR payoff feels slow, and why moving the balance to 0% speeds it up without you paying a cent more.</p>
+
+      <h2 id="presets">7. The four presets, worked through</h2>
+      <p>Each preset is a complete, realistic situation with a transfer offer and a loan quote attached. Click the chip above the calculator to load any of them; the figures below are what the panel shows.</p>
+      <h3>7.1 US Single Card — $8,000 at 24.99%, paying $350 a month</h3>
+      <p>Staying put: 32 months, <strong>$2,975.11</strong> of interest. The 0% transfer at a 3% fee: $240.00 added to the balance, $8,240.00 moved, 25 months, $368.46 of post-promo interest, total cost <strong>$608.46</strong>. The consolidation loan at 10.99% over 48 months: $206.73 a month, total cost <strong>$1,922.82</strong>. The transfer wins and saves <strong>$2,366.65</strong> against staying put. Break-even: month 2 for the transfer, month 1 for the loan. The payment that would clear the 0% card inside the 15-month window is <strong>$549.34</strong>, which is $199.34 more than the $350 you planned — at $350, $2,990.00 is still owed when 0% ends and rolls to 26.99%.</p>
+      <h3>7.2 US Multi-Card — $15,000 at 22.49%, paying $600 a month</h3>
+      <p>Staying put: 35 months, $5,426.46 of interest. The transfer carries a 5% fee — $750.00 — so $15,750.00 moves to the 0% card for 21 months; clearing it in time takes $750.00 a month, $150.00 more than planned. At $600 the balance takes 27 months, $3,150.00 is left when the promo ends, and the interest after the promo is $250.79, for a total cost of <strong>$1,000.79</strong>. The loan quote at 12.49% over 48 months with a 2% origination fee ($300.00) is $406.60 a month and a total cost of <strong>$4,516.73</strong> — more than four times the transfer because of the 48-month term. The transfer saves $4,425.67; break-even is month 3 for both the transfer and the loan. Removing the origination fee does not change the ranking: at this term, the term itself is the cost.</p>
+      <h3>7.3 UK 0% Transfer — £6,000 at 19.9%, paying £275 a month</h3>
+      <p>Staying put: 28 months, £1,509.99 of interest. The transfer's 3% fee is £180.00, so £6,180.00 moves to 0% for 18 months; the required payment is £343.34 a month, £68.34 more than planned. At £275 the balance is cleared in 23 months with £65.30 of post-promo interest at 21.9%, total cost <strong>£245.30</strong>. A UK personal loan at 8.9% over 48 months is £149.03 a month and £1,153.22 in interest. The transfer saves £1,264.69 and breaks even in month 2. Only £1,230.00 is left when the 0% window closes, so the post-promo interest is small — but raising the payment to £343.34 would remove it entirely.</p>
+      <h3>7.4 KR Revolving — ₩12,000,000 at 17.9%, paying ₩1,500,000 a month</h3>
+      <p>A Korean card revolving balance with a 10% minimum (₩1,200,000 a month, stated as a floor of ₩10,000). Paying ₩1,500,000 clears it in 9 months for ₩876,372 of interest. The card 대환 offer charges 3% — ₩360,000 — and moves ₩12,360,000 to a 12-month 0% window; clearing it in time needs ₩1,030,000 a month, and at ₩1,500,000 it is gone in 9 months, so the total cost is just <strong>₩360,000</strong>. The bank 신용대출 quote at 7.5% over 36 months on ₩12,120,000 (including the 1% fee of ₩120,000) is ₩377,007 a month with ₩1,452,265 of interest — a total cost of ₩1,572,265, which is about ₩695,893 <em>more</em> than simply staying put. The loan has the lowest rate and still loses, because it spreads the repayment over 36 months while the card is gone in 9. This is the clearest example of why the calculator ranks on total cost, not on APR.</p>
+
+      <h2 id="korea">8. A note on Korean revolving balances and card refinancing (리볼빙·대환)</h2>
+      <p>Korean card debt has its own vocabulary, and the calculator's fourth preset is built around it. <strong>리볼빙</strong> (revolving) is the card company carrying part of your monthly statement forward and charging the card's yearly rate on it, charged monthly in arrears. The <strong>결제비율</strong> (the minimum payment ratio) is often 5–10% of the statement; the higher it is, the faster the balance falls, and the calculator's <em>minimum payment %</em> field is where it goes. A <strong>대환</strong> (refinance/balance transfer) offer moves the revolving balance to a 0% or low-rate window for a fee, typically a percentage of the amount moved. A <strong>신용대출</strong> (credit loan) is the bank version of the consolidation loan: a fixed rate, a fixed term, and usually an origination fee.</p>
+      <p>Two cautions. First, the rate quoted is a nominal yearly rate; this calculator charges it monthly (APR ÷ 12), which matches how Korean card and loan interest is normally applied. Second, the numbers in the KR preset are an illustration for a 2027 planning exercise, not a current quote: card and bank rates in Korea depend on your credit score, income and the lender, and fees, limits and prepayment terms vary by product. Enter your own statement's rate and your own offer to get a number that applies to you.</p>
+      <p>The calculator converts between USD, GBP, EUR and KRW at fixed snapshot rates (1 USD = 0.79 GBP = 0.92 EUR = 1,370 KRW, reference date 2027-01-01). Switching the currency converts the money fields and keeps the percentages and months exactly as they are. The rates are editable only in the sense that they are fixed reference values — this page never fetches live rates, so a converted figure is an illustration, not a foreign-exchange quote.</p>
+
+      <h2 id="how-to-use">9. How to use this calculator in five minutes</h2>
+      <ol>
+        <li><strong>Start with the card.</strong> Enter the balance, the APR printed on your statement, the minimum payment percentage and its floor, and the amount you can genuinely pay every month. The panel tells you the minimum due this month and whether your planned payment beats it.</li>
+        <li><strong>Price the transfer offer.</strong> Type the fee percentage, the promo length in months and the post-promo APR from the offer letter. Read the note under the fields: it shows the fee in cash, the balance that moves to the 0% card, the payment that clears it in time, and how far your planned payment is from that.</li>
+        <li><strong>Price the loan quote.</strong> Enter the loan APR, term and origination fee. The note shows the fixed monthly payment and the total cost.</li>
+        <li><strong>Read the headline.</strong> The big number is what the cheapest option saves you against staying put. Below it are the total cost of each option, the break-even month, the payment that clears the 0% card in time, and the same result in US dollars.</li>
+        <li><strong>Check the charts.</strong> The balance chart shows whether the transfer line reaches zero before the dashed promo marker; the cost chart shows the fee and interest stack for each option; the promo chart shows the payment each 0% window needs against your monthly payment.</li>
+        <li><strong>Save and compare.</strong> Save the current inputs as Scenario A, change one thing (the payment, the fee, the promo length, the loan term), save as B, and read the difference column. Download the CSV to keep the full schedule for all three options.</li>
+      </ol>
+      <p>If you want a clean slate, press <em>Reset all</em>; the calculator clears the balance and keeps sensible offer defaults so the first number you type brings it to life. <em>Load demo data</em> restores the US Single Card preset with its two scenarios.</p>
+
+      <h2 id="mistakes">10. Ten mistakes that turn a 0% transfer into a worse deal</h2>
+      <ol>
+        <li><strong>Paying the minimum on the 0% card.</strong> It is sized to keep the account open, not to clear it. Pay the required amount shown in the panel.</li>
+        <li><strong>Ignoring the fee.</strong> 3–5% on day one is real money. Compare the fee with the interest you would really have paid, and check the break-even month.</li>
+        <li><strong>Assuming the promo will be renewed.</strong> It usually is not, and the rate afterwards is higher than the card you left.</li>
+        <li><strong>Missing the promo end date.</strong> One late month at 26.99% can wipe out the saving of half a year.</li>
+        <li><strong>Spending on the new card.</strong> New purchases sit behind the transferred balance and are usually charged interest immediately.</li>
+        <li><strong>Transferring a balance you could clear in a few months.</strong> The fee is certain and the interest saved is small; staying put is cheaper.</li>
+        <li><strong>Choosing the loan with the lowest APR rather than the lowest total cost.</strong> A long term at a low rate can cost more than a short term at a high one.</li>
+        <li><strong>Forgetting the origination fee.</strong> Add it to the amount borrowed, as the calculator does, and to the interest it attracts.</li>
+        <li><strong>Leaving the old card open and available.</strong> Freed-up credit is the fastest route back into the same balance; decide in advance what the limit is for.</li>
+        <li><strong>Planning a transfer with a balance that will change.</strong> New charges, a pending refund or a rate change all shift the balance; re-run the numbers the week before you sign.</li>
+      </ol>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Is a 0% balance transfer really free?</h3>
+          <p>No. A 0% balance transfer normally charges a one-off fee of 3–5% of the amount transferred, added to your balance on day one, and the 0% rate only lasts for the promo window (commonly 12–21 months). After that window the remaining balance is charged the post-promo APR, which is often higher than the card you moved the debt from. The calculator shows the fee, the interest after the promo, and the total cost of the transfer next to staying put and to a consolidation loan, so you can see whether the fee buys more than it costs.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the break-even month on a balance transfer?</h3>
+          <p>The break-even month is the first month in which the interest you would have paid staying put is at least the transfer fee plus the interest the transfer has charged so far. Before that month the transfer has cost you more than it saved; after it, every month is a net gain. In the default US Single Card example the 3% fee is $240.00 and staying put costs $166.60 of interest in month 1 and $329.38 cumulatively by month 2, so the break-even is month 2. If you clear the balance before the break-even month, the transfer loses money.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How much do I need to pay each month to clear the 0% card before the promo ends?</h3>
+          <p>Divide the transferred balance (your balance plus the transfer fee) by the number of promo months and round up to the cent. On the default US Single Card preset, $8,000 plus a 3% fee is $8,240.00, and $8,240.00 ÷ 15 months = $549.34 a month. The calculator shows this required payment in the results panel, compares it with the payment you said you can make, and shows the shortfall. If you pay less, it also shows how much will be left when 0% ends and what that remainder costs at the post-promo APR.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does my balance go up when I pay the minimum?</h3>
+          <p>Because the minimum payment can be smaller than the monthly interest. Credit card interest is charged monthly at APR ÷ 12. A 24.99% card charges 2.08% a month, while a 2% minimum payment is only 2.00% of the balance — so paying the minimum leaves the balance slightly higher each month. The calculator applies whichever is larger, your planned monthly payment or the minimum due, and if a payment never covers the monthly interest it flags that option as “never clears at this payment” instead of showing a payoff date.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When is a consolidation loan better than a balance transfer?</h3>
+          <p>When the transfer does not actually clear the debt cheaply: a high transfer fee with a short promo window, a balance too large for the card's transfer limit, or a payment too small for either card option to ever pay off. A loan fixes the rate and the term, so the debt is gone on a known date, and when it is the only option that clears, the calculator ranks it first. Watch the origination fee (0–5%, added to the loan) and the term: a lower rate over a longer term often costs more in total interest than a higher rate over a shorter one.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is the consolidation loan payment calculated?</h3>
+          <p>With the standard amortization formula: payment = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount (your balance plus any origination fee), r is the loan APR divided by 1200, and n is the term in months. A 0% loan simply divides the amount by the term. Each month interest is charged on the remaining balance at the loan rate and the rest of the payment cuts the principal; the final payment clears whatever is left. On the default preset, $8,000 at 10.99% over 48 months is $206.73 a month and $1,922.82 of interest.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this calculator work for UK cards and Korean revolving balances?</h3>
+          <p>Yes. The UK 0% Transfer preset uses a 1% minimum with a £25 floor and a 19.9% APR, and the KR Revolving preset models a ₩12,000,000 Korean 리볼빙 balance at 17.9% with a 10% minimum, a card 대환 offer and a bank 신용대출 quote. The maths is the same everywhere: interest is charged monthly at the yearly rate divided by 12, the minimum is a percentage of the balance with a floor, and fees are added to the balance. Switch the currency selector to convert the money fields between USD, GBP, EUR and KRW at fixed snapshot rates.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is my financial data sent anywhere?</h3>
+          <p>No. The calculator is a single HTML page with no external scripts, fonts, images or analytics. Every calculation runs in your browser, and your inputs are saved only in this browser's localStorage so the page remembers them when you come back. Nothing is uploaded, and the page works offline. The CSV download is generated in your browser from the same numbers you see on screen.</p>
+        </div>
+      </div>
+
+      <p class="disclaimer">Educational planning tool only — not financial, credit, tax or legal advice. Results are estimates built from the figures you enter, with interest charged monthly at APR ÷ 12, fees added to the balance, rounding at the cent and a 600-month cap on card payoff. Transfer fees, promo lengths, post-promo APRs, loan rates, origination fees and credit limits vary by lender, product, country and credit history. Exchange rates are fixed reference snapshots, not live quotes, and the page makes no network requests. Confirm every offer in writing and consider independent advice before transferring, borrowing or consolidating debt.</p>
+    </div>
+  </article>
+
+</main>
+
+<!-- ================= BOTTOM CTA BAND (link #3 of 4) ================= -->
+<section class="band" aria-label="Get the Debt-Free OS">
+  <div class="wrap band-in">
+    <div>
+      <h2>Ready to make the transfer a plan you keep to?</h2>
+      <p>The <strong style="color:#fff">Debt-Free OS</strong> turns this analysis into a spreadsheet system you own: a multi-card balance sheet, a balance transfer tracker with fee and promo-end reminders, snowball and avalanche payoff planners, a loan comparison sheet and a monthly payment calendar — all with live formulas.</p>
+    </div>
+    <a class="cta-btn" href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Get the Debt-Free OS — $17.99<small>One-time · Instant download · Single-user licence</small></a>
+  </div>
+</section>
+
+<!-- FinCraft Tools related calculators + legal links (injected) -->
+<section class="hub-related" id="hub-related" aria-labelledby="hub-related-title">
+  <div class="hub-related-in">
+    <p class="hub-eyebrow">FinCraft Tools · Free calculators</p>
+    <h2 id="hub-related-title">Related calculators</h2>
+    <div class="hub-rel-grid">
+      <a class="hub-rel-card" href="../debt-payoff/">
+        <span class="hub-rel-cat">Debt &amp; Payoff</span>
+        <strong>Debt Snowball vs Avalanche Calculator</strong>
+        <span class="hub-rel-q">Compare payoff dates, total interest, savings and a month-by-month schedule.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../mortgage-calculator/">
+        <span class="hub-rel-cat">Real Estate</span>
+        <strong>Mortgage &amp; Closing Cost Calculator</strong>
+        <span class="hub-rel-q">P&amp;I, property tax, PMI, HOA, closing costs and extra-payment savings.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+      <a class="hub-rel-card" href="../take-home-pay-calculator/">
+        <span class="hub-rel-cat">Income &amp; Tax</span>
+        <strong>Take-Home Pay &amp; Salary-to-Hourly Calculator</strong>
+        <span class="hub-rel-q">Net pay for US, UK and Korea presets, effective tax rate and true hourly wage.</span>
+        <span class="hub-rel-go">Open calculator →</span>
+      </a>
+    </div>
+    <div class="hub-rel-links">
+      <a class="hub-rel-all" href="../../index.html">← All 11 free calculators</a>
+      <a href="../../about.html">About &amp; methodology</a>
+      <a href="../../contact.html">Contact</a>
+      <a href="../../privacy.html">Privacy Policy</a>
+      <a href="../../terms.html">Terms of Use</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">FinCraft Tools</p>
+        <p class="foot-tag">Free balance transfer, credit card payoff and loan calculators. Private by design — everything runs in your browser.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#how-math">How it works</a>
+        <a href="#breakeven">Break-even</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://edgenius.gumroad.com/?offer_code=WINTER30" target="_blank" rel="noopener sponsored">Debt-Free OS ($17.99)</a>
+      </nav>
+    </div>
+    <p class="fine">FinCraft Tools — free balance transfer and credit card payoff calculator. Results are estimates based on the inputs you provide and are not financial, legal, tax or credit advice. Your numbers stay in your own browser (localStorage) and are never sent to a server. © 2026 FinCraft Tools.</p>
+  </div>
+</footer>
+
+<noscript>
+  <div style="max-width:860px;margin:20px auto;padding:14px 18px;background:#3A2A06;border:1px solid #7A5A12;border-radius:10px;font-size:13px;color:#FDE9B8">
+    This balance transfer and credit card payoff calculator needs JavaScript to run its calculations in your browser. Please enable JavaScript and reload the page.
+  </div>
+</noscript>
+
+<!-- Latest computed result as JSON (written by the page for transparency / export tooling) -->
+<script type="application/json" id="calc-result-json">{"empty":true}</script>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   CONFIG & STATE
+   ============================================================ */
+var STORAGE_KEY = 'balance-transfer-calc-v1';
+var THEME_KEY = 'balance-transfer-theme';
+var SYMBOL = { USD: '$', GBP: '£', EUR: '€', KRW: '₩' };
+var CURRENCIES = ['USD', 'GBP', 'EUR', 'KRW'];
+var DECIMALS = { USD: 2, GBP: 2, EUR: 2, KRW: 0 };
+var FX = { USD: 1, GBP: 0.79, EUR: 0.92, KRW: 1370 };
+var FX_DATE = '2027-01-01';
+var NUM_KEYS = ['balance', 'apr', 'min_pct', 'min_floor', 'monthly',
+  'bt_fee_pct', 'bt_promo', 'bt_post_apr', 'loan_apr', 'loan_term', 'loan_fee_pct'];
+var MONEY_KEYS = ['balance', 'min_floor', 'monthly'];
+var PCT_KEYS = ['apr', 'min_pct', 'bt_fee_pct', 'bt_post_apr', 'loan_apr', 'loan_fee_pct'];
+var INT_KEYS = ['bt_promo', 'loan_term'];
+var LIMITS = {
+  balance: [0, 1e9], apr: [0, 80], min_pct: [0, 20], min_floor: [0, 1e6], monthly: [0, 1e7],
+  bt_fee_pct: [0, 10], bt_promo: [1, 36], bt_post_apr: [0, 80],
+  loan_apr: [0, 80], loan_term: [1, 120], loan_fee_pct: [0, 10]
+};
+var CAP_MONTHS = 600;
+var BEST_LABEL = { stay: 'Stay put', bt: '0% transfer', loan: 'Consolidation loan' };
+var BEST_ADJ = { stay: 'Staying put wins', bt: '0% transfer wins', loan: 'Loan wins' };
+var STRAT_LABEL = { stay: 'Stay put', bt: '0% balance transfer', loan: 'Consolidation loan' };
+
+var PRESETS = {
+  us_single: {
+    label: 'US Single Card', currency: 'USD',
+    blurb: 'US single card — $8,000 at 24.99% APR, 2% minimum with a $35 floor, paying $350 a month. The transfer offer is 3% fee, 0% for 15 months, then 26.99% APR. The consolidation loan quote is 10.99% over 48 months with no origination fee. At $350 a month the 0% card is not cleared inside the 15-month window: the balance left when 0% ends rolls to 26.99%, so the panel also shows the payment that would clear it in time.',
+    values: { balance: 8000, apr: 24.99, min_pct: 2.0, min_floor: 35, monthly: 350, bt_fee_pct: 3.0, bt_promo: 15, bt_post_apr: 26.99, loan_apr: 10.99, loan_term: 48, loan_fee_pct: 0.0 }
+  },
+  us_multi: {
+    label: 'US Multi-Card', currency: 'USD',
+    blurb: 'US multi-card consolidation — $15,000 spread over three cards at an average 22.49% APR, 2% minimum with a $40 floor, paying $600 a month. The transfer offer is 5% fee, 0% for 21 months, then 27.99% APR. The consolidation loan quote is 12.49% over 48 months with a 2% origination fee. The 5% fee is $750, so the break-even month matters: compare it with the loan before choosing the transfer.',
+    values: { balance: 15000, apr: 22.49, min_pct: 2.0, min_floor: 40, monthly: 600, bt_fee_pct: 5.0, bt_promo: 21, bt_post_apr: 27.99, loan_apr: 12.49, loan_term: 48, loan_fee_pct: 2.0 }
+  },
+  uk_transfer: {
+    label: 'UK 0% Transfer', currency: 'GBP',
+    blurb: 'UK 0% transfer — £6,000 at 19.9% APR, 1% minimum with a £25 floor, paying £275 a month. The transfer offer is a 3% fee, 0% for 18 months, then 21.9% APR. A UK personal loan quote of 8.9% over 48 months comes with no fee. UK card minimums are typically 1% of the balance plus interest, so the minimum payment falls quickly as the balance drops.',
+    values: { balance: 6000, apr: 19.9, min_pct: 1.0, min_floor: 25, monthly: 275, bt_fee_pct: 3.0, bt_promo: 18, bt_post_apr: 21.9, loan_apr: 8.9, loan_term: 48, loan_fee_pct: 0.0 }
+  },
+  kr_revolving: {
+    label: 'KR Revolving', currency: 'KRW',
+    blurb: 'Korea 리볼빙·대환 — ₩12,000,000 carried on a card revolving balance at 17.9% APR, a 10% minimum payment (₩10,000 floor), paying ₩1,500,000 a month. The card 대환 offer is a 3% fee, 0% for 12 months, then 19.9% APR. A bank 신용대출 (credit loan) quote of 7.5% over 36 months carries a 1% fee. Korean revolving balances quote the yearly rate and charge it monthly in arrears, and a 3% 대환 fee on ₩12,000,000 is ₩360,000, so the break-even month is the first number to read.',
+    values: { balance: 12000000, apr: 17.9, min_pct: 10.0, min_floor: 10000, monthly: 1500000, bt_fee_pct: 3.0, bt_promo: 12, bt_post_apr: 19.9, loan_apr: 7.5, loan_term: 36, loan_fee_pct: 1.0 }
+  }
+};
+var PRESET_KEYS = ['us_single', 'us_multi', 'uk_transfer', 'kr_revolving'];
+var DEFAULT_PRESET = 'us_single';
+
+var state = null;
+var last = null;
+var theme = 'dark';
+var schedView = 'bt';
+
+/* ============================================================
+   HELPERS (mirror of qa/model.py)
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function numOr(v, fb){ var n = parseFloat(v); return isFinite(n) ? n : (fb || 0); }
+function r2(x){ return Math.floor(x * 100 + 0.5000000001) / 100; }
+function rnd(x, d){ var m = Math.pow(10, d); return Math.floor(x * m + 0.5000000001) / m; }
+function r6(x){ return rnd(x, 6); }
+function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+function powi(x, n){ var out = 1; for (var i = 0; i < n; i++) out *= x; return out; }
+function ceilCur(x, cur){ var m = Math.pow(10, DECIMALS[cur]); return Math.ceil(x * m - 1e-9) / m; }
+function inpVal(x){ return String(Math.round(x * 100) / 100); }
+function trimNum(x){
+  var v = rnd(x, 4);
+  if (v === Math.round(v)) return String(Math.round(v));
+  return v.toFixed(4).replace(/0+$/, '').replace(/\.$/, '');
+}
+function fmtRate(x){
+  var v = rnd(x, 6);
+  if (v === Math.round(v)) return String(Math.round(v));
+  return v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '');
+}
+function groupInt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function todayISO(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function money(x, cur){
+  cur = cur || state.currency;
+  if (x === null || x === undefined || !isFinite(x)) return '—';
+  var neg = x < 0, a = Math.abs(x);
+  if (DECIMALS[cur] === 0) return (neg ? '−' : '') + SYMBOL[cur] + groupInt(Math.round(a));
+  var s = rnd(a, 2).toFixed(2).split('.');
+  return (neg ? '−' : '') + SYMBOL[cur] + groupInt(s[0]) + '.' + s[1];
+}
+function compact(v, cur){
+  cur = cur || state.currency;
+  var neg = v < 0, a = Math.abs(v);
+  var s = (neg ? '−' : '') + SYMBOL[cur];
+  if (a >= 1e9) return s + trimNum(rnd(a / 1e9, 1)) + 'B';
+  if (a >= 1e6) return s + trimNum(rnd(a / 1e6, 1)) + 'M';
+  if (a >= 1e3) return s + trimNum(rnd(a / 1e3, 1)) + 'k';
+  return s + groupInt(Math.round(a));
+}
+function signedMoney(x, cur){ return (x > 0 ? '+' : '') + money(x, cur); }
+function signedInt(n){ return (n > 0 ? '+' : '') + String(n); }
+function signedPct(x){
+  if (x > 0) return '+' + trimNum(x) + '%';
+  if (x < 0) return '−' + trimNum(-x) + '%';
+  return '0%';
+}
+function pct(x){ return trimNum(x) + '%'; }
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&quot;';
+  });
+}
+function niceStepFine(x){
+  if (!(x > 0)) return 1;
+  var exp = Math.floor(Math.log(x) / Math.LN10);
+  var base = Math.pow(10, exp);
+  var f = x / base;
+  var steps = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+  for (var i = 0; i < steps.length; i++){ if (f <= steps[i] + 1e-12) return steps[i] * base; }
+  return 10 * base;
+}
+
+/* ============================================================
+   STATE CLONING / PRESETS / SCENARIOS
+   ============================================================ */
+function cloneScen(sc){
+  if (!sc || typeof sc !== 'object' || !sc.snap || typeof sc.snap !== 'object') return null;
+  var sn = sc.snap;
+  var o = { label: String(sc.label === undefined ? '' : sc.label), snap: {} };
+  o.snap.currency = CURRENCIES.indexOf(sn.currency) >= 0 ? sn.currency : 'USD';
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    o.snap[k] = numOr(sn[k], 0);
+  }
+  return o;
+}
+function cloneState(s){
+  s = (s && typeof s === 'object') ? s : {};
+  var out = { currency: CURRENCIES.indexOf(s.currency) >= 0 ? s.currency : 'USD', scenA: cloneScen(s.scenA), scenB: cloneScen(s.scenB) };
+  for (var i = 0; i < NUM_KEYS.length; i++) out[NUM_KEYS[i]] = numOr(s[NUM_KEYS[i]], 0);
+  return out;
+}
+function presetFull(key){
+  var p = PRESETS[key];
+  var s = { currency: p.currency, scenA: null, scenB: null };
+  for (var i = 0; i < NUM_KEYS.length; i++) s[NUM_KEYS[i]] = p.values[NUM_KEYS[i]];
+  return s;
+}
+function emptyFull(){
+  return { currency: 'USD', scenA: null, scenB: null,
+    balance: 0, apr: 24.99, min_pct: 2.0, min_floor: 35, monthly: 0,
+    bt_fee_pct: 3.0, bt_promo: 15, bt_post_apr: 26.99, loan_apr: 10.99, loan_term: 48, loan_fee_pct: 0.0 };
+}
+function snapshotOf(st, label){
+  var snap = { currency: st.currency };
+  for (var i = 0; i < NUM_KEYS.length; i++) snap[NUM_KEYS[i]] = numOr(st[NUM_KEYS[i]], 0);
+  return { label: label, snap: snap };
+}
+function matchesPresetIn(st, key){
+  var p = PRESETS[key];
+  if (st.currency !== p.currency) return false;
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    if (Math.abs(numOr(st[k], 0) - p.values[k]) > 0.005) return false;
+  }
+  return true;
+}
+function activePresetKeyOf(st){
+  for (var i = 0; i < PRESET_KEYS.length; i++){ if (matchesPresetIn(st, PRESET_KEYS[i])) return PRESET_KEYS[i]; }
+  return null;
+}
+function scenLabel(st){
+  var key = activePresetKeyOf(st);
+  return key ? PRESETS[key].label : 'Custom plan';
+}
+function defaultScenarios(base){
+  var key = activePresetKeyOf(base);
+  var lab = key ? PRESETS[key].label : 'Custom plan';
+  var a = snapshotOf(base, lab + ' · as entered');
+  var alt = cloneState(base);
+  var req = compute(norm(alt)).summary.bt_required;
+  alt.monthly = normKey('monthly', req);
+  var b = snapshotOf(alt, lab + ' · pays the required ' + money(alt.monthly, alt.currency));
+  return { a: a, b: b };
+}
+
+/* ============================================================
+   ENGINE (mirror of qa/model.py — keep the two in lockstep)
+   ============================================================ */
+function normKey(key, v){
+  var lim = LIMITS[key], raw = numOr(v, 0);
+  if (!isFinite(raw)) raw = 0;
+  if (INT_KEYS.indexOf(key) >= 0) return Math.min(lim[1], Math.max(lim[0], Math.floor(raw + 1e-9)));
+  var out = clamp(raw, lim[0], lim[1]);
+  if (MONEY_KEYS.indexOf(key) >= 0) out = r2(out);
+  else out = rnd(out, 3);
+  return out;
+}
+function norm(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var out = {};
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i], v = raw[k];
+    out[k] = normKey(k, (v === undefined || v === null) ? 0 : v);
+  }
+  out.currency = CURRENCIES.indexOf(raw.currency) >= 0 ? raw.currency : 'USD';
+  return out;
+}
+function isEmpty(inp){ return inp.balance <= 0; }
+function convertAmount(x, fromCur, toCur){
+  var k = FX[toCur] / FX[fromCur];
+  return rnd(x * k, DECIMALS[toCur]);
+}
+function convertState(st, toCur){
+  var src = CURRENCIES.indexOf(st.currency) >= 0 ? st.currency : 'USD';
+  var out = cloneState(st);
+  out.currency = toCur;
+  if (src !== toCur){
+    for (var i = 0; i < MONEY_KEYS.length; i++){
+      var k = MONEY_KEYS[i];
+      out[k] = convertAmount(numOr(st[k], 0), src, toCur);
+    }
+  }
+  return out;
+}
+function simulateCard(b0, promoMonths, promoApr, postApr, monthly, minPct, minFloor){
+  var b = b0, interestTotal = 0, paidTotal = 0, rows = [], cum = [0], m = 0, never = false;
+  while (b > 0.005 && m < CAP_MONTHS){
+    m += 1;
+    var rate = (m <= promoMonths) ? promoApr : postApr;
+    var interest = b * rate / 1200;
+    var due = Math.max(minFloor, b * minPct / 100);
+    var pay = Math.max(monthly, due);
+    if (pay >= b + interest) pay = b + interest;
+    if (pay <= interest){ never = true; m -= 1; break; }
+    var principal = pay - interest;
+    b = b + interest - pay;
+    if (b < 0.005) b = 0;
+    interestTotal += interest;
+    paidTotal += pay;
+    rows.push({ m: m, payment: pay, interest: interest, principal: principal, balance: b });
+    cum.push(interestTotal);
+  }
+  if (!never && b > 0.005) never = true;
+  return { months: never ? null : m, never: never, interest: interestTotal, paid: paidTotal, rows: rows, cum: cum };
+}
+function loanPaymentOf(principal, apr, term){
+  var r = apr / 1200;
+  if (term < 1) return 0;
+  if (r === 0) return principal / term;
+  return principal * r / (1 - 1 / powi(1 + r, term));
+}
+function simulateLoan(principal, apr, term){
+  var b = principal, r = apr / 1200, n = term;
+  var fixed = loanPaymentOf(principal, apr, n);
+  var interestTotal = 0, paidTotal = 0, rows = [], cum = [0], m = 0;
+  while (b > 0.005 && m < n){
+    m += 1;
+    var interest = b * r;
+    var payment;
+    if (m === n) payment = b + interest;
+    else { payment = fixed; if (payment > b + interest) payment = b + interest; }
+    var p = payment - interest;
+    b = b - p;
+    if (b < 0.005) b = 0;
+    interestTotal += interest;
+    paidTotal += payment;
+    rows.push({ m: m, payment: payment, interest: interest, principal: p, balance: b });
+    cum.push(interestTotal);
+  }
+  return { months: m, never: false, interest: interestTotal, paid: paidTotal, rows: rows, cum: cum };
+}
+function packStrategy(sid, raw, fee){
+  var rows = [];
+  for (var i = 0; i < raw.rows.length; i++){
+    var x = raw.rows[i];
+    rows.push({ m: x.m, payment: r2(x.payment), interest: r2(x.interest), principal: r2(x.principal), balance: r2(x.balance) });
+  }
+  var never = !!raw.never;
+  return {
+    id: sid, months: never ? null : raw.months, never: never, interest: r2(raw.interest), fees: r2(fee),
+    cost: never ? null : r2(raw.interest + fee), paid: r2(raw.paid),
+    first_payment: raw.rows.length ? r2(raw.rows[0].payment) : 0,
+    last_payment: raw.rows.length ? r2(raw.rows[raw.rows.length - 1].payment) : 0,
+    rows: rows
+  };
+}
+function zeroStrategy(sid){
+  return { id: sid, months: null, never: false, interest: 0, fees: 0, cost: null, paid: 0, first_payment: 0, last_payment: 0, rows: [] };
+}
+function firstBreakeven(stayCum, aCum, aFee, horizon){
+  for (var m = 1; m <= horizon; m++){
+    var s = stayCum[Math.min(m, stayCum.length - 1)];
+    var a = aFee + aCum[Math.min(m, aCum.length - 1)];
+    if (s >= a - 1e-9) return m;
+  }
+  return null;
+}
+function promoLadder(btPrincipal, cur, promo){
+  var set = [12, 15, 18, 21, promo], lengths = [];
+  set.sort(function(x, y){ return x - y; });
+  for (var i = 0; i < set.length; i++){ if (lengths.indexOf(set[i]) < 0) lengths.push(set[i]); }
+  var required = [];
+  for (var j = 0; j < lengths.length; j++) required.push(ceilCur(btPrincipal / lengths[j], cur));
+  return { lengths: lengths, required: required };
+}
+var EMPTY_SUMMARY = {
+  balance: 0, apr: 0, min_due_now: 0, pay_now: 0,
+  stay_cost: null, bt_cost: null, loan_cost: null,
+  best: null, best_cost: null, best_usd: null,
+  savings_bt: null, savings_loan: null, savings_best: null,
+  breakeven_bt: null, breakeven_loan: null,
+  bt_fee: 0, bt_principal: 0, bt_required: 0, bt_gap: 0, bt_clears: false, bt_balance_promo_end: 0,
+  loan_fee: 0, loan_principal: 0, loan_payment: 0,
+  stay_months: null, bt_months: null, loan_months: null
+};
+function compute(inp){
+  var cur = inp.currency;
+  if (isEmpty(inp)){
+    return { empty: true, currency: cur, stay: zeroStrategy('stay'), bt: zeroStrategy('bt'), loan: zeroStrategy('loan'),
+      summary: JSON.parse(JSON.stringify(EMPTY_SUMMARY)), promo: { lengths: [12, 15, 18, 21], required: [0, 0, 0, 0] } };
+  }
+  var bal = inp.balance, apr = inp.apr, minPct = inp.min_pct, minFloor = inp.min_floor, monthly = inp.monthly;
+  var btFee = r2(bal * inp.bt_fee_pct / 100);
+  var btPrincipal = r2(bal + btFee);
+  var loanFee = r2(bal * inp.loan_fee_pct / 100);
+  var loanPrincipal = r2(bal + loanFee);
+  var promo = inp.bt_promo, postApr = inp.bt_post_apr;
+
+  var stayRaw = simulateCard(bal, 0, 0, apr, monthly, minPct, minFloor);
+  var btRaw = simulateCard(btPrincipal, promo, 0, postApr, monthly, minPct, minFloor);
+  var loanRaw = simulateLoan(loanPrincipal, inp.loan_apr, inp.loan_term);
+
+  var stay = packStrategy('stay', stayRaw, 0);
+  var bt = packStrategy('bt', btRaw, btFee);
+  var loan = packStrategy('loan', loanRaw, loanFee);
+
+  var hBt = Math.max(stayRaw.cum.length, btRaw.cum.length) - 1;
+  var beBt = hBt >= 1 ? firstBreakeven(stayRaw.cum, btRaw.cum, btFee, hBt) : null;
+  var hLoan = Math.max(stayRaw.cum.length, loanRaw.cum.length) - 1;
+  var beLoan = hLoan >= 1 ? firstBreakeven(stayRaw.cum, loanRaw.cum, loanFee, hLoan) : null;
+
+  var interest1 = bal * apr / 1200;
+  var minDueNow = r2(Math.max(minFloor, bal * minPct / 100));
+  var payNow = r2(Math.min(bal + interest1, Math.max(monthly, Math.max(minFloor, bal * minPct / 100))));
+
+  var btRequired = ceilCur(btPrincipal / promo, cur);
+  var btClears = !!(bt.months !== null && bt.months <= promo);
+  var btGap = btClears ? 0 : Math.max(0, r2(btRequired - monthly));
+  var balEnd;
+  if (bt.months !== null && bt.months <= promo) balEnd = 0;
+  else if (bt.rows.length >= promo) balEnd = r2(bt.rows[promo - 1].balance);
+  else if (bt.months !== null) balEnd = 0;
+  else balEnd = bt.rows.length ? r2(bt.rows[bt.rows.length - 1].balance) : 0;
+
+  function subOrNone(x, y){ return (x === null || y === null) ? null : r2(x - y); }
+  var savBt = subOrNone(stay.cost, bt.cost);
+  var savLoan = subOrNone(stay.cost, loan.cost);
+
+  var best = null, bestCost = null;
+  var order = [stay, bt, loan];
+  for (var i = 0; i < order.length; i++){
+    var st = order[i];
+    if (st.cost === null) continue;
+    if (best === null || st.cost < bestCost){ best = st.id; bestCost = st.cost; }
+  }
+  var savBest;
+  if (best === null) savBest = null;
+  else if (best === 'stay') savBest = 0;
+  else if (stay.cost === null) savBest = null;
+  else savBest = r2(stay.cost - bestCost);
+  var bestUsd = bestCost === null ? null : r2(bestCost / FX[cur]);
+
+  var summary = {
+    balance: r2(bal), apr: rnd(apr, 3), min_due_now: minDueNow, pay_now: payNow,
+    stay_cost: stay.cost, bt_cost: bt.cost, loan_cost: loan.cost,
+    best: best, best_cost: bestCost, best_usd: bestUsd,
+    savings_bt: savBt, savings_loan: savLoan, savings_best: savBest,
+    breakeven_bt: beBt, breakeven_loan: beLoan,
+    bt_fee: btFee, bt_principal: btPrincipal, bt_required: btRequired, bt_gap: r2(btGap),
+    bt_clears: btClears, bt_balance_promo_end: r2(balEnd),
+    loan_fee: loanFee, loan_principal: loanPrincipal, loan_payment: loan.first_payment,
+    stay_months: stay.months, bt_months: bt.months, loan_months: loan.months
+  };
+  return { empty: false, currency: cur, stay: stay, bt: bt, loan: loan, summary: summary,
+    promo: promoLadder(btPrincipal, cur, promo) };
+}
+function scenCompute(sc){
+  if (!sc || typeof sc !== 'object') return null;
+  var snap = sc.snap;
+  if (!snap || typeof snap !== 'object') return null;
+  var inp = norm(snap);
+  var r = compute(inp);
+  var inputs = {};
+  for (var i = 0; i < NUM_KEYS.length; i++) inputs[NUM_KEYS[i]] = inp[NUM_KEYS[i]];
+  return { label: String(sc.label === undefined ? '' : sc.label), currency: inp.currency, empty: isEmpty(inp),
+    inputs: inputs, summary: r.summary };
+}
+function diffNum(x, y){ return (x === null || y === null) ? null : r2(y - x); }
+function analyze(raw){
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  var inp = norm(raw);
+  var r = compute(inp);
+  var a = raw.scenA ? scenCompute(raw.scenA) : null;
+  var b = raw.scenB ? scenCompute(raw.scenB) : null;
+  var diff = null;
+  if (a && b && !a.empty && !b.empty){
+    var k = FX[b.currency] / FX[a.currency];
+    var sa = a.summary, sb = b.summary;
+    function cv(x){ return x === null ? null : r2(x * k); }
+    diff = {
+      k: r6(k),
+      stay_cost: diffNum(cv(sa.stay_cost), sb.stay_cost),
+      bt_cost: diffNum(cv(sa.bt_cost), sb.bt_cost),
+      loan_cost: diffNum(cv(sa.loan_cost), sb.loan_cost),
+      best_cost: diffNum(cv(sa.best_cost), sb.best_cost),
+      savings_best: diffNum(cv(sa.savings_best), sb.savings_best),
+      balance: diffNum(cv(sa.balance), sb.balance),
+      bt_fee: diffNum(cv(sa.bt_fee), sb.bt_fee),
+      loan_fee: diffNum(cv(sa.loan_fee), sb.loan_fee),
+      loan_payment: diffNum(cv(sa.loan_payment), sb.loan_payment),
+      bt_required: diffNum(cv(sa.bt_required), sb.bt_required),
+      monthly: diffNum(cv(a.inputs.monthly), b.inputs.monthly),
+      stay_months: (sa.stay_months === null || sb.stay_months === null) ? null : sb.stay_months - sa.stay_months,
+      bt_months: (sa.bt_months === null || sb.bt_months === null) ? null : sb.bt_months - sa.bt_months,
+      loan_months: (sa.loan_months === null || sb.loan_months === null) ? null : sb.loan_months - sa.loan_months
+    };
+  }
+  var inputs = {};
+  for (var n = 0; n < NUM_KEYS.length; n++) inputs[NUM_KEYS[n]] = inp[NUM_KEYS[n]];
+  inputs.currency = inp.currency;
+  return { empty: r.empty, currency: inp.currency, inputs: inputs, summary: r.summary,
+    stay: r.stay, bt: r.bt, loan: r.loan, promo: r.promo, scen: { a: a, b: b, diff: diff } };
+}
+
+/* ============================================================
+   TEXT HELPERS (every displayed string — mirror of qa/model.py VIEW TEXT)
+   ============================================================ */
+function costPhrase(x, cur){ return x !== null ? ('costs ' + money(x, cur)) : 'never clears'; }
+function badgeText(st, a){
+  var key = activePresetKeyOf(st);
+  var lab = key ? PRESETS[key].label : 'Custom plan';
+  if (a.empty) return 'Awaiting balance';
+  var b = a.summary.best;
+  return lab + ' · ' + (b ? BEST_ADJ[b] : 'No payoff at this payment');
+}
+function panelBadge(a){
+  if (a.empty) return 'Awaiting balance';
+  var s = a.summary;
+  if (s.savings_best !== null && s.savings_best > 0) return 'Save ' + money(s.savings_best, a.currency);
+  if (s.best === null) return 'No payoff';
+  if (s.best === 'stay') return 'Stay put cheapest';
+  return BEST_LABEL[s.best];
+}
+function resKicker(a){
+  if (a.empty) return '3-way payoff comparison · enter a card balance to start';
+  var inp = a.inputs;
+  return '3-way payoff · ' + money(inp.balance, a.currency) + ' at ' + pct(inp.apr) + ' APR · ' + money(inp.monthly, a.currency) + ' a month';
+}
+function resBig(a){
+  var s = a.summary;
+  if (a.empty || s.best === null || s.savings_best === null) return '—';
+  return money(s.savings_best, a.currency);
+}
+function resSub(a){
+  var s = a.summary, cur = a.currency;
+  if (a.empty) return 'Enter a balance, an APR and the payment you can make to compare all three options.';
+  if (s.best === null) return 'At these inputs none of the three options clears the balance.';
+  if (s.best === 'stay'){
+    return 'Staying put is cheapest: ' + money(s.stay_cost, cur) + ' in total. The 0% transfer ' + costPhrase(s.bt_cost, cur) + ' and the loan ' + costPhrase(s.loan_cost, cur) + '.';
+  }
+  if (s.best === 'bt'){
+    if (s.stay_cost !== null){
+      return 'Best: 0% balance transfer — ' + money(s.bt_cost, cur) + ' in total vs ' + money(s.stay_cost, cur) + ' staying put. ' + money(s.bt_fee, cur) + ' fee plus ' + money(a.bt.interest, cur) + ' interest.';
+    }
+    return 'Staying put never clears at this payment. The 0% transfer pays the balance off in ' + s.bt_months + ' months for ' + money(s.bt_cost, cur) + ' in total.';
+  }
+  if (s.stay_cost !== null){
+    return 'Best: consolidation loan — ' + money(s.loan_cost, cur) + ' in total vs ' + money(s.stay_cost, cur) + ' staying put. ' + money(s.loan_fee, cur) + ' fee plus ' + money(a.loan.interest, cur) + ' interest over ' + s.loan_months + ' months.';
+  }
+  return 'Staying put never clears at this payment. The consolidation loan pays the balance off in ' + s.loan_months + ' months for ' + money(s.loan_cost, cur) + ' in total.';
+}
+function staySub(a){
+  var s = a.summary;
+  if (a.empty) return 'total interest you would pay';
+  if (a.stay.never) return 'never clears at this payment';
+  return s.stay_months + ' months · ' + money(a.stay.interest, a.currency) + ' interest';
+}
+function btSub(a){
+  var s = a.summary;
+  if (a.empty) return 'fee + interest on the 0% card';
+  if (a.bt.never) return 'never clears at this payment';
+  return s.bt_months + ' months · ' + money(s.bt_fee, a.currency) + ' fee + ' + money(a.bt.interest, a.currency) + ' interest';
+}
+function loanSub(a){
+  var s = a.summary;
+  if (a.empty) return 'fixed payment for the loan term';
+  return s.loan_months + ' months · ' + money(s.loan_payment, a.currency) + ' a month';
+}
+function beValue(a){
+  var s = a.summary;
+  if (a.empty || s.breakeven_bt === null) return '—';
+  return 'Month ' + s.breakeven_bt;
+}
+function beSub(a){
+  var s = a.summary;
+  if (a.empty) return 'when the transfer gets ahead';
+  if (s.breakeven_bt === null) return 'the transfer never gets cheaper than staying put';
+  return 'the transfer gets ahead of staying put from month ' + s.breakeven_bt;
+}
+function reqSub(a){
+  var s = a.summary, inp = a.inputs;
+  if (a.empty) return 'payment that clears the 0% card in time';
+  return 'clears ' + money(s.bt_principal, a.currency) + ' in ' + inp.bt_promo + ' months · you pay ' + money(inp.monthly, a.currency);
+}
+function usdSub(a){
+  var cur = a.currency;
+  if (a.empty) return 'best option total in USD';
+  if (cur === 'USD') return 'best option total · already in USD';
+  return 'best option total · 1 USD = ' + trimNum(FX[cur]) + ' ' + cur;
+}
+function feeSub(a){
+  var inp = a.inputs;
+  if (a.empty) return 'percent of the balance';
+  return pct(inp.bt_fee_pct) + ' of ' + money(inp.balance, a.currency);
+}
+function principalSub(a){
+  var inp = a.inputs;
+  if (a.empty) return 'balance + fee';
+  return 'balance + fee · 0% for ' + inp.bt_promo + ' months';
+}
+function promoendSub(a){
+  var s = a.summary, inp = a.inputs;
+  if (a.empty) return 'balance left when 0% ends';
+  if (s.bt_clears) return 'cleared before the 0% window ends';
+  return 'after month ' + inp.bt_promo + ' · then ' + pct(inp.bt_post_apr) + ' APR';
+}
+function loanpaySub(a){
+  var s = a.summary, inp = a.inputs;
+  if (a.empty) return 'fixed monthly payment';
+  return inp.loan_term + ' months at ' + pct(inp.loan_apr) + ' · ' + costPhrase(s.loan_cost, a.currency) + ' total';
+}
+function currentNote(a){
+  var s = a.summary, inp = a.inputs, cur = a.currency;
+  if (a.empty) return 'Enter your card balance, APR and the payment you can make each month.';
+  return 'Minimum due now ' + money(s.min_due_now, cur) + ' (' + pct(inp.min_pct) + ' of balance, floor ' + money(inp.min_floor, cur) + '). You pay ' + money(s.pay_now, cur) + ' in month 1.';
+}
+function btNote(a){
+  var s = a.summary, inp = a.inputs, cur = a.currency;
+  if (a.empty) return 'Enter a balance to price the transfer offer.';
+  return pct(inp.bt_fee_pct) + ' fee is ' + money(s.bt_fee, cur) + ' → ' + money(s.bt_principal, cur) + ' moves to the 0% card. Clearing it in ' + inp.bt_promo + ' months takes ' + money(s.bt_required, cur) + ' a month; you plan ' + money(inp.monthly, cur) + '.';
+}
+function loanNote(a){
+  var s = a.summary, inp = a.inputs, cur = a.currency;
+  if (a.empty) return 'Enter a balance to price the loan quote.';
+  return 'Borrow ' + money(s.loan_principal, cur) + ' (' + money(inp.balance, cur) + ' + ' + money(s.loan_fee, cur) + ' fee) at ' + pct(inp.loan_apr) + ' over ' + inp.loan_term + ' months → ' + money(s.loan_payment, cur) + ' a month, ' + costPhrase(s.loan_cost, cur) + ' total.';
+}
+function balanceSub(a){
+  if (a.empty) return 'months · ' + a.currency;
+  var n = Math.max(a.stay.rows.length, a.bt.rows.length, a.loan.rows.length, 1);
+  return 'month 0 to ' + n + ' · ' + a.currency;
+}
+function costSub(a){ return 'interest + fees over the life of each option · ' + a.currency; }
+function promoSub(a){
+  if (a.empty) return 'payment that clears the 0% card before 0% ends · ' + a.currency;
+  return 'payment that clears ' + money(a.summary.bt_principal, a.currency) + ' before 0% ends · ' + a.currency;
+}
+function balanceChartNote(a){
+  if (a.empty) return '';
+  var s = a.summary, inp = a.inputs;
+  if (s.bt_clears) return 'Each line stops when that balance reaches zero. The dashed amber line marks the end of the 0% window (month ' + inp.bt_promo + ') — the transfer line is already at zero by then.';
+  return 'Each line stops when that balance reaches zero. The dashed amber line marks the end of the 0% window (month ' + inp.bt_promo + '); whatever the transfer still owes then is charged ' + pct(inp.bt_post_apr) + ' APR.';
+}
+function costChartNote(a){
+  if (a.empty) return '';
+  var cur = a.currency, s = a.summary, parts = [];
+  parts.push('Stay put ' + (s.stay_cost !== null ? (money(s.stay_cost, cur) + ' (interest only)') : 'never clears'));
+  if (s.bt_cost !== null) parts.push('0% transfer ' + money(s.bt_fee, cur) + ' fee + ' + money(a.bt.interest, cur) + ' interest = ' + money(s.bt_cost, cur));
+  else parts.push('0% transfer never clears');
+  if (s.loan_cost !== null) parts.push('loan ' + money(s.loan_fee, cur) + ' fee + ' + money(a.loan.interest, cur) + ' interest = ' + money(s.loan_cost, cur));
+  else parts.push('loan never clears');
+  return 'Total cost = interest + fees. ' + parts.join(' · ') + '.';
+}
+function promoChartNote(a){
+  if (a.empty) return '';
+  var s = a.summary, inp = a.inputs, cur = a.currency;
+  var txt = 'Clearing ' + money(s.bt_principal, cur) + ' inside a 12, 15, 18 or 21-month 0% window takes the payment above each bar; the dashed line is your ' + money(inp.monthly, cur) + ' a month. Your ' + inp.bt_promo + '-month window needs ' + money(s.bt_required, cur) + ' a month';
+  if (s.bt_clears) txt += ' — you clear it in ' + s.bt_months + ' months.';
+  else txt += ' (' + money(s.bt_gap, cur) + ' more than you pay).';
+  return txt;
+}
+function pillBest(a){
+  var s = a.summary;
+  if (a.empty || s.best === null) return '—';
+  return BEST_LABEL[s.best];
+}
+function pillSave(a){
+  var s = a.summary;
+  if (a.empty || s.savings_best === null) return '—';
+  return money(s.savings_best, a.currency);
+}
+function pillReq(a){ return a.empty ? '—' : money(a.summary.bt_required, a.currency); }
+
+/* ============================================================
+   TABLE ROWS
+   ============================================================ */
+function planRows(a){
+  var inp = a.inputs, s = a.summary, cur = a.currency;
+  return [
+    ['Card balance', money(inp.balance, cur), 'what you owe today', ''],
+    ['Current card APR', pct(inp.apr), 'charged monthly at APR ÷ 12', ''],
+    ['Minimum payment rule', pct(inp.min_pct) + ' of balance · ' + money(inp.min_floor, cur) + ' floor', 'whichever is larger', ''],
+    ['Planned monthly payment', money(inp.monthly, cur), 'what you intend to pay every month', ''],
+    ['Payment in month 1', money(s.pay_now, cur), 'minimum due this month is ' + money(s.min_due_now, cur), ''],
+    ['0% transfer fee', pct(inp.bt_fee_pct) + ' = ' + money(s.bt_fee, cur), 'added to the transferred balance', ''],
+    ['Balance on the 0% card', money(s.bt_principal, cur), money(inp.balance, cur) + ' + ' + money(s.bt_fee, cur) + ' fee', ''],
+    ['0% promo window', inp.bt_promo + ' months', 'then ' + pct(inp.bt_post_apr) + ' APR applies to what is left', ''],
+    ['Payment to clear in the window', money(s.bt_required, cur), 'you pay ' + money(inp.monthly, cur) + ' a month' + (s.bt_clears ? (' · clears in ' + s.bt_months + ' months') : (' · short by ' + money(s.bt_gap, cur) + ' a month')), ''],
+    ['Balance when 0% ends', money(s.bt_balance_promo_end, cur), 'after ' + inp.bt_promo + ' payments' + (s.bt_clears ? ' · clears before then' : ''), ''],
+    ['Consolidation loan APR', pct(inp.loan_apr), 'fixed for the whole term', ''],
+    ['Loan term', inp.loan_term + ' months', 'level monthly payment', ''],
+    ['Loan origination fee', pct(inp.loan_fee_pct) + ' = ' + money(s.loan_fee, cur), 'added to the loan balance', ''],
+    ['Loan amount', money(s.loan_principal, cur), money(inp.balance, cur) + ' + ' + money(s.loan_fee, cur) + ' fee', ''],
+    ['Loan monthly payment', money(s.loan_payment, cur), inp.loan_term + ' payments · ' + costPhrase(s.loan_cost, cur) + ' total', ''],
+    ['Total cost if you stay put', s.stay_cost !== null ? money(s.stay_cost, cur) : 'Never clears', staySub(a), 'hl']
+  ];
+}
+function compareRows(a){
+  var cur = a.currency, s = a.summary, rows = [], ids = ['stay', 'bt', 'loan'];
+  for (var i = 0; i < 3; i++){
+    var sid = ids[i], st = a[sid];
+    var months = st.months === null ? 'Never' : String(st.months);
+    var cost = st.cost === null ? 'Never' : money(st.cost, cur);
+    var vs = '—', vscls = '';
+    if (sid !== 'stay' && st.cost !== null && s.stay_cost !== null){
+      var d = r2(st.cost - s.stay_cost);
+      vs = signedMoney(d, cur);
+      vscls = d < -0.005 ? 'pos' : (d > 0.005 ? 'neg' : '');
+    }
+    rows.push({ id: sid, label: STRAT_LABEL[sid], cur: s.best === sid, payment: money(st.first_payment, cur), months: months,
+      interest: money(st.interest, cur), fees: money(st.fees, cur), cost: cost, vs: vs, vscls: vscls });
+  }
+  return rows;
+}
+function compareMeta(a){
+  var cur = a.currency, s = a.summary;
+  if (a.empty) return 'Enter a card balance to compare the three options.';
+  return 'Total cost = interest + fees: everything you pay above the ' + money(s.balance, cur) + ' you already owe. Month-1 payments: stay put ' + money(a.stay.first_payment, cur) + ' · 0% transfer ' + money(a.bt.first_payment, cur) + ' · loan ' + money(a.loan.first_payment, cur) + '. The outlined row is the cheapest option at these inputs.';
+}
+function abCost(x, cur){ return x === null ? 'Never' : money(x, cur); }
+function abRows(a){
+  var sc = a.scen, A = sc.a, B = sc.b, D = sc.diff;
+  if (!A || !B || !D) return null;
+  var ca = A.currency, cb = B.currency, sa = A.summary, sb = B.summary, ia = A.inputs, ib = B.inputs;
+  function cls(x){ return x > 0.005 ? 'up' : (x < -0.005 ? 'down' : ''); }
+  var rows = [];
+  rows.push({ sep: 'Payoff outcome (A in ' + ca + ', B and difference in ' + cb + ')' });
+  rows.push({ label: 'Cheapest total cost', note: 'interest + fees of the best option', a: abCost(sa.best_cost, ca), b: abCost(sb.best_cost, cb),
+    d: D.best_cost !== null ? signedMoney(D.best_cost, cb) : '—', dcls: cls(D.best_cost || 0), total: true });
+  var keys = [['stay', 'Stay put total cost'], ['bt', '0% transfer total cost'], ['loan', 'Loan total cost']];
+  for (var i = 0; i < keys.length; i++){
+    var k = keys[i][0], d = D[k + '_cost'];
+    rows.push({ label: keys[i][1], note: '', a: abCost(sa[k + '_cost'], ca), b: abCost(sb[k + '_cost'], cb), d: d !== null ? signedMoney(d, cb) : '—', dcls: cls(d || 0) });
+  }
+  rows.push({ label: '0% transfer fee', note: 'cash cost on day one', a: money(sa.bt_fee, ca), b: money(sb.bt_fee, cb), d: D.bt_fee !== null ? signedMoney(D.bt_fee, cb) : '—', dcls: cls(D.bt_fee || 0) });
+  rows.push({ label: 'Payment to clear the 0% window', note: 'monthly, to finish before 0% ends', a: money(sa.bt_required, ca), b: money(sb.bt_required, cb), d: D.bt_required !== null ? signedMoney(D.bt_required, cb) : '—', dcls: cls(D.bt_required || 0) });
+  rows.push({ label: 'Loan payment a month', note: 'fixed level payment', a: money(sa.loan_payment, ca), b: money(sb.loan_payment, cb), d: D.loan_payment !== null ? signedMoney(D.loan_payment, cb) : '—', dcls: cls(D.loan_payment || 0) });
+  var mk = [['stay', 'Months to zero — stay put'], ['bt', 'Months to zero — 0% transfer'], ['loan', 'Months to zero — loan']];
+  for (var j = 0; j < mk.length; j++){
+    var kk = mk[j][0], dm = D[kk + '_months'];
+    rows.push({ label: mk[j][1], note: '', a: sa[kk + '_months'] === null ? 'Never' : String(sa[kk + '_months']), b: sb[kk + '_months'] === null ? 'Never' : String(sb[kk + '_months']), d: dm === null ? '—' : signedInt(dm), dcls: '' });
+  }
+  rows.push({ sep: 'Your inputs' });
+  rows.push({ label: 'Card balance', note: '', a: money(ia.balance, ca), b: money(ib.balance, cb), d: D.balance !== null ? signedMoney(D.balance, cb) : '—', dcls: '' });
+  rows.push({ label: 'Current APR', note: '', a: pct(ia.apr), b: pct(ib.apr), d: signedPct(rnd(ib.apr - ia.apr, 3)), dcls: '' });
+  rows.push({ label: 'Planned monthly payment', note: '', a: money(ia.monthly, ca), b: money(ib.monthly, cb), d: D.monthly !== null ? signedMoney(D.monthly, cb) : '—', dcls: '' });
+  rows.push({ label: '0% promo window', note: 'months', a: String(ia.bt_promo), b: String(ib.bt_promo), d: signedInt(ib.bt_promo - ia.bt_promo), dcls: '' });
+  rows.push({ label: '0% transfer fee', note: '% of the balance', a: pct(ia.bt_fee_pct), b: pct(ib.bt_fee_pct), d: signedPct(rnd(ib.bt_fee_pct - ia.bt_fee_pct, 3)), dcls: '' });
+  rows.push({ label: 'Post-promo APR', note: '', a: pct(ia.bt_post_apr), b: pct(ib.bt_post_apr), d: signedPct(rnd(ib.bt_post_apr - ia.bt_post_apr, 3)), dcls: '' });
+  rows.push({ label: 'Loan APR', note: '', a: pct(ia.loan_apr), b: pct(ib.loan_apr), d: signedPct(rnd(ib.loan_apr - ia.loan_apr, 3)), dcls: '' });
+  rows.push({ label: 'Loan term', note: 'months', a: String(ia.loan_term), b: String(ib.loan_term), d: signedInt(ib.loan_term - ia.loan_term), dcls: '' });
+  rows.push({ label: 'Loan origination fee', note: '% of the loan', a: pct(ia.loan_fee_pct), b: pct(ib.loan_fee_pct), d: signedPct(rnd(ib.loan_fee_pct - ia.loan_fee_pct, 3)), dcls: '' });
+  return rows;
+}
+function abMeta(a){
+  var sc = a.scen, A = sc.a, B = sc.b, D = sc.diff;
+  if (!A || !B) return 'No scenario saved yet — press "Save current as A", change a few inputs, then "Save current as B".';
+  if (!D) return 'Both scenarios need a card balance above zero to compare.';
+  var cb = B.currency;
+  var txt = 'A: ' + A.label + ' vs B: ' + B.label + ' — ';
+  var x = D.best_cost;
+  if (x === null) txt += 'the best-option totals cannot be compared because one side never clears';
+  else if (x < -0.005) txt += "B's cheapest option costs " + money(-x, cb) + ' less in total';
+  else if (x > 0.005) txt += "B's cheapest option costs " + money(x, cb) + ' more in total';
+  else txt += 'both plans have the same cheapest total cost';
+  txt += '.';
+  if (A.currency !== B.currency) txt += ' A converted at 1 ' + A.currency + ' = ' + fmtRate(D.k) + ' ' + B.currency + '.';
+  return txt;
+}
+function abNote(a){
+  var sc = a.scen, A = sc.a, B = sc.b;
+  if (!A || !B) return 'Scenario A and B are snapshots of your inputs. Saving one never changes the plan you are editing.';
+  return 'A is shown in ' + A.currency + ', B and the difference column in ' + B.currency + '. The difference is B − A: a negative cost means B is cheaper. Load a scenario to keep editing it, then save it again to update it.';
+}
+function schedMeta(a, sid){
+  var inp = a.inputs, s = a.summary, cur = a.currency;
+  if (a.empty) return 'Enter a card balance to build the schedule.';
+  if (sid === 'stay') return 'Balance ' + money(inp.balance, cur) + ' at ' + pct(inp.apr) + ' APR · minimum ' + pct(inp.min_pct) + ' of balance, ' + money(inp.min_floor, cur) + ' floor · you pay ' + money(inp.monthly, cur) + ' a month.';
+  if (sid === 'bt') return 'Balance ' + money(inp.balance, cur) + ' + ' + money(s.bt_fee, cur) + ' fee = ' + money(s.bt_principal, cur) + ' on the 0% card · 0% for months 1–' + inp.bt_promo + ', then ' + pct(inp.bt_post_apr) + ' APR.';
+  return 'Loan of ' + money(s.loan_principal, cur) + ' (' + money(inp.balance, cur) + ' + ' + money(s.loan_fee, cur) + ' fee) at ' + pct(inp.loan_apr) + ' over ' + inp.loan_term + ' months · fixed payment ' + money(s.loan_payment, cur) + '.';
+}
+function schedSub(a, sid){
+  var st = a[sid];
+  if (a.empty) return STRAT_LABEL[sid] + ' · ' + a.currency;
+  var n = st.months === null ? 'no payoff at this payment' : (st.months + (st.months === 1 ? ' payment' : ' payments'));
+  return STRAT_LABEL[sid] + ' · ' + n + ' · ' + a.currency;
+}
+function schedNote(a, sid){
+  if (a.empty) return '';
+  var st = a[sid];
+  var base = 'Interest is charged first each month and the rest of the payment cuts the balance.';
+  if (sid === 'stay') base += ' The payment is the larger of your planned monthly payment and the minimum due, capped at what is left.';
+  else if (sid === 'bt') base += ' The fee is added to the balance on day one. The payment is the larger of your planned monthly payment and the minimum due, capped at what is left.';
+  else base += ' The loan payment is fixed; the last payment clears whatever is left.';
+  if (st.never) base += ' At this payment the monthly interest is not covered, so the balance never falls.';
+  return base;
+}
+function schedRows(a, sid){
+  var st = a[sid], cur = a.currency, fee = st.fees;
+  var start = r2(a.inputs.balance + fee);
+  var out = [{ m: 'Start', pay: '—', int: '—', fee: fee > 0 ? money(fee, cur) : '—', prin: '—', bal: money(start, cur), cls: 'hl' }];
+  var raw = st.rows, n = raw.length;
+  function mk(r){
+    return { m: String(r.m), pay: money(r.payment, cur), int: money(r.interest, cur),
+      fee: (r.m === 1 && fee > 0) ? money(fee, cur) : '—', prin: money(r.principal, cur), bal: money(r.balance, cur), cls: '' };
+  }
+  if (n <= 100){
+    for (var i = 0; i < n; i++) out.push(mk(raw[i]));
+  } else {
+    for (var j = 0; j < 60; j++) out.push(mk(raw[j]));
+    var hid = raw.slice(60, n - 12), paid = 0, itot = 0;
+    for (var h = 0; h < hid.length; h++){ paid += hid[h].payment; itot += hid[h].interest; }
+    paid = r2(paid); itot = r2(itot);
+    out.push({ gap: '… months ' + hid[0].m + '–' + hid[hid.length - 1].m + ': ' + hid.length + ' payments · ' + money(paid, cur) + ' paid · ' + money(itot, cur) + ' interest …' });
+    for (var t = n - 12; t < n; t++) out.push(mk(raw[t]));
+  }
+  return out;
+}
+
+/* ============================================================
+   CHART BUILDERS (inline SVG, no external libraries)
+   ============================================================ */
+function endLabel(x, y, text, cls, anchor){
+  var w = String(text).length * 6.3 + 9;
+  var rx = anchor === 'end' ? x - w : (anchor === 'middle' ? x - w / 2 : x);
+  return '<rect class="lab-bg" x="' + rx.toFixed(1) + '" y="' + (y - 10.5).toFixed(1) + '" width="' + w.toFixed(1) + '" height="14" rx="3.5"/><text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" class="' + cls + '">' + esc(text) + '</text>';
+}
+function tickMonths(n){
+  var out = [0], k, m;
+  for (k = 1; k <= 4; k++){
+    m = Math.round(n * k / 4);
+    if (m < 1) m = 1;
+    if (m > n) m = n;
+    if (out[out.length - 1] !== m) out.push(m);
+  }
+  return out;
+}
+function chartPts(start, rows){
+  var pts = [[0, start]];
+  for (var i = 0; i < rows.length; i++) pts.push([rows[i].m, rows[i].balance]);
+  return pts;
+}
+function svgBalance(a){
+  var cur = a.currency, s = a.summary, inp = a.inputs;
+  var W = 720, H = 316, L = 66, R = 20, T = 36, B = 42;
+  var PW = W - L - R, PH = H - T - B;
+  var n = Math.max(a.stay.rows.length, a.bt.rows.length, a.loan.rows.length, 1);
+  var pS = chartPts(s.balance, a.stay.rows), pB = chartPts(s.bt_principal, a.bt.rows), pL = chartPts(s.loan_principal, a.loan.rows);
+  var hi = Math.max(s.balance, s.bt_principal, s.loan_principal);
+  if (!(hi > 0)) hi = 1;
+  hi = hi * 1.06;
+  var stp = niceStepFine(hi / 4);
+  var ymax = Math.ceil(hi / stp - 1e-9) * stp;
+  function X(m){ return L + PW * (m / n); }
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var ticks = tickMonths(n);
+  for (var ti = 0; ti < ticks.length; ti++){
+    var tx = X(ticks[ti]);
+    var ta = (ticks[ti] === 0) ? 'start' : ((ticks[ti] === n) ? 'end' : 'middle');
+    g += '<text x="' + tx.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="' + ta + '" class="ax">Mo ' + ticks[ti] + '</text>';
+  }
+  /* promo expiry marker */
+  if (inp.bt_promo <= n){
+    var px = X(inp.bt_promo);
+    g += '<line data-marker="promo" x1="' + px.toFixed(1) + '" y1="' + T + '" x2="' + px.toFixed(1) + '" y2="' + (T + PH) + '" class="sh-amber-d"/>';
+    g += endLabel(Math.min(px + 5, L + PW - 4), T + 4, '0% ends · mo ' + inp.bt_promo, 'lab-amber', px > L + PW - 110 ? 'end' : 'start');
+  }
+  function pathOf(pts){
+    var d = '';
+    for (var i = 0; i < pts.length; i++) d += (i === 0 ? 'M' : 'L') + X(pts[i][0]).toFixed(1) + ' ' + Y(pts[i][1]).toFixed(1) + ' ';
+    return d;
+  }
+  g += '<path class="fl-line-amber" data-line="loan" d="' + pathOf(pL) + '"/>';
+  g += '<path class="fl-line-mint" data-line="bt" d="' + pathOf(pB) + '"/>';
+  g += '<path class="fl-line-blue" data-line="stay" d="' + pathOf(pS) + '"/>';
+  var eS = pS[pS.length - 1], eB = pB[pB.length - 1], eL = pL[pL.length - 1];
+  g += '<circle cx="' + X(eS[0]).toFixed(1) + '" cy="' + Y(eS[1]).toFixed(1) + '" r="4" class="dot-blue dot-ring"/>';
+  g += '<circle cx="' + X(eB[0]).toFixed(1) + '" cy="' + Y(eB[1]).toFixed(1) + '" r="4" class="dot-mint dot-ring"/>';
+  g += '<circle cx="' + X(eL[0]).toFixed(1) + '" cy="' + Y(eL[1]).toFixed(1) + '" r="4" class="dot-amber dot-ring"/>';
+  g += '<text x="' + L + '" y="' + (T - 14) + '" class="ax">Balance still owed after each month</text>';
+  var tt = 'Balance payoff: stay put ' + (s.stay_months === null ? 'never clears' : s.stay_months + ' months') + ', 0% transfer ' + (s.bt_months === null ? 'never clears' : s.bt_months + ' months') + ', loan ' + s.loan_months + ' months.';
+  return '<svg viewBox="0 0 720 ' + H + '" role="img" aria-labelledby="balance-chart-title"><title id="balance-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+function svgCost(a){
+  var cur = a.currency, s = a.summary;
+  var W = 720, H = 300, L = 70, R = 20, T = 38, B = 56;
+  var PW = W - L - R, PH = H - T - B;
+  var ids = ['stay', 'bt', 'loan'];
+  var mx = 0;
+  for (var i = 0; i < 3; i++){ var c = s[ids[i] + '_cost']; if (c !== null && c > mx) mx = c; }
+  if (!(mx > 0)) mx = 1;
+  var stp = niceStepFine(mx * 1.1 / 4);
+  var ymax = Math.ceil(mx * 1.1 / stp - 1e-9) * stp;
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var slot = PW / 3, barW = Math.min(104, slot * 0.46);
+  var names = ['Stay put', '0% transfer', 'Loan'];
+  for (var k = 0; k < 3; k++){
+    var sid = ids[k], st = a[sid];
+    var cx = L + slot * (k + 0.5);
+    var x0 = cx - barW / 2;
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 30) + '" text-anchor="middle" class="bar-lab">' + esc(names[k]) + '</text>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 15) + '" text-anchor="middle" class="bar-sub">' + esc(st.months === null ? 'never clears' : (st.months + ' months')) + '</text>';
+    if (st.cost === null) continue;
+    var yFees = Y(st.fees), yTot = Y(st.cost), yBase = Y(0);
+    var hInt = yFees - yTot, hFee = yBase - yFees;
+    if (st.fees > 0){
+      g += '<rect class="fl-amber" data-cost="' + sid + '" data-part="fee" x="' + x0.toFixed(1) + '" y="' + yFees.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(hFee, 0.6).toFixed(1) + '" rx="3"/>';
+    }
+    if (hInt > 0.4){
+      g += '<rect class="fl-coral" data-cost="' + sid + '" data-part="int" x="' + x0.toFixed(1) + '" y="' + yTot.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hInt.toFixed(1) + '" rx="3"/>';
+    }
+    if (sid === s.best){
+      g += '<rect class="bar-cur" data-cur="' + sid + '" x="' + (x0 - 4).toFixed(1) + '" y="' + (yTot - 4).toFixed(1) + '" width="' + (barW + 8).toFixed(1) + '" height="' + (yBase - yTot + 8).toFixed(1) + '" rx="7"/>';
+    }
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (yTot - (sid === s.best ? 11 : 8)).toFixed(1) + '" text-anchor="middle" class="bar-val">' + esc(money(st.cost, cur)) + '</text>';
+  }
+  g += '<text x="' + L + '" y="' + (T - 14) + '" class="ax">Total cost = interest (coral) + fees (amber)</text>';
+  var tt = 'Total cost: stay put ' + money(s.stay_cost, cur) + ', 0% transfer ' + (s.bt_cost === null ? 'never clears' : money(s.bt_cost, cur)) + ', loan ' + money(s.loan_cost, cur) + '.';
+  return '<svg viewBox="0 0 720 ' + H + '" role="img" aria-labelledby="cost-chart-title"><title id="cost-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+function svgPromo(a){
+  var cur = a.currency, s = a.summary, inp = a.inputs, L0 = a.promo;
+  var W = 720, H = 300, L = 70, R = 20, T = 40, B = 52;
+  var PW = W - L - R, PH = H - T - B;
+  var mx = inp.monthly;
+  for (var i = 0; i < L0.required.length; i++){ if (L0.required[i] > mx) mx = L0.required[i]; }
+  if (!(mx > 0)) mx = 1;
+  var stp = niceStepFine(mx * 1.18 / 4);
+  var ymax = Math.ceil(mx * 1.18 / stp - 1e-9) * stp;
+  function Y(v){ return T + PH * (1 - v / ymax); }
+  var g = '';
+  for (var gv = 0; gv <= ymax + 1e-6; gv += stp){
+    var gy = Y(gv);
+    g += '<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + gy.toFixed(1) + '" class="' + (gv === 0 ? 'sh-zero' : 'sh-grid') + '"/>';
+    g += '<text x="' + (L - 8) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" class="ax">' + esc(compact(gv, cur)) + '</text>';
+  }
+  var cnt = L0.lengths.length;
+  var slot = PW / cnt, barW = Math.min(76, slot * 0.52);
+  for (var k = 0; k < cnt; k++){
+    var len = L0.lengths[k], req = L0.required[k];
+    var cx = L + slot * (k + 0.5), x0 = cx - barW / 2, yT = Y(req), yB = Y(0);
+    g += '<rect class="fl-blue" data-promo-len="' + len + '" x="' + x0.toFixed(1) + '" y="' + yT.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(yB - yT, 1).toFixed(1) + '" rx="4"/>';
+    if (len === inp.bt_promo) g += '<rect class="bar-cur" data-cur-promo="' + len + '" x="' + (x0 - 4).toFixed(1) + '" y="' + (yT - 4).toFixed(1) + '" width="' + (barW + 8).toFixed(1) + '" height="' + (yB - yT + 8).toFixed(1) + '" rx="7"/>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (yT - 7).toFixed(1) + '" text-anchor="middle" class="bar-val">' + esc(money(req, cur)) + '</text>';
+    g += '<text x="' + cx.toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" class="bar-lab">' + len + ' months</text>';
+  }
+  var hasLine = (inp.monthly > 0 && inp.monthly <= ymax);
+  if (hasLine){
+    var ly = Y(inp.monthly);
+    g += '<line data-marker="plan" x1="' + L + '" y1="' + ly.toFixed(1) + '" x2="' + (L + PW) + '" y2="' + ly.toFixed(1) + '" class="sh-amber-d"/>';
+  }
+  var cap = (hasLine ? ('Dashed line = your ' + money(inp.monthly, cur) + ' a month · ') : '') + 'bars = payment to clear ' + money(s.bt_principal, cur) + ' in that window';
+  g += '<text x="' + L + '" y="' + (T - 14) + '" class="ax">' + esc(cap) + '</text>';
+  var tt = 'To clear ' + money(s.bt_principal, cur) + ' before 0% ends: ' + L0.lengths.map(function(l, ix){ return l + ' months ' + money(L0.required[ix], cur) + ' a month'; }).join(', ') + '.';
+  return '<svg viewBox="0 0 720 ' + H + '" role="img" aria-labelledby="promo-chart-title"><title id="promo-chart-title">' + esc(tt) + '</title>' + g + '</svg>';
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function updateJson(res){ $('calc-result-json').textContent = JSON.stringify(res); }
+function setText(id, t){ var el = $(id); if (el) el.textContent = t; }
+function setHtml(id, h){ var el = $(id); if (el) el.innerHTML = h; }
+function updatePresetChips(){
+  var chips = document.querySelectorAll('.preset-chip[data-preset]');
+  var activeKey = null;
+  for (var i = 0; i < chips.length; i++){
+    var key = chips[i].getAttribute('data-preset');
+    var on = matchesPresetIn(state, key);
+    chips[i].classList.toggle('active', on);
+    if (on) activeKey = key;
+  }
+  $('preset-blurb').textContent = activeKey ? PRESETS[activeKey].blurb : 'Custom inputs — change any field and every number updates. Pick a preset above to start from a typical offer.';
+}
+function updateLabels(){
+  var sym = SYMBOL[state.currency];
+  var cs = document.querySelectorAll('.cs');
+  for (var i = 0; i < cs.length; i++) cs[i].textContent = sym;
+}
+function updateSchedTabs(){
+  var ids = ['stay', 'bt', 'loan'];
+  for (var i = 0; i < ids.length; i++){
+    var el = $('sched-' + ids[i]);
+    if (el) el.classList.toggle('active', schedView === ids[i]);
+  }
+}
+function syncFields(){
+  setVal('f-balance', inpVal(state.balance));
+  setVal('f-apr', trimNum(state.apr));
+  setVal('f-min-pct', trimNum(state.min_pct));
+  setVal('f-min-floor', inpVal(state.min_floor));
+  setVal('f-monthly', inpVal(state.monthly));
+  setVal('f-bt-fee', trimNum(state.bt_fee_pct));
+  setVal('f-bt-promo', String(state.bt_promo));
+  setVal('f-bt-post-apr', trimNum(state.bt_post_apr));
+  setVal('f-loan-apr', trimNum(state.loan_apr));
+  setVal('f-loan-term', String(state.loan_term));
+  setVal('f-loan-fee', trimNum(state.loan_fee_pct));
+  $('currency-select').value = state.currency;
+  updateLabels();
+  updatePresetChips();
+  updateSchedTabs();
+}
+function setVal(id, v){ var el = $(id); if (el) el.value = v; }
+function save(){
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ }
+}
+function loadSaved(){
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    var s = JSON.parse(raw);
+    if (!s || typeof s !== 'object' || !('balance' in s)) return false;
+    var base = emptyFull();
+    var out = cloneState(s);
+    for (var n = 0; n < NUM_KEYS.length; n++){
+      var k = NUM_KEYS[n];
+      if (s[k] === undefined || s[k] === null) out[k] = base[k];
+    }
+    state = out;
+    return true;
+  } catch (e) { return false; }
+}
+function render(res){
+  var a = res, empty = a.empty, cur = a.currency;
+  var s = a.summary, inp = a.inputs;
+
+  var card = $('result-card');
+  card.className = 'result-card' + (empty ? ' none' : (s.savings_best !== null && s.savings_best > 0 ? '' : ' below'));
+  var badge = $('verdict-badge');
+  badge.textContent = badgeText(state, a);
+  badge.className = 'res-badge' + (empty ? ' none' : '');
+  setText('res-kicker', resKicker(a));
+  var big = $('res-big');
+  big.textContent = resBig(a);
+  big.className = 'res-big' + (empty ? '' : ((s.savings_best !== null && s.savings_best > 0) ? ' pos' : ''));
+  setText('res-sub', resSub(a));
+  var pb = $('panel-badge');
+  pb.textContent = panelBadge(a);
+  pb.className = 'badge' + (empty ? '' : ((s.savings_best !== null && s.savings_best > 0) ? ' good' : ''));
+
+  setText('stat-stay', empty ? '—' : money(s.stay_cost, cur)); setText('stat-stay-sub', staySub(a));
+  setText('stat-bt', empty ? '—' : money(s.bt_cost, cur)); setText('stat-bt-sub', btSub(a));
+  setText('stat-loan', empty ? '—' : money(s.loan_cost, cur)); setText('stat-loan-sub', loanSub(a));
+  setText('stat-be', beValue(a)); setText('stat-be-sub', beSub(a));
+  setText('stat-req', empty ? '—' : money(s.bt_required, cur)); setText('stat-req-sub', reqSub(a));
+  setText('stat-usd', (empty || s.best_usd === null) ? '—' : money(s.best_usd, 'USD')); setText('stat-usd-sub', usdSub(a));
+
+  setText('pill-fee', empty ? '—' : money(s.bt_fee, cur)); setText('pill-fee-sub', feeSub(a));
+  setText('pill-principal', empty ? '—' : money(s.bt_principal, cur)); setText('pill-principal-sub', principalSub(a));
+  setText('pill-promoend', empty ? '—' : money(s.bt_balance_promo_end, cur)); setText('pill-promoend-sub', promoendSub(a));
+  setText('pill-loanpay', empty ? '—' : money(s.loan_payment, cur)); setText('pill-loanpay-sub', loanpaySub(a));
+
+  setText('pill-best', pillBest(a));
+  setText('pill-save', pillSave(a));
+  setText('pill-be', beValue(a));
+  setText('pill-req', pillReq(a));
+
+  setText('current-note', currentNote(a));
+  setText('bt-note', btNote(a));
+  setText('loan-note', loanNote(a));
+
+  setText('balance-sub', balanceSub(a));
+  setText('cost-sub', costSub(a));
+  setText('promo-sub', promoSub(a));
+  if (empty){
+    setHtml('chart-balance', '<div class="chart-empty">Enter a card balance to see the three payoff curves.</div>');
+    setHtml('chart-cost', '<div class="chart-empty">Enter a card balance to compare what each option costs.</div>');
+    setHtml('chart-promo', '<div class="chart-empty">Enter a card balance to see the payment each 0% window needs.</div>');
+  } else {
+    setHtml('chart-balance', svgBalance(a));
+    setHtml('chart-cost', svgCost(a));
+    setHtml('chart-promo', svgPromo(a));
+  }
+  setText('balance-chart-note', balanceChartNote(a));
+  setText('cost-chart-note', costChartNote(a));
+  setText('promo-chart-note', promoChartNote(a));
+
+  setText('plan-sub', 'All figures in ' + cur);
+  setText('compare-sub', 'total cost = interest + fees · ' + cur);
+  setText('compare-meta', compareMeta(a));
+  setText('ab-sub', 'Scenario A vs B · difference in the snapshot currency');
+  setText('ab-meta', abMeta(a));
+  setText('ab-note', abNote(a));
+
+  var sc = a.scen;
+  $('ab-head-a').textContent = sc.a ? (sc.a.label + ' (A) · ' + sc.a.currency) : 'Scenario A';
+  $('ab-head-b').textContent = sc.b ? (sc.b.label + ' (B) · ' + sc.b.currency) : 'Scenario B';
+  $('ab-head-d').textContent = sc.b ? ('B − A · ' + sc.b.currency) : 'B − A';
+  $('scen-load-a').disabled = !sc.a;
+  $('scen-load-b').disabled = !sc.b;
+
+  if (empty){
+    setHtml('plan-body', '<tr><td class="tbl-empty" colspan="2">Enter your card balance, APR and monthly payment to see the plan.</td></tr>');
+    setHtml('compare-body', '<tr><td class="tbl-empty" colspan="7">Enter a card balance to compare the three options.</td></tr>');
+    setHtml('ab-body', '<tr><td class="tbl-empty" colspan="4">Save your plan as Scenario A, change some inputs, then save Scenario B to compare.</td></tr>');
+  } else {
+    var prs = planRows(a), ph = '';
+    for (var i = 0; i < prs.length; i++){
+      ph += '<tr' + (prs[i][3] ? ' class="' + prs[i][3] + '"' : '') + ' data-row="' + esc(prs[i][0]) + '"><th scope="row">' + esc(prs[i][0]) + '<span class="note">' + esc(prs[i][2]) + '</span></th><td>' + esc(prs[i][1]) + '</td></tr>';
+    }
+    setHtml('plan-body', ph);
+
+    var crs = compareRows(a), ch = '';
+    for (var ci = 0; ci < crs.length; ci++){
+      var cr = crs[ci];
+      ch += '<tr' + (cr.cur ? ' class="cur"' : '') + ' data-opt="' + cr.id + '"><td class="lbl">' + esc(cr.label) + '</td><td class="num">' + esc(cr.payment) + '</td><td class="num">' + esc(cr.months) + '</td><td class="num">' + esc(cr.interest) + '</td><td class="num">' + esc(cr.fees) + '</td><td class="num">' + esc(cr.cost) + '</td><td class="num ' + (cr.vscls || '') + '">' + esc(cr.vs) + '</td></tr>';
+    }
+    setHtml('compare-body', ch);
+
+    var abr = abRows(a);
+    if (!abr){
+      setHtml('ab-body', '<tr><td class="tbl-empty" colspan="4">Save your plan as Scenario A, change some inputs, then save Scenario B to compare.</td></tr>');
+    } else {
+      var ah = '';
+      for (var ai = 0; ai < abr.length; ai++){
+        var rw = abr[ai];
+        if (rw.sep){ ah += '<tr class="sep"><td colspan="4">' + esc(rw.sep) + '</td></tr>'; continue; }
+        ah += '<tr' + (rw.total ? ' class="total"' : '') + ' data-ab="' + ai + '"><td class="lbl">' + esc(rw.label) + (rw.note ? '<span class="note">' + esc(rw.note) + '</span>' : '') + '</td><td class="num">' + esc(rw.a) + '</td><td class="num">' + esc(rw.b) + '</td><td class="num ' + (rw.dcls || '') + '">' + esc(rw.d) + '</td></tr>';
+      }
+      setHtml('ab-body', ah);
+    }
+  }
+
+  /* monthly schedule */
+  setText('sched-sub', schedSub(a, schedView));
+  setText('sched-meta', schedMeta(a, schedView));
+  setText('sched-note', schedNote(a, schedView));
+  if (empty){
+    setHtml('sched-body', '<tr><td class="tbl-empty" colspan="6">Enter a card balance to see the month-by-month schedule.</td></tr>');
+  } else {
+    var srs = schedRows(a, schedView), sh = '';
+    for (var si = 0; si < srs.length; si++){
+      var sr = srs[si];
+      if (sr.gap){ sh += '<tr class="sep"><td colspan="6">' + esc(sr.gap) + '</td></tr>'; continue; }
+      sh += '<tr' + (sr.cls ? ' class="' + sr.cls + '"' : '') + ' data-m="' + esc(sr.m) + '"><td class="name">' + esc(sr.m) + '</td><td class="num">' + esc(sr.pay) + '</td><td class="num">' + esc(sr.int) + '</td><td class="num">' + esc(sr.fee) + '</td><td class="num">' + esc(sr.prin) + '</td><td class="num">' + esc(sr.bal) + '</td></tr>';
+    }
+    setHtml('sched-body', sh);
+  }
+  updateSchedTabs();
+  $('csv-btn').disabled = empty;
+}
+function recalc(){
+  var res = analyze(state);
+  last = res;
+  updateJson(res);
+  render(res);
+  updatePresetChips();
+  save();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+var MAIN_BINDINGS = [
+  ['f-balance', 'balance'], ['f-apr', 'apr'], ['f-min-pct', 'min_pct'], ['f-min-floor', 'min_floor'], ['f-monthly', 'monthly'],
+  ['f-bt-fee', 'bt_fee_pct'], ['f-bt-promo', 'bt_promo'], ['f-bt-post-apr', 'bt_post_apr'],
+  ['f-loan-apr', 'loan_apr'], ['f-loan-term', 'loan_term'], ['f-loan-fee', 'loan_fee_pct']
+];
+function readField(el, key){ return normKey(key, numOr(el.value, 0)); }
+for (var bi = 0; bi < MAIN_BINDINGS.length; bi++){
+  (function(b){
+    $(b[0]).addEventListener('input', function(){
+      state[b[1]] = readField($(b[0]), b[1]);
+      recalc();
+    });
+    $(b[0]).addEventListener('change', function(){
+      state[b[1]] = readField($(b[0]), b[1]);
+      syncFields();
+      recalc();
+    });
+  })(MAIN_BINDINGS[bi]);
+}
+function applyPreset(key){
+  if (!PRESETS.hasOwnProperty(key)) return;
+  var keepA = state.scenA, keepB = state.scenB;
+  state = presetFull(key);
+  state.scenA = keepA;
+  state.scenB = keepB;
+  syncFields();
+  recalc();
+}
+var presetEls = document.querySelectorAll('.preset-chip[data-preset]');
+for (var qi = 0; qi < presetEls.length; qi++){
+  presetEls[qi].addEventListener('click', function(){ applyPreset(this.getAttribute('data-preset')); });
+}
+$('load-demo').addEventListener('click', function(){
+  state = presetFull(DEFAULT_PRESET);
+  var sc = defaultScenarios(state);
+  state.scenA = sc.a;
+  state.scenB = sc.b;
+  syncFields();
+  recalc();
+});
+$('reset-all').addEventListener('click', function(){
+  state = emptyFull();
+  syncFields();
+  recalc();
+});
+$('currency-select').addEventListener('change', function(){
+  var nc = $('currency-select').value;
+  if (CURRENCIES.indexOf(nc) < 0) return;
+  state = convertState(state, nc);
+  syncFields();
+  recalc();
+});
+var schedEls = document.querySelectorAll('.seg-btn[data-sched]');
+for (var ti2 = 0; ti2 < schedEls.length; ti2++){
+  schedEls[ti2].addEventListener('click', function(){
+    var v = this.getAttribute('data-sched');
+    if (v !== 'stay' && v !== 'bt' && v !== 'loan') return;
+    schedView = v;
+    render(last);
+  });
+}
+$('scen-save-a').addEventListener('click', function(){
+  if (isEmpty(norm(state))) return;
+  state.scenA = snapshotOf(state, scenLabel(state));
+  recalc();
+});
+$('scen-save-b').addEventListener('click', function(){
+  if (isEmpty(norm(state))) return;
+  state.scenB = snapshotOf(state, scenLabel(state));
+  recalc();
+});
+function loadScenario(which){
+  var sc = which === 'a' ? state.scenA : state.scenB;
+  if (!sc || !sc.snap) return;
+  for (var i = 0; i < NUM_KEYS.length; i++){
+    var k = NUM_KEYS[i];
+    state[k] = sc.snap[k];
+  }
+  state.currency = sc.snap.currency;
+  syncFields();
+  recalc();
+}
+$('scen-load-a').addEventListener('click', function(){ loadScenario('a'); });
+$('scen-load-b').addEventListener('click', function(){ loadScenario('b'); });
+$('print-btn').addEventListener('click', function(){ window.print(); });
+
+/* ============================================================
+   CSV EXPORT (UTF-8 with BOM)
+   ============================================================ */
+function csvCell(v){
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function csvNum(x, cur){
+  if (x === null || x === undefined || !isFinite(x)) return '';
+  if (DECIMALS[cur] === 0) return String(Math.round(x));
+  return rnd(x, 2).toFixed(2);
+}
+function buildCsv(){
+  var a = last, cur = a.currency, inp = a.inputs, s = a.summary;
+  var lines = [];
+  function row(arr){ lines.push(arr.map(csvCell).join(',')); }
+  row(['Credit Card Payoff Comparison — Balance Transfer vs Stay Put vs Loan']);
+  row(['Currency', cur]);
+  row(['Card balance', csvNum(inp.balance, cur)]);
+  row(['Current APR (%)', trimNum(inp.apr)]);
+  row(['Minimum payment (% of balance)', trimNum(inp.min_pct)]);
+  row(['Minimum payment floor', csvNum(inp.min_floor, cur)]);
+  row(['Planned monthly payment', csvNum(inp.monthly, cur)]);
+  row(['0% transfer fee (%)', trimNum(inp.bt_fee_pct)]);
+  row(['0% promo window (months)', String(inp.bt_promo)]);
+  row(['Post-promo APR (%)', trimNum(inp.bt_post_apr)]);
+  row(['Consolidation loan APR (%)', trimNum(inp.loan_apr)]);
+  row(['Loan term (months)', String(inp.loan_term)]);
+  row(['Loan origination fee (%)', trimNum(inp.loan_fee_pct)]);
+  row(['Transfer fee amount', csvNum(s.bt_fee, cur)]);
+  row(['Balance on 0% card', csvNum(s.bt_principal, cur)]);
+  row(['Payment to clear the 0% window', csvNum(s.bt_required, cur)]);
+  row(['Balance when 0% ends', csvNum(s.bt_balance_promo_end, cur)]);
+  row(['Loan amount', csvNum(s.loan_principal, cur)]);
+  row(['Loan monthly payment', csvNum(s.loan_payment, cur)]);
+  row(['Cheapest option', s.best ? BEST_LABEL[s.best] : 'none']);
+  row(['Cheapest total cost', csvNum(s.best_cost, cur)]);
+  row(['Savings vs staying put', csvNum(s.savings_best, cur)]);
+  row(['Break-even month (transfer)', s.breakeven_bt === null ? '' : String(s.breakeven_bt)]);
+  row(['Break-even month (loan)', s.breakeven_loan === null ? '' : String(s.breakeven_loan)]);
+  row([]);
+  row(['[Option comparison]']);
+  row(['Option', 'Payment month 1', 'Months to payoff', 'Total interest', 'Total fees', 'Total cost', 'vs stay put']);
+  var ids = ['stay', 'bt', 'loan'];
+  for (var i = 0; i < 3; i++){
+    var sid = ids[i], st = a[sid];
+    var vs = (sid === 'stay' || st.cost === null || s.stay_cost === null) ? '' : csvNum(st.cost - s.stay_cost, cur);
+    row([STRAT_LABEL[sid], csvNum(st.first_payment, cur), st.months === null ? '' : String(st.months), csvNum(st.interest, cur), csvNum(st.fees, cur), csvNum(st.cost, cur), vs]);
+  }
+  var titles = [['stay', '[Stay put schedule]'], ['bt', '[0% balance transfer schedule]'], ['loan', '[Consolidation loan schedule]']];
+  for (var t = 0; t < 3; t++){
+    var sid2 = titles[t][0], st2 = a[sid2];
+    row([]);
+    row([titles[t][1]]);
+    row(['Month', 'Payment', 'Interest', 'Fee', 'Principal', 'Balance']);
+    row(['Start', '', '', st2.fees > 0 ? csvNum(st2.fees, cur) : '', '', csvNum(r2(inp.balance + st2.fees), cur)]);
+    for (var m = 0; m < st2.rows.length; m++){
+      var rw = st2.rows[m];
+      row([String(rw.m), csvNum(rw.payment, cur), csvNum(rw.interest, cur), (rw.m === 1 && st2.fees > 0) ? csvNum(st2.fees, cur) : '', csvNum(rw.principal, cur), csvNum(rw.balance, cur)]);
+    }
+  }
+  row([]);
+  row(['[Scenario A vs B]']);
+  row(['Line', 'Scenario A', 'Scenario B', 'B - A']);
+  var abr = abRows(a);
+  if (abr){
+    for (var k = 0; k < abr.length; k++){
+      if (abr[k].sep) row([abr[k].sep]);
+      else row([abr[k].label, abr[k].a, abr[k].b, abr[k].d]);
+    }
+  } else {
+    row(['No scenario saved yet']);
+  }
+  row([]);
+  row(['NOTE: Simplified planning estimate only — not financial, tax or credit advice. Offers, fees and APRs vary by lender and are rounded for illustration.']);
+  return lines.join('\r\n') + '\r\n';
+}
+$('csv-btn').addEventListener('click', function(){
+  if (!last || last.empty) return;
+  var csv = buildCsv();
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var fname = 'balance-transfer-payoff-' + todayISO() + '.csv';
+  a.href = url;
+  a.download = fname;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  if (a.parentNode) a.parentNode.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  var st = $('csv-status');
+  st.textContent = 'Saved ' + fname;
+  setTimeout(function(){ if (st.textContent === 'Saved ' + fname) st.textContent = ''; }, 4000);
+});
+
+/* ============================================================
+   THEME (dark / light)
+   ============================================================ */
+function applyTheme(t){
+  theme = t === 'light' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  var btn = $('theme-toggle');
+  if (btn){
+    btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  var lbl = $('theme-label');
+  if (lbl) lbl.textContent = theme === 'light' ? 'Dark' : 'Light';
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6FA' : '#0A111E');
+}
+function loadTheme(){
+  try {
+    var t = localStorage.getItem(THEME_KEY);
+    if (t === 'light' || t === 'dark') theme = t;
+  } catch (e) { /* storage unavailable */ }
+}
+function saveTheme(){
+  try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* storage unavailable */ }
+}
+$('theme-toggle').addEventListener('click', function(){
+  applyTheme(theme === 'light' ? 'dark' : 'light');
+  saveTheme();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+(function init(){
+  loadTheme();
+  applyTheme(theme);
+  if (!loadSaved()){
+    state = presetFull(DEFAULT_PRESET);
+    var sc = defaultScenarios(state);
+    state.scenA = sc.a;
+    state.scenB = sc.b;
+    save();
+  }
+  syncFields();
+  recalc();
+})();
+
+})();
+</script>
+</body>
+</html>
+

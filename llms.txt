@@ -1,0 +1,32 @@
+# FinCraft Tools
+
+> Free personal finance and business calculators that run entirely in your browser — no signup, no tracking scripts, and your inputs stay in localStorage. Every calculator shows its formulas.
+
+FinCraft Tools is an independent publisher of eleven free browser-based calculators for debt payoff, balance transfers, mortgages, FIRE, freelance rates, SaaS runway, e-commerce unit economics, take-home pay, dividend reinvesting, rental property and retirement withdrawals. Optional paid spreadsheet workbooks are sold on Gumroad (https://edgenius.gumroad.com/); the web calculators are complete on their own.
+
+## Calculators
+
+- [Debt Snowball vs Avalanche Calculator](https://olaforjesus.github.io/edgenius/tools/debt-payoff/): Compare payoff dates, total interest, savings and a month-by-month schedule for the snowball and avalanche methods.
+- [Balance Transfer & Credit Card Payoff Calculator](https://olaforjesus.github.io/edgenius/tools/balance-transfer-calculator/): Compare staying put, a 0% APR balance transfer (fee, promo months, post-promo APR) and a fixed-rate consolidation loan on total cost, break-even month, the payment that clears the 0% card in time, and a monthly payoff schedule. USD/GBP/EUR/KRW, US/UK/Korea presets.
+- [Mortgage & Closing Cost Calculator](https://olaforjesus.github.io/edgenius/tools/mortgage-calculator/): Monthly P&I, property tax, insurance, PMI, HOA, closing costs and extra-payment savings.
+- [Compound Interest & FIRE Calculator](https://olaforjesus.github.io/edgenius/tools/fire-calculator/): FIRE number, Coast/Lean/Full FIRE dates and principal vs compound growth.
+- [Freelance Rate Calculator](https://olaforjesus.github.io/edgenius/tools/freelance-rate-calculator/): Minimum and recommended hourly rate, day rate, retainer and project quote.
+- [SaaS Runway Calculator](https://olaforjesus.github.io/edgenius/tools/saas-runway-calculator/): Net burn, runway, break-even MRR, LTV:CAC and a 24-month projection.
+- [Ecommerce Profit Margin & Break-Even ROAS Calculator](https://olaforjesus.github.io/edgenius/tools/ecommerce-roas-calculator/): Profit per order, break-even ROAS, max CPA and a sortable SKU comparison.
+- [Take-Home Pay & Salary-to-Hourly Calculator](https://olaforjesus.github.io/edgenius/tools/take-home-pay-calculator/): Net pay for US, UK and Korea presets, effective tax rate and true hourly wage.
+- [Compound Interest & Dividend Reinvestment (DRIP) Calculator](https://olaforjesus.github.io/edgenius/tools/compound-dividend-calculator/): DRIP on vs off, dividend tax, nominal vs real and Scenario A/B comparison.
+- [Rental Property & Cap Rate Calculator](https://olaforjesus.github.io/edgenius/tools/rental-property-calculator/): Cap rate, monthly cash flow, DSCR and a 10–40 year equity projection.
+- [Retirement Withdrawal & 4% Rule Calculator](https://olaforjesus.github.io/edgenius/tools/retirement-withdrawal/): Safe withdrawal rate, sequence-of-returns stress test, pension income and ending balance in today's dollars.
+
+## Pages
+
+- [FinCraft Tools hub](https://olaforjesus.github.io/edgenius/): All eleven calculators with category filters, search, formula index, methodology and FAQ.
+- [About & editorial policy](https://olaforjesus.github.io/edgenius/about.html)
+- [Contact](https://olaforjesus.github.io/edgenius/contact.html)
+- [Privacy Policy](https://olaforjesus.github.io/edgenius/privacy.html)
+- [Terms of Use](https://olaforjesus.github.io/edgenius/terms.html)
+
+## Notes
+
+- All calculations run client-side; the pages make no external requests at runtime.
+- Results are educational estimates, not financial, tax, legal or investment advice.
